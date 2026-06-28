@@ -40,6 +40,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api", require("./routes/index"));
 app.use("/api/customer",             require("./routes/customer/Customer.quoterequests"));
 app.use("/api/public/portfolio",     require("./routes/designer/publicPortfolio"));
+app.use("/api/city-services",         require("./routes/shared/Cityserviceroutes"));
 app.use('/api/discover',             discoverRoutes);
 app.use('/api/upload',               uploadRoutes);
 
