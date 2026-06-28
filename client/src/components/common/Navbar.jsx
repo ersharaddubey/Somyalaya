@@ -17,7 +17,6 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
-  // COLLECTION टैब को सही पाथ और क्वेरी स्ट्रिंग के साथ जोड़ा गया है
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Network', path: '/Network' },
@@ -27,7 +26,6 @@ const Navbar = () => {
     { name: 'Contact', path: '/contact' }
   ];
 
-  // नॉर्मल पाथ और क्वेरी पैरामीटर दोनों को चेक करने के लिए हेल्पर फ़ंक्शन
   const isActive = (linkPath) => {
     if (linkPath.includes('?')) {
       return `${location.pathname}${location.search}` === linkPath;
