@@ -36,7 +36,6 @@ export default function Ourdesigners() {
   return <div className="min-h-screen pt-28 pb-20 text-white font-sans bg-gradient-to-b from-[#111c24] to-[#152530]">
       <div className="max-w-7xl mx-auto px-6">
 
-        
         <div className="mb-12 border-b border-glass-subtle pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -51,10 +50,7 @@ export default function Ourdesigners() {
 
         <div className="flex gap-8 items-start">
 
-          
           <aside className="hidden md:flex flex-col w-72 shrink-0 bg-glass-sidebar border border-glass-light shadow-sidebar-depth backdrop-blur-xl rounded-2xl p-5 space-y-8 sticky top-28 max-h-[82vh] overflow-y-auto scrollbar-thin">
-            
-            
             <div>
               <p className="text-[10px] uppercase tracking-[1.5px] text-white/40 mb-3 font-bold flex items-center gap-2 border-b border-glass-subtle pb-1.5">
                 <Target size={12} className="text-white/60" /> Specialization
@@ -69,7 +65,6 @@ export default function Ourdesigners() {
               </ul>
             </div>
 
-            
             <div>
               <p className="text-[10px] uppercase tracking-[1.5px] text-white/40 mb-3 font-bold flex items-center gap-2 border-b border-glass-subtle pb-1.5">
                 <Sparkles size={12} className="text-white/60" /> Signature Style
@@ -84,7 +79,6 @@ export default function Ourdesigners() {
               </ul>
             </div>
 
-            
             <div>
               <p className="text-[10px] uppercase tracking-[1.5px] text-white/40 mb-3 font-bold flex items-center gap-2 border-b border-glass-subtle pb-1.5">
                 <Layers size={12} className="text-white/60" /> Core Capabilities
@@ -98,10 +92,8 @@ export default function Ourdesigners() {
                   </li>)}
               </ul>
             </div>
-
           </aside>
 
-          
           {sidebarOpen && <div className="fixed inset-0 z-50 flex md:hidden">
               <div className="absolute inset-0 bg-black/60 backdrop-blur-md" onClick={() => setSidebarOpen(false)} />
               <div className="relative ml-auto w-80 h-full border-l border-glass-light shadow-glass-depth backdrop-blur-2xl p-6 flex flex-col">
@@ -111,44 +103,32 @@ export default function Ourdesigners() {
                     <X size={18} />
                   </button>
                 </div>
-
                 <div className="overflow-y-auto flex-1 pr-1 space-y-6 scrollbar-thin">
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-white/40 mb-2.5 font-bold">Specialization</p>
                     <ul className="space-y-1">
                       {SPECIALIZATIONS_LIST.map(spec => <li key={spec}>
-                          <button onClick={() => {
-                      setActiveSpecialization(prev => prev === spec ? '' : spec);
-                      setSidebarOpen(false);
-                    }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeSpecialization === spec ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
+                          <button onClick={() => { setActiveSpecialization(prev => prev === spec ? '' : spec); setSidebarOpen(false); }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeSpecialization === spec ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
                             {spec}
                           </button>
                         </li>)}
                     </ul>
                   </div>
-
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-white/40 mb-2.5 font-bold">Design Style</p>
                     <ul className="space-y-1">
                       {STYLES_LIST.map(style => <li key={style}>
-                          <button onClick={() => {
-                      setActiveStyle(prev => prev === style ? '' : style);
-                      setSidebarOpen(false);
-                    }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeStyle === style ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
+                          <button onClick={() => { setActiveStyle(prev => prev === style ? '' : style); setSidebarOpen(false); }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeStyle === style ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
                             {style}
                           </button>
                         </li>)}
                     </ul>
                   </div>
-
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-white/40 mb-2.5 font-bold">Services</p>
                     <ul className="space-y-1">
                       {SERVICES_LIST.map(service => <li key={service}>
-                          <button onClick={() => {
-                      setActiveService(prev => prev === service ? '' : service);
-                      setSidebarOpen(false);
-                    }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeService === service ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
+                          <button onClick={() => { setActiveService(prev => prev === service ? '' : service); setSidebarOpen(false); }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeService === service ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
                             {service}
                           </button>
                         </li>)}
@@ -158,70 +138,65 @@ export default function Ourdesigners() {
               </div>
             </div>}
 
-          
           <div className="flex-1 min-w-0">
-
-            
             {(activeSpecialization || activeStyle || activeService) && <div className="flex flex-wrap items-center gap-2 mb-6 bg-white/5 border border-glass-subtle rounded-xl p-2 px-3">
                 <span className="text-xs text-white/40 font-medium">Applied Refinements:</span>
                 {activeSpecialization && <span className="flex items-center gap-1 bg-white text-[#152530] font-bold text-[11px] px-2.5 py-0.5 rounded-md shadow-sm">
                     {activeSpecialization}
-                    <button onClick={() => setActiveSpecialization('')} className="hover:opacity-60 ml-1">
-                      <X size={10} />
-                    </button>
+                    <button onClick={() => setActiveSpecialization('')} className="hover:opacity-60 ml-1"><X size={10} /></button>
                   </span>}
                 {activeStyle && <span className="flex items-center gap-1 bg-white/10 border border-glass-light text-white text-[11px] px-2.5 py-0.5 rounded-md">
                     {activeStyle}
-                    <button onClick={() => setActiveStyle('')} className="hover:opacity-60 ml-1">
-                      <X size={10} />
-                    </button>
+                    <button onClick={() => setActiveStyle('')} className="hover:opacity-60 ml-1"><X size={10} /></button>
                   </span>}
                 {activeService && <span className="flex items-center gap-1 bg-white/10 border border-glass-light text-white text-[11px] px-2.5 py-0.5 rounded-md">
                     {activeService}
-                    <button onClick={() => setActiveService('')} className="hover:opacity-60 ml-1">
-                      <X size={10} />
-                    </button>
+                    <button onClick={() => setActiveService('')} className="hover:opacity-60 ml-1"><X size={10} /></button>
                   </span>}
               </div>}
 
-            
             {loading && <div className="flex items-center justify-center py-32">
                 <div className="w-8 h-8 rounded-full border-2 border-white/20 border-t-white animate-spin" />
               </div>}
 
-            
-            {!loading && filteredDesigners.length === 0 && <div className="text-center py-24  border border-glass-light rounded-2xl shadow-glass-depth backdrop-blur-md">
+            {!loading && filteredDesigners.length === 0 && <div className="text-center py-24 border border-glass-light rounded-2xl shadow-glass-depth backdrop-blur-md">
                 <p className="text-white/50 text-base font-light">No design professionals align with this combination.</p>
-                <button onClick={() => {
-              setActiveSpecialization('');
-              setActiveStyle('');
-              setActiveService('');
-            }} className="mt-4 text-xs font-semibold text-white/80 underline underline-offset-4 hover:text-white transition-all">
+                <button onClick={() => { setActiveSpecialization(''); setActiveStyle(''); setActiveService(''); }} className="mt-4 text-xs font-semibold text-white/80 underline underline-offset-4 hover:text-white transition-all">
                   Reset Framework Filters
                 </button>
               </div>}
 
-            
             {!loading && filteredDesigners.length > 0 && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredDesigners.map(d => <div key={d._id} className="border border-glass-light rounded-2xl overflow-hidden shadow-glass-depth backdrop-blur-xl transition-all duration-300 flex flex-col group hover:-translate-y-1 hover:border-white/30">
-                    
+                {filteredDesigners.map(d => <div key={d._id} className="border border-glass-light rounded-2xl overflow-hidden shadow-glass-depth backdrop-blur-xl transition-all duration-300 flex flex-col group hover:-translate-y-1 hover:border-white/30 bg-[#152530]">
+
+                    {/* ✅ Cover area - dark bg to prevent white flash */}
                     <div className="relative">
-                      <div className="h-24 bg-gradient-to-br from-white/5 via-black/10 to-black/30 border-b border-glass-subtle flex items-start justify-end p-3">
+                      <div className="h-24 bg-gradient-to-br from-[#1c2e3a] via-[#152530] to-[#0f1e28] border-b border-glass-subtle flex items-start justify-end p-3">
                         {d.signatureStyle && <span className="text-[9px] font-bold text-white uppercase tracking-wider bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-md border border-glass-light">
                             ✨ {d.signatureStyle}
                           </span>}
                       </div>
+
+                      {/* ✅ Avatar - dark bg */}
                       <div className="absolute -bottom-7 left-5">
                         <div className="w-14 h-14 rounded-xl border border-glass-light bg-[#1c2e3a] overflow-hidden shadow-md flex items-center justify-center">
-                          {d.avatar || d.profileImage ? <img src={d.avatar || `${API_BASE}${d.profileImage}`} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <div className="w-full h-full bg-white/5 flex items-center justify-center text-white/50 text-lg font-bold">
-                              {d.name?.charAt(0)?.toUpperCase()}
-                            </div>}
+                          {d.avatar || d.profileImage
+                            ? <img
+                                src={d.avatar || (d.profileImage?.startsWith('http') ? d.profileImage : `${API_BASE}${d.profileImage}`)}
+                                alt={d.name}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                style={{ backgroundColor: '#1c2e3a' }}
+                              />
+                            : <div className="w-full h-full bg-white/5 flex items-center justify-center text-white/50 text-lg font-bold">
+                                {d.name?.charAt(0)?.toUpperCase()}
+                              </div>}
                         </div>
                       </div>
                     </div>
 
-                    
-                    <div className="pt-9 pb-5 px-5 flex flex-col flex-1 bg-gradient-to-b from-transparent to-black/10">
+                    <div className="pt-9 pb-5 px-5 flex flex-col flex-1 bg-gradient-to-b from-[#152530]/50 to-[#0f1e28]/80">
                       <div className="flex-1 space-y-1.5">
                         <h3 className="text-base font-bold text-white group-hover:text-white transition-colors truncate tracking-wide">
                           {d.name}
@@ -229,7 +204,6 @@ export default function Ourdesigners() {
                         <p className="text-xs text-white/50 leading-snug line-clamp-2 h-8 font-light">
                           {d.headline || d.specialization || 'Interior Architect & Spatial Designer'}
                         </p>
-
                         <div className="flex items-center gap-3 pt-2 text-[10px] text-white/40 uppercase font-semibold tracking-wider">
                           {d.city && <span className="flex items-center gap-1.5 truncate">
                               <MapPin size={11} className="text-white/30 shrink-0" /> {d.city}

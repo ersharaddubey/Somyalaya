@@ -17,8 +17,8 @@ export default function DesignerHeader({
       <div className="p-6 pt-16 sm:pt-6 relative flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5">
         
         
-        <div className="absolute -top-12 left-6 w-24 h-24 bg-gradient-to-tr from-zinc-100 to-white rounded-2xl shadow-md border-4 border-white flex items-center justify-center overflow-hidden z-20">
-          {designer?.profileImage ? <img src={imgSrc(designer.profileImage)} className="w-full h-full object-cover" alt={designer?.name} /> : <span className="text-3xl font-extrabold text-obsidianplum">
+        <div className="absolute -top-12 left-6 w-24 h-24 bg-gradient-to-tr from-zinc-800 to-zinc-900 rounded-2xl shadow-md border-4 border-babyblossom flex items-center justify-center overflow-hidden z-20">
+          {designer?.profileImage ? <img src={imgSrc(designer.profileImage)} className="w-full h-full object-cover" alt={designer?.name} /> : <span className="text-3xl font-extrabold text-white">
               {designer?.name ? designer.name.charAt(0).toUpperCase() : 'S'}
             </span>}
         </div>

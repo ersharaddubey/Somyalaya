@@ -6,7 +6,8 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const ProductGridSlider = ({
   sectionTitle,
   categorySlug,
-  showcases = []
+  showcases = [],
+  externalLoading = false
 }) => {
   const scrollContainerRef = useRef(null);
   const [selectedItem, setSelectedItem] = useState(null);
@@ -18,6 +19,7 @@ const ProductGridSlider = ({
       setLocalShowcases(showcases);
       return;
     }
+    if (externalLoading) return; // Wait for parent to finish loading
     if (!currentCategoryQuery) return;
     const loadFallback = async () => {
       setFallbackLoading(true);
@@ -51,7 +53,8 @@ const ProductGridSlider = ({
     }
     return item.img || '';
   };
-  if (!fallbackLoading && (!localShowcases || localShowcases.length === 0)) return null;
+  if (!externalLoading && !fallbackLoading && (!localShowcases || localShowcases.length === 0)) return null;
+  const showSkeleton = externalLoading || fallbackLoading;
   return <>
       <section className="py-8 bg-babyblossom select-none relative group/section max-w-[1440px] mx-auto px-6 md:px-16">
         <div className="flex justify-between items-center mb-6">
@@ -64,7 +67,7 @@ const ProductGridSlider = ({
         </div>
 
         
-        {fallbackLoading && <div className="flex gap-6 overflow-hidden py-2">
+        {showSkeleton && <div className="flex gap-6 overflow-hidden py-2">
             {[...Array(4)].map((_, i) => <div key={i} className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
                 <div className="h-52 rounded-xl bg-onionwhite animate-pulse mb-3" />
                 <div className="h-4 w-3/4 bg-onionwhite animate-pulse rounded mb-2" />
@@ -72,7 +75,7 @@ const ProductGridSlider = ({
               </div>)}
           </div>}
 
-        {!fallbackLoading && localShowcases.length > 0 && <div className="relative px-2">
+        {!showSkeleton && localShowcases.length > 0 && <div className="relative px-2">
             <button type="button" onClick={() => scrollOneStep('prev')} className="absolute left-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-babyblossom border border-border-glass-light flex items-center justify-center text-obsidianplum hover:bg-onionwhite transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
               <ChevronLeft size={20} strokeWidth={2.5} />
             </button>

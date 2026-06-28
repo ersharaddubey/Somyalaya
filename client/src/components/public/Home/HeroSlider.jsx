@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-// 1. Fallback Data: अगर API फेल होती है तो यह डेटा इस्तेमाल होगा
 const LOCAL_FALLBACK_SLIDES = [
   {
     id: '01',
@@ -29,7 +28,6 @@ const LOCAL_FALLBACK_SLIDES = [
   }
 ];
 
-// Unsplash API से मिले कीवर्ड्स के आधार पर डायनामिक टाइटल्स और डिस्क्रिप्शन जनरेट करने के लिए मैपिंग
 const INTENT_MAPPING = {
   kitchen: { title: 'Culinary Theater', accent: 'Industrial Steel', desc: 'Sleek professional-grade surfaces tailored for modern culinary craftsmanship.' },
   bedroom: { title: 'Somatic Suite', accent: 'Muted Velvet', desc: 'Restorative spaces engineered with acoustic damping and ambient lighting.' },
@@ -47,10 +45,8 @@ const HeroSlider = () => {
   useEffect(() => {
     const fetchInteriorImages = async () => {
       try {
-        // Strict Queries: केवल और केवल इंटीरियर आर्किटेक्चर वाली तस्वीरें ही आएं
         const accessKey = 'YOUR_UNSPLASH_ACCESS_KEY'; // अपनी Unsplash Access Key यहाँ डालें
         
-        // अगर आपके पास Access Key नहीं है, तो यह Unsplash Source / Public API का उपयोग करेगा (बिना की (Key) के काम करने वाला तरीका नीचे कैच में भी संभाला गया है)
         const response = await fetch(
           `https://api.unsplash.com/photos/random?count=3&query=luxury-interior-design-architecture&orientation=landscape`,
           {
@@ -64,7 +60,6 @@ const HeroSlider = () => {
         const data = await response.json();
 
         const dynamicSlides = data.map((item, idx) => {
-          // इमेज के डिस्क्रिप्शन या टैग्स से पता लगाना कि यह कौन सा रूम है ताकि कंटेंट भी मैच करे
           const descriptionText = (item.description || item.alt_description || '').toLowerCase();
           let type = 'default';
           
@@ -88,7 +83,6 @@ const HeroSlider = () => {
         setHeroSlides(dynamicSlides);
       } catch (error) {
         console.warn("Unsplash API call failed, switching to premium local fallback data.", error);
-        // अगर API फेल हो जाए (जैसे Limit Over होने पर) तो लोकल डेटा से ही तस्वीरें बदलें (Randomize Local Data on refresh)
         const randomizedLocal = [...LOCAL_FALLBACK_SLIDES].sort(() => 0.5 - Math.random());
         setHeroSlides(randomizedLocal);
       } finally {

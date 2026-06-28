@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sofa, Layers, Component, Sliders } from 'lucide-react';
 import HeroSlider from '../../../components/public/Home/HeroSlider';
 import PaletteStaging from '../../../components/public/Home/PaletteStaging';
@@ -6,58 +6,79 @@ import ProductGridSlider from '../../../components/public/Home/ProductGridSlider
 import CategorySlider from '../../../components/public/Home/CategorySlider';
 import BlueprintSequence from '../../../components/public/Home/BlueprintSequence';
 import PortfolioSlider from "../../../components/public/Home/PortfolioSlider";
-const DEFAULT_SHOWCASES = [{
-  _id: '1',
-  title: "Modern Premium Living Room",
-  type: "Cozy Volumetric Layout",
-  image: "/uploads/fallback1.jpg",
-  category: "Living"
-}, {
-  _id: '2',
-  title: "Teal Compact Lounge Area",
-  type: "Minimal Sofa Configuration",
-  image: "/uploads/fallback2.jpg",
-  category: "Living"
-}, {
-  _id: '3',
-  title: "Modular Kitchen Solutions",
-  type: "L-Shaped Premium Layout",
-  image: "/uploads/fallback3.jpg",
-  category: "Organisation"
-}, {
-  _id: '4',
-  title: "Linear Dining Architecture",
-  type: "Parallel Layout Deck",
-  image: "/uploads/fallback4.jpg",
-  category: "Organisation"
-}];
+import { fetchUnsplashImages } from '../../../services/unsplashService';
+
+const CATEGORIES = [
+  { key: 'Living',       query: 'luxury living room interior',       slug: 'living-room',  icon: Sofa },
+  { key: 'Organisation', query: 'modular kitchen wardrobe interior',  slug: 'organisation', icon: Layers },
+  { key: 'Materiality',  query: 'interior wall texture materiality',  slug: 'materiality',  icon: Component },
+  { key: 'Details',      query: 'interior design details staircase',  slug: 'details',      icon: Sliders },
+];
+
 const Home = () => {
-  const [allShowcases] = useState(DEFAULT_SHOWCASES);
-  const livingDesigns = allShowcases.filter(item => item.category === 'Living');
-  const organisationDesigns = allShowcases.filter(item => item.category === 'Organisation');
-  const materialityDesigns = allShowcases.filter(item => item.category === 'Materiality');
-  const detailsDesigns = allShowcases.filter(item => item.category === 'Details');
-  return <div className="text-obsidianplum bg-babyblossom overflow-x-hidden selection:bg-creamypeach selection:text-creamypeach">
+  const [showcases, setShowcases] = useState(null);
+
+  useEffect(() => {
+    const fetchAll = async () => {
+      try {
+        const results = await Promise.all(
+          CATEGORIES.map(cat => fetchUnsplashImages(cat.query, 6))
+        );
+        const updated = {};
+        CATEGORIES.forEach((cat, idx) => {
+          updated[cat.key] = results[idx].map((img, i) => ({
+            _id: `${cat.key}-${i}`,
+            title: img.title || cat.key,
+            type: img.look || 'Premium Finish',
+            image: img.image,
+            category: cat.key,
+            description: img.description || '',
+          }));
+        });
+        setShowcases(updated);
+      } catch (err) {
+        console.warn('Home Unsplash fetch failed:', err.message);
+        setShowcases({ Living: [], Organisation: [], Materiality: [], Details: [] });
+      }
+    };
+    fetchAll();
+  }, []);
+
+  const isLoading = showcases === null;
+
+  return (
+    <div className="text-obsidianplum bg-babyblossom overflow-x-hidden selection:bg-creamypeach selection:text-creamypeach">
       <HeroSlider />
       <CategorySlider />
       <PortfolioSlider />
 
       <div className="space-y-4 my-8">
-        <ProductGridSlider sectionTitle="Living" categorySlug="living-room" showcases={livingDesigns} icon={<Sofa className="w-5 h-5 inline-block mr-2 text-gray-700" />} />
-        <ProductGridSlider sectionTitle="Organisation" categorySlug="organisation" showcases={organisationDesigns} icon={<Layers className="w-5 h-5 inline-block mr-2 text-gray-700" />} />
-        <ProductGridSlider sectionTitle="Materiality" categorySlug="materiality" showcases={materialityDesigns} icon={<Component className="w-5 h-5 inline-block mr-2 text-gray-700" />} />
-        <ProductGridSlider sectionTitle="Details" categorySlug="details" showcases={detailsDesigns} icon={<Sliders className="w-5 h-5 inline-block mr-2 text-gray-700" />} />
+        {CATEGORIES.map(cat => {
+          const Icon = cat.icon;
+          return (
+            <ProductGridSlider
+              key={cat.key}
+              sectionTitle={cat.key}
+              categorySlug={cat.slug}
+              showcases={isLoading ? [] : (showcases[cat.key] || [])}
+              externalLoading={isLoading}
+              icon={<Icon className="w-5 h-5 inline-block mr-2 text-gray-700" />}
+            />
+          );
+        })}
       </div>
 
       <PaletteStaging />
       <BlueprintSequence />
 
       <style dangerouslySetInnerHTML={{
-      __html: `
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `
-    }} />
-    </div>;
+        __html: `
+          .no-scrollbar::-webkit-scrollbar { display: none; }
+          .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        `
+      }} />
+    </div>
+  );
 };
+
 export default Home;

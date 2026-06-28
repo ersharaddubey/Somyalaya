@@ -49,8 +49,10 @@ export default function ProjectFeed({
             
             <div className="p-6 pb-4 flex justify-between items-center">
               <div className="flex gap-4 items-center">
-                <div className="w-11 h-11 rounded-full overflow-hidden bg-babyblossom border border-onionwhite shadow-inner">
-                  <img src={imgSrc(designer.profileImage)} className="w-full h-full object-cover" alt="" />
+                <div className="w-11 h-11 rounded-full overflow-hidden bg-babyblossom border border-onionwhite shadow-inner flex items-center justify-center">
+                  {designer.profileImage ? <img src={imgSrc(designer.profileImage)} className="w-full h-full object-cover" alt="" /> : <span className="text-sm font-extrabold text-obsidianplum">
+                      {designer.name ? designer.name.charAt(0).toUpperCase() : 'S'}
+                    </span>}
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-obsidianplum tracking-tight">{designer.name}</h4>
