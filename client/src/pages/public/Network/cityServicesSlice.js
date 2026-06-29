@@ -5,11 +5,23 @@ export const fetchPublicCities = createAsyncThunk(
   'cityServices/fetchPublic',
   async (_, { rejectWithValue }) => {
     try {
-      // const { data } = await axios.get('/api/city-services/public'); local ke liye
-      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/city-services/public`);
-      return Array.isArray(data.data) ? data.data : [];
+      const baseURL = import.meta.env.VITE_API_URL;
+      
+      console.log('[DEBUG] VITE_API_URL:', baseURL);           // ← Yeh line important hai
+      console.log('[DEBUG] Full URL:', `${baseURL}/api/city-services/public`);
+
+      if (!baseURL) {
+        throw new Error('VITE_API_URL is missing in environment');
+      }
+
+      const { data } = await axios.get(`${baseURL}/api/city-services/public`);
+      
+      return Array.isArray(data?.data) ? data.data : [];
     } catch (err) {
-      return rejectWithValue(err.response?.data?.message || 'Failed to load cities');
+      console.error('[DEBUG] API Error:', err.message, err.response?.data);
+      return rejectWithValue(
+        err.response?.data?.message || err.message || 'Failed to load cities'
+      );
     }
   }
 );
