@@ -6,6 +6,7 @@ const PAGE_SIZE = 12;
 const SERVICES_LIST = ['Full Turnkey Interiors', '3D Visualization & Rendering', 'Space Planning', 'Luxury Residential Design', 'Modular Kitchen & Wardrobe', 'Lighting Design', 'Bathroom & Vanity Design', 'Commercial Interiors', 'Project Management', 'Sustainable Design'];
 const STYLES_LIST = ["Minimalist Modern", "Contemporary Luxury", "Scandinavian Japandi", "Industrial Chic", "Bohemian Eclectic"];
 const SPECIALIZATIONS_LIST = ["Luxury Residential", "High-end Villas", "Commercial Offices", "Hospitality"];
+const LOCATIONS_LIST = ["Hyderabad", "Bangalore", "Mumbai", "Delhi", "Chennai", "Pune", "Kolkata", "Ahmedabad", "Jaipur", "Noida", "Gurgaon", "Lucknow", "Surat", "Kochi", "Chandigarh", "Indore", "Nagpur", "Visakhapatnam", "Bhopal", "Patna"];
 const parseServices = services => {
   if (!services) return [];
   if (Array.isArray(services)) return services.map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -17,6 +18,7 @@ export default function Ourdesigners() {
   const [activeService, setActiveService] = useState('');
   const [activeStyle, setActiveStyle] = useState('');
   const [activeSpecialization, setActiveSpecialization] = useState('');
+  const [activeLocation, setActiveLocation] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const navigate = useNavigate();
@@ -33,12 +35,13 @@ export default function Ourdesigners() {
     });
     const styleMatch = !activeStyle || d.signatureStyle === activeStyle;
     const specializationMatch = !activeSpecialization || d.specialization === activeSpecialization || d.category === activeSpecialization || Array.isArray(d.categories) && d.categories.includes(activeSpecialization);
-    return serviceMatch && styleMatch && specializationMatch;
+    const locationMatch = !activeLocation || (d.city && d.city.toLowerCase().trim() === activeLocation.toLowerCase().trim()) || (d.location && d.location.toLowerCase().trim() === activeLocation.toLowerCase().trim());
+    return serviceMatch && styleMatch && specializationMatch && locationMatch;
   });
   // Jab bhi filters change hon, visible count reset kar do taaki naye filter ke 12 hi dikhein
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [activeService, activeStyle, activeSpecialization]);
+  }, [activeService, activeStyle, activeSpecialization, activeLocation]);
   const visibleDesigners = filteredDesigners.slice(0, visibleCount);
   const hasMore = visibleCount < filteredDesigners.length;
   const handleLoadMore = () => {
@@ -103,6 +106,19 @@ export default function Ourdesigners() {
                   </li>)}
               </ul>
             </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[1.5px] text-white/40 mb-3 font-bold flex items-center gap-2 border-b border-glass-subtle pb-1.5">
+                <MapPin size={12} className="text-white/60" /> Location
+              </p>
+              <ul className="space-y-1 max-h-56 overflow-y-auto scrollbar-thin pr-1">
+                {LOCATIONS_LIST.map(loc => <li key={loc}>
+                    <button onClick={() => setActiveLocation(prev => prev === loc ? '' : loc)} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all truncate border block
+                        ${activeLocation === loc ? 'bg-white text-[#152530] border-white font-bold shadow-md' : 'bg-transparent text-white/70 border-glass-light hover:bg-white/5 hover:text-white'}`}>
+                      {loc}
+                    </button>
+                  </li>)}
+              </ul>
+            </div>
           </aside>
 
           {sidebarOpen && <div className="fixed inset-0 z-50 flex md:hidden">
@@ -145,16 +161,30 @@ export default function Ourdesigners() {
                         </li>)}
                     </ul>
                   </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-white/40 mb-2.5 font-bold">Location</p>
+                    <ul className="space-y-1">
+                      {LOCATIONS_LIST.map(loc => <li key={loc}>
+                          <button onClick={() => { setActiveLocation(prev => prev === loc ? '' : loc); setSidebarOpen(false); }} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium border truncate block ${activeLocation === loc ? 'bg-white text-[#152530] border-white font-bold' : 'bg-transparent text-white/70 border-glass-light'}`}>
+                            {loc}
+                          </button>
+                        </li>)}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>}
 
           <div className="flex-1 min-w-0">
-            {(activeSpecialization || activeStyle || activeService) && <div className="flex flex-wrap items-center gap-2 mb-6 bg-white/5 border border-glass-subtle rounded-xl p-2 px-3">
+            {(activeSpecialization || activeStyle || activeService || activeLocation) && <div className="flex flex-wrap items-center gap-2 mb-6 bg-white/5 border border-glass-subtle rounded-xl p-2 px-3">
                 <span className="text-xs text-white/40 font-medium">Applied Refinements:</span>
                 {activeSpecialization && <span className="flex items-center gap-1 bg-white text-[#152530] font-bold text-[11px] px-2.5 py-0.5 rounded-md shadow-sm">
                     {activeSpecialization}
                     <button onClick={() => setActiveSpecialization('')} className="hover:opacity-60 ml-1"><X size={10} /></button>
+                  </span>}
+                {activeLocation && <span className="flex items-center gap-1 bg-white/10 border border-glass-light text-white text-[11px] px-2.5 py-0.5 rounded-md">
+                    {activeLocation}
+                    <button onClick={() => setActiveLocation('')} className="hover:opacity-60 ml-1"><X size={10} /></button>
                   </span>}
                 {activeStyle && <span className="flex items-center gap-1 bg-white/10 border border-glass-light text-white text-[11px] px-2.5 py-0.5 rounded-md">
                     {activeStyle}
@@ -172,7 +202,7 @@ export default function Ourdesigners() {
 
             {!loading && filteredDesigners.length === 0 && <div className="text-center py-24 border border-glass-light rounded-2xl shadow-glass-depth backdrop-blur-md">
                 <p className="text-white/50 text-base font-light">No design professionals align with this combination.</p>
-                <button onClick={() => { setActiveSpecialization(''); setActiveStyle(''); setActiveService(''); }} className="mt-4 text-xs font-semibold text-white/80 underline underline-offset-4 hover:text-white transition-all">
+                <button onClick={() => { setActiveSpecialization(''); setActiveStyle(''); setActiveService(''); setActiveLocation(''); }} className="mt-4 text-xs font-semibold text-white/80 underline underline-offset-4 hover:text-white transition-all">
                   Reset Framework Filters
                 </button>
               </div>}
@@ -245,5 +275,5 @@ export default function Ourdesigners() {
           </div>
         </div>
       </div>
-    </div>;
+    </div>
 }

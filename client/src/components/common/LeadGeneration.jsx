@@ -549,49 +549,48 @@ export default function LeadGeneration({
                       </motion.div>}
 
                     
-                    {step === 3 && <motion.div key="s3" initial={{
-                opacity: 0,
-                x: 20
-              }} animate={{
-                opacity: 1,
-                x: 0
-              }} exit={{
-                opacity: 0,
-                x: -20
-              }} transition={{
-                duration: 0.2
-              }}>
-                        <p className="text-base font-black text-white mb-1">Choose your package</p>
-                        <p className="text-xs font-medium  mb-4">Budget range will be shown based on your selection</p>
-                        <div className="grid grid-cols-3 gap-3">
-                          {PACKAGES.map(p => {
-                    const isSelected = pkg === p.id;
-                    return <button key={p.id} onClick={() => {
-                      setPkg(p.id);
-                      set('budget', '');
-                    }} className={`text-left p-3 rounded-xl border transition-all relative ${isSelected ? 'border-border-glass-light bg-glass-projects text-white' : 'border-border-glass-subtle bg-glass-leads hover:border-border-glass-light'}`}>
-                                <div className="flex items-start justify-between mb-2 mt-1">
-                                  <span className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${isSelected ? 'border-white bg-white' : 'border-border-glass-subtle'}`}>
-                                    {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />}
-                                  </span>
-                                  <div className="flex gap-0.5">
-                                    {Array.from({
-                            length: 3
-                          }).map((_, i) => <Star key={i} filled={i < p.stars} />)}
-                                  </div>
-                                </div>
-                                <p className="text-sm font-black mb-0.5 text-white">{p.id}</p>
-                                <p className="text-[10px]  font-bold mb-1">{p.range}</p>
-                                <p className="text-[10px]  font-medium leading-relaxed mb-2">{p.tagline}</p>
-                                <ul className="space-y-1 border-t border-border-glass-subtle pt-2">
-                                  {p.features.map((f, i) => <li key={i} className="flex items-center gap-1 text-[10px]  font-semibold">
-                                      <CheckCircle size={10} className=" shrink-0" /> {f}
-                                    </li>)}
-                                </ul>
-                              </button>;
-                  })}
-                        </div>
-                      </motion.div>}
+                  // Step 3: Choose your package
+{step === 3 && (
+  <motion.div key="s3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2 }}>
+    <p className="text-base font-black text-white mb-1">Choose your package</p>
+    <p className="text-xs font-medium mb-4">Budget range will be shown based on your selection</p>
+    
+    {/* Grid with items-stretch for uniform height */}
+    <div className="grid grid-cols-3 gap-3 items-stretch">
+      {PACKAGES.map(p => {
+        const isSelected = pkg === p.id;
+        return (
+          <button 
+            key={p.id} 
+            onClick={() => { setPkg(p.id); set('budget', ''); }} 
+            className={`text-left p-3 rounded-xl border transition-all relative flex flex-col ${isSelected ? 'border-white bg-glass-projects text-white shadow-lg shadow-white/5' : 'border-border-glass-subtle bg-glass-leads hover:border-border-glass-light opacity-80'}`}
+          >
+            <div className="flex items-start justify-between mb-2 mt-1">
+              <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-white bg-white' : 'border-border-glass-subtle'}`}>
+                {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-slate-900" />}
+              </div>
+              <div className="flex gap-0.5">
+                {Array.from({ length: 3 }).map((_, i) => <Star key={i} filled={i < p.stars} />)}
+              </div>
+            </div>
+            
+            <p className="text-sm font-black mb-0.5 text-white">{p.id}</p>
+            <p className="text-[10px] font-bold mb-2 opacity-80">{p.range}</p>
+            <p className="text-[10px] font-medium leading-relaxed mb-4 flex-grow">{p.tagline}</p>
+            
+            <ul className="space-y-1 border-t border-border-glass-subtle pt-2 mt-auto">
+              {p.features.map((f, i) => (
+                <li key={i} className="flex items-center gap-1 text-[9px] font-semibold opacity-90">
+                  <CheckCircle size={9} className="shrink-0" /> {f}
+                </li>
+              ))}
+            </ul>
+          </button>
+        );
+      })}
+    </div>
+  </motion.div>
+)}
 
                     
                     {step === 4 && <motion.div key="s4" initial={{
