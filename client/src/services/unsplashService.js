@@ -1,8 +1,9 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 export const fetchUnsplashImages = async (query, perPage = 8) => {
   try {
+    // Yahan humne query ke aage 'Indian' jod diya hai
     const params = new URLSearchParams({
-      query:   `${query} luxury interior`,
+      query:   `Indian ${query} luxury interior`,
       perPage: String(perPage),
     });
 

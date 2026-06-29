@@ -24,6 +24,16 @@ import CuratedDesigns from './pages/public/Inspiration/CuratedDesigns';
 import CustomerRoutes from './routes/CustomerRoutes';
 import AdminRoutes from './routes/AdminRoutes';
 import DesignerRoutes from './routes/DesignerRoutes';
+import PrivacyPolicy from './pages/Approval/PrivacyPolicy';
+import TermsAndConditions from './pages/Approval/Terms&Conditions';
+import RefundPolicy from './pages/Approval/RefundPolicy';
+import Designerpayout from './pages/Approval/Designerpayout';
+import PayoutPolicy from './pages/Approval/PayoutPolicy';
+import CommissionDisclosure from './pages/Approval/CommissionDisclosure';
+import Becomepartner from './pages/Approval/Becomepartner';
+import Workasfreelancer from './pages/Approval/Workasfreelancer';
+import Collaboratewithus from './pages/Approval/Collaboratewithus';
+
 const AppContent = () => {
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith('/admin');
@@ -45,8 +55,15 @@ const AppContent = () => {
         <Route path="/all-materials" element={<PaletteStagingView />} />
         <Route path="/designers" element={<Ourdesigners />} />
         <Route path="/designers/:id" element={<DesignerProfile />} />
-
-        
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsAndConditions />} />
+        <Route path="/refund-policy" element={<RefundPolicy />} />
+        <Route path="/designer-payout" element={<Designerpayout />} />
+        <Route path="/payout-policy" element={<PayoutPolicy />} />
+        <Route path="/commission" element={<CommissionDisclosure />} />
+        <Route path="/Becomepartner" element={<Becomepartner />} />
+        <Route path="/Workasfreelancer" element={<Workasfreelancer />} />
+        <Route path="/Collaboratewithus" element={<Collaboratewithus />} />
         <Route path="/portfolio/:category" element={<PortfolioCategory />} />
         <Route path="/portfolio/:category/:subCategory" element={<PortfolioCategory />} />
         <Route path="/Discover" element={<Discover />} />

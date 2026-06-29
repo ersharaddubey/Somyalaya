@@ -1,41 +1,66 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+
 const Footer = () => {
-  return <footer className="bg-obsidianplum text-greycarmine py-20 md:py-24 px-6 border-t-2 border-creamypeach/20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+  return (
+    <footer className="bg-obsidianplum text-greycarmine pt-20 pb-10 px-6 border-t border-creamypeach/10">
+      {/* Main Grid Section */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-16">
         
-        
-        <div className="col-span-1 md:col-span-1">
-          <h4 className="text-white text-3xl font-black tracking-tighter mb-6">
+        {/* Column 1: Brand Info */}
+        <div className="sm:col-span-2 md:col-span-1">
+          <h4 className="text-white text-3xl font-black tracking-tighter mb-5">
             Somyalaya<span className="text-creamypeach">.</span>
           </h4>
-          <p className="text-sm font-medium leading-relaxed opacity-70 max-w-md">
-            Transforming ordinary spaces into extraordinary experiences. Elevating aesthetics, functionality, and comfort for your dream home and workspace.
+          <p className="text-sm font-medium leading-relaxed opacity-60 max-w-sm">
+            Transforming ordinary spaces into extraordinary experiences. Elevating aesthetics, functionality, and comfort for your dream home.
           </p>
         </div>
         
-        
+        {/* Column 2: Legal & Payouts (Upar shift kiya hua menu) */}
         <div>
-          <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-6">Visit Studio</h4>
-          <div className="space-y-2 font-medium text-sm opacity-80">
-            <p>Behind Infiniti Mall, Andheri East</p>
-            <p>Maharashtra, India</p>
+          <h4 className="text-white font-bold uppercase tracking-[0.15em] text-xs mb-5">Legal & Policies</h4>
+          <div className="flex flex-col space-y-3 text-sm font-medium opacity-70">
+            <Link to="/privacy-policy" className="hover:text-creamypeach transition-colors w-fit">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-creamypeach transition-colors w-fit">Terms & Conditions</Link>
+            <Link to="/refund-policy" className="hover:text-creamypeach transition-colors w-fit">Refund Policy</Link>
           </div>
         </div>
 
-        
+        {/* Column 3: Designer Corner */}
         <div>
-          <h4 className="text-white font-black uppercase tracking-[0.2em] text-[10px] mb-6">Working Hours</h4>
-          <div className="space-y-2 font-medium text-sm opacity-80">
-            <p>Mon - Sat: 10:00 AM - 7:00 PM</p>
-            <p>Sunday: Closed</p>
+          <h4 className="text-white font-bold uppercase tracking-[0.15em] text-xs mb-5">Designers</h4>
+          <div className="flex flex-col space-y-3 text-sm font-medium opacity-70">
+            <Link to="/designer-payout" className="hover:text-creamypeach transition-colors w-fit">Designer Payout</Link>
+            <Link to="/payout-policy" className="hover:text-creamypeach transition-colors w-fit">Payout Policy</Link>
+            <Link to="/commission" className="hover:text-creamypeach transition-colors w-fit">Commission Disclosure</Link>
           </div>
         </div>
+        {/* Column 4: Designer Corner */}
+        <div>
+          <h4 className="text-white font-bold uppercase tracking-[0.15em] text-xs mb-5">Join With Us</h4>
+          <div className="flex flex-col space-y-3 text-sm font-medium opacity-70">
+            <Link to="/BecomePartner" className="hover:text-creamypeach transition-colors w-fit">Become A Partner</Link>
+            <Link to="/WorkAsFreelancer" className="hover:text-creamypeach transition-colors w-fit">Work As Freelancer</Link>
+            <Link to="/CollaborateWithUs" className="hover:text-creamypeach transition-colors w-fit">Collaborate With Us</Link>
+          </div>
+        </div>
+
       </div>
 
-      
-      <div className="max-w-7xl mx-auto pt-8 border-t border-white/10 text-center text-[10px] opacity-60 font-medium">
-        © {new Date().getFullYear()} Somyalaya. All Rights Reserved.
+      {/* Bottom Copyright Section */}
+      <div className="max-w-7xl mx-auto border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs opacity-50 font-medium">
+        <div>
+          © {new Date().getFullYear()} Somyalaya. All Rights Reserved.
+        </div>
+        <div className="flex gap-4">
+          {/* Aap chahein toh yahan small social links daal sakte hain */}
+          <span className="hover:text-creamypeach cursor-pointer transition-colors">Instagram</span>
+          <span className="hover:text-creamypeach cursor-pointer transition-colors">Pinterest</span>
+        </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;
