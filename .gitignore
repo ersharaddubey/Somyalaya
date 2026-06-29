@@ -15,3 +15,4 @@ client/build/
 # OS files
 .DS_Store
 mongo_backup/
+server/scripts/designers_seed_data.json
