@@ -5,7 +5,8 @@ export const fetchPublicCities = createAsyncThunk(
   'cityServices/fetchPublic',
   async (_, { rejectWithValue }) => {
     try {
-      const { data } = await axios.get('/api/city-services/public');
+      // const { data } = await axios.get('/api/city-services/public'); local ke liye
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/city-services/public`);
       return Array.isArray(data.data) ? data.data : [];
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || 'Failed to load cities');
