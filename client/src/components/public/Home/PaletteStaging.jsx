@@ -2,11 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Layers, Loader2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { fetchUnsplashImages } from '../../../services/unsplashService';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const API = {
   getAll: () => axios.get(`${BASE_URL}/api/materials/staging`)
 };
 const SUB_CATEGORIES = ['ALL', 'MODULAR KITCHEN', 'MASTER BEDROOM', 'LIVING ROOM', 'BATHROOM', 'DINING ROOM', 'GUEST BEDROOM', 'KIDS BEDROOM', 'WARDROBE', 'CROCKERY UNITS', 'HOME BAR', 'KITCHEN SINKS', 'SPACE SAVING', 'HOME OFFICE', 'FOYER', 'WALL DECOR', 'WALL PAINT', 'WALLPAPER', 'FLOORING', 'TILES', 'FALSE CEILING', 'TV UNIT', 'POOJA ROOM', 'STUDY ROOM', 'WINDOW', 'DOOR', 'STAIRCASE', 'BALCONY'];
+const MIN_ITEMS_BEFORE_FALLBACK = 8; // agar backend se itne se kam items mile, Unsplash se bharo
 const getImageUrl = item => {
   if (!item?.image) return null;
   if (item.image.startsWith('http://') || item.image.startsWith('https://')) return item.image;
@@ -19,6 +21,7 @@ const PaletteStaging = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeCategory, setActiveCategory] = useState('ALL');
+  const [fallbackLoading, setFallbackLoading] = useState(false);
   useEffect(() => {
     fetchMaterials();
   }, []);
@@ -26,8 +29,24 @@ const PaletteStaging = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await API.getAll();
-      setMaterials(Array.isArray(res.data) ? res.data : []);
+      const res = await axios.get(`${BASE_URL}/api/materials/staging`);
+      const backendItems = Array.isArray(res.data) ? res.data : [];
+      setMaterials(backendItems);
+
+      // Backend se kaafi items nahi mile -> Unsplash se bhar do
+      if (backendItems.length < MIN_ITEMS_BEFORE_FALLBACK) {
+        setFallbackLoading(true);
+        try {
+          const needed = MIN_ITEMS_BEFORE_FALLBACK - backendItems.length;
+          const stockItems = await fetchUnsplashImages('luxury interior design', needed);
+          setMaterials([...backendItems, ...stockItems]);
+        } catch (fallbackErr) {
+          console.warn('Unsplash fallback failed:', fallbackErr.message);
+          // backend wale items jo mile the wahi rakho, error nahi dikhana
+        } finally {
+          setFallbackLoading(false);
+        }
+      }
     } catch (err) {
       console.error('Staging fetch error:', err);
       setError(err.message);
@@ -43,7 +62,7 @@ const PaletteStaging = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += 320;
   };
-  return <section className="py-20 bg-babyblossom select-none mt-52">
+  return <section className="py-20 bg-babyblossom select-none">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         
@@ -94,7 +113,7 @@ const PaletteStaging = () => {
           </div>}
 
         
-        {!loading && !error && filtered.length === 0 && <div className="flex flex-col items-center justify-center py-24 gap-3">
+        {!loading && !error && filtered.length === 0 && !fallbackLoading && <div className="flex flex-col items-center justify-center py-24 gap-3">
             <Layers size={40} className="text-obsidianplum" />
             <p className="text-greycarmine text-sm">No items found in this category.</p>
           </div>}
@@ -165,6 +184,14 @@ const PaletteStaging = () => {
             
             <div className="absolute top-0 left-0 h-full w-12" />
             <div className="absolute top-0 right-0 h-full w-12" />
+          </div>}
+
+        
+        {fallbackLoading && <div className="flex justify-center pb-4">
+            <div className="flex items-center gap-2 text-greycarmine text-xs font-bold uppercase tracking-wider">
+              <Loader2 size={14} className="animate-spin text-creamypeach" />
+              <span>Fetching more inspiration...</span>
+            </div>
           </div>}
 
       </div>

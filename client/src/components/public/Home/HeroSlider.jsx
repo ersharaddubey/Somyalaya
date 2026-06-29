@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+
 const LOCAL_FALLBACK_SLIDES = [
   {
     id: '01',
@@ -41,28 +43,27 @@ const HeroSlider = () => {
   const [heroSlides, setHeroSlides] = useState(LOCAL_FALLBACK_SLIDES);
   const [loading, setLoading] = useState(true);
 
-  // 2. Fetch Dynamic Data from Unsplash on Refresh
+  // 2. Fetch Dynamic Data via backend proxy (same pattern as fetchUnsplashImages)
   useEffect(() => {
     const fetchInteriorImages = async () => {
       try {
-        const accessKey = 'YOUR_UNSPLASH_ACCESS_KEY'; // अपनी Unsplash Access Key यहाँ डालें
-        
-        const response = await fetch(
-          `https://api.unsplash.com/photos/random?count=3&query=luxury-interior-design-architecture&orientation=landscape`,
-          {
-            headers: {
-              Authorization: `Client-ID ${accessKey}`
-            }
-          }
-        );
+        const params = new URLSearchParams({
+          query: 'luxury interior design architecture',
+          perPage: '3',
+        });
 
-        if (!response.ok) throw new Error('API limit or network error');
-        const data = await response.json();
+        const res = await fetch(`${BASE_URL}/api/unsplash/search?${params}`);
+        if (!res.ok) throw new Error(`Backend returned ${res.status}`);
 
-        const dynamicSlides = data.map((item, idx) => {
+        const data = await res.json();
+        if (!data.success || !Array.isArray(data.results) || data.results.length === 0) {
+          throw new Error('No results from backend proxy');
+        }
+
+        const dynamicSlides = data.results.map((item, idx) => {
           const descriptionText = (item.description || item.alt_description || '').toLowerCase();
           let type = 'default';
-          
+
           if (descriptionText.includes('kitchen') || descriptionText.includes('cook')) type = 'kitchen';
           else if (descriptionText.includes('bedroom') || descriptionText.includes('bed')) type = 'bedroom';
           else if (descriptionText.includes('living') || descriptionText.includes('sofa') || descriptionText.includes('lounge')) type = 'living';
@@ -75,14 +76,18 @@ const HeroSlider = () => {
             title: content.title,
             accent: item.story?.title || content.accent,
             desc: item.alt_description ? `${item.alt_description.charAt(0).toUpperCase() + item.alt_description.slice(1)}.` : content.desc,
-            image: `${item.urls.raw}&q=80&w=2000&auto=format&fit=crop`, // High quality optimized image
+            image: item.urls?.regular || item.urls?.raw || item.image || '',
             slug: type === 'default' ? 'minimalist-lounge' : `${type}-design`
           };
-        });
+        }).filter(slide => slide.image); // drop any slide that ended up without an image
 
-        setHeroSlides(dynamicSlides);
+        if (dynamicSlides.length > 0) {
+          setHeroSlides(dynamicSlides);
+        } else {
+          throw new Error('No usable slides after mapping');
+        }
       } catch (error) {
-        console.warn("Unsplash API call failed, switching to premium local fallback data.", error);
+        console.warn("Unsplash backend proxy call failed, switching to premium local fallback data.", error);
         const randomizedLocal = [...LOCAL_FALLBACK_SLIDES].sort(() => 0.5 - Math.random());
         setHeroSlides(randomizedLocal);
       } finally {
