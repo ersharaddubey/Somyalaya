@@ -4,10 +4,13 @@ const User = require('../../models/shared/User');
 
 router.get('/', async (req, res) => {
   try {
-    const designers = await User.find({ role: 'designer', isActive: true }).select('name city bio experience headline profileImage projectsCompleted signatureStyle specialization featuredServices socials portfolio').sort({ createdAt: -1 });
+    const designers = await User.find({ role: 'designer', isActive: true })
+      .select('name city bio experience headline profileImage projectsCompleted signatureStyle specialization featuredServices socials')
+      .sort({ createdAt: -1 });
     res.json(designers);
   } catch (err) { res.status(500).json({ message: err.message }); }
 });
+
 
 router.get('/:id', async (req, res) => {
   try {
