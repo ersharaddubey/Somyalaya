@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MapPin, Briefcase, ArrowUpRight, SlidersHorizontal, X, Sparkles, Target, Layers } from 'lucide-react';
+import { MapPin, Briefcase, ArrowUpRight, SlidersHorizontal, X, Sparkles, Target, Layers, ChevronDown } from 'lucide-react';
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+const PAGE_SIZE = 12;
 const SERVICES_LIST = ['Full Turnkey Interiors', '3D Visualization & Rendering', 'Space Planning', 'Luxury Residential Design', 'Modular Kitchen & Wardrobe', 'Lighting Design', 'Bathroom & Vanity Design', 'Commercial Interiors', 'Project Management', 'Sustainable Design'];
 const STYLES_LIST = ["Minimalist Modern", "Contemporary Luxury", "Scandinavian Japandi", "Industrial Chic", "Bohemian Eclectic"];
 const SPECIALIZATIONS_LIST = ["Luxury Residential", "High-end Villas", "Commercial Offices", "Hospitality"];
@@ -17,6 +18,7 @@ export default function Ourdesigners() {
   const [activeStyle, setActiveStyle] = useState('');
   const [activeSpecialization, setActiveSpecialization] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const navigate = useNavigate();
   useEffect(() => {
     fetch(`${API_BASE}/api/public/designers`).then(res => res.json()).then(data => {
@@ -33,6 +35,15 @@ export default function Ourdesigners() {
     const specializationMatch = !activeSpecialization || d.specialization === activeSpecialization || d.category === activeSpecialization || Array.isArray(d.categories) && d.categories.includes(activeSpecialization);
     return serviceMatch && styleMatch && specializationMatch;
   });
+  // Jab bhi filters change hon, visible count reset kar do taaki naye filter ke 12 hi dikhein
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeService, activeStyle, activeSpecialization]);
+  const visibleDesigners = filteredDesigners.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredDesigners.length;
+  const handleLoadMore = () => {
+    setVisibleCount(prev => prev + PAGE_SIZE);
+  };
   return <div className="min-h-screen pt-28 pb-20 text-white font-sans bg-gradient-to-b from-[#111c24] to-[#152530]">
       <div className="max-w-7xl mx-auto px-6">
 
@@ -166,8 +177,9 @@ export default function Ourdesigners() {
                 </button>
               </div>}
 
-            {!loading && filteredDesigners.length > 0 && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredDesigners.map(d => <div key={d._id} className="border border-glass-light rounded-2xl overflow-hidden shadow-glass-depth backdrop-blur-xl transition-all duration-300 flex flex-col group hover:-translate-y-1 hover:border-white/30 bg-[#152530]">
+            {!loading && filteredDesigners.length > 0 && <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                {visibleDesigners.map(d => <div key={d._id} className="border border-glass-light rounded-2xl overflow-hidden shadow-glass-depth backdrop-blur-xl transition-all duration-300 flex flex-col group hover:-translate-y-1 hover:border-white/30 bg-[#152530]">
 
                     {/* ✅ Cover area - dark bg to prevent white flash */}
                     <div className="relative">
@@ -221,7 +233,15 @@ export default function Ourdesigners() {
                       </div>
                     </div>
                   </div>)}
-              </div>}
+              </div>
+
+              {hasMore && <div className="flex justify-center mt-10">
+                  <button onClick={handleLoadMore} className="flex items-center gap-2 border border-glass-light text-white bg-white/5 hover:bg-white hover:text-[#152530] transition-all rounded-xl px-8 py-3.5 text-xs font-bold uppercase tracking-wider shadow-md">
+                    View More
+                    <ChevronDown size={14} />
+                  </button>
+                </div>}
+            </>}
           </div>
         </div>
       </div>

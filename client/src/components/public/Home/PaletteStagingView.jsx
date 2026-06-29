@@ -47,7 +47,21 @@ const PaletteStagingView = () => {
       category: cat
     });
     if (cat === 'ALL') {
-      setFilteredMaterials(materials);
+      const needed = Math.max(0, CHUNK_SIZE - materials.length);
+      if (needed > 0) {
+        setFallbackLoading(true);
+        try {
+          const stockData = await fetchUnsplashImages('luxury interior design', needed);
+          setFilteredMaterials([...materials, ...stockData]);
+        } catch (err) {
+          console.error('Unsplash fallback failed:', err);
+          setFilteredMaterials(materials);
+        } finally {
+          setFallbackLoading(false);
+        }
+      } else {
+        setFilteredMaterials(materials);
+      }
       return;
     }
     const targetCat = cat.toUpperCase().trim();
@@ -79,24 +93,23 @@ const PaletteStagingView = () => {
       setVisibleCount(newVisible);
       return;
     }
-    if (activeSubCategory !== 'ALL') {
-      setFallbackLoading(true);
-      try {
-        const needed = newVisible - filteredMaterials.length;
-        const moreStock = await fetchUnsplashImages(activeSubCategory, needed);
-        setFilteredMaterials(prev => [...prev, ...moreStock]);
-      } catch (err) {
-        console.error('Load more Unsplash fetch failed:', err);
-      } finally {
-        setFallbackLoading(false);
-      }
+    setFallbackLoading(true);
+    try {
+      const needed = newVisible - filteredMaterials.length;
+      const queryText = activeSubCategory === 'ALL' ? 'luxury interior design' : activeSubCategory;
+      const moreStock = await fetchUnsplashImages(queryText, needed);
+      setFilteredMaterials(prev => [...prev, ...moreStock]);
+    } catch (err) {
+      console.error('Load more Unsplash fetch failed:', err);
+    } finally {
+      setFallbackLoading(false);
     }
     setVisibleCount(newVisible);
   };
   const displayedMaterials = filteredMaterials.slice(0, visibleCount);
   const totalCount = filteredMaterials.length;
   const remaining = Math.max(0, totalCount - visibleCount);
-  const hasMore = remaining > 0 || activeSubCategory !== 'ALL' && visibleCount >= totalCount;
+  const hasMore = remaining > 0 || visibleCount >= totalCount;
   return <div className="min-h-screen bg-obsidianplum text-greycarmine antialiased select-none">
       
       
