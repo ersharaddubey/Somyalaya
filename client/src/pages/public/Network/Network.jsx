@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Receipt, Search, MapPin, ChevronRight } from 'lucide-react';
-import { fetchPublicCities, setActiveCity } from './Cityservicesslice';
+import { fetchPublicCities, setActiveCity } from "./cityServicesSlice";
 import LeadGeneration from '../../../components/common/LeadGeneration';
 
 export default function CityInteriorServices() {
