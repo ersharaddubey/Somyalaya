@@ -31,19 +31,24 @@ const getProfile = async (req, res) => {
 
 const updateProfile = async (req, res) => {
   try {
+    // FIX: sirf safe fields — role, email, password kabhi update nahi hoga
     const { name, phone, address, city, profileImage, profileImageId, coverImage, coverImageId } = req.body;
+
     const user = await User.findByIdAndUpdate(
       req.user._id,
       { name, phone, address, city, profileImage, profileImageId, coverImage, coverImageId },
       { new: true, runValidators: true }
     ).select("-password");
+
     res.json(user);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
 const getProjects = async (req, res) => {
   try {
-    const projects = await Project.find({ customer: req.user._id }).sort({ createdAt: -1 }).populate("designer", "name email");
+    const projects = await Project.find({ customer: req.user._id })
+      .sort({ createdAt: -1 })
+      .populate("designer", "name email");
     res.json(projects);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
@@ -52,14 +57,19 @@ const createProject = async (req, res) => {
   try {
     const { name, description, category, budget, deadline, requirements } = req.body;
     if (!name || !description) return res.status(400).json({ message: "Name aur description zaroori hai" });
-    const project = await Project.create({ name, description, category, budget, deadline, requirements, customer: req.user._id });
+    const project = await Project.create({
+      name, description, category, budget, deadline, requirements,
+      customer: req.user._id
+    });
     res.status(201).json(project);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
 const getAppointments = async (req, res) => {
   try {
-    const appointments = await Appointment.find({ customer: req.user._id }).sort({ date: -1 }).populate("designer", "name email");
+    const appointments = await Appointment.find({ customer: req.user._id })
+      .sort({ date: -1 })
+      .populate("designer", "name email");
     res.json(appointments);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
@@ -67,8 +77,11 @@ const getAppointments = async (req, res) => {
 const createAppointment = async (req, res) => {
   try {
     const { designerId, date, time, note } = req.body;
-    if (!designerId || !date || !time) return res.status(400).json({ message: "Designer, date aur time zaroori hai" });
-    const appointment = await Appointment.create({ customer: req.user._id, designer: designerId, date, time, note });
+    if (!designerId || !date || !time)
+      return res.status(400).json({ message: "Designer, date aur time zaroori hai" });
+    const appointment = await Appointment.create({
+      customer: req.user._id, designer: designerId, date, time, note
+    });
     const populated = await appointment.populate("designer", "name email");
     res.status(201).json(populated);
   } catch (err) { res.status(500).json({ message: err.message }); }
@@ -76,7 +89,11 @@ const createAppointment = async (req, res) => {
 
 const deleteAppointment = async (req, res) => {
   try {
-    const appointment = await Appointment.findOneAndDelete({ _id: req.params.id, customer: req.user._id });
+    // FIX: customer sirf apni appointment delete kar sakta hai
+    const appointment = await Appointment.findOneAndDelete({
+      _id: req.params.id,
+      customer: req.user._id
+    });
     if (!appointment) return res.status(404).json({ message: "Appointment nahi mili" });
     res.json({ message: "Appointment delete ho gayi" });
   } catch (err) { res.status(500).json({ message: err.message }); }
@@ -84,7 +101,9 @@ const deleteAppointment = async (req, res) => {
 
 const getQuotations = async (req, res) => {
   try {
-    const quotations = await Quotation.find({ customer: req.user._id }).sort({ createdAt: -1 }).populate("designer", "name email");
+    const quotations = await Quotation.find({ customer: req.user._id })
+      .sort({ createdAt: -1 })
+      .populate("designer", "name email");
     res.json(quotations);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
@@ -92,9 +111,15 @@ const getQuotations = async (req, res) => {
 const respondToQuotation = async (req, res) => {
   try {
     const { id, action } = req.params;
-    if (!["accept", "reject"].includes(action)) return res.status(400).json({ message: "Action sirf accept ya reject ho sakta hai" });
+    if (!["accept", "reject"].includes(action))
+      return res.status(400).json({ message: "Action sirf accept ya reject ho sakta hai" });
     const status = action === "accept" ? "accepted" : "rejected";
-    const quotation = await Quotation.findOneAndUpdate({ _id: id, customer: req.user._id }, { status }, { new: true }).populate("designer", "name email");
+    // FIX: customer sirf apni quotation update kar sakta hai
+    const quotation = await Quotation.findOneAndUpdate(
+      { _id: id, customer: req.user._id },
+      { status },
+      { new: true }
+    ).populate("designer", "name email");
     if (!quotation) return res.status(404).json({ message: "Quotation nahi mili" });
     res.json(quotation);
   } catch (err) { res.status(500).json({ message: err.message }); }
@@ -119,8 +144,15 @@ const createRazorpayOrder = async (req, res) => {
     const { amount } = req.body;
     if (!amount || amount <= 0) return res.status(400).json({ message: "Valid amount dalo" });
     const Razorpay = require("razorpay");
-    const razorpay = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET });
-    const order = await razorpay.orders.create({ amount: amount * 100, currency: "INR", receipt: `receipt_${Date.now()}` });
+    const razorpay = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID,
+      key_secret: process.env.RAZORPAY_KEY_SECRET
+    });
+    const order = await razorpay.orders.create({
+      amount: amount * 100,
+      currency: "INR",
+      receipt: `receipt_${Date.now()}`
+    });
     res.json(order);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
@@ -131,25 +163,52 @@ const verifyPayment = async (req, res) => {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, paymentId } = req.body;
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !paymentId)
       return res.status(400).json({ message: "Saari payment details do" });
-    const expectedSign = crypto.createHmac("sha256", process.env.RAZORPAY_KEY_SECRET).update(`${razorpay_order_id}|${razorpay_payment_id}`).digest("hex");
-    if (expectedSign !== razorpay_signature) return res.status(400).json({ message: "Invalid signature" });
-    await Payment.findByIdAndUpdate(paymentId, { status: "paid", razorpayOrderId: razorpay_order_id, razorpayPaymentId: razorpay_payment_id, paidAt: new Date() });
+    const expectedSign = crypto
+      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest("hex");
+    if (expectedSign !== razorpay_signature)
+      return res.status(400).json({ message: "Invalid signature" });
+    // FIX: sirf paymentId se update — customer ownership verify
+    await Payment.findOneAndUpdate(
+      { _id: paymentId, customer: req.user._id },
+      { status: "paid", razorpayOrderId: razorpay_order_id, razorpayPaymentId: razorpay_payment_id, paidAt: new Date() }
+    );
     res.json({ message: "Payment successfully verified!" });
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
 const getInvoices = async (req, res) => {
   try {
-    const invoices = await Invoice.find({ customer: req.user._id }).sort({ createdAt: -1 }).populate("designer", "name email");
+    const invoices = await Invoice.find({ customer: req.user._id })
+      .sort({ createdAt: -1 })
+      .populate("designer", "name email");
     res.json(invoices);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
 const downloadInvoice = async (req, res) => {
   try {
-    const invoice = await Invoice.findOne({ _id: req.params.id, customer: req.user._id }).populate("designer", "name email").populate("project", "name");
+    // FIX: customer sirf apna invoice download kar sakta hai
+    const invoice = await Invoice.findOne({ _id: req.params.id, customer: req.user._id })
+      .populate("designer", "name email")
+      .populate("project", "name");
     if (!invoice) return res.status(404).json({ message: "Invoice nahi mila" });
-    const lines = [`INVOICE`, `Invoice No: ${invoice.invoiceNumber}`, `Date: ${new Date(invoice.createdAt).toLocaleDateString("en-IN")}`, `Status: ${invoice.status}`, ``, `Customer: ${req.user.name}`, `Designer: ${invoice.designer?.name || "N/A"}`, `Project: ${invoice.project?.name || "N/A"}`, ``, `Items:`, ...(invoice.items || []).map((i) => `  - ${i.name}: ₹${i.price}`), ``, `Total: ₹${invoice.amount}`].join("\n");
+    const lines = [
+      `INVOICE`,
+      `Invoice No: ${invoice.invoiceNumber}`,
+      `Date: ${new Date(invoice.createdAt).toLocaleDateString("en-IN")}`,
+      `Status: ${invoice.status}`,
+      ``,
+      `Customer: ${req.user.name}`,
+      `Designer: ${invoice.designer?.name || "N/A"}`,
+      `Project: ${invoice.project?.name || "N/A"}`,
+      ``,
+      `Items:`,
+      ...(invoice.items || []).map((i) => `  - ${i.name}: ₹${i.price}`),
+      ``,
+      `Total: ₹${invoice.amount}`
+    ].join("\n");
     res.setHeader("Content-Type", "text/plain");
     res.setHeader("Content-Disposition", `attachment; filename=invoice-${invoice.invoiceNumber}.txt`);
     res.send(lines);
@@ -158,7 +217,8 @@ const downloadInvoice = async (req, res) => {
 
 const getChatDesigners = async (req, res) => {
   try {
-    const projects = await Project.find({ customer: req.user._id, designer: { $ne: null } }).populate("designer", "name email avatar");
+    const projects = await Project.find({ customer: req.user._id, designer: { $ne: null } })
+      .populate("designer", "name email avatar");
     const designerMap = {};
     projects.forEach((p) => { if (p.designer) designerMap[p.designer._id] = p.designer; });
     res.json(Object.values(designerMap));
@@ -176,9 +236,17 @@ const getChatMessages = async (req, res) => {
 
 const getDesignersList = async (req, res) => {
   try {
-    const designers = await User.find({ role: "designer", isActive: true }).select("name email avatar");
+    const designers = await User.find({ role: "designer", isActive: true })
+      .select("name email avatar");
     res.json(designers);
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
-module.exports = { getDashboard, getProfile, updateProfile, getProjects, createProject, getAppointments, createAppointment, deleteAppointment, getQuotations, respondToQuotation, getPayments, getPendingPayments, createRazorpayOrder, verifyPayment, getInvoices, downloadInvoice, getChatDesigners, getChatMessages, getDesignersList };
+module.exports = {
+  getDashboard, getProfile, updateProfile, getProjects, createProject,
+  getAppointments, createAppointment, deleteAppointment,
+  getQuotations, respondToQuotation,
+  getPayments, getPendingPayments, createRazorpayOrder, verifyPayment,
+  getInvoices, downloadInvoice,
+  getChatDesigners, getChatMessages, getDesignersList
+};

@@ -1,0 +1,11 @@
+✅ Ho chuka hai (already implemented):
+NoSQL injection protection (custom sanitizer middleware)
+Clickjacking protection (helmet frameguard + CSP frameAncestors)
+Replay attack protection (nonce + timestamp validation, backend + frontend dono)
+ReDoS/regex DoS protection (safeRegex.js helper, 2 controllers patch ho gaye)
+HTTP Param Pollution protection (hpp)
+Body size limit (10kb cap on JSON/urlencoded)
+Rate limiting on login/register (10 req/15min)
+CORS whitelist (sirf specific origins allowed)
+JWT-based auth with role middleware (isCustomer, isDesigner, isAdmin)
+Cloudinary file storage (basic upload setup)

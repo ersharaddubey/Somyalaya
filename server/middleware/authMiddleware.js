@@ -1,12 +1,41 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/shared/User");
 
+// ===== Replay attack protection =====
+// In-memory nonce store (single instance ke liye theek hai; multi-instance pe Redis use karna)
+const usedNonces = new Set();
+const NONCE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+
 const protect = async (req, res, next) => {
   let token;
   if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
     try {
       token = req.headers.authorization.split(" ")[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+      // ---- Replay attack check (sirf state-changing requests pe) ----
+      if (req.method !== "GET") {
+        const nonce = req.headers["x-request-nonce"];
+        const timestamp = req.headers["x-request-timestamp"];
+
+        if (nonce && timestamp) {
+          const reqTime = parseInt(timestamp, 10);
+          const now = Date.now();
+
+          if (Math.abs(now - reqTime) > NONCE_TTL_MS) {
+            return res.status(401).json({ message: "Request expire ho gaya (replay attack detected)" });
+          }
+
+          const nonceKey = `${decoded.id}:${nonce}`;
+          if (usedNonces.has(nonceKey)) {
+            return res.status(401).json({ message: "Duplicate request detected (replay attack)" });
+          }
+
+          usedNonces.add(nonceKey);
+          setTimeout(() => usedNonces.delete(nonceKey), NONCE_TTL_MS);
+        }
+      }
+
       req.user = await User.findById(decoded.id).select("-password");
       if (!req.user) return res.status(401).json({ message: "User nahi mila" });
       next();

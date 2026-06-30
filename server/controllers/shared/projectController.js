@@ -56,7 +56,7 @@ const createProjectFromLead = async (req, res) => {
     if (!quote) return res.status(404).json({ message: "Quote nahi mila" });
     let customer = await User.findOne({ email: quote.email });
     if (!customer) {
-      customer = await User.create({ name: quote.name || "Guest", email: quote.email || `guest_${quoteId}@Somyalaya.com`, phone: quote.phone || "", role: "customer", password: Math.random().toString(36).slice(-8) });
+      customer = await User.create({ name: quote.name || "Guest", email: quote.email || `guest_${quoteId}@Somyalaya.com`, phone: quote.phone || "", role: "customer", password: require('crypto').randomBytes(12).toString('hex') });
     }
     const project = await Project.create({ name: quote.name || "Project", description: quote.message || "", category: quote.propertyType || "Residential", phone: quote.phone || "", email: quote.email || "", city: quote.city || "", propertyType: quote.propertyType || "", budget: quote.budget || "", timeline: quote.timeline || "", services: quote.services || "", message: quote.message || "", source: quote.source || "Website", whatsapp: quote.whatsapp || false, status: "pending", customer: customer._id, quoteRequest: quote._id });
     await project.populate("customer", "name email phone");

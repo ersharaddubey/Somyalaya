@@ -1,5 +1,5 @@
 const CityService = require('../../models/shared/CityService.model');
-
+const { buildSafeRegex } = require("../../utils/safeRegex");
 // ─── Helper ───────────────────────────────────────────────────────────────────
 const toSlug = (str) =>
   str.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -79,7 +79,7 @@ exports.getPublicCity = async (req, res) => {
 exports.getAllCities = async (req, res) => {
   try {
     const { page = 1, limit = 20, search = '' } = req.query;
-    const query = search ? { name: { $regex: search, $options: 'i' } } : {};
+    const query = search ? { name: buildSafeRegex(search) } : {};
 
     const [cities, total] = await Promise.all([
       CityService.find(query)

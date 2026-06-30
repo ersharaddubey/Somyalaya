@@ -1,8 +1,11 @@
 const crypto = require("crypto");
 const LeadGeneration = require("../../models/shared/LeadGeneration");
 const User           = require("../../models/shared/User");
-const Project         = require("../../models/shared/Project");
-const QuoteRequest    = require("../../models/customer/QuoteRequest");
+const Project        = require("../../models/shared/Project");
+const QuoteRequest   = require("../../models/customer/QuoteRequest");
+
+// FIX: allowed statuses whitelist — body se koi bhi status nahi aayega
+const ALLOWED_STATUSES = ["new", "contacted", "qualified", "converted", "rejected", "assigned"];
 
 const buildDescription = (lead) => {
   const parts = [];
@@ -21,15 +24,27 @@ const buildDescription = (lead) => {
 
 const createLead = async (req, res) => {
   try {
-    const { city, propertyType, budget, timeline, scope, bhk, rooms, package: pkg, name, phone, email, whatsapp, source, type } = req.body;
+    const {
+      city, propertyType, budget, timeline, scope, bhk, rooms,
+      package: pkg, name, phone, email, whatsapp, source, type
+    } = req.body;
+
     if (!name || !phone)
       return res.status(400).json({ message: "Name aur phone required hai" });
+
+    // Basic type checks
+    if (typeof name !== 'string' || typeof phone !== 'string')
+      return res.status(400).json({ message: "Invalid input" });
 
     const isCustomer = req.user && req.user.role === "customer";
 
     const lead = await LeadGeneration.create({
-      city, propertyType, budget, timeline, scope, bhk, rooms, package: pkg,
-      name, phone, email, whatsapp,
+      city, propertyType, budget, timeline, scope, bhk, rooms,
+      package: pkg,
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email ? email.toLowerCase().trim() : "",
+      whatsapp,
       source: source || "Website",
       type: type || "lead-gen",
       customer: isCustomer ? req.user._id : null,
@@ -43,8 +58,8 @@ const createLead = async (req, res) => {
         category: scope || "",
         budget: budget || "",
         requirements: "",
-        phone,
-        email: email || "",
+        phone: phone.trim(),
+        email: email ? email.toLowerCase().trim() : "",
         city: city || "",
         propertyType: propertyType || "",
         timeline: timeline || "",
@@ -65,9 +80,15 @@ const getAllLeads = async (req, res) => {
   try {
     const { status, source, city } = req.query;
     const filter = {};
-    if (status) filter.status = status;
-    if (source) filter.source = source;
-    if (city)   filter.city   = city;
+
+    // FIX: query params bhi whitelist se validate honge
+    if (status) {
+      if (!ALLOWED_STATUSES.includes(status))
+        return res.status(400).json({ message: "Invalid status filter" });
+      filter.status = status;
+    }
+    if (source && typeof source === 'string') filter.source = source;
+    if (city && typeof city === 'string')     filter.city   = city;
 
     const leads = await LeadGeneration.find(filter)
       .populate("assignedDesigner", "name email _id")
@@ -105,7 +126,16 @@ const getLeadById = async (req, res) => {
 const updateLeadStatus = async (req, res) => {
   try {
     const { status } = req.body;
-    const lead = await LeadGeneration.findByIdAndUpdate(req.params.id, { status }, { new: true });
+
+    // FIX: status whitelist validate karo
+    if (!status || !ALLOWED_STATUSES.includes(status))
+      return res.status(400).json({ message: `Valid status do: ${ALLOWED_STATUSES.join(', ')}` });
+
+    const lead = await LeadGeneration.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true }
+    );
     if (!lead) return res.status(404).json({ message: "Lead nahi mila" });
     res.json({ success: true, lead });
   } catch (err) {
@@ -171,4 +201,7 @@ const convertLeadToProject = async (req, res) => {
   }
 };
 
-module.exports = { createLead, getAllLeads, getMyLeads, getLeadById, updateLeadStatus, deleteLead, convertLeadToProject };
+module.exports = {
+  createLead, getAllLeads, getMyLeads, getLeadById,
+  updateLeadStatus, deleteLead, convertLeadToProject
+};

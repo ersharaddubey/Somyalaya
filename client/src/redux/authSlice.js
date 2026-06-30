@@ -1,12 +1,19 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { registerApi, loginApi, getMeApi } from '../api/authApi';
 
+const persistAuth = (data) => {
+  localStorage.setItem('user', JSON.stringify({
+    token: data.token,
+    refreshToken: data.refreshToken,
+  }));
+  localStorage.setItem('token', data.token); // backward compatibility — purani files isse access karti hain
+};
 export const registerUser = createAsyncThunk(
   'auth/register',
   async (formData, { rejectWithValue }) => {
     try {
       const { data } = await registerApi(formData);
-      localStorage.setItem('token', data.token);
+      persistAuth(data);
       return data;
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || 'Registration failed');
@@ -19,7 +26,7 @@ export const loginUser = createAsyncThunk(
   async (formData, { rejectWithValue }) => {
     try {
       const { data } = await loginApi(formData);
-      localStorage.setItem('token', data.token);
+      persistAuth(data);
       return data;
     } catch (err) {
       return rejectWithValue(err.response?.data?.message || 'Login failed');
@@ -39,19 +46,29 @@ export const loadUser = createAsyncThunk(
   }
 );
 
+const storedUser = (() => {
+  try {
+    const raw = localStorage.getItem('user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+})();
+
 const authSlice = createSlice({
   name: 'auth',
    initialState: {
     user:    null,
-    token:   localStorage.getItem('token') || null,
-    loading: localStorage.getItem('token') ? true : false,
+    token:   storedUser?.token || null,
+    loading: storedUser?.token ? true : false,
     error: null,
   },
   reducers: {
     logout(state) {
       state.user  = null;
       state.token = null;
-      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('token'); // dono clear karo
     },
     clearError(state) {
       state.error = null;
@@ -71,7 +88,7 @@ const authSlice = createSlice({
     builder
       .addCase(loadUser.pending,   (s) => { s.loading = true; })
       .addCase(loadUser.fulfilled, (s, a) => { s.loading = false; s.user = a.payload; })
-      .addCase(loadUser.rejected,  (s) => { s.loading = false; s.user = null; s.token = null; localStorage.removeItem('token'); });
+      .addCase(loadUser.rejected,  (s) => { s.loading = false; s.user = null; s.token = null; localStorage.removeItem('user'); localStorage.removeItem('token'); });
   },
 });
 

@@ -1,5 +1,7 @@
 const Question = require('../../models/shared/Discovermodels');
 const User     = require('../../models/shared/User');
+const { buildSafeRegex } = require("../../utils/safeRegex");
+
 
 exports.askQuestion = async (req, res) => {
   try {
@@ -8,7 +10,7 @@ exports.askQuestion = async (req, res) => {
       return res.status(400).json({ message: 'Question required' });
 
     const found = await Question.findOne({
-      questionText: { $regex: userQuestion, $options: 'i' },
+      questionText: buildSafeRegex(userQuestion),
       answer: { $ne: 'PENDING' }
     });
 
@@ -41,7 +43,7 @@ exports.askQuestion = async (req, res) => {
           if (
             faq.isApproved &&
             faq.question &&
-            faq.question.match(new RegExp(userQuestion, 'i'))
+            faq.question.match(buildSafeRegex(userQuestion))
           ) {
             matchedFaq      = faq;
             matchedDesigner = designer;

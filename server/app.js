@@ -4,18 +4,19 @@ const dotenv = require("dotenv");
 const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const hpp = require("hpp");
 const discoverRoutes = require('./routes/shared/discoverRoutes');
 const uploadRoutes = require('./routes/upload.routes');
 
 dotenv.config();
 const connectDB = require("./config/db");
 
-// ---- DEBUG: confirm critical env vars are actually present on Render ----
 console.log("ENV CHECK -> PORT:", process.env.PORT);
 console.log("ENV CHECK -> MONGODB_URI present:", !!process.env.MONGODB_URI);
 console.log("ENV CHECK -> MONGO_URI present:", !!process.env.MONGO_URI);
 
-// ---- DB connect with explicit success/fail logging ----
 connectDB()
   .then(() => console.log("✅ MongoDB connected successfully"))
   .catch((err) => console.error("❌ MongoDB connection FAILED:", err.message));
@@ -42,46 +43,93 @@ io.on("connection", (socket) => {
 app.set("io", io);
 app.set("userSockets", userSockets);
 
-// ---- Explicit CORS: allow local dev + live frontend domain(s) ----
-// Replace/add your actual live frontend URL(s) here
+// ---- CORS ----
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
-  "https://interiorvista-7sss.onrender.com", // your live frontend
+  "https://interiorvista-7sss.onrender.com",
 ];
 
 app.use(cors({
   origin: function (origin, callback) {
-    // allow requests with no origin (curl, server-to-server, mobile apps)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
+    if (!origin) return callback(null, true); // curl/mobile/server-to-server
+    if (allowedOrigins.includes(origin)) return callback(null, true);
     console.warn("⚠️ CORS blocked for origin:", origin);
-    return callback(null, true); // TEMP: allow all while debugging; tighten later
+    return callback(new Error(`CORS policy: ${origin} allowed nahi hai`), false);
   },
   credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
-app.use(express.json());
+// ---- Security: Helmet (includes clickjacking protection) ----
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  frameguard: { action: "deny" }, // X-Frame-Options: DENY — clickjacking block
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      frameAncestors: ["'none'"], // modern CSP clickjacking block
+    },
+  },
+}));
+
+// ---- Security: HTTP Param Pollution ----
+app.use(hpp());
+
+// ---- Security: NoSQL Injection sanitizer (Express 5 compatible) ----
+// express-mongo-sanitize Express 5 ke saath crash karta hai (req.query read-only)
+// isliye custom middleware use kar rahe hain
+app.use((req, res, next) => {
+  const sanitize = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    for (const key of Object.keys(obj)) {
+      if (key.startsWith('$') || key.includes('.')) {
+        delete obj[key];
+      } else if (typeof obj[key] === 'object') {
+        sanitize(obj[key]);
+      }
+    }
+  };
+  sanitize(req.body);
+  sanitize(req.params);
+  // req.query — Express 5 mein read-only hai, touch nahi karte
+  next();
+});
+
+// ---- Rate limiting ----
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many attempts, please try again after 15 minutes" },
+});
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+
+// ---- Body parser + static files ----
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// ---- DEBUG: log every incoming API request ----
+// ---- Request logger ----
 app.use("/api", (req, res, next) => {
   console.log(`➡️  ${req.method} ${req.originalUrl}`);
   next();
 });
 
+// ---- Routes ----
 app.use("/api", require("./routes/index"));
-app.use("/api/customer",             require("./routes/customer/Customer.quoterequests"));
-app.use("/api/public/portfolio",     require("./routes/designer/publicPortfolio"));
-app.use("/api/city-services",         require("./routes/shared/Cityserviceroutes"));
-app.use('/api/discover',             discoverRoutes);
-app.use('/api/upload',               uploadRoutes);
+app.use("/api/customer",         require("./routes/customer/Customer.quoterequests"));
+app.use("/api/public/portfolio", require("./routes/designer/publicPortfolio"));
+app.use("/api/city-services",    require("./routes/shared/Cityserviceroutes"));
+app.use('/api/discover',         discoverRoutes);
+app.use('/api/upload',           uploadRoutes);
 
 app.get("/", (req, res) => res.send("API Running"));
 
-// ---- Simple health check to verify live deploy + DB state quickly ----
+// ---- Health check ----
 app.get("/api/health", (req, res) => {
   const mongoose = require("mongoose");
   res.json({
@@ -91,9 +139,14 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// ---- Global error handler ----
 app.use((err, req, res, next) => {
   console.error("GLOBAL ERROR:", err.stack);
-  res.status(500).json({ message: err.message });
+  const isDev = process.env.NODE_ENV === "development";
+  res.status(err.status || 500).json({
+    message: isDev ? err.message : "Something went wrong",
+    ...(isDev && { stack: err.stack }),
+  });
 });
 
 const PORT = process.env.PORT || 5001;
