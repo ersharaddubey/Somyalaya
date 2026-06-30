@@ -1,16 +1,16 @@
 const express = require("express");
 const router = express.Router();
 const Appointment = require("../../models/shared/Appointment");
-const { protect } = require("../../middleware/authMiddleware");
+const { protect, isCustomer } = require("../../middleware/authMiddleware");
 
-router.get("/", protect, async (req, res) => {
+router.get("/", protect, isCustomer, async (req, res) => {
   try {
     const appointments = await Appointment.find({ customer: req.user.id }).populate("designer", "name email avatar").sort({ createdAt: -1 });
     res.json(appointments);
   } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
-router.post("/", protect, async (req, res) => {
+router.post("/", protect, isCustomer, async (req, res) => {
   try {
     const { date, time, note } = req.body;
     if (!date || !time) return res.status(400).json({ message: "Date aur time zaroori hai" });
@@ -20,7 +20,7 @@ router.post("/", protect, async (req, res) => {
   } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
-router.patch("/:id/reschedule", protect, async (req, res) => {
+router.patch("/:id/reschedule", protect, isCustomer, async (req, res) => {
   try {
     const { date, time } = req.body;
     if (!date || !time) return res.status(400).json({ message: "Date aur time zaroori hai" });
@@ -30,7 +30,7 @@ router.patch("/:id/reschedule", protect, async (req, res) => {
   } catch (err) { res.status(500).json({ message: err.message }); }
 });
 
-router.delete("/:id", protect, async (req, res) => {
+router.delete("/:id", protect, isCustomer, async (req, res) => {
   try {
     const appointment = await Appointment.findOneAndDelete({ _id: req.params.id, customer: req.user.id });
     if (!appointment) return res.status(404).json({ message: "Appointment nahi mili" });

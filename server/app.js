@@ -72,6 +72,11 @@ app.use(helmet({
       frameAncestors: ["'none'"], // modern CSP clickjacking block
     },
   },
+  hsts: {
+    maxAge: 31536000,        // 1 saal — browser HTTPS hi use karega is domain ke liye
+    includeSubDomains: true, // subdomains pe bhi enforce
+    preload: true,           // browsers' HSTS preload list ke liye eligible
+  },
 }));
 
 // ---- Security: HTTP Param Pollution ----

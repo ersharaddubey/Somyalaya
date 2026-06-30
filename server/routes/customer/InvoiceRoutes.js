@@ -1,18 +1,21 @@
 const express = require("express");
 const router = express.Router();
 const Invoice = require("../../models/customer/Invoice");
-const { protect } = require("../../middleware/authMiddleware");
+const { protect, isCustomer } = require("../../middleware/authMiddleware");
 
-router.get("/invoices", protect, async (req, res) => {
+router.get("/invoices", protect, isCustomer, async (req, res) => {
   try {
     const customerInvoices = await Invoice.find({ customer: req.user.id }).populate("designer", "name").sort({ createdAt: -1 });
     res.json(customerInvoices);
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-router.get("/invoices/:id/download", protect, async (req, res) => {
+router.get("/invoices/:id/download", protect, isCustomer, async (req, res) => {
   try {
-    const invoice = await Invoice.findById(req.params.id).populate("customer", "name email").populate("designer", "name");
+    // FIX (IDOR): sirf apna hi invoice download kar sake, dusre customer ka nahi
+    const invoice = await Invoice.findOne({ _id: req.params.id, customer: req.user.id })
+      .populate("customer", "name email")
+      .populate("designer", "name");
     if (!invoice) return res.status(404).json({ message: "Invoice not found" });
     const invoiceContent = `INVOICE\nInvoice Number: ${invoice.invoiceNumber}\nDate: ${new Date(invoice.createdAt).toLocaleDateString()}\nStatus: ${invoice.status.toUpperCase()}\nCustomer: ${invoice.customer?.name}\nDesigner: ${invoice.designer?.name}\nProject: ${invoice.projectName}\n\nItems:\n${invoice.items.map(item => `- ${item.name}: INR ${item.price}`).join("\n")}\n\nTotal: INR ${invoice.amount}`;
     res.setHeader("Content-Type", "text/plain");
@@ -21,7 +24,7 @@ router.get("/invoices/:id/download", protect, async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-router.get("/warranties", protect, async (req, res) => {
+router.get("/warranties", protect, isCustomer, async (req, res) => {
   try {
     const invoices = await Invoice.find({
       customer: req.user.id,
