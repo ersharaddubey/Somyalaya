@@ -19,6 +19,22 @@ const storage = new CloudinaryStorage({
   },
 });
 
-const upload = multer({ storage });
+// FIX: mime-type double check — allowed_formats sirf extension dekhta hai,
+// asli file content (mime) bhi verify karna zaroori hai spoofed extensions se bachne ke liye
+const ALLOWED_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+
+const fileFilter = (req, file, cb) => {
+  if (ALLOWED_MIMES.has(file.mimetype.toLowerCase())) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only image files (jpg, jpeg, png, webp) are allowed!'), false);
+  }
+};
+
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 } // 5MB cap
+});
 
 module.exports = { cloudinary, upload };
