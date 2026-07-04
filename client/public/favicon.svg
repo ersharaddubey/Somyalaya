@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" width="100%" height="100%">
+  <defs>
+    <!-- Realistic Matte Gold Gradient matching the signboard -->
+    <linearGradient id="somyaGoldGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#EAD083" />
+      <stop offset="50%" stop-color="#C59B3F" />
+      <stop offset="100%" stop-color="#9A7426" />
+    </linearGradient>
+    
+    <!-- Soft 3D Shadow Effect for paths to give that premium look -->
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Deep Charcoal/Black Background like the wall (Optional: Remove if you want transparent) -->
+  <rect width="100%" height="100%" fill="#23272A"/>
+
+  <!-- Main Logo Mark Group -->
+  <g transform="translate(0, 40)" filter="url(#subtleShadow)">
+    
+    <!-- 1. The Crescent Moon (Som) -->
+    <path d="M 400 60 
+             C 445 60, 480 95, 480 140 
+             C 480 185, 445 220, 400 220 
+             C 430 190, 445 155, 445 140 
+             C 445 125, 430 90, 400 60 Z" 
+          fill="url(#somyaGoldGrad)" />
+
+    <!-- 2. The Outer Large Arch -->
+    <path d="M 285 360 
+             C 285 240, 515 240, 515 360" 
+          fill="none" stroke="url(#somyaGoldGrad)" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- 3. Main Roof Lines (Alaya) -->
+    <path d="M 225 390 L 400 270 L 575 390" 
+          fill="none" stroke="url(#somyaGoldGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="miter"/>
+
+    <!-- 4. Outer Pillars / Walls -->
+    <path d="M 270 365 L 270 470 L 315 470 L 315 395" 
+          fill="none" stroke="url(#somyaGoldGrad)" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M 530 365 L 530 470 L 485 470 L 485 395" 
+          fill="none" stroke="url(#somyaGoldGrad)" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/>
+
+    <!-- 5. Inner Symmetric Roof -->
+    <path d="M 335 390 L 400 345 L 465 390 L 465 470" 
+          fill="none" stroke="url(#somyaGoldGrad)" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/>
+
+    <!-- 6. Central Doorway Arch -->
+    <path d="M 365 470 L 365 435 C 365 410, 435 410, 435 435 L 435 470" 
+          fill="none" stroke="url(#somyaGoldGrad)" stroke-width="12" stroke-linecap="square"/>
+  </g>
+
+  <!-- Typography Group (Centered precisely) -->
+  <g text-anchor="middle" filter="url(#subtleShadow)">
+    <!-- Brand Name: SOMYALAYA -->
+    <text x="400" y="575" 
+          font-family="'Playfair Display', 'Georgia', 'Times New Roman', serif" 
+          font-size="68" 
+          font-weight="bold" 
+          fill="url(#somyaGoldGrad)" 
+          letter-spacing="5">SOMYALAYA</text>
+    
+    <!-- Subtitle: INTERIORS & ARCHITECTURE -->
+    <text x="400" y="625" 
+          font-family="'Montserrat', 'Helvetica', 'Arial', sans-serif" 
+          font-size="20" 
+          font-weight="600" 
+          fill="#D1D5DB" 
+          letter-spacing="7">INTERIORS &amp; ARCHITECTURE</text>
+  </g>
+</svg>

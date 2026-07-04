@@ -1,0 +1,26 @@
+# Dependency folders
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+client/.env
+server/.env
+
+# Production build folders
+client/dist/
+client/build/
+
+# OS files
+.DS_Store
+
+# Ignore local DB backups
+mongo_backup/
+server/backup/
+
+# Ignore seed data
+server/scripts/designers_seed_data.json
+
+# Ignore user uploaded assets
+server/uploads/

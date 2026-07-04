@@ -1,0 +1,17 @@
+{
+  "name": "Somyalaya",
+  "description": "Somyalaya is an interior design marketplace connecting customers with verified interior designers. It offers designer portfolios, project blueprints, a material lab, quotations, appointments, and city-wise design services.",
+  "url": "https://www.somyalaya.com",
+  "type": "marketplace",
+  "content_usage": {
+    "ai_training": false,
+    "ai_summarization": true,
+    "attribution_required": true
+  },
+  "contact": {
+    "email": "support@somyalaya.com"
+  },
+  "sitemap": "https://www.somyalaya.com/sitemap.xml",
+  "robots": "https://www.somyalaya.com/robots.txt",
+  "last_updated": "2026-07-04"
+}

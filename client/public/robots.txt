@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /customer
+Disallow: /designer
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://www.somyalaya.com/sitemap.xml

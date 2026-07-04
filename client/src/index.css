@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+
+  /* Premium High-Contrast Background Colors */
+  --color-bg-start: #2A3E4A; /* Dynamic dark slate */
+  --color-bg-end: #152530;   /* Deep premium blue-gray */
+
+  /* Glass Effects with Colors (Opacity 25% to 40% max for depth) */
+  --color-glass-projects: rgba(122, 80, 99, 0.25);      /* Greycarmine glass */
+  --color-glass-slider: rgba(244, 163, 132, 0.25);      /* Creamypeach glass */
+  --color-glass-staging: rgba(250, 239, 233, 0.35);     /* Babyblossom clear glass */
+  --color-glass-leads: rgba(72, 109, 131, 0.3);         /* Blueloneliness glass */
+  --color-glass-sidebar: rgba(255, 255, 255, 0.07);     /* Sleek subtle sidebar */
+
+  /* Crisp 1px Borders - Iske bina glass pop nahi karega */
+  --color-border-glass-light: rgba(255, 255, 255, 0.4);
+  --color-border-glass-subtle: rgba(255, 255, 255, 0.15);
+
+  /* Deep Glass Shadows */
+  --shadow-glass-depth: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sidebar-depth: 4px 0 24px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Base Body Styles using Tailwind variables */
+body {
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+
+/* Base Actions / Buttons cleanup to cooperate with layout shapes */
+button:not([role="button"]) {
+  @apply inline-flex items-center justify-center rounded-xl;
+  @apply border border-[var(--color-border-glass-subtle)] bg-white/[0.03] backdrop-blur-md;
+  @apply text-white/80 font-normal tracking-normal normal-case text-sm;
+  @apply transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)];
+
+  &:hover {
+    /* Hard White (#ffffff) को हटाकर सॉफ्ट ग्लास बैकग्राउंड और थीम कलर सेट किया */
+    @apply bg-white/[0.08] text-white border-white/20;
+    @apply shadow-[0_4px_16px_rgba(255,255,255,0.05)] -translate-y-px;
+  }
+
+  &:active {
+    @apply scale-98 opacity-90;
+  }
+}
