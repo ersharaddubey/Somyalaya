@@ -169,7 +169,7 @@ All APIs are mounted under `/api` in `server/app.js` and routed through `server/
 | | `/api/category-content` | `admin/categoryContentRoutes.js` | Public / Admin |
 | **Shared** | `/api/city-services` | `shared/Cityserviceroutes.js` | Public |
 | | `/api/discover` | `shared/discoverRoutes.js` | Public |
-| | `/api/leads` | `shared/leadGenerationRoutes.js` | Public |
+| **Shared** | `/api/leads` | `shared/leadGenerationRoutes.js` | Protected (User) |
 | | `/api/contact` | `shared/contactRoutes.js` | Public |
 | | `/api/projects` | `shared/projectRoutes.js` | Protected |
 | **Utilities** | `/api/upload` | `upload.routes.js` | Protected |

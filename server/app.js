@@ -15,7 +15,7 @@ const connectDB = require("./config/db");
 
 console.log("ENV CHECK -> PORT:", process.env.PORT);
 console.log("ENV CHECK -> MONGODB_URI present:", !!process.env.MONGODB_URI);
-console.log("ENV CHECK -> MONGO_URI present:", !!process.env.MONGO_URI);
+console.log("ENV CHECK -> MONGODB_URI present:", !!process.env.MONGODB_URI);
 
 connectDB()
   .then(() => console.log("✅ MongoDB connected successfully"))
@@ -103,15 +103,10 @@ app.use((req, res, next) => {
 });
 
 // ---- Rate limiting ----
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: "Too many attempts, please try again after 15 minutes" },
-});
+const { authLimiter, leadSubmissionLimiter } = require("./middleware/rateLimiter");
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
+app.use("/api/leads", leadSubmissionLimiter); // lead submission spam protection
 
 // ---- Body parser + static files ----
 app.use(express.json({ limit: '10kb' }));

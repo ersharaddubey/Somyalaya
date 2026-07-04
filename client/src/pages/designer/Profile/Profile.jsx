@@ -1,6 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../../redux/authSlice';
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 export default function Profile() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [profile, setProfile] = useState({
     name: '',
     headline: '',
@@ -91,6 +96,28 @@ export default function Profile() {
     if (snapshot.current) setProfile(JSON.parse(snapshot.current));
     setEditing(false);
   };
+  const handleDeleteProfile = async () => {
+    if (!window.confirm('Are you sure? This will permanently delete your profile and archive approved FAQs.')) return;
+    setSaving(true);
+    setMsg('');
+    setErrorMsg('');
+    try {
+      const res = await fetch(`${BASE}/api/designer/profile`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      if (!res.ok) throw new Error(`Server error ${res.status}`);
+      dispatch(logout());
+      navigate('/login', { replace: true });
+    } catch (err) {
+      console.error('[Profile] Delete failed:', err);
+      setErrorMsg('Failed to delete profile. Please try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
   const handleSave = async () => {
     setSaving(true);
     setMsg('');
@@ -151,9 +178,14 @@ export default function Profile() {
           <h2 className="text-3xl font-bold text-obsidianplum">My Professional Profile</h2>
           <p className="text-sm text-greycarmine mt-0.5">Update your personal interior design profile</p>
         </div>
-        {!editing && <button onClick={startEditing} className="bg-obsidianplum text-babyblossom px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-greycarmine transition-colors">
+        <div className="flex gap-3">
+          {!editing && <button onClick={startEditing} className="bg-obsidianplum text-babyblossom px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-greycarmine transition-colors">
             Edit Profile
           </button>}
+          {!editing && <button type="button" onClick={handleDeleteProfile} className="bg-red-500 text-white px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-red-600 transition-colors">
+            Delete Profile
+          </button>}
+        </div>
       </div>
 
       

@@ -25,7 +25,11 @@ const userSchema = new mongoose.Schema(
     socials: { type: Map, of: String, default: {} },
     myReferralCode: { type: String, unique: true, sparse: true },
     referredBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
-    refreshToken: { type: String, default: null, select: false }, // JWT refresh token
+    refreshToken: { type: String, default: null, select: false },
+    resetPasswordToken: { type: String, default: null, select: false },
+    resetPasswordExpire: { type: Date, default: null, select: false },
+    failedLoginAttempts: { type: Number, default: 0, select: false },
+    lockUntil: { type: Date, default: null, select: false },
     portfolio: [
       {
         title:       { type: String, default: "" },
@@ -47,20 +51,26 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-// Password hash — sirf model mein, controller mein nahi
+
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
+
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
-// FIX: JSON response mein password aur sensitive fields kabhi nahi jaayenge
+
 userSchema.methods.toJSON = function () {
   const obj = this.toObject();
   delete obj.password;
   delete obj.refreshToken;
+  delete obj.resetPasswordToken;
+  delete obj.resetPasswordExpire;
+  delete obj.failedLoginAttempts;
+  delete obj.lockUntil;
   delete obj.__v;
   return obj;
 };
+
 module.exports = mongoose.model("User", userSchema);

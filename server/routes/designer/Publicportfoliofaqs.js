@@ -4,21 +4,29 @@ const User    = require('../../models/shared/User');
 
 router.get('/', async (req, res) => {
   try {
-    const designers = await User.find(
-      { role: 'designer', 'portfolio.faqs': { $elemMatch: { isApproved: true } } },
-      { name: 1, portfolio: 1 }
-    );
-
-    const result = designers.flatMap(designer =>
-      (designer.portfolio || []).map(portfolioItem => ({
-        _id:          portfolioItem._id,
-        designerId:   designer._id,
-        designerName: designer.name,
-        category:     portfolioItem.category,
-        subCategory:  portfolioItem.subCategory,
-        faqs:         (portfolioItem.faqs || []).filter(f => f.isApproved),
-      })).filter(item => item.faqs.length > 0)
-    );
+    const result = await User.aggregate([
+      { $match: { role: 'designer', 'portfolio.faqs.isApproved': true } },
+      { $unwind: '$portfolio' },
+      { $match: { 'portfolio.faqs.isApproved': true } },
+      {
+        $project: {
+          _id: 0,
+          designerId: '$_id',
+          designerName: '$name',
+          portfolioId: '$portfolio._id',
+          category: '$portfolio.category',
+          subCategory: '$portfolio.subCategory',
+          faqs: {
+            $filter: {
+              input: '$portfolio.faqs',
+              as: 'faq',
+              cond: { $eq: ['$$faq.isApproved', true] }
+            }
+          }
+        }
+      },
+      { $limit: 100 } // testing ke liye safe cap — production mein pagination lagayenge
+    ]);
 
     res.json(result);
   } catch (err) {

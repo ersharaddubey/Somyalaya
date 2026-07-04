@@ -6,7 +6,7 @@ const {
   getDashboard, getMyProjects, getLeads, acceptLead, rejectLead,
   getMyQuotations, createQuotation, getAppointments, updateAppointment,
   getPayments, getInvoices, createInvoice, approveInvoice, rejectInvoice,
-  getRevenue, getProfile, updateProfile, getPortfolio, addPortfolioItem,
+  getRevenue, getProfile, updateProfile, deleteProfile, getPortfolio, addPortfolioItem,
   updatePortfolioItem, deletePortfolioItem, updateDesignerInfo,
   getChatCustomers, getChatMessages, getAssignedRequests,
 } = require("../../controllers/designer/designerController");
@@ -29,6 +29,7 @@ router.patch("/invoices/:id/reject",   protect, isDesigner, rejectInvoice);
 router.get("/payments",                protect, isDesigner, getPayments);
 router.get("/profile",                 protect, isDesigner, getProfile);
 router.put("/profile",                 protect, isDesigner, updateProfile);
+router.delete("/profile",              protect, isDesigner, deleteProfile);
 router.put("/designer-info",           protect, isDesigner, updateDesignerInfo);
 router.get("/portfolio",               protect, isDesigner, getPortfolio);
 router.post("/portfolio",              protect, isDesigner, addPortfolioItem);

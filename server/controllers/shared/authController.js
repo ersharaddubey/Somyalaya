@@ -1,7 +1,10 @@
+const { logSecurityEvent } = require("../../utils/securityLogger");
 const User = require("../../models/shared/User");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
+const crypto2 = require("crypto");
+const { sendResetEmail } = require("../../config/email");
 
 // Access token — short lived
 const generateAccessToken = (id) =>
@@ -20,10 +23,10 @@ const generateReferralCode = (name) => {
 // FIX ReDoS: Simple whitelist validators — no regex backtracking
 const isValidEmail = (email) => {
   if (typeof email !== 'string') return false;
-  if (email.length > 254) return false;          // RFC 5321 max
+  if (email.length > 254) return false;
   const at = email.indexOf('@');
-  if (at < 1) return false;                      // @ must exist and not be first char
-  if (at !== email.lastIndexOf('@')) return false; // only one @
+  if (at < 1) return false;
+  if (at !== email.lastIndexOf('@')) return false;
   const domain = email.slice(at + 1);
   if (!domain || !domain.includes('.')) return false;
   return true;
@@ -32,12 +35,27 @@ const isValidEmail = (email) => {
 const isValidPhone = (phone) => {
   if (typeof phone !== 'string') return false;
   if (phone.length > 15) return false;
-  // sirf digits, spaces, +, - allowed — simple char check, no regex
   for (const ch of phone) {
     if (!'0123456789 +-'.includes(ch)) return false;
   }
   return true;
 };
+
+// Password strength check
+const isStrongPassword = (password) => {
+  if (typeof password !== 'string') return false;
+  if (password.length < 8) return false;
+  let hasUpper = false, hasLower = false, hasDigit = false;
+  for (const ch of password) {
+    if (ch >= 'A' && ch <= 'Z') hasUpper = true;
+    else if (ch >= 'a' && ch <= 'z') hasLower = true;
+    else if (ch >= '0' && ch <= '9') hasDigit = true;
+  }
+  return hasUpper && hasLower && hasDigit;
+};
+
+const MAX_ATTEMPTS = 5;
+const LOCK_TIME = 15 * 60 * 1000; // 15 min
 
 // Common response builder — access + refresh token issue karta hai
 const issueTokens = async (user) => {
@@ -50,8 +68,10 @@ const issueTokens = async (user) => {
 
 const register = async (req, res) => {
   try {
-    // FIX: role field body se bilkul nahi lenge
-    const { name, email, password, phone, referralCode } = req.body;
+    const { name, email, password, phone, role = "customer", referralCode } = req.body;
+    const allowedRoles = ["customer", "designer"];
+    if (role && !allowedRoles.includes(role))
+      return res.status(400).json({ message: "Invalid role" });
 
     if (!name || !email || !password)
       return res.status(400).json({ message: "Name, email aur password zaroori hai" });
@@ -62,8 +82,8 @@ const register = async (req, res) => {
     if (!isValidEmail(email))
       return res.status(400).json({ message: "Valid email do" });
 
-    if (typeof password !== 'string' || password.length < 6 || password.length > 128)
-      return res.status(400).json({ message: "Password 6-128 characters ka hona chahiye" });
+    if (typeof password !== 'string' || password.length > 128 || !isStrongPassword(password))
+      return res.status(400).json({ message: "Password kam se kam 8 characters ka ho aur ismein ek uppercase, ek lowercase, aur ek number ho" });
 
     if (phone && !isValidPhone(phone))
       return res.status(400).json({ message: "Invalid phone number" });
@@ -79,13 +99,12 @@ const register = async (req, res) => {
       if (referrer) referredBy = referrer._id;
     }
 
-    // FIX: role hardcode "customer"
     const user = await User.create({
       name: name.trim(),
       email: email.toLowerCase().trim(),
       password,
       phone: phone ? phone.trim() : "",
-      role: "customer",
+      role: role || "customer",
       myReferralCode,
       referredBy
     });
@@ -135,16 +154,35 @@ const login = async (req, res) => {
     if (typeof password !== 'string' || password.length > 128)
       return res.status(400).json({ message: "Invalid password" });
 
-    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    const user = await User.findOne({ email: email.toLowerCase().trim() })
+      .select("+failedLoginAttempts +lockUntil");
 
-    // Same message for user-not-found and wrong password (user enumeration prevent)
     if (!user) return res.status(401).json({ message: "Email ya password galat hai" });
+
+    if (user.lockUntil && user.lockUntil > Date.now()) {
+      const minutesLeft = Math.ceil((user.lockUntil - Date.now()) / 60000);
+      return res.status(423).json({ message: `Bahut zyada galat attempts. ${minutesLeft} minute baad try karo.` });
+    }
 
     const isMatch = typeof user.matchPassword === "function"
       ? await user.matchPassword(password)
       : await bcrypt.compare(password, user.password);
 
-    if (!isMatch) return res.status(401).json({ message: "Email ya password galat hai" });
+   if (!isMatch) {
+      user.failedLoginAttempts = (user.failedLoginAttempts || 0) + 1;
+      logSecurityEvent("FAILED_LOGIN", { email: user.email, attempt: user.failedLoginAttempts, ip: req.ip });
+
+      if (user.failedLoginAttempts >= MAX_ATTEMPTS) {
+        user.lockUntil = Date.now() + LOCK_TIME;
+        user.failedLoginAttempts = 0;
+        logSecurityEvent("ACCOUNT_LOCKED", { email: user.email, ip: req.ip });
+      }
+      await user.save({ validateBeforeSave: false });
+      return res.status(401).json({ message: "Email ya password galat hai" });
+    }
+
+    user.failedLoginAttempts = 0;
+    user.lockUntil = null;
 
     const { accessToken, refreshToken } = await issueTokens(user);
 
@@ -163,7 +201,7 @@ const login = async (req, res) => {
   }
 };
 
-// Naya endpoint — access token refresh karne ke liye
+// Access token refresh — rotation ke saath
 const refreshAccessToken = async (req, res) => {
   try {
     const { refreshToken } = req.body;
@@ -182,7 +220,11 @@ const refreshAccessToken = async (req, res) => {
     }
 
     const newAccessToken = generateAccessToken(user._id);
-    res.json({ token: newAccessToken });
+    const newRefreshToken = generateRefreshToken(user._id);
+    user.refreshToken = newRefreshToken;
+    await user.save({ validateBeforeSave: false });
+
+    res.json({ token: newAccessToken, refreshToken: newRefreshToken });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -203,7 +245,6 @@ const logout = async (req, res) => {
 
 const updateProfile = async (req, res) => {
   try {
-    // Sirf safe fields — role, email, password kabhi nahi
     const { name, phone, city, address, bio } = req.body;
 
     if (phone && !isValidPhone(phone))
@@ -232,4 +273,63 @@ const updateProfile = async (req, res) => {
   }
 };
 
-module.exports = { register, login, updateProfile, refreshAccessToken, logout };
+const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email || !isValidEmail(email))
+      return res.status(400).json({ message: "Valid email do" });
+
+    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    if (!user) return res.json({ message: "Agar account exist karta hai, reset link email kar diya gaya hai" });
+
+    const resetToken = crypto2.randomBytes(32).toString("hex");
+    const hashedToken = crypto2.createHash("sha256").update(resetToken).digest("hex");
+
+    user.resetPasswordToken = hashedToken;
+    user.resetPasswordExpire = Date.now() + 15 * 60 * 1000;
+    await user.save({ validateBeforeSave: false });
+
+    try {
+      await sendResetEmail(user.email, resetToken);
+    } catch (emailErr) {
+      console.error("Email send failed:", emailErr.message);
+      user.resetPasswordToken = undefined;
+      user.resetPasswordExpire = undefined;
+      await user.save({ validateBeforeSave: false });
+      return res.status(500).json({ message: "Email bhejne mein problem aayi, dobara try karo" });
+    }
+
+    res.json({ message: "Agar account exist karta hai, reset link email kar diya gaya hai" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const resetPassword = async (req, res) => {
+  try {
+    const { token, password } = req.body;
+    if (!token || !password || !isStrongPassword(password))
+      return res.status(400).json({ message: "Token aur strong password (8+ chars, uppercase+lowercase+number) do" });
+
+    const hashedToken = crypto2.createHash("sha256").update(token).digest("hex");
+
+    const user = await User.findOne({
+      resetPasswordToken: hashedToken,
+      resetPasswordExpire: { $gt: Date.now() },
+    });
+
+    if (!user) return res.status(400).json({ message: "Token invalid ya expire ho gaya" });
+
+    user.password = password;
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpire = undefined;
+    user.refreshToken = null;
+    await user.save();
+
+    res.json({ message: "Password reset ho gaya, dobara login karo" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { register, login, updateProfile, refreshAccessToken, logout, forgotPassword, resetPassword };

@@ -28,12 +28,13 @@ const ImageUpload = ({
     try {
       setLoading(true);
       const {
-        data
-      } = await axios.post(`${BASE_URL}/api/upload/single`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
+          data
+        } = await axios.post(`${BASE_URL}/api/upload/single`, formData, {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        });
       console.log('Single upload response:', data);
       if (data.success) {
         const url = extractUrl(data);
@@ -61,11 +62,12 @@ const ImageUpload = ({
     files.forEach(f => formData.append(fieldName, f));
     try {
       setLoading(true);
-      const {
+     const {
         data
       } = await axios.post(`${BASE_URL}/api/upload/multiple`, formData, {
         headers: {
-          'Content-Type': 'multipart/form-data'
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${localStorage.getItem('token')}`
         }
       });
       console.log('Multiple upload response:', data);
@@ -106,12 +108,13 @@ const ImageUpload = ({
     try {
       setLoading(true);
       const {
-        data
-      } = await axios.post(`${BASE_URL}/api/upload/fields`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
+          data
+        } = await axios.post(`${BASE_URL}/api/upload/fields`, formData, {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+});
       console.log('Fields upload response:', data);
       if (data.success) onSuccess?.(data.result);else throw new Error(data.message || 'Upload failed');
     } catch (err) {

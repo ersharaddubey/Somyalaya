@@ -7,6 +7,42 @@ const Message     = require("../../models/shared/Message");
 const Quotation   = require("../../models/designer/Quotation");
 const QuoteRequest = require("../../models/customer/QuoteRequest");
 const LeadGeneration = require("../../models/shared/LeadGeneration");
+const ArchivedFaq = require("../../models/shared/ArchivedFaq");
+
+const archiveApprovedFaqs = async (designer) => {
+  if (!designer || !designer.portfolio) return;
+  const allFaqs = [];
+  for (const portfolioItem of designer.portfolio) {
+    for (const faq of (portfolioItem.faqs || [])) {
+      if (faq.question && faq.answer) {
+        allFaqs.push({
+          question: faq.question,
+          answer: faq.answer,
+          designerId: ArchivedFaq.DEFAULT_DESIGNER_ID,
+          designerEmail: ArchivedFaq.DEFAULT_DESIGNER_EMAIL,
+          designerName: ArchivedFaq.DEFAULT_DESIGNER_NAME,
+        });
+      }
+    }
+  }
+  if (allFaqs.length > 0) {
+    await ArchivedFaq.insertMany(allFaqs);
+  }
+};
+
+const deleteProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) return res.status(404).json({ message: "User nahi mila" });
+
+    await archiveApprovedFaqs(user);
+    await User.findByIdAndDelete(req.user._id);
+
+    res.json({ message: "Profile delete ho gayi aur approved FAQs archived ho gaye." });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
 
 const getDashboard = async (req, res) => {
   try {
@@ -287,7 +323,11 @@ const addPortfolioItem = async (req, res) => {
       finalGalleryUrls = req.files['galleryUrls'].map(file => file.path || `/uploads/${file.filename}`);
     }
     let parsedFaqs = [];
-    if (faqs) { try { parsedFaqs = JSON.parse(faqs); } catch { parsedFaqs = []; } }
+if (Array.isArray(faqs)) {
+  parsedFaqs = faqs;
+} else if (faqs) {
+  try { parsedFaqs = JSON.parse(faqs); } catch { parsedFaqs = []; }
+}
     const item = {
       title: title || subCategory || category,
       description: description || '',
@@ -320,7 +360,11 @@ const updatePortfolioItem = async (req, res) => {
     }
     finalGalleryUrls = [...new Set(finalGalleryUrls)];
     let parsedFaqs = [];
-    if (faqs) { try { parsedFaqs = JSON.parse(faqs); } catch { parsedFaqs = []; } }
+if (Array.isArray(faqs)) {
+  parsedFaqs = faqs;
+} else if (faqs) {
+  try { parsedFaqs = JSON.parse(faqs); } catch { parsedFaqs = []; }
+}
     const user = await User.findOneAndUpdate(
       { _id: req.user._id, "portfolio._id": itemId },
       {
@@ -397,7 +441,7 @@ module.exports = {
   getDashboard, getMyProjects, getLeads, acceptLead, rejectLead,
   getMyQuotations, createQuotation, getAppointments, updateAppointment,
   getPayments, getInvoices, createInvoice, approveInvoice, rejectInvoice,
-  getRevenue, getProfile, updateProfile, getPortfolio, addPortfolioItem,
+  getRevenue, getProfile, updateProfile, deleteProfile, getPortfolio, addPortfolioItem,
   updatePortfolioItem, deletePortfolioItem, updateDesignerInfo,
   getChatCustomers, getChatMessages, getAssignedRequests,
 };

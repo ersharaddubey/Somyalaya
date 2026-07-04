@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 // ─── CONFIG ───────────────────────────────────────────────────────────────
-const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/Somyalaya";
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/Somyalaya";
 const DRY_RUN = false; // ⚠️ pehle true rakho, result dekho, phir false karke chalao
 // ─────────────────────────────────────────────────────────────────────────
 
@@ -36,7 +36,7 @@ function isPlaceholderUrl(url) {
 
 async function main() {
   log("MongoDB se connect ho raha hoon...");
-  await mongoose.connect(MONGO_URI);
+  await mongoose.connect(MONGODB_URI);
   log("Connected ✓");
 
   log('Designers fetch kar raha hoon (role:"designer")...');

@@ -1,20 +1,9 @@
-/**
- * assignDesignerData.js
- *
- * Kya karta hai:
- *  - MongoDB se role:"designer" wale 1000 users fetch karta hai
- *  - designers_10000.json se portfolio data padhta hai
- *  - Har designer ko exactly 10 portfolio projects assign karta hai
- *  - specialty, signatureStyle, socials, skills, headline bhi update karta hai
- *  - name, email, password, phone ko KABHI touch nahi karta
- */
-
 const mongoose = require("mongoose");
 const fs = require("fs");
 const path = require("path");
 
 // ─── CONFIG — apni values yahan daalo ────────────────────────────────────────
-const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/Somyalaya";
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/Somyalaya";
 const JSON_FILE = path.join(__dirname, "designers_10000.json");
 const PORTFOLIOS_PER_DESIGNER = 10;
 const BATCH_SIZE = 50; // kitne designers ek saath update hon
@@ -105,7 +94,7 @@ function extractDesignerMeta(designerRecord) {
 async function main() {
   // 1. Connect
   log("MongoDB se connect ho raha hoon...");
-  await mongoose.connect(MONGO_URI);
+  await mongoose.connect(MONGODB_URI);
   log("Connected ✓");
 
   // 2. 10k JSON load karo

@@ -6,6 +6,27 @@ const Invoice     = require("../../models/customer/Invoice");
 const Appointment = require("../../models/shared/Appointment");
 const Wallet      = require("../../models/customer/Wallet/Wallet");
 const Transaction = require("../../models/customer/Wallet/Transaction");
+const ArchivedFaq = require("../../models/shared/ArchivedFaq");
+
+const archiveDesignerFaqs = async (designer) => {
+  if (!designer || !designer.portfolio || designer.portfolio.length === 0) return;
+
+  const toArchive = [];
+  for (const portfolioItem of designer.portfolio) {
+    for (const faq of (portfolioItem.faqs || [])) {
+      if (faq.isApproved) {
+        toArchive.push({
+          question: faq.question,
+          answer:   faq.answer,
+        });
+      }
+    }
+  }
+
+  if (toArchive.length > 0) {
+    await ArchivedFaq.insertMany(toArchive);
+  }
+};
 
 const getDashboard = async (req, res) => {
   try {
@@ -62,27 +83,70 @@ const unassignDesigner = async (req, res) => {
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
+// UPDATED — ab flat individual-FAQ level pe pagination karta hai (default 50 per page)
+// Query params: ?page=1&limit=50  ya  ?skip=0&limit=50
+// Optional filter: ?status=pending | approved | all  (default: all)
 const getAllDesignerFaqs = async (req, res) => {
   try {
+    const page   = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit  = Math.min(parseInt(req.query.limit) || 50, 200); // safety cap
+    const skip   = req.query.skip !== undefined ? parseInt(req.query.skip) : (page - 1) * limit;
+    const status = req.query.status || "all"; // 'pending' | 'approved' | 'all'
+
     const designers = await User.find(
       { role: "designer", "portfolio.0": { $exists: true } },
       { name: 1, portfolio: 1 }
     );
-    const result = designers
-      .map(designer =>
-        (designer.portfolio || [])
-          .filter(item => item.faqs && item.faqs.length > 0)
-          .map(item => ({
-            _id:          item._id,
+
+    // Flatten to individual FAQ level
+    let flatFaqs = [];
+    for (const designer of designers) {
+      for (const portfolioItem of (designer.portfolio || [])) {
+        if (!portfolioItem.faqs || portfolioItem.faqs.length === 0) continue;
+        portfolioItem.faqs.forEach((faq, faqIdx) => {
+          flatFaqs.push({
+            faqId:        faq._id,
+            faqIdx,                       // needed for approve/reject/delete routes
+            portfolioId:  portfolioItem._id,
             designerId:   designer._id,
             designerName: designer.name,
-            category:     item.category,
-            subCategory:  item.subCategory,
-            faqs:         item.faqs,
-          }))
-      )
-      .flat();
-    res.json(result);
+            category:     portfolioItem.category,
+            subCategory:  portfolioItem.subCategory,
+            question:     faq.question,
+            answer:       faq.answer,
+            isApproved:   !!faq.isApproved,
+            createdAt:    faq.createdAt || null,
+          });
+        });
+      }
+    }
+
+    // Optional status filter
+    if (status === "pending") {
+      flatFaqs = flatFaqs.filter(f => !f.isApproved);
+    } else if (status === "approved") {
+      flatFaqs = flatFaqs.filter(f => f.isApproved);
+    }
+
+    // Sort newest first if createdAt available, else keep insertion order
+    flatFaqs.sort((a, b) => {
+      if (a.createdAt && b.createdAt) return new Date(b.createdAt) - new Date(a.createdAt);
+      return 0;
+    });
+
+    const total = flatFaqs.length;
+    const paginated = flatFaqs.slice(skip, skip + limit);
+
+    res.json({
+      faqs:     paginated,
+      total,
+      page,
+      limit,
+      hasMore:  skip + paginated.length < total,
+      counts: {
+        all:      flatFaqs.length === total && status === "all" ? total : undefined, // fallback below covers all cases
+      }
+    });
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
@@ -129,6 +193,30 @@ const deleteFaq = async (req, res) => {
     await user.save();
     res.json({ message: "FAQ delete ho gaya!" });
   } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getArchivedFaqs = async (req, res) => {
+  try {
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(parseInt(req.query.limit) || 50, 200);
+    const skip = (page - 1) * limit;
+
+    const total = await ArchivedFaq.countDocuments();
+    const faqs = await ArchivedFaq.find()
+      .sort({ archivedAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    res.json({
+      faqs,
+      total,
+      page,
+      limit,
+      hasMore: skip + faqs.length < total,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };
 
 const getWalletOverview = async (req, res) => {
@@ -192,5 +280,6 @@ module.exports = {
   getDashboard, getAllUsers, getAllDesigners, getAllProjects,
   assignDesigner, unassignDesigner, assignLeadToDesigner,
   getAllDesignerFaqs, approveFaq, rejectFaq, deleteFaq,
-  getWalletOverview
+  getWalletOverview,
+  archiveDesignerFaqs, getArchivedFaqs ,
 };
