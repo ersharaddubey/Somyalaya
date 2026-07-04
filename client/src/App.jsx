@@ -30,7 +30,7 @@ import RefundPolicy from './pages/Approval/RefundPolicy';
 import Designerpayout from './pages/Approval/Designerpayout';
 import PayoutPolicy from './pages/Approval/PayoutPolicy';
 import CommissionDisclosure from './pages/Approval/CommissionDisclosure';
-import Becomepartner from './pages/Approval/Becomepartner';
+import BecomePartner from './pages/Approval/BecomePartner';
 import Workasfreelancer from './pages/Approval/Workasfreelancer';
 import Collaboratewithus from './pages/Approval/Collaboratewithus';
 
