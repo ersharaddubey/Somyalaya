@@ -1,0 +1,36 @@
+const express = require('express');
+const router = express.Router();
+const User = require('../../models/shared/userModel');
+router.get('/', async (req, res) => {
+  try {
+    const designers = await User.find({
+      role: 'designer',
+      isActive: true
+    }).select('name city bio experience headline profileImage projectsCompleted signatureStyle specialization featuredServices socials').sort({
+      createdAt: -1
+    });
+    res.json(designers);
+  } catch (err) {
+    res.status(500).json({
+      message: err.message
+    });
+  }
+});
+router.get('/:id', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({
+      message: 'Invalid ID format'
+    });
+    const designer = await User.findById(req.params.id).select('-password');
+    if (!designer || designer.role !== 'designer') return res.status(404).json({
+      message: 'Designer not found'
+    });
+    res.json(designer);
+  } catch (err) {
+    res.status(500).json({
+      message: err.message
+    });
+  }
+});
+module.exports = router;
