@@ -9,8 +9,8 @@ const {
 } = require("../../middleware/authMiddleware");
 const Cashfree = require("../../config/cashfreeConfig");
 const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET
+  key_id: process.env.RAZORPAY_KEY_ID || 'dummy_key_id',
+  key_secret: process.env.RAZORPAY_KEY_SECRET || 'dummy_key_secret'
 });
 router.get("/invoices", protect, isCustomer, async (req, res) => {
   try {
