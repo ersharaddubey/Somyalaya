@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { loadUser } from './redux/authSlice';
 import Ourdesigners from './components/public/Designers/Ourdesigners';
 import Navbar from './components/common/Navbar';
+import GoogleAnalytics from './components/common/GoogleAnalytics';
 import Footer from './components/common/Footer';
 import ProtectedRoute from './routes/ProtectedRoute';
 import DesignerProfile from './components/public/Designers/DesignerProfile';
@@ -41,6 +42,7 @@ const AppContent = () => {
   const isDesignerPage = location.pathname.startsWith('/designer/') || location.pathname === '/designer';
   const hideLayout = isAdminPage || isCustomerPage || isDesignerPage;
   return <>
+      <GoogleAnalytics />
       {!hideLayout && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
