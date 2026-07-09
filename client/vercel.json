@@ -3,6 +3,3 @@
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
-
-Sun Jun 21 12:37:55 IST 2026
-Sun Jun 21 16:18:55 IST 2026
