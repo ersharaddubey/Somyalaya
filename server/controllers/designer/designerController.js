@@ -175,29 +175,39 @@ const rejectLead = async (req, res) => {
 };
 const submitDesignLink = async (req, res) => {
   try {
-    const { link } = req.body;
+    // Accept either multiple links ({ links: [...] }) ya purana single-link
+    // format ({ link: "..." }) - dono support karte hain.
+    const rawLinks = Array.isArray(req.body.links)
+      ? req.body.links
+      : (req.body.link ? [req.body.link] : []);
+
+    const linkList = rawLinks.map(l => (l || "").trim()).filter(Boolean);
 
     // Basic validation
-    if (!link || !link.trim()) {
+    if (linkList.length === 0) {
       return res.status(400).json({ 
-        message: "Link zaroori hai" 
+        message: "Kam se kam ek link zaroori hai" 
       });
     }
 
-    // URL validation
-    let parsedUrl;
-    try {
-      parsedUrl = new URL(link.trim());
-    } catch (urlErr) {
-      return res.status(400).json({ 
-        message: "Valid URL daaliye (http/https)" 
-      });
-    }
+    // URL validation - har link individually check hoga
+    const validatedLinks = [];
+    for (const link of linkList) {
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(link);
+      } catch (urlErr) {
+        return res.status(400).json({ 
+          message: `Valid URL daaliye (http/https): ${link}` 
+        });
+      }
 
-    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-      return res.status(400).json({ 
-        message: "Sirf http ya https link allowed hai" 
-      });
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+        return res.status(400).json({ 
+          message: `Sirf http ya https link allowed hai: ${link}` 
+        });
+      }
+      validatedLinks.push(parsedUrl.toString());
     }
 
     // Project check
@@ -213,7 +223,7 @@ const submitDesignLink = async (req, res) => {
     }
 
     // Update project
-    project.designLink = parsedUrl.toString();
+    project.designLinks = validatedLinks;
     project.designLinkStatus = "pending_admin";
     project.designLinkSubmittedAt = new Date();
     project.designLinkReviewedAt = null;
@@ -221,11 +231,19 @@ const submitDesignLink = async (req, res) => {
     project.customerDesignDecision = "pending";
     project.customerDesignRespondedAt = null;
 
+    // 🔥 Automatic status change: designer ne kaam shuru kar diya hai,
+    // isliye admin ko manually "in-progress" set karne ki zaroorat nahi.
+    if (project.status === "pending") {
+      project.status = "in-progress";
+    }
+
     await project.save();
 
     res.json({
       success: true,
-      message: "Design link successfully submit ho gaya. Admin review karenge.",
+      message: validatedLinks.length > 1
+        ? "Design links successfully submit ho gaye. Admin review karenge."
+        : "Design link successfully submit ho gaya. Admin review karenge.",
       project
     });
 

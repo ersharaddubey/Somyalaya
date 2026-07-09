@@ -258,23 +258,30 @@ const MyProjects = () => {
 
             <div className="space-y-6 text-xs">
               {/* 🔥 NEW: Approved Design Link Section (केवल तभी दिखेगा जब status 'approved' होगा) */}
-              {selected.designLinkStatus === "approved" && selected.designLink && (
+              {selected.designLinkStatus === "approved" && Array.isArray(selected.designLinks) && selected.designLinks.length > 0 && (
                 <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 space-y-2.5 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                   <div className="flex items-center gap-2">
                     <span className="text-base">✨</span>
                     <div>
-                      <h4 className="text-emerald-400 uppercase font-black tracking-widest text-[10px]">Your Design is Ready!</h4>
+                      <h4 className="text-emerald-400 uppercase font-black tracking-widest text-[10px]">
+                        Your Design{selected.designLinks.length > 1 ? "s are" : " is"} Ready!
+                      </h4>
                       <p className="text-white/50 text-[9px] uppercase tracking-wider">Approved by Admin</p>
                     </div>
                   </div>
-                  <a 
-                    href={selected.designLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="block text-center bg-emerald-500 hover:bg-emerald-600 text-[#121c24] font-black uppercase tracking-widest py-3 rounded-lg text-[10px] transition shadow-md select-none"
-                  >
-                    🔗 Open Project Presentation
-                  </a>
+                  <div className="space-y-2">
+                    {selected.designLinks.map((link, i) => (
+                      <a 
+                        key={i}
+                        href={link} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="block text-center bg-emerald-500 hover:bg-emerald-600 text-[#121c24] font-black uppercase tracking-widest py-3 rounded-lg text-[10px] transition shadow-md select-none"
+                      >
+                        🔗 Open Project Presentation{selected.designLinks.length > 1 ? ` ${i + 1}` : ""}
+                      </a>
+                    ))}
+                  </div>
 
                   {/* Customer decision area */}
                   {selected.customerDesignDecision === "approved" ? (

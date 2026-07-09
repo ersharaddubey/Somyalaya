@@ -49,26 +49,109 @@ function CustomerRejectReason({ project }) {
   );
 }
 
-function DesignLinkForm({ project, onSubmit, submitting }) {
-  const [link, setLink] = useState('');
-  const status = project.designLinkStatus || 'none';
+function SubmittedLinksList({ links }) {
+  const list = Array.isArray(links) ? links.filter(Boolean) : [];
+  if (list.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      {list.map((link, i) => (
+        <a
+          key={i}
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80 hover:text-white hover:border-white/30 transition-colors truncate max-w-full"
+        >
+          🔗 {list.length > 1 ? `Portfolio ${i + 1}: ` : ''}{link}
+        </a>
+      ))}
+    </div>
+  );
+}
 
-  const canEdit = status === 'none' || status === 'rejected';
+function MultiLinkForm({ onSubmit, submitting, buttonLabel }) {
+  const [links, setLinks] = useState(['']);
+
+  const updateLink = (i, value) => {
+    setLinks(prev => prev.map((l, idx) => (idx === i ? value : l)));
+  };
+
+  const addLink = () => setLinks(prev => [...prev, '']);
+
+  const removeLink = i => {
+    setLinks(prev => prev.filter((_, idx) => idx !== i));
+  };
+
+  const cleanedLinks = links.map(l => l.trim()).filter(Boolean);
+
+  return (
+    <div className="space-y-2">
+      {links.map((link, i) => (
+        <div key={i} className="flex flex-col sm:flex-row gap-2">
+          <input
+            type="url"
+            value={link}
+            onChange={e => updateLink(i, e.target.value)}
+            placeholder={`Portfolio link ${links.length > 1 ? i + 1 : ''} paste karein (e.g. https://...)`}
+            className="flex-1 text-xs font-medium px-3 py-2 bg-white/5 border border-border-border-glass-subtle rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+          />
+          <div className="flex gap-2 shrink-0">
+            {links.length > 1 && (
+              <button
+                type="button"
+                onClick={() => removeLink(i)}
+                className="text-xs font-black px-3 py-2 rounded-xl border border-border-glass-subtle bg-white/5 text-white/50 hover:text-red-400 hover:border-red-500/30 transition-colors"
+                aria-label="Remove link"
+              >
+                ✕
+              </button>
+            )}
+            {i === links.length - 1 && (
+              <button
+                type="button"
+                onClick={addLink}
+                className="text-xs font-black px-3 py-2 rounded-xl border border-border-glass-subtle bg-white/5 text-white/70 hover:text-white hover:border-white/40 transition-colors"
+                aria-label="Add another link"
+              >
+                +
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+      <button
+        type="button"
+        disabled={submitting || cleanedLinks.length === 0}
+        onClick={() => onSubmit(cleanedLinks)}
+        className={`w-full sm:w-auto text-xs font-black uppercase tracking-widest px-4 py-2 rounded-xl border transition-all duration-200 ${
+          submitting || cleanedLinks.length === 0
+            ? 'opacity-40 cursor-not-allowed bg-white/5 border-border-glass-subtle text-white/40'
+            : 'bg-white text-[#152530] border-white hover:bg-white/90 cursor-pointer'
+        }`}
+      >
+        {submitting ? 'Submitting...' : (buttonLabel || 'Submit Link')}
+      </button>
+    </div>
+  );
+}
+
+function DesignLinkForm({ project, onSubmit, submitting }) {
+  const status = project.designLinkStatus || 'none';
+  const customerRejected = status === 'approved' && project.customerDesignDecision === 'rejected';
+
+  // customerRejected: link admin se approve tha lekin customer ne mana kar diya —
+  // designer ko yahan doosra/naya portfolio bhejne ka mauka milta hai
+  const canEdit = status === 'none' || status === 'rejected' || customerRejected;
 
   if (!canEdit) {
     return (
       <div className="mt-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-          <a
-            href={project.designLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80 hover:text-white hover:border-white/30 transition-colors truncate max-w-full"
-          >
-            🔗 {project.designLink}
-          </a>
-          <DesignLinkStatusBadge status={status} />
-          {status === 'approved' && <CustomerDecisionBadge decision={project.customerDesignDecision} />}
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <DesignLinkStatusBadge status={status} />
+            {status === 'approved' && <CustomerDecisionBadge decision={project.customerDesignDecision} />}
+          </div>
+          <SubmittedLinksList links={project.designLinks} />
         </div>
         {status === 'approved' && <CustomerRejectReason project={project} />}
       </div>
@@ -82,27 +165,20 @@ function DesignLinkForm({ project, onSubmit, submitting }) {
           Admin ne reject kiya: {project.designLinkRejectReason}
         </p>
       )}
-      <div className="flex flex-col sm:flex-row gap-2">
-        <input
-          type="url"
-          value={link}
-          onChange={e => setLink(e.target.value)}
-          placeholder="Apna design link paste karein (e.g. https://...)"
-          className="flex-1 text-xs font-medium px-3 py-2 bg-white/5 border border-border-border-glass-subtle rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-white/40"
-        />
-        <button
-          type="button"
-          disabled={submitting || !link.trim()}
-          onClick={() => onSubmit(project._id, link)}
-          className={`text-xs font-black uppercase tracking-widest px-4 py-2 rounded-xl border transition-all duration-200 shrink-0 ${
-            submitting || !link.trim()
-              ? 'opacity-40 cursor-not-allowed bg-white/5 border-border-glass-subtle text-white/40'
-              : 'bg-white text-[#152530] border-white hover:bg-white/90 cursor-pointer'
-          }`}
-        >
-          {submitting ? 'Submitting...' : 'Submit Link'}
-        </button>
-      </div>
+      {customerRejected && (
+        <>
+          <CustomerRejectReason project={project} />
+          <SubmittedLinksList links={project.designLinks} />
+          <p className="text-xs text-white/60 font-medium">
+            Customer ke liye ek naya (doosra) portfolio bhejein:
+          </p>
+        </>
+      )}
+      <MultiLinkForm
+        submitting={submitting}
+        buttonLabel={customerRejected ? 'Send New Portfolio' : 'Submit Link'}
+        onSubmit={linksArray => onSubmit(project._id, linksArray)}
+      />
     </div>
   );
 }
@@ -169,7 +245,8 @@ export default function Projects() {
   };
 
   // 🔥 यहाँ एंडपॉइंट को बैकएंड के submitDesignLink से मैच किया गया है
-  const handleSubmitDesignLink = async (projectId, link) => {
+  // अब एक साथ कई (multiple) links bhej sakte hain
+  const handleSubmitDesignLink = async (projectId, links) => {
     if (linkSubmitting) return;
     setLinkSubmitting(projectId);
 
@@ -182,7 +259,7 @@ export default function Projects() {
           ...headers,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ link: link.trim() })
+        body: JSON.stringify({ links })
       });
 
       const data = await res.json().catch(() => ({}));

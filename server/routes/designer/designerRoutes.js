@@ -1,14 +1,13 @@
 const router = require("express").Router();
 const { protect } = require("../../middleware/authMiddleware");
 
-// सभी डिज़ाइनर कंट्रोलर फंक्शन्स को इम्पोर्ट किया
 const {
   getDashboard,
   getMyProjects,
   getLeads,
   acceptLead,
   rejectLead,
-  submitDesignLink, // 🔥 हमारा नया लिंक सबमिशन फंक्शन
+  submitDesignLink, 
   getMyQuotations,
   createQuotation,
   getAppointments,
@@ -71,7 +70,7 @@ router.get("/revenue", protect, getRevenue);
 // 📅 Appointments & Profile Routes
 // ----------------------------------------------------------------
 router.get("/appointments", protect, getAppointments);
-router.put("/appointments/:id", protect, updateAppointment);
+router.put("/appointments/:id/status", protect, updateAppointment);
 
 router.get("/profile", protect, getProfile);
 router.put("/profile", protect, updateProfile);

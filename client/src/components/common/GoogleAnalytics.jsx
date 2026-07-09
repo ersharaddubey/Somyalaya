@@ -4,7 +4,7 @@ const GA_MEASUREMENT_ID = "G-HGNRVL95D9";
 const GoogleAnalytics = () => {
   useEffect(() => {
     if (!GA_MEASUREMENT_ID) return;
-      if (document.getElementById("ga-gtag-script")) return;
+    if (document.getElementById("ga-gtag-script")) return;
 
     const script1 = document.createElement("script");
     script1.id = "ga-gtag-script";
@@ -26,8 +26,4 @@ const GoogleAnalytics = () => {
   return null;
 };
 
-<<<<<<< HEAD
 export default GoogleAnalytics;
-=======
-export default GoogleAnalytics;
->>>>>>> 3718b9daaa17bfeffa1592e7032a24a7c07a9b66

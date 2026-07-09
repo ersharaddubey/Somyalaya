@@ -178,6 +178,16 @@ const respondToDesignLink = async (req, res) => {
     project.customerDesignDecision = action === "approve" ? "approved" : "rejected";
     project.customerDesignRespondedAt = new Date();
     project.customerDesignRejectReason = action === "reject" ? reason.trim() : "";
+
+    // 🔥 Automatic status change: admin ko manually status badalne ki zaroorat nahi.
+    // Customer approve kare to project apne aap "completed" ho jata hai,
+    // reject kare to designer dobara kaam kar raha hota hai isliye "in-progress" rehta hai.
+    if (action === "approve") {
+      project.status = "completed";
+    } else if (project.status === "pending") {
+      project.status = "in-progress";
+    }
+
     await project.save();
     res.json({
       message: action === "approve" ? "Design approve kar diya!" : "Design reject kar diya",

@@ -90,9 +90,9 @@ const projectSchema = new mongoose.Schema({
     ref: "LeadGeneration",
     default: null
   },
-  designLink: {
-    type: String,
-    default: ""
+  designLinks: {
+    type: [String],
+    default: []
   },
   designLinkStatus: {
     type: String,

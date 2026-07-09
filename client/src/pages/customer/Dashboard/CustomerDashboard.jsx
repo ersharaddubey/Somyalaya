@@ -175,9 +175,10 @@ const CustomerDashboard = () => {
                   const currentDesigner = project.designer?.name || project.assignedDesigner?.name || "Not assigned";
                   
                   // 🔥 सुपर फ़िक्स: अगर डेटाबेस में स्टेटस 'approved' है या 'designLink' मौजूद है, तो उसे रेंडर करो
+                  const hasDesignLinks = Array.isArray(project.designLinks) && project.designLinks.length > 0;
                   const isApproved = project.designLinkStatus === "approved" || 
                                      project.designLinkStatus === "APPROVED" || 
-                                     (project.designLink && project.status === "pending" && project.designLinkStatus !== "none");
+                                     (hasDesignLinks && project.status === "pending" && project.designLinkStatus !== "none");
 
                   return (
                     <tr key={i} className="hover:bg-white/[0.02] transition-colors">

@@ -317,11 +317,15 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
               </div>
 
               <div className="bg-onionwhite/40 border border-onionwhite rounded-xl p-4">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-greycarmine mb-1.5">Design Link (Designer ne bheja)</p>
-                {project.designLink ? (
-                  <a href={project.designLink} target="_blank" rel="noopener noreferrer" className="text-xs text-obsidianplum font-semibold underline break-all">
-                    {project.designLink}
-                  </a>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-greycarmine mb-1.5">Design Link{Array.isArray(project.designLinks) && project.designLinks.length > 1 ? 's' : ''} (Designer ne bheja)</p>
+                {Array.isArray(project.designLinks) && project.designLinks.length > 0 ? (
+                  <div className="flex flex-col gap-1.5">
+                    {project.designLinks.map((link, i) => (
+                      <a key={i} href={link} target="_blank" rel="noopener noreferrer" className="text-xs text-obsidianplum font-semibold underline break-all">
+                        {project.designLinks.length > 1 ? `Portfolio ${i + 1}: ` : ''}{link}
+                      </a>
+                    ))}
+                  </div>
                 ) : (
                   <p className="text-xs text-greycarmine italic">Abhi tak designer ne koi link submit nahi kiya.</p>
                 )}
@@ -706,17 +710,22 @@ export default function AdminProjects() {
 
                 <div className="bg-onionwhite/40 border border-amber-200/50 rounded-xl p-4 flex flex-col gap-2">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-amber-700 flex items-center gap-1.5">
-                    <Link2 size={12} /> Submitted Design Link
+                    <Link2 size={12} /> Submitted Design Link{Array.isArray(p.designLinks) && p.designLinks.length > 1 ? 's' : ''}
                   </p>
-                  {p.designLink ? (
-                    <a 
-                      href={p.designLink} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="text-xs text-obsidianplum font-semibold underline hover:text-greycarmine break-all"
-                    >
-                      {p.designLink}
-                    </a>
+                  {Array.isArray(p.designLinks) && p.designLinks.length > 0 ? (
+                    <div className="flex flex-col gap-1.5">
+                      {p.designLinks.map((link, i) => (
+                        <a 
+                          key={i}
+                          href={link} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="text-xs text-obsidianplum font-semibold underline hover:text-greycarmine break-all"
+                        >
+                          {p.designLinks.length > 1 ? `Portfolio ${i + 1}: ` : ''}{link}
+                        </a>
+                      ))}
+                    </div>
                   ) : (
                     <p className="text-xs text-greycarmine italic">No link available</p>
                   )}

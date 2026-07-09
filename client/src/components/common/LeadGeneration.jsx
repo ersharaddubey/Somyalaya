@@ -642,7 +642,7 @@ export default function LeadGeneration({
                           {PROPERTY_TYPES.map(pt => <button key={pt} onClick={() => handlePropertySelect(pt)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.propertyType === pt ? 'bg-glass-projects text-white border-border-glass-light font-black' : 'bg-glass-leads  border-border-glass-subtle hover:border-border-glass-light hover:bg-glass-sidebar'}`}>
                               <span className="truncate pr-2">{pt}</span>
                               <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.propertyType === pt ? 'border-white bg-white' : 'border-border-glass-subtle group-hover:border-border-glass-light'}`}>
-                                {form.propertyType === pt && <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />}
+                                {form.propertyType === pt && <span className="w-1.5 h-1.5 rounded-full -900" />}
                               </span>
                             </button>)}
                         </div>

@@ -1,23 +1,3 @@
-/**
- * One-time cleanup script for the "acceptLead" bug where:
- *   1. Project.create() never set the `customer` field, so those projects
- *      were invisible on the customer's dashboard.
- *   2. Nothing stopped the same lead being accepted/assigned more than
- *      once, so duplicate Project documents piled up.
- *
- * This script:
- *   Step 1 — For every Project with customer == null, tries to find the
- *            matching User by phone or email (the phone/email were copied
- *            onto the Project at creation time) and backfills `customer`.
- *   Step 2 — Groups projects by (customer, propertyType, budget, city,
- *            designer) and, wherever more than one project matches, keeps
- *            the "best" one (prefers an approved design link, then any
- *            design link, then the most recently updated) and deletes the
- *            rest.
- *
- * Run with: node scripts/fixOrphanAndDuplicateProjects.js
- * Add --dry-run to only print what would change, without writing anything.
- */
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Project = require('../models/shared/projectModel');
@@ -32,7 +12,7 @@ const rankProject = p => {
   if (p.designLinkStatus === 'approved') score += 100;
   else if (p.designLinkStatus === 'pending_admin') score += 50;
   else if (p.designLinkStatus === 'rejected') score += 25;
-  if (p.designLink) score += 10;
+  if (Array.isArray(p.designLinks) && p.designLinks.length) score += 10;
   score += new Date(p.updatedAt || p.createdAt).getTime() / 1e13; // tiny tiebreaker, newer wins
   return score;
 };
