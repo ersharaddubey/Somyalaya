@@ -42,7 +42,7 @@ Somyalaya/
 │   │   ├── services/
 │   │   │   └── unsplashService.js # Unsplash API helper
 │   │   ├── App.jsx                # Root component & core routes
-│   │   ├── index.css              # Tailwind directives & global styles
+│   │   ├── index              # Tailwind directives & global styles
 │   │   └── main.jsx               # React entry point
 │   ├── eslint.config.js
 │   ├── index.html

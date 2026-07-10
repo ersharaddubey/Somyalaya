@@ -127,7 +127,7 @@ const Discover = () => {
       sendMessage();
     }
   };
-  return <div className="fixed inset-x-0 top-20 bottom-0 grid grid-cols-1 lg:grid-cols-12 bg-gradient-to-br from-(--color-bg-start) to-(--color-bg-end) text-white font-sans overflow-hidden z-40">
+  return <div className="fixed inset-x-0 top-20 bottom-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden z-40">
 
       {}
       <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r border-white/10 bg-neutral-950/40 backdrop-blur-xl p-4 justify-between overflow-hidden">

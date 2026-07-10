@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { loadUser } from './redux/authSlice';
 import Ourdesigners from './components/public/Designers/Ourdesigners';
 import Navbar from './components/common/Navbar';
-import GoogleAnalytics from './components/common/GoogleAnalytics';
 import Footer from './components/common/Footer';
 import ProtectedRoute from './routes/ProtectedRoute';
 import DesignerProfile from './components/public/Designers/DesignerProfile';
@@ -31,18 +30,19 @@ import RefundPolicy from './pages/Approval/RefundPolicy';
 import Designerpayout from './pages/Approval/Designerpayout';
 import PayoutPolicy from './pages/Approval/PayoutPolicy';
 import CommissionDisclosure from './pages/Approval/CommissionDisclosure';
-import BecomePartner from './pages/Approval/BecomePartner';
+import Becomepartner from './pages/Approval/Becomepartner';
 import Workasfreelancer from './pages/Approval/Workasfreelancer';
 import Collaboratewithus from './pages/Approval/Collaboratewithus';
-import ProjectDetail from './pages/public/Projects/ProjectDetail'; 
+
 const AppContent = () => {
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith('/admin');
   const isCustomerPage = location.pathname.startsWith('/customer');
   const isDesignerPage = location.pathname.startsWith('/designer/') || location.pathname === '/designer';
+  const isDiscoverPage = location.pathname.toLowerCase() === '/discover';
   const hideLayout = isAdminPage || isCustomerPage || isDesignerPage;
+  const hideFooter = hideLayout || isDiscoverPage;
   return <>
-      <GoogleAnalytics />
       {!hideLayout && <Navbar />}
       <Routes>
         <Route path="/" element={<Home />} />
@@ -57,14 +57,13 @@ const AppContent = () => {
         <Route path="/all-materials" element={<PaletteStagingView />} />
         <Route path="/designers" element={<Ourdesigners />} />
         <Route path="/designers/:id" element={<DesignerProfile />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} /> {/* NEW */}
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsAndConditions />} />
         <Route path="/refund-policy" element={<RefundPolicy />} />
         <Route path="/designer-payout" element={<Designerpayout />} />
         <Route path="/payout-policy" element={<PayoutPolicy />} />
         <Route path="/commission" element={<CommissionDisclosure />} />
-        <Route path="/BecomePartner" element={<BecomePartner />} />
+        <Route path="/Becomepartner" element={<Becomepartner />} />
         <Route path="/Workasfreelancer" element={<Workasfreelancer />} />
         <Route path="/Collaboratewithus" element={<Collaboratewithus />} />
         <Route path="/portfolio/:category" element={<PortfolioCategory />} />
@@ -80,7 +79,7 @@ const AppContent = () => {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!hideLayout && <Footer />}
+      {!hideFooter && <Footer />}
     </>;
 };
 export default function App() {

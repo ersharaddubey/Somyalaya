@@ -44,9 +44,11 @@ const Navbar = () => {
 
           {}
           <Link to="/" className="flex items-center gap-1 group z-50">
-            <span className="text-3xl font-black tracking-tighter text-obsidianplum group-hover:text-creamypeach transition-colors">
-              Somyalaya
-            </span>
+            <img 
+              src="/logo.png" 
+              alt="Somyalaya" 
+              className="h-30 w-auto group-hover:opacity-80 transition-opacity mt-16"
+            />
             <span className="h-2 w-2 rounded-full bg-creamypeach mt-2 animate-pulse"></span>
           </Link>
 
