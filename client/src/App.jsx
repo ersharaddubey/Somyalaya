@@ -30,7 +30,7 @@ import RefundPolicy from './pages/Approval/RefundPolicy';
 import Designerpayout from './pages/Approval/Designerpayout';
 import PayoutPolicy from './pages/Approval/PayoutPolicy';
 import CommissionDisclosure from './pages/Approval/CommissionDisclosure';
-import Becomepartner from './pages/Approval/Becomepartner';
+import BecomePartner from "./pages/Approval/BecomePartner";
 import Workasfreelancer from './pages/Approval/Workasfreelancer';
 import Collaboratewithus from './pages/Approval/Collaboratewithus';
 
@@ -63,7 +63,7 @@ const AppContent = () => {
         <Route path="/designer-payout" element={<Designerpayout />} />
         <Route path="/payout-policy" element={<PayoutPolicy />} />
         <Route path="/commission" element={<CommissionDisclosure />} />
-        <Route path="/Becomepartner" element={<Becomepartner />} />
+        <Route path="/BecomePartner" element={<BecomePartner />} />
         <Route path="/Workasfreelancer" element={<Workasfreelancer />} />
         <Route path="/Collaboratewithus" element={<Collaboratewithus />} />
         <Route path="/portfolio/:category" element={<PortfolioCategory />} />
