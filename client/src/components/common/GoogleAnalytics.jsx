@@ -26,4 +26,8 @@ const GoogleAnalytics = () => {
   return null;
 };
 
+<<<<<<< HEAD
 export default GoogleAnalytics;
+=======
+export default GoogleAnalytics;
+>>>>>>> 2c83e272ea445a7c628f65793f8401446821afd7
