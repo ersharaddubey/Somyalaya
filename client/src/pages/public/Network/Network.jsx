@@ -1,136 +1,282 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Receipt, Search, MapPin, ChevronRight } from 'lucide-react';
+import { Search, ArrowUpRight } from 'lucide-react';
 import { fetchPublicCities, setActiveCity } from "./cityServicesSlice";
 import LeadGeneration from '../../../components/common/LeadGeneration';
+
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+
+// Provided Unsplash Helper Function
+export const fetchUnsplashImages = async (query, perPage = 8) => {
+  try {
+    const params = new URLSearchParams({
+      query: `Indian ${query} luxury interior`,
+      perPage: String(perPage)
+    });
+    const res = await fetch(`${BASE_URL}/api/unsplash/search?${params}`);
+    if (!res.ok) throw new Error(`Backend returned ${res.status}`);
+    const data = await res.json();
+    if (!data.success || !Array.isArray(data.results)) return [];
+    return data.results.map(img => ({
+      _id: img.id,
+      title: img.alt_description ? img.alt_description.toUpperCase() : query.toUpperCase(),
+      image: img.urls?.regular || img.urls?.small || '',
+      look: img.tags?.[0]?.title || 'Premium Finish',
+      subCategory: query,
+      description: `Curated interior imagery for ${query}. Photo by ${img.user?.name || 'Unknown'}.`
+    }));
+  } catch (err) {
+    console.warn('Unsplash fetch failed (backend proxy):', err.message);
+    return [];
+  }
+};
+
 export default function CityInteriorServices() {
   const dispatch = useDispatch();
-  const {
-    cities,
-    activeCity,
-    loading,
-    error
-  } = useSelector(s => s.cityServices);
+  const { cities, activeCity, loading, error } = useSelector(s => s.cityServices);
+  
   const [showQuoteModal, setShowQuoteModal] = React.useState(false);
   const [quoteSource, setQuoteSource] = React.useState('');
   const [searchTerm, setSearchTerm] = React.useState('');
+  
+  // State to store mapped dynamic background images for each keyword text
+  const [bgImages, setBgImages] = useState({});
+
   useEffect(() => {
-    console.log('[DEBUG] Dispatching fetchPublicCities...');
     dispatch(fetchPublicCities());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (cities && cities.length > 0 && !activeCity) {
+      dispatch(setActiveCity(cities[0]));
+    }
+  }, [cities, activeCity, dispatch]);
+
   const openQuote = question => {
     setQuoteSource(question);
     setShowQuoteModal(true);
   };
-  const filteredKeywords = activeCity ? activeCity.keywords.filter(k => k.label.toLowerCase().includes(searchTerm.toLowerCase()) || k.question.toLowerCase().includes(searchTerm.toLowerCase())) : [];
-  if (loading) {
-    return <div className="min-h-screen bg-babyblossom flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-10 h-10 border-4 border-creamypeach border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-greycarmine text-sm font-medium">Loading services...</p>
-        </div>
-      </div>;
-  }
-  if (error) {
-    return <div className="min-h-screen bg-babyblossom flex items-center justify-center p-4">
-        <div className="max-w-md text-center">
-          <p className="text-red-400 text-sm font-medium mb-4">Failed to load cities</p>
-          <p className="text-greycarmine text-xs mb-6">{error}</p>
-          <button onClick={() => dispatch(fetchPublicCities())} className="px-6 py-3 bg-creamypeach text-obsidianplum rounded-xl text-sm font-semibold hover:bg-white transition-all">
-            Retry
-          </button>
-        </div>
-      </div>;
-  }
-  if (!cities || cities.length === 0) {
-    return <div className="min-h-screen bg-babyblossom flex items-center justify-center">
-        <p className="text-greycarmine">No cities available.</p>
-      </div>;
-  }
-  return <>
-      <div className="min-h-screen bg-babyblossom text-obsidianplum antialiased">
-        {}
-        <div className="bg-babyblossom/95 backdrop-blur-md border-b border-onionwhite/20 sticky top-0 z-30 pt-24 transition-all">
-          <div className="max-w-7xl mx-auto px-4 py-5">
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-creamypeach/10">
-                  <MapPin size={20} className="text-creamypeach" />
-                </div>
-                <h1 className="text-xl font-black tracking-tight text-white uppercase">Services Place</h1>
-              </div>
-              <button onClick={() => openQuote(`Best Interior Designers in ${activeCity?.name || ''}`)} className="hidden md:flex items-center gap-2 px-6 py-3 bg-creamypeach text-obsidianplum text-[11px] font-bold uppercase tracking-widest rounded-xl hover:bg-white transition-all shadow-xs active:scale-[0.98]">
-                <Receipt size={13} /> Get Free Quote
-              </button>
-            </div>
 
-            {}
-            <div className="overflow-x-auto pb-2 -mb-2 scrollbar-none">
-              <div className="flex gap-2.5 w-max px-1">
-                {cities.map(city => {
+  // 100% Dynamic Formatter
+  const formatCityText = (text) => {
+    if (!text || !activeCity?.name) return text || '';
+    
+    return text
+      .replace(/{CITY}/gi, activeCity.name)
+      .replace(/delhi ncr/gi, activeCity.name)
+      .replace(/delhi/gi, activeCity.name)
+      .replace(/hyderabad/gi, activeCity.name)
+      .replace(/mumbai/gi, activeCity.name);
+  };
+
+  // Pure Case-Insensitive Search Filter
+  const filteredKeywords = useMemo(() => {
+    if (!activeCity?.keywords) return [];
+    
+    const searchLower = searchTerm.toLowerCase().trim();
+    if (!searchLower) return activeCity.keywords;
+
+    return activeCity.keywords.filter(k => {
+      const labelMatch = k.label?.toLowerCase().includes(searchLower);
+      const questionMatch = k.question?.toLowerCase().includes(searchLower);
+      const displayMatch = k.displayText?.toLowerCase().includes(searchLower);
+      return labelMatch || questionMatch || displayMatch;
+    });
+  }, [activeCity, searchTerm]);
+
+  // Dynamic Background Image Loader Effect based on text context
+  useEffect(() => {
+    if (!filteredKeywords.length) return;
+
+    const loadImages = async () => {
+      const newImagesMap = { ...bgImages };
+      let updated = false;
+
+      for (const kw of filteredKeywords) {
+        const queryText = formatCityText(kw.question || kw.label || 'Interior');
+        
+        if (!newImagesMap[queryText]) {
+          const results = await fetchUnsplashImages(queryText, 1);
+          if (results && results.length > 0 && results[0].image) {
+            newImagesMap[queryText] = results[0].image;
+            updated = true;
+          }
+        }
+      }
+
+      if (updated) {
+        setBgImages(newImagesMap);
+      }
+    };
+
+    loadImages();
+  }, [filteredKeywords]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0d151c] flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-white/20 border-t-white rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (error || !cities || cities.length === 0) {
+    return (
+      <div className="min-h-screen bg-[#0d151c] flex items-center justify-center text-white">
+        {error ? "Failed to load data" : "No data available."}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="min-h-screen bg-[#0d151c] text-white antialiased font-sans px-4 md:px-12 pt-42 pb-12">
+        
+        <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
+          
+          {/* LEFT SIDEBAR */}
+          <div className="md:col-span-1 border border-white/20 rounded-2xl p-5 bg-transparent sticky top-28">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white mb-4 px-2 text-center md:text-left opacity-50">
+              COLLECTIONS
+            </p>
+            
+            <div className="flex flex-col gap-2.5 max-h-[calc(100vh-16rem)] overflow-y-auto pr-1">
+              {cities.map(city => {
                 const isSelected = activeCity?._id === city._id;
-                return <button key={city._id} onClick={() => dispatch(setActiveCity(city))} className={`px-5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 border ${isSelected ? 'bg-creamypeach text-obsidianplum border-creamypeach shadow-xs' : 'bg-white/5 text-greycarmine border-onionwhite/10 hover:border-creamypeach/40 hover:text-white'}`}>
-                      {city.name}
-                    </button>;
+                return (
+                  <button
+                    key={city._id}
+                    onClick={() => dispatch(setActiveCity(city))}
+                    className={`w-full flex items-center justify-center px-6 py-3 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border ${
+                      isSelected 
+                        ? 'bg-white/10 text-white border-white/30 shadow-md' 
+                        : 'bg-transparent text-white border-white/10 hover:border-white/30 hover:text-white'
+                    }`}
+                  >
+                    <span className="text-center text-white tracking-widest">{city.name}</span>
+                  </button>
+                );
               })}
-              </div>
             </div>
           </div>
-        </div>
 
-        {}
-        <div className="max-w-7xl mx-auto px-4 py-10">
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-center gap-5 justify-between pb-6 border-b border-onionwhite/10">
-            <div className="flex items-center gap-4">
-              <div className="h-10 w-1 bg-creamypeach rounded-full" />
+          {/* RIGHT CONTENT GRID */}
+          <div className="md:col-span-3 flex flex-col gap-6">
+            
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
-                <h2 className="text-xl font-bold tracking-tight text-white">
-                  Interior Designers in {activeCity?.name || 'Your City'}
+                <h2 className="text-xl font-bold uppercase tracking-widest text-white">
+                  {activeCity?.name || 'ALL MATERIALS'}
                 </h2>
-                <p className="text-sm text-greycarmine mt-0.5 font-medium">
-                  {filteredKeywords.length} services available
+                <p className="text-[10px] uppercase tracking-widest text-white mt-1 opacity-60">
+                  {filteredKeywords.length} Items Available
                 </p>
               </div>
-            </div>
 
-            <div className="flex items-center gap-3">
+              {/* Search Box */}
               <div className="relative">
-                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-greycarmine" />
-                <input type="text" placeholder="Search services..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-10 pr-4 py-2.5 text-sm bg-white/5 border border-onionwhite/10 rounded-xl text-white placeholder-greycarmine/70 focus:outline-none focus:border-creamypeach/60 focus:bg-white/10 w-56 transition-all duration-200" />
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50" />
+                <input 
+                  type="text" 
+                  placeholder="SEARCH SERVICES..." 
+                  value={searchTerm} 
+                  onChange={e => setSearchTerm(e.target.value)} 
+                  className="pl-9 pr-4 py-2 text-[11px] font-semibold tracking-wider uppercase bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-white/30 w-full sm:w-60 transition-all" 
+                />
               </div>
-
-              <button onClick={() => openQuote(`Best Interior Designers in ${activeCity?.name || ''}`)} className="md:hidden flex items-center gap-1.5 px-4 py-2.5 bg-creamypeach text-obsidianplum text-[10px] font-bold uppercase tracking-widest rounded-xl hover:bg-white transition-all">
-                <Receipt size={11} /> Quote
-              </button>
             </div>
+
+            {/* Service Cards Grid */}
+            {filteredKeywords.length === 0 ? (
+              <div className="text-center py-20 text-white text-xs uppercase tracking-widest border border-white/5 rounded-2xl">
+                No services found matching "{searchTerm}"
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredKeywords.map(kw => {
+                  const finalQuestion = formatCityText(kw.question);
+                  const finalDisplay = formatCityText(kw.displayText);
+                  const firstLetter = finalQuestion ? finalQuestion.charAt(0).toUpperCase() : 'S';
+                  
+                  const coverImageSrc = bgImages[finalQuestion];
+
+                  return (
+                    <div 
+                      key={kw._id || Math.random().toString()} 
+                      onClick={() => openQuote(finalQuestion)} 
+                      className="bg-transparent border border-white/20 rounded-2xl hover:border-white/40 transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative"
+                    >
+                      {/* Container wrapper for header element to separate overflow boundaries */}
+                      <div className="relative w-full h-28 shrink-0">
+                        <div className="absolute inset-0 w-full h-full bg-[#111a22] border-b border-white/10 rounded-t-2xl overflow-hidden">
+                          {coverImageSrc ? (
+                            <div className="absolute inset-0 w-full h-full">
+                              <img 
+                                src={coverImageSrc} 
+                                alt={finalQuestion} 
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#0d151c]/90 to-transparent" />
+                            </div>
+                          ) : (
+                            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent" />
+                          )}
+                        </div>
+
+                        {/* Profile Logo Image Overlay Badge - Positioned with high z-index over the edge */}
+                        <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-white/20 bg-[#16222c] shadow-md flex items-center justify-center z-20 p-2 overflow-hidden">
+                          <img 
+                            src="https://www.somyalaya.com/logo.png" 
+                            alt="Somyalaya Logo" 
+                            className="w-full h-full object-contain"
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                              const fallbackText = document.createElement('span');
+                              fallbackText.className = "text-white text-xs font-bold tracking-widest uppercase opacity-70";
+                              fallbackText.innerText = firstLetter;
+                              e.target.parentNode.appendChild(fallbackText);
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Content Section */}
+                      <div className="px-6 pt-9 flex-1 flex flex-col justify-start">
+                        <h3 className="text-white text-[13px] font-bold tracking-wide uppercase leading-relaxed group-hover:text-white/90 transition-colors">
+                          {finalQuestion}
+                        </h3>
+
+                        {kw.displayText && kw.displayText !== kw.question ? (
+                          <p className="text-[11px] text-white/50 font-medium tracking-wide normal-case mt-2 line-clamp-3">
+                            {finalDisplay}
+                          </p>
+                        ) : (
+                          <p className="text-[11px] text-white/40 font-medium tracking-wide normal-case mt-2">
+                            Premium Architecture & Spatial Spatial Concept Expert.
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Pill Action Button Section */}
+                      <div className="px-6 pb-6 pt-2 shrink-0">
+                        <div className="w-full border-t border-white/10 mb-4" />
+                        <button className="w-full flex items-center justify-center gap-2 border border-white/10 text-white bg-white/5 hover:bg-white hover:text-[#0d151c] transition-all rounded-full py-2.5 text-[10px] font-bold tracking-widest uppercase">
+                          GET FREE QUOTE <ArrowUpRight size={12} className="opacity-70" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          {}
-          {filteredKeywords.length === 0 ? <div className="text-center py-20 text-greycarmine text-sm font-medium bg-white/2 rounded-2xl border border-onionwhite/5">
-              No services found matching "{searchTerm}"
-            </div> : <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {filteredKeywords.map(kw => <div key={kw._id} onClick={() => openQuote(kw.question)} className="bg-white/3 border border-onionwhite/10 rounded-2xl p-5 hover:border-creamypeach/50 hover:bg-white/5 hover:shadow-lg hover:shadow-black/10 transition-all duration-300 cursor-pointer group flex flex-col justify-between">
-                  <div className="flex items-start gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-creamypeach mt-2 flex-shrink-0 group-hover:scale-150 transition-transform duration-300" />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-white/90 text-[14px] font-medium leading-relaxed group-hover:text-creamypeach transition-colors duration-200 line-clamp-3">
-                        {kw.question}
-                      </p>
-                      <p className="text-[12px] text-greycarmine mt-2 font-medium tracking-wide truncate opacity-80 group-hover:opacity-100 transition-opacity">
-                        {kw.displayText}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1 mt-4 pt-3 border-t border-onionwhite/5 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
-                    <span className="text-[11px] text-creamypeach font-bold tracking-wider uppercase">Get Free Quote</span>
-                    <ChevronRight size={12} className="text-creamypeach animate-pulse" />
-                  </div>
-                </div>)}
-            </div>}
         </div>
       </div>
 
       <LeadGeneration isOpen={showQuoteModal} onClose={() => setShowQuoteModal(false)} source={quoteSource} />
-    </>;
+    </>
+  );
 }

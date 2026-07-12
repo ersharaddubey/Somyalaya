@@ -111,19 +111,8 @@ const PaletteStagingView = () => {
   const remaining = Math.max(0, totalCount - visibleCount);
   const hasMore = remaining > 0 || visibleCount >= totalCount;
   return <div className="min-h-screen bg-obsidianplum text-greycarmine antialiased select-none">
-      
-      
-      <header className="z-40 bg-obsidianplum/80 backdrop-blur-md border-b border-obsidianplum px-8 py-5 mt-24">
-        <div className="max-w-[1600px] mx-auto">
-          <h1 className="text-xl font-bold uppercase tracking-wide text-greycarmine">Our Collection</h1>
-          <p className="text-[10px] font-bold text-creamypeach uppercase tracking-wider mt-0.5">
-            {activeSubCategory === 'ALL' ? 'All Materials' : activeSubCategory}
-            {' '}— <span className="text-greycarmine">{totalCount} items</span>
-          </p>
-        </div>
-      </header>
 
-      <main className="max-w-[1600px] mx-auto px-8 py-8 flex flex-col xl:flex-row gap-8">
+      <main className="max-w-[1600px] mx-auto px-8 py-8 flex flex-col xl:flex-row gap-8 mt-32">
         <div className="xl:w-72 flex-shrink-0">
           <div className="xl:sticky xl:top-28 space-y-1.5 bg-obsidianplum p-4 rounded-2xl border border-onionwhite/70 max-h-[calc(100vh-10rem)] overflow-y-auto no-scrollbar">
             <div className="px-3 py-2 text-[10px] font-black tracking-[0.2em] text-greycarmine uppercase">Collections</div>

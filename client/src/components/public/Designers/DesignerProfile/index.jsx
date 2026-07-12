@@ -208,12 +208,11 @@ export default function DesignerProfile() {
     }))} onCopyLink={handleCopyLink} />
 
       
-      <div className="sticky top-16 bg-[#111c24]/90 border-b border-glass-subtle backdrop-blur-md z-40 h-14 flex items-center shadow-sm">
+      <div className="sticky top-16 bg-[#111c24]/90 border-b border-glass-subtle backdrop-blur-md z-40 h-14 flex items-center shadow-sm pt-32">
         <div className="max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
           <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white border border-glass-light rounded-lg px-3 py-1.5 bg-white/5 transition-all">
             <ArrowLeft size={13} /> Back
           </button>
-          <span className="text-xs uppercase font-bold tracking-widest text-white/50">Studio Profile Blueprint</span>
         </div>
       </div>
 
