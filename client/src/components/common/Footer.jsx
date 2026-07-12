@@ -99,14 +99,17 @@ const Footer = () => {
       <a href="https://in.pinterest.com/somyalaya/" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
         Pinterest <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
-      <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+      <a href="https://www.instagram.com/somyalaya" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
         Instagram <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
-      <a href="https://behance.net" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
-        Behance <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
-      </a>
-      <a href="https://houzz.com" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+      <a href="https://www.houzz.in/pro/webuser-961441707/somyalaya" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
         Houzz <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+        LinkedIn <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61592061051042" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+        Facebook <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
     </div>
   </div>
@@ -115,16 +118,19 @@ const Footer = () => {
   <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-4">
     <span className="text-white/30 text-[9px] min-w-max">// Conversations:</span>
     <div className="flex flex-wrap items-center justify-between md:justify-end flex-1 gap-x-8 gap-y-2">
-      <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
-        LinkedIn <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
+      <a href="https://whatsapp.com/channel/YOUR_CHANNEL_ID" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+        WhatsApp <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
-      <a href="https://x.com" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+      <a href="https://t.me/somyalayaINT" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+        Telegram <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
+      </a>
+      <a href="https://x.com/Somyalaya" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
         X <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
-      <a href="https://reddit.com" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+      <a href="https://www.reddit.com/user/Somyalaya/" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
         Reddit <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
-      <a href="https://threads.net" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
+      <a href="https://www.threads.com/@somyalaya" target="_blank" rel="noreferrer" className="hover:text-creamypeach transition-colors flex items-center gap-0.5 group">
         Threads <span className="transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-300 text-[8px] ml-0.5">↗</span>
       </a>
     </div>
