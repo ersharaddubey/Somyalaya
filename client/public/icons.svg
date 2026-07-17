@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="100%" height="100%">
+  <g transform="translate(10, 10)">
+    <path d="M20 70 C20 30, 50 20, 80 20 C65 35, 65 55, 80 70" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 70 L40 45 L60 30 L60 70" fill="none" stroke="#1A202C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 70 L70 70" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(110, 65)">
+    <text font-family="Playfair Display, Georgia, serif" font-size="38" font-weight="700" fill="#1A202C" letter-spacing="2">SOMYALAYA</text>
+    <text font-family="Montserrat, Helvetica, sans-serif" font-size="12" font-weight="500" fill="#718096" letter-spacing="6" x="4" y="25">INTERIORS & ARCHITECTURE</text>
+  </g>
+</svg>

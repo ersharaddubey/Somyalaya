@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+
+  /* Smart Home UI - Dark Theme Backgrounds */
+  --color-bg-start: #2A2B30;      /* Dark Slate Gray (Top/Ambient gradient) */
+  --color-bg-end: #121316;        /* Deep Black (Bottom shadow depth) */
+  
+  /* Vibrant Lime-Yellow Accents (From active toggles/sliders) */
+  --color-accent-lime: #E5FF45;   /* Electric Lime/Yellow */
+  --color-accent-lime-glow: rgba(229, 255, 69, 0.25);
+
+  /* Frosted Glass Panels (Neutral tones matching the UI cards) */
+  --color-glass-base: rgba(255, 255, 255, 0.08);     /* Standard card background */
+  --color-glass-hover: rgba(255, 255, 255, 0.15);    /* Hovered or focused card */
+  --color-glass-solid: rgba(255, 255, 255, 0.25);    /* Solid white active pill (like the 'All' button) */
+  --color-glass-dark: rgba(0, 0, 0, 0.3);            /* Inner container depths */
+
+  /* Crisp Shimmer Borders for Glassmorphism */
+  --color-border-glass: rgba(255, 255, 255, 0.12);       /* Subtle border for all cards */
+  --color-border-glass-light: rgba(255, 255, 255, 0.25); /* Slightly stronger border on hover */
+
+  /* Deep High-End Shadows for Floating Elements */
+  --shadow-glass-depth: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glow-active: 0 0 15px var(--color-accent-lime-glow);
+}
+
+/* Base Body Styles */
+body {
+  background: linear-gradient(145deg, var(--color-bg-start), var(--color-bg-end));
+  min-height: 100vh;
+  color: #FFFFFF; /* Pure white text as seen in the UI */
+  font-family: var(--font-sans);
+}
+
+/* Smart Home Glass Buttons & Toggles */
+button:not([role="button"]) {
+  /* Using rounded-full for pills and small toggles, adjust to rounded-3xl for larger cards */
+  @apply inline-flex items-center justify-center rounded-full px-5 py-2.5;
+  @apply border border-[var(--color-border-glass)] bg-[var(--color-glass-base)] backdrop-blur-2xl;
+  @apply text-white font-medium tracking-wide normal-case text-sm;
+  @apply transition-all duration-300 ease-[cubic-bezier(0.25,0.8,0.25,1)];
+
+  &:hover {
+    /* Subtle brighten on hover */
+    @apply bg-[var(--color-glass-hover)] border-[var(--color-border-glass-light)];
+    @apply shadow-[var(--shadow-glass-depth)] -translate-y-0.5;
+  }
+
+  &:active {
+    @apply scale-95 opacity-90;
+  }
+
+  /* Active State Class (For elements like the Lime 'On' buttons) */
+  &.btn-active-lime {
+    @apply bg-[var(--color-accent-lime)] text-black border-transparent;
+    @apply shadow-[var(--shadow-glow-active)];
+  }
+
+  /* Active State Class (For elements like the White 'All' pill) */
+  &.btn-active-white {
+    @apply bg-white text-black border-transparent;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

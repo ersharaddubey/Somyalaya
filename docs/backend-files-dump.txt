@@ -1,0 +1,1549 @@
+
+
+===== ./server/middleware/rateLimiter.js =====
+const rateLimit = require("express-rate-limit");
+const { ipKeyGenerator } = require("express-rate-limit");
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many attempts, please try again after 15 minutes" },
+});
+
+const passwordResetLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many password reset requests. Try again after an hour." },
+  keyGenerator: (req) => req.body?.email || ipKeyGenerator(req.ip),
+});
+
+const otpVerifyLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many OTP attempts. Please request a new OTP." },
+  keyGenerator: (req) => req.body?.email || req.body?.phone || ipKeyGenerator(req.ip),
+});
+
+const otpRequestLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many OTP requests. Please wait before requesting again." },
+  keyGenerator: (req) => req.body?.email || req.body?.phone || ipKeyGenerator(req.ip),
+});
+
+const leadSubmissionLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many requests submitted. Please try again later." },
+});
+
+module.exports = {
+  authLimiter,
+  passwordResetLimiter,
+  otpVerifyLimiter,
+  otpRequestLimiter,
+  leadSubmissionLimiter,
+};
+
+===== ./server/models/shared/LeadGeneration.js =====
+const mongoose = require("mongoose");
+
+const leadSchema = new mongoose.Schema(
+  {
+    city:         { type: String, default: "" },
+    propertyType: { type: String, default: "" },
+    budget:       { type: String, default: "" },
+    timeline:     { type: String, default: "" },
+
+    scope:    { type: String, default: "" },
+    rooms:    { type: Map, of: Number, default: {} },
+    package:  { type: String, default: "" },
+
+    name:     { type: String, required: true, trim: true },
+    phone:    { type: String, required: true, trim: true },
+    email:    { type: String, default: "", trim: true },
+    whatsapp: { type: Boolean, default: true },
+
+    source:   { type: String, default: "Website" },
+
+    customer: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    status: {
+      type: String,
+      enum: ["new", "contacted", "assigned", "quoted", "converted", "dropped"],
+      default: "new",
+    },
+
+    type: { type: String, enum: ["consultation", "lead-gen"], default: "lead-gen" },
+
+    assignedDesigner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+    assignedAt: { type: Date, default: null },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("LeadGeneration", leadSchema);
+
+
+===== ./server/controllers/admin/adminController.js =====
+const User        = require("../../models/shared/User");
+const Project     = require("../../models/shared/Project");
+const Quotation   = require("../../models/designer/Quotation");
+const Payment     = require("../../models/shared/Payment");
+const Invoice     = require("../../models/customer/Invoice");
+const Appointment = require("../../models/shared/Appointment");
+const Wallet      = require("../../models/customer/Wallet/Wallet");
+const Transaction = require("../../models/customer/Wallet/Transaction");
+const ArchivedFaq = require("../../models/shared/ArchivedFaq");
+
+const archiveDesignerFaqs = async (designer) => {
+  if (!designer || !designer.portfolio || designer.portfolio.length === 0) return;
+
+  const toArchive = [];
+  for (const portfolioItem of designer.portfolio) {
+    for (const faq of (portfolioItem.faqs || [])) {
+      if (faq.isApproved) {
+        toArchive.push({
+          question: faq.question,
+          answer:   faq.answer,
+        });
+      }
+    }
+  }
+
+  if (toArchive.length > 0) {
+    await ArchivedFaq.insertMany(toArchive);
+  }
+};
+
+const getDashboard = async (req, res) => {
+  try {
+    const [totalUsers, totalDesigners, totalProjects, payments] = await Promise.all([
+      User.countDocuments({ role: "customer" }),
+      User.countDocuments({ role: "designer" }),
+      Project.countDocuments(),
+      Payment.find({ status: "paid" }),
+    ]);
+    const totalRevenue = payments.reduce((sum, p) => sum + (p.amount || 0), 0);
+    res.json({ totalUsers, totalDesigners, totalProjects, totalRevenue });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find({ role: "customer" }).select("-password").sort({ createdAt: -1 });
+    res.json(users);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getAllDesigners = async (req, res) => {
+  try {
+    const designers = await User.find({ role: "designer" }).select("-password").sort({ createdAt: -1 });
+    res.json(designers);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getAllProjects = async (req, res) => {
+  try {
+    const projects = await Project.find().populate("customer", "name email").populate("designer", "name email").sort({ createdAt: -1 });
+    res.json(projects);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const assignDesigner = async (req, res) => {
+  try {
+    const { designerId } = req.body;
+    const { projectId } = req.params;
+    if (!designerId) return res.status(400).json({ message: "Designer ID required hai" });
+    const designer = await User.findOne({ _id: designerId, role: "designer" });
+    if (!designer) return res.status(404).json({ message: "Designer nahi mila" });
+    const project = await Project.findByIdAndUpdate(projectId, { designer: designerId, status: "in-progress" }, { new: true }).populate("customer", "name email").populate("designer", "name email");
+    if (!project) return res.status(404).json({ message: "Project nahi mila" });
+    res.json({ message: "Designer assign ho gaya!", project });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const unassignDesigner = async (req, res) => {
+  try {
+    const project = await Project.findByIdAndUpdate(req.params.projectId, { designer: null, status: "pending" }, { new: true }).populate("customer", "name email");
+    if (!project) return res.status(404).json({ message: "Project nahi mila" });
+    res.json({ message: "Designer remove ho gaya!", project });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+// UPDATED — now paginates at the flat individual-FAQ level (default 50 per page)
+// Query params: ?page=1&limit=50  ya  ?skip=0&limit=50
+// Optional filter: ?status=pending | approved | all  (default: all)
+const getAllDesignerFaqs = async (req, res) => {
+  try {
+    const page   = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit  = Math.min(parseInt(req.query.limit) || 50, 200); // safety cap
+    const skip   = req.query.skip !== undefined ? parseInt(req.query.skip) : (page - 1) * limit;
+    const status = req.query.status || "all"; // 'pending' | 'approved' | 'all'
+
+    const designers = await User.find(
+      { role: "designer", "portfolio.0": { $exists: true } },
+      { name: 1, portfolio: 1 }
+    );
+
+    // Flatten to individual FAQ level
+    let flatFaqs = [];
+    for (const designer of designers) {
+      for (const portfolioItem of (designer.portfolio || [])) {
+        if (!portfolioItem.faqs || portfolioItem.faqs.length === 0) continue;
+        portfolioItem.faqs.forEach((faq, faqIdx) => {
+          flatFaqs.push({
+            faqId:        faq._id,
+            faqIdx,                       // needed for approve/reject/delete routes
+            portfolioId:  portfolioItem._id,
+            designerId:   designer._id,
+            designerName: designer.name,
+            category:     portfolioItem.category,
+            subCategory:  portfolioItem.subCategory,
+            question:     faq.question,
+            answer:       faq.answer,
+            isApproved:   !!faq.isApproved,
+            createdAt:    faq.createdAt || null,
+          });
+        });
+      }
+    }
+
+    // Optional status filter
+    if (status === "pending") {
+      flatFaqs = flatFaqs.filter(f => !f.isApproved);
+    } else if (status === "approved") {
+      flatFaqs = flatFaqs.filter(f => f.isApproved);
+    }
+
+    // Sort newest first if createdAt available, else keep insertion order
+    flatFaqs.sort((a, b) => {
+      if (a.createdAt && b.createdAt) return new Date(b.createdAt) - new Date(a.createdAt);
+      return 0;
+    });
+
+    const total = flatFaqs.length;
+    const paginated = flatFaqs.slice(skip, skip + limit);
+
+    res.json({
+      faqs:     paginated,
+      total,
+      page,
+      limit,
+      hasMore:  skip + paginated.length < total,
+      counts: {
+        all:      flatFaqs.length === total && status === "all" ? total : undefined, // fallback below covers all cases
+      }
+    });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const approveFaq = async (req, res) => {
+  try {
+    const { portfolioId, faqIdx } = req.params;
+    const idx = parseInt(faqIdx);
+    const user = await User.findOne({ "portfolio._id": portfolioId });
+    if (!user) return res.status(404).json({ message: "Portfolio nahi mila" });
+    const portfolioItem = user.portfolio.id(portfolioId);
+    if (!portfolioItem) return res.status(404).json({ message: "Portfolio item nahi mila" });
+    if (!portfolioItem.faqs[idx]) return res.status(404).json({ message: "FAQ nahi mila" });
+    portfolioItem.faqs[idx].isApproved = true;
+    await user.save();
+    res.json({ message: "FAQ approved!", faq: portfolioItem.faqs[idx] });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const rejectFaq = async (req, res) => {
+  try {
+    const { portfolioId, faqIdx } = req.params;
+    const idx = parseInt(faqIdx);
+    const user = await User.findOne({ "portfolio._id": portfolioId });
+    if (!user) return res.status(404).json({ message: "Portfolio nahi mila" });
+    const portfolioItem = user.portfolio.id(portfolioId);
+    if (!portfolioItem) return res.status(404).json({ message: "Portfolio item nahi mila" });
+    if (!portfolioItem.faqs[idx]) return res.status(404).json({ message: "FAQ nahi mila" });
+    portfolioItem.faqs[idx].isApproved = false;
+    await user.save();
+    res.json({ message: "FAQ unpublished!", faq: portfolioItem.faqs[idx] });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const deleteFaq = async (req, res) => {
+  try {
+    const { portfolioId, faqIdx } = req.params;
+    const idx = parseInt(faqIdx);
+    const user = await User.findOne({ "portfolio._id": portfolioId });
+    if (!user) return res.status(404).json({ message: "Portfolio nahi mila" });
+    const portfolioItem = user.portfolio.id(portfolioId);
+    if (!portfolioItem) return res.status(404).json({ message: "Portfolio item nahi mila" });
+    if (!portfolioItem.faqs[idx]) return res.status(404).json({ message: "FAQ nahi mila" });
+    portfolioItem.faqs.splice(idx, 1);
+    await user.save();
+    res.json({ message: "FAQ delete ho gaya!" });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getArchivedFaqs = async (req, res) => {
+  try {
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(parseInt(req.query.limit) || 50, 200);
+    const skip = (page - 1) * limit;
+
+    const total = await ArchivedFaq.countDocuments();
+    const faqs = await ArchivedFaq.find()
+      .sort({ archivedAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    res.json({
+      faqs,
+      total,
+      page,
+      limit,
+      hasMore: skip + faqs.length < total,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const getWalletOverview = async (req, res) => {
+  try {
+    const customers = await User.find({ role: "customer" }).select("name email myReferralCode");
+    const designers = await User.find({ role: "designer" }).select("name email myReferralCode");
+
+    const enrichUsers = async (users) => {
+      return await Promise.all(users.map(async (u) => {
+        const wallet = await Wallet.findOne({ user: u._id });
+        const referrals = await Transaction.countDocuments({
+          user: u._id, type: 'CREDIT',
+          referenceType: { $in: ['REFERRAL_CUSTOMER', 'REFERRAL_DESIGNER'] }
+        });
+        const totalEarnedAgg = await Transaction.aggregate([
+          { $match: { user: u._id, type: 'CREDIT' } },
+          { $group: { _id: null, total: { $sum: '$amount' } } }
+        ]);
+        return {
+          _id: u._id,
+          name: u.name,
+          email: u.email,
+          referralCode: u.myReferralCode,
+          balance: wallet?.balance || 0,
+          referrals,
+          totalEarned: totalEarnedAgg[0]?.total || 0
+        };
+      }));
+    };
+
+    const [customerData, designerData] = await Promise.all([
+      enrichUsers(customers),
+      enrichUsers(designers)
+    ]);
+
+    res.json({ success: true, customers: customerData, designers: designerData });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+const assignLeadToDesigner = async (req, res) => {
+  try {
+    const { designerId } = req.body;
+    const { leadId } = req.params;
+    if (!designerId) return res.status(400).json({ message: "Designer ID required" });
+    const designer = await User.findOne({ _id: designerId, role: "designer" });
+    if (!designer) return res.status(404).json({ message: "Designer nahi mila" });
+    const LeadGeneration = require("../../models/shared/LeadGeneration");
+    const lead = await LeadGeneration.findByIdAndUpdate(
+      leadId,
+      { assignedDesigner: designerId, assignedAt: new Date(), status: "assigned" },
+      { new: true }
+    );
+    if (!lead) return res.status(404).json({ message: "Lead nahi mili" });
+    res.json({ message: "Lead assigned!", lead });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+module.exports = {
+  getDashboard, getAllUsers, getAllDesigners, getAllProjects,
+  assignDesigner, unassignDesigner, assignLeadToDesigner,
+  getAllDesignerFaqs, approveFaq, rejectFaq, deleteFaq,
+  getWalletOverview,
+  archiveDesignerFaqs, getArchivedFaqs ,
+};
+
+
+===== ./server/controllers/shared/projectController.js =====
+const Project = require("../../models/shared/Project");
+const User = require("../../models/shared/User");
+const QuoteRequest = require("../../models/customer/QuoteRequest");
+
+const getAllProjects = async (req, res) => {
+  try {
+    const projects = await Project.find().populate("customer", "name email phone").populate("designer", "name email").populate("quoteRequest").sort({ createdAt: -1 });
+    res.json(projects);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const assignDesigner = async (req, res) => {
+  try {
+    const { designerId } = req.body;
+    const project = await Project.findByIdAndUpdate(req.params.id, { designer: designerId, status: "in-progress" }, { new: true }).populate("designer", "name email");
+    if (!project) return res.status(404).json({ message: "Project nahi mila" });
+    res.json(project);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const updateProjectStatus = async (req, res) => {
+  try {
+    const { status } = req.body;
+    const project = await Project.findByIdAndUpdate(req.params.id, { status }, { new: true });
+    if (!project) return res.status(404).json({ message: "Project nahi mila" });
+    res.json(project);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getDesigners = async (req, res) => {
+  try {
+    const designers = await User.find({ role: "designer" }).select("name email");
+    res.json(designers);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getDesignerProjects = async (req, res) => {
+  try {
+    const projects = await Project.find({ designer: req.user._id }).populate("customer", "name email").sort({ createdAt: -1 });
+    res.json(projects);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const deleteProject = async (req, res) => {
+  try {
+    const project = await Project.findByIdAndDelete(req.params.id);
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    res.json({ message: "Project deleted successfully" });
+  } catch (error) { res.status(500).json({ message: "Server error" }); }
+};
+
+const createProjectFromLead = async (req, res) => {
+  try {
+    const { quoteId } = req.body;
+    const quote = await QuoteRequest.findById(quoteId);
+    if (!quote) return res.status(404).json({ message: "Quote nahi mila" });
+    let customer = await User.findOne({ email: quote.email });
+    if (!customer) {
+      customer = await User.create({ name: quote.name || "Guest", email: quote.email || `guest_${quoteId}@Somyalaya.com`, phone: quote.phone || "", role: "customer", password: require('crypto').randomBytes(12).toString('hex') });
+    }
+    const project = await Project.create({ name: quote.name || "Project", description: quote.message || "", category: quote.propertyType || "Residential", phone: quote.phone || "", email: quote.email || "", city: quote.city || "", propertyType: quote.propertyType || "", budget: quote.budget || "", timeline: quote.timeline || "", services: quote.services || "", message: quote.message || "", source: quote.source || "Website", whatsapp: quote.whatsapp || false, status: "pending", customer: customer._id, quoteRequest: quote._id });
+    await project.populate("customer", "name email phone");
+    res.status(201).json(project);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const updateProjectImages = async (req, res) => {
+  try {
+    const { images } = req.body;
+    const project = await Project.findByIdAndUpdate(
+      req.params.id,
+      { images },
+      { new: true }
+    );
+    if (!project) return res.status(404).json({ message: "Project not found" });
+    res.json({ message: "Images updated", images: project.images });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+module.exports = { getAllProjects, assignDesigner, updateProjectStatus, getDesigners, getDesignerProjects, createProjectFromLead, deleteProject, updateProjectImages };
+
+
+===== ./server/controllers/shared/contactController.js =====
+const Contact = require('../../models/shared/Contact');
+
+exports.getAllContacts = async (req, res) => {
+  try {
+    const leads = await Contact.find().sort({ createdAt: -1 });
+    res.json(leads);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+exports.createContact = async (req, res) => {
+  try {
+    const { name, email, phone, message } = req.body;
+    if (!name || !email) return res.status(400).json({ message: 'Name and email required' });
+    const lead = new Contact({ name, email, phone, message });
+    await lead.save();
+    res.status(201).json({ message: 'Inquiry received', lead });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+};
+
+exports.deleteContact = async (req, res) => {
+  try {
+    await Contact.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Lead deleted' });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+
+===== ./server/controllers/shared/leadGenerationController.js =====
+const crypto = require("crypto");
+const LeadGeneration = require("../../models/shared/LeadGeneration");
+const User           = require("../../models/shared/User");
+const Project        = require("../../models/shared/Project");
+const QuoteRequest   = require("../../models/customer/QuoteRequest");
+
+// FIX: allowed statuses whitelist — no arbitrary status can come from the request body
+const ALLOWED_STATUSES = ["new", "contacted", "qualified", "converted", "rejected", "assigned"];
+
+const buildDescription = (lead) => {
+  const parts = [];
+  if (lead.scope)    parts.push(`Scope: ${lead.scope === 'new-home' ? 'Interiors for new home' : lead.scope === 'renovation' ? 'Renovation of existing home' : lead.scope}`);
+  if (lead.package)  parts.push(`Package: ${lead.package}`);
+  if (lead.timeline) parts.push(`Timeline: ${lead.timeline}`);
+  if (lead.rooms && lead.rooms.size > 0) {
+    const roomList = Array.from(lead.rooms.entries()).map(([room, count]) => count > 1 ? `${room} x${count}` : room);
+    parts.push(`Rooms: ${roomList.join(', ')}`);
+  }
+  if (lead.email) parts.push(`Email: ${lead.email}`);
+  parts.push(`WhatsApp updates: ${lead.whatsapp ? 'Yes' : 'No'}`);
+  parts.push(`Lead source: ${lead.source || 'Website'}`);
+  return parts.join(' | ');
+};
+
+const createLead = async (req, res) => {
+  try {
+    const {
+      city, propertyType, budget, timeline, scope, bhk, rooms,
+      package: pkg, name, phone, email, whatsapp, source, type
+    } = req.body;
+
+    if (!name || !phone)
+      return res.status(400).json({ message: "Name aur phone required hai" });
+
+    // Basic type checks
+    if (typeof name !== 'string' || typeof phone !== 'string')
+      return res.status(400).json({ message: "Invalid input" });
+
+    const isCustomer = req.user && req.user.role === "customer";
+
+    const lead = await LeadGeneration.create({
+      city, propertyType, budget, timeline, scope, bhk, rooms,
+      package: pkg,
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email ? email.toLowerCase().trim() : "",
+      whatsapp,
+      source: source || "Website",
+      type: type || "lead-gen",
+      customer: isCustomer ? req.user._id : null,
+    });
+
+    let project = null;
+    if (isCustomer) {
+      project = await Project.create({
+        name: `${propertyType || 'Project'} – ${req.user.name}`,
+        description: buildDescription(lead),
+        category: scope || "",
+        budget: budget || "",
+        requirements: "",
+        phone: phone.trim(),
+        email: email ? email.toLowerCase().trim() : "",
+        city: city || "",
+        propertyType: propertyType || "",
+        timeline: timeline || "",
+        whatsapp: !!whatsapp,
+        source: source || "Website",
+        customer: req.user._id,
+        status: "pending",
+      });
+    }
+
+    res.status(201).json({ success: true, lead, project });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const getAllLeads = async (req, res) => {
+  try {
+    const { status, source, city } = req.query;
+    const filter = {};
+
+    // FIX: query params will also be validated against the whitelist
+    if (status) {
+      if (!ALLOWED_STATUSES.includes(status))
+        return res.status(400).json({ message: "Invalid status filter" });
+      filter.status = status;
+    }
+    if (source && typeof source === 'string') filter.source = source;
+    if (city && typeof city === 'string')     filter.city   = city;
+
+    const leads = await LeadGeneration.find(filter)
+      .populate("assignedDesigner", "name email _id")
+      .sort({ createdAt: -1 });
+
+    res.json(leads);
+  } catch (err) {
+    console.error("Get Leads Error:", err);
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const getMyLeads = async (req, res) => {
+  try {
+    const leads = await LeadGeneration.find({ customer: req.user._id })
+      .populate("assignedDesigner", "name email _id")
+      .sort({ createdAt: -1 });
+    res.json(leads);
+  } catch (err) {
+    console.error("Get My Leads Error:", err);
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const getLeadById = async (req, res) => {
+  try {
+    const lead = await LeadGeneration.findById(req.params.id);
+    if (!lead) return res.status(404).json({ message: "Lead nahi mila" });
+    res.json(lead);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const updateLeadStatus = async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    // FIX: validate status against whitelist
+    if (!status || !ALLOWED_STATUSES.includes(status))
+      return res.status(400).json({ message: `Valid status do: ${ALLOWED_STATUSES.join(', ')}` });
+
+    const lead = await LeadGeneration.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true }
+    );
+    if (!lead) return res.status(404).json({ message: "Lead nahi mila" });
+    res.json({ success: true, lead });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const deleteLead = async (req, res) => {
+  try {
+    await LeadGeneration.findByIdAndDelete(req.params.id);
+    res.json({ success: true, message: "Lead delete ho gaya" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const convertLeadToProject = async (req, res) => {
+  try {
+    const lead = await LeadGeneration.findById(req.params.id);
+    if (!lead)
+      return res.status(404).json({ message: "Lead nahi mila" });
+
+    const orConditions = [{ phone: lead.phone }];
+    if (lead.email) orConditions.push({ email: lead.email });
+
+    let customer = await User.findOne({ role: "customer", $or: orConditions });
+
+    if (!customer) {
+      const randomPassword = crypto.randomBytes(12).toString("hex");
+      const email = lead.email && lead.email.trim()
+        ? lead.email.trim()
+        : `lead-${lead.phone}@placeholder.interiorvista.local`;
+
+      customer = await User.create({
+        name: lead.name,
+        email,
+        password: randomPassword,
+        phone: lead.phone,
+        city: lead.city || "",
+        role: "customer",
+      });
+    }
+
+    const projectName = `${lead.propertyType || 'Project'} – ${lead.name}`;
+    const quoteRequest = await QuoteRequest.create({
+      customer: customer._id,
+      projectName,
+      description: buildDescription(lead),
+      budget: lead.budget || "",
+      roomType: lead.propertyType || "",
+      status: "pending",
+    });
+
+    await LeadGeneration.findByIdAndDelete(lead._id);
+
+    const populated = await QuoteRequest.findById(quoteRequest._id)
+      .populate("customer", "name email phone city")
+      .populate("assignedDesigner", "name email phone city");
+
+    res.json({ success: true, message: "Lead converted to quote request", request: populated });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = {
+  createLead, getAllLeads, getMyLeads, getLeadById,
+  updateLeadStatus, deleteLead, convertLeadToProject
+};
+
+===== ./server/controllers/designer/designerController.js =====
+const User        = require("../../models/shared/User");
+const Project     = require("../../models/shared/Project");
+const Appointment = require("../../models/shared/Appointment");
+const Invoice     = require("../../models/customer/Invoice");
+const Payment     = require("../../models/shared/Payment");
+const Message     = require("../../models/shared/Message");
+const Quotation   = require("../../models/designer/Quotation");
+const QuoteRequest = require("../../models/customer/QuoteRequest");
+const LeadGeneration = require("../../models/shared/LeadGeneration");
+const ArchivedFaq = require("../../models/shared/ArchivedFaq");
+
+const archiveApprovedFaqs = async (designer) => {
+  if (!designer || !designer.portfolio) return;
+  const allFaqs = [];
+  for (const portfolioItem of designer.portfolio) {
+    for (const faq of (portfolioItem.faqs || [])) {
+      if (faq.question && faq.answer) {
+        allFaqs.push({
+          question: faq.question,
+          answer: faq.answer,
+          designerId: ArchivedFaq.DEFAULT_DESIGNER_ID,
+          designerEmail: ArchivedFaq.DEFAULT_DESIGNER_EMAIL,
+          designerName: ArchivedFaq.DEFAULT_DESIGNER_NAME,
+        });
+      }
+    }
+  }
+  if (allFaqs.length > 0) {
+    await ArchivedFaq.insertMany(allFaqs);
+  }
+};
+
+const deleteProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) return res.status(404).json({ message: "User nahi mila" });
+
+    await archiveApprovedFaqs(user);
+    await User.findByIdAndDelete(req.user._id);
+
+    res.json({ message: "Profile delete ho gayi aur approved FAQs archived ho gaye." });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const getDashboard = async (req, res) => {
+  try {
+    const designerId = req.user._id;
+    const [projects, quotations, leads, payments] = await Promise.all([
+      Project.countDocuments({ designer: designerId }),
+      Quotation.countDocuments({ designer: designerId }),
+      Quotation.countDocuments({ designer: designerId, status: "pending" }),
+      Quotation.find({ designer: designerId, status: "accepted" }),
+    ]);
+    const revenue = payments.reduce((sum, q) => sum + (q.amount || 0), 0);
+    res.json({ projects, quotations, leads, revenue });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getMyProjects = async (req, res) => {
+  try {
+    const projects = await Project.find({ designer: req.user._id })
+      .populate("customer", "name email")
+      .sort({ createdAt: -1 });
+    res.json(projects);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getLeads = async (req, res) => {
+  try {
+    const leads = await LeadGeneration.find({
+      assignedDesigner: req.user._id,
+    }).sort({ createdAt: -1 });
+    res.json(leads);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const acceptLead = async (req, res) => {
+  try {
+    const lead = await LeadGeneration.findOne({
+      _id: req.params.id,
+      assignedDesigner: req.user._id,
+    });
+    if (!lead) return res.status(404).json({ message: "Lead nahi mili" });
+
+    const project = await Project.create({
+      name: lead.name,
+      description: lead.scope || "",
+      category: lead.propertyType || "",
+      budget: lead.budget || "",
+      timeline: lead.timeline || "",
+      phone: lead.phone || "",
+      email: lead.email || "",
+      city: lead.city || "",
+      propertyType: lead.propertyType || "",
+      source: lead.source || "",
+      whatsapp: lead.whatsapp || false,
+      designer: req.user._id,
+      status: "pending",
+    });
+
+    console.log('Project created:', project._id);
+
+    lead.status = "converted";
+    lead.assignedDesigner = null;
+    lead.assignedAt = null;
+    await lead.save();
+
+    res.json({ message: "Lead accept ho gayi, project ban gaya" });
+  } catch (err) { 
+    console.error('Accept error:', err);
+    res.status(500).json({ message: err.message }); 
+  }
+};
+
+const rejectLead = async (req, res) => {
+  try {
+    const lead = await LeadGeneration.findOne({
+      _id: req.params.id,
+      assignedDesigner: req.user._id,
+    });
+    if (!lead) return res.status(404).json({ message: "Lead nahi mili" });
+
+    lead.assignedDesigner = null;
+    lead.assignedAt = null;
+    lead.status = "new";
+    await lead.save();
+
+    res.json({ message: "Lead reject ho gayi, admin ko wapas gayi" });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getMyQuotations = async (req, res) => {
+  try {
+    const quotations = await Quotation.find({ designer: req.user._id })
+      .populate("customer", "name email")
+      .populate("project", "name")
+      .sort({ createdAt: -1 });
+    res.json(quotations);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const createQuotation = async (req, res) => {
+  try {
+    const { quoteRequestId, projectId, customerId, projectName, amount, timeline, includes, note } = req.body;
+    if (!amount) return res.status(400).json({ message: "Amount required hai" });
+    let customer = customerId;
+    let pName = projectName;
+    let linkFields = {};
+    if (quoteRequestId) {
+      const qr = await QuoteRequest.findOne({ _id: quoteRequestId, assignedDesigner: req.user._id });
+      if (!qr) return res.status(404).json({ message: "Quote request not found" });
+      customer = qr.customer; pName = qr.projectName; linkFields.quoteRequest = quoteRequestId;
+      qr.status = "quoted"; await qr.save();
+    } else if (projectId) {
+      const proj = await Project.findOne({ _id: projectId, designer: req.user._id });
+      if (!proj) return res.status(404).json({ message: "Project not found" });
+      customer = proj.customer; pName = proj.name; linkFields.project = projectId;
+    }
+    if (!customer) return res.status(400).json({ message: "Customer ID required hai" });
+    const quotation = await Quotation.create({
+      ...linkFields,
+      designer: req.user._id,
+      customer,
+      projectName: pName || "Project",
+      amount, timeline, includes, note,
+      status: "pending_approval",
+    });
+    if (quoteRequestId) await QuoteRequest.findByIdAndUpdate(quoteRequestId, { quotation: quotation._id });
+    const populated = await quotation.populate("customer", "name email");
+    res.status(201).json({ message: "Quotation sent for approval!", quotation: populated });
+  } catch (err) { res.status(500).json({ message: "Server error" }); }
+};
+
+const getAppointments = async (req, res) => {
+  try {
+    const appointments = await Appointment.find({ designer: req.user._id })
+      .populate("customer", "name email")
+      .sort({ date: -1 });
+    res.json(appointments);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const updateAppointment = async (req, res) => {
+  try {
+    const { status } = req.body;
+    const allowed = ["confirmed", "rejected_by_designer", "completed", "cancelled"];
+    if (!allowed.includes(status)) return res.status(400).json({ message: `Invalid status: ${status}` });
+    const appointment = await Appointment.findOneAndUpdate(
+      { _id: req.params.id, designer: req.user._id },
+      { status },
+      { new: true }
+    ).populate("customer", "name email");
+    if (!appointment) return res.status(404).json({ message: "Appointment nahi mila" });
+    res.json(appointment);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getPayments = async (req, res) => {
+  try {
+    const payments = await Payment.find({ designer: req.user._id }).sort({ createdAt: -1 });
+    res.json(payments);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getInvoices = async (req, res) => {
+  try {
+    const invoices = await Invoice.find({ designer: req.user._id })
+      .populate("customer", "name email")
+      .populate("project", "name")
+      .sort({ createdAt: -1 });
+    res.json(invoices);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const createInvoice = async (req, res) => {
+  try {
+    const { customerId, projectId, projectName, items, amount, dueDate, note } = req.body;
+    if (!customerId || !amount) return res.status(400).json({ message: "Customer aur amount required hai" });
+    if (!projectName) return res.status(400).json({ message: "Project name required hai" });
+    const invoiceNumber = `INV-${Date.now()}`;
+    const invoice = await Invoice.create({
+      designer: req.user._id,
+      customer: customerId,
+      project: projectId || null,
+      projectName,
+      invoiceNumber,
+      items: items || [],
+      amount,
+      dueDate: dueDate || null,
+      note,
+      status: "unpaid",
+    });
+    res.status(201).json(invoice);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const approveInvoice = async (req, res) => {
+  try {
+    const invoice = await Invoice.findOne({ _id: req.params.id, designer: req.user._id });
+    if (!invoice) return res.status(404).json({ message: "Invoice nahi mila" });
+    invoice.status = "unpaid"; await invoice.save();
+    res.json({ success: true, invoice });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const rejectInvoice = async (req, res) => {
+  try {
+    const invoice = await Invoice.findOne({ _id: req.params.id, designer: req.user._id });
+    if (!invoice) return res.status(404).json({ message: "Invoice nahi mila" });
+    invoice.status = "rejected"; await invoice.save();
+    res.json({ success: true, invoice });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getRevenue = async (req, res) => {
+  try {
+    const quotations = await Quotation.find({ designer: req.user._id, status: "accepted" });
+    const total = quotations.reduce((sum, q) => sum + (q.amount || 0), 0);
+    const thisMonth = quotations
+      .filter((q) => {
+        const d = new Date(q.updatedAt);
+        const now = new Date();
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      })
+      .reduce((sum, q) => sum + (q.amount || 0), 0);
+    const pending = await Quotation.find({ designer: req.user._id, status: "pending" });
+    const pendingAmount = pending.reduce((sum, q) => sum + (q.amount || 0), 0);
+    res.json({ total, thisMonth, pending: pendingAmount, quotations });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("-password");
+    if (!user) return res.status(404).json({ message: "User nahi mila" });
+    const userData = user.toObject();
+    userData.socials = Object.fromEntries(user.socials || new Map());
+    res.json(userData);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const updateProfile = async (req, res) => {
+  try {
+    const { name, phone, address, city, profileImage, profileImageId } = req.body;
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { name, phone, address, city, profileImage, profileImageId },
+      { new: true, runValidators: true }
+    ).select("-password");
+    res.json(user);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getPortfolio = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("portfolio bio experience skills");
+    res.json({ portfolio: user.portfolio || [], bio: user.bio, experience: user.experience, skills: user.skills });
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const parseGalleryUrls = (galleryUrlsField) => {
+  if (!galleryUrlsField) return [];
+  if (Array.isArray(galleryUrlsField)) return galleryUrlsField.filter(Boolean);
+  if (typeof galleryUrlsField === 'string') {
+    try {
+      const parsed = JSON.parse(galleryUrlsField);
+      if (Array.isArray(parsed)) return parsed.filter(Boolean);
+      return [parsed].filter(Boolean);
+    } catch {
+      return [galleryUrlsField].filter(Boolean);
+    }
+  }
+  return [];
+};
+
+const addPortfolioItem = async (req, res) => {
+  try {
+    const { title, description, category, subCategory, services, isFeatured, faqs, galleryUrls } = req.body;
+    let finalGalleryUrls = parseGalleryUrls(galleryUrls);
+    if (finalGalleryUrls.length === 0 && req.files?.['galleryUrls']) {
+      finalGalleryUrls = req.files['galleryUrls'].map(file => file.path || `/uploads/${file.filename}`);
+    }
+    let parsedFaqs = [];
+if (Array.isArray(faqs)) {
+  parsedFaqs = faqs;
+} else if (faqs) {
+  try { parsedFaqs = JSON.parse(faqs); } catch { parsedFaqs = []; }
+}
+    const item = {
+      title: title || subCategory || category,
+      description: description || '',
+      category,
+      subCategory: subCategory || '',
+      services: services || '',
+      galleryUrls: finalGalleryUrls,
+      isFeatured: isFeatured === 'true' || isFeatured === true,
+      faqs: parsedFaqs,
+    };
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { $push: { portfolio: item } },
+      { new: true }
+    ).select("portfolio");
+    res.json(user.portfolio);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const updatePortfolioItem = async (req, res) => {
+  try {
+    const { itemId } = req.params;
+    const { category, subCategory, services, description, isFeatured, faqs, galleryUrls, existingGalleryUrls } = req.body;
+    let finalGalleryUrls = parseGalleryUrls(existingGalleryUrls);
+    const newUrls = parseGalleryUrls(galleryUrls);
+    finalGalleryUrls = [...finalGalleryUrls, ...newUrls];
+    if (req.files?.['galleryUrls']) {
+      const uploadedPaths = req.files['galleryUrls'].map(file => file.path || `/uploads/${file.filename}`);
+      finalGalleryUrls = [...finalGalleryUrls, ...uploadedPaths];
+    }
+    finalGalleryUrls = [...new Set(finalGalleryUrls)];
+    let parsedFaqs = [];
+if (Array.isArray(faqs)) {
+  parsedFaqs = faqs;
+} else if (faqs) {
+  try { parsedFaqs = JSON.parse(faqs); } catch { parsedFaqs = []; }
+}
+    const user = await User.findOneAndUpdate(
+      { _id: req.user._id, "portfolio._id": itemId },
+      {
+        $set: {
+          "portfolio.$.category": category,
+          "portfolio.$.subCategory": subCategory || '',
+          "portfolio.$.title": subCategory || category,
+          "portfolio.$.services": services || '',
+          "portfolio.$.description": description || '',
+          "portfolio.$.isFeatured": isFeatured === 'true' || isFeatured === true,
+          "portfolio.$.galleryUrls": finalGalleryUrls,
+          "portfolio.$.faqs": parsedFaqs,
+        }
+      },
+      { new: true }
+    ).select("portfolio");
+    if (!user) return res.status(404).json({ message: "Portfolio item ya user nahi mila" });
+    res.json(user.portfolio);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const deletePortfolioItem = async (req, res) => {
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { $pull: { portfolio: { _id: req.params.itemId } } },
+      { new: true }
+    ).select("portfolio");
+    res.json(user.portfolio);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const updateDesignerInfo = async (req, res) => {
+  try {
+    const { bio, experience, skills } = req.body;
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { bio, experience, skills },
+      { new: true }
+    ).select("bio experience skills");
+    res.json(user);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getAssignedRequests = async (req, res) => {
+  try {
+    const requests = await QuoteRequest.find({
+      assignedDesigner: req.user._id,
+      status: { $in: ["assigned", "quoted"] },
+    }).populate("customer", "name email").sort({ createdAt: -1 });
+    res.json(requests);
+  } catch (err) { res.status(500).json({ message: "Server error" }); }
+};
+
+const getChatCustomers = async (req, res) => {
+  try {
+    const projects = await Project.find({ designer: req.user._id }).populate("customer", "name email avatar");
+    const customerMap = {};
+    projects.forEach((p) => { if (p.customer) customerMap[p.customer._id] = p.customer; });
+    res.json(Object.values(customerMap));
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+const getChatMessages = async (req, res) => {
+  try {
+    const { customerId } = req.params;
+    const roomId = [req.user._id.toString(), customerId].sort().join("_");
+    const messages = await Message.find({ roomId }).sort({ createdAt: 1 });
+    res.json(messages);
+  } catch (err) { res.status(500).json({ message: err.message }); }
+};
+
+module.exports = {
+  getDashboard, getMyProjects, getLeads, acceptLead, rejectLead,
+  getMyQuotations, createQuotation, getAppointments, updateAppointment,
+  getPayments, getInvoices, createInvoice, approveInvoice, rejectInvoice,
+  getRevenue, getProfile, updateProfile, deleteProfile, getPortfolio, addPortfolioItem,
+  updatePortfolioItem, deletePortfolioItem, updateDesignerInfo,
+  getChatCustomers, getChatMessages, getAssignedRequests,
+};
+
+
+===== ./server/routes/admin/adminRoutes.js =====
+const express = require("express");
+const router = express.Router();
+const { protect, isAdmin } = require("../../middleware/authMiddleware");
+const { getDashboard, getAllUsers, getAllDesigners, getWalletOverview, assignLeadToDesigner } = require("../../controllers/admin/adminController");
+
+router.get("/dashboard", protect, isAdmin, getDashboard);
+router.get("/users",     protect, isAdmin, getAllUsers);
+router.get("/wallets",   protect, isAdmin, getWalletOverview);
+router.get("/designers", protect, isAdmin, getAllDesigners);
+
+router.patch("/leads/:leadId/assign", protect, isAdmin, assignLeadToDesigner);
+module.exports = router;
+
+
+===== ./server/routes/index.js =====
+const router = require('express').Router();
+router.use('/admin/invoices',       require('./admin/InvoiceRoutes'));
+router.use('/admin/appointments',   require('./admin/appointmentRoutes'));
+router.use('/admin/quote-requests', require('./admin/admin.quoteRequests'));
+router.use('/admin/discover',        require('./admin/discoverAdminRoutes'));
+router.use('/admin',                require('./admin/adminRoutes'));
+router.use('/public/designers',     require('./designer/publicDesignerRoutes'));
+router.use('/auth',                 require('./shared/authRoutes'));
+router.use('/blueprints',           require('./admin/blueprintRoutes'));
+router.use('/materials',            require('./admin/materialRoutes'));
+router.use('/category-content',     require('./admin/categoryContentRoutes'));
+router.use('/leads',                require('./shared/leadGenerationRoutes'));
+router.use('/contact',              require('./shared/contactRoutes'));
+router.use('/customer/invoices',    require('./customer/InvoiceRoutes'));
+router.use('/customer/appointments',require('./customer/appointmentRoutes'));
+router.use('/customer',             require('./customer/customerRoutes'));
+router.use('/designer',             require('./designer/designerRoutes'));
+router.use('/projects',             require('./shared/projectRoutes'));
+router.use('/discover',             require('./shared/discoverRoutes'));
+router.use('/customer/wallet',      require('./customer/wallet/wallet'));
+router.use('/designer/wallet',      require('./designer/walletRoutes'));
+router.use('/admin/portfolio',      require('./admin/adminPortfolioRoutes')); 
+router.use('/public/portfolio-faqs', require('./designer/Publicportfoliofaqs'));
+router.use('/unsplash', require('./shared/unsplashRoutes'));
+module.exports = router;
+
+
+===== ./server/routes/shared/projectRoutes.js =====
+const router = require("express").Router();
+const { protect, isAdmin } = require("../../middleware/authMiddleware");
+const {
+  getAllProjects, assignDesigner, updateProjectStatus,
+  getDesigners, createProjectFromLead, deleteProject, updateProjectImages
+} = require("../../controllers/shared/projectController");
+
+router.get("/",              protect, isAdmin, getAllProjects);
+router.get("/designers",     protect, isAdmin, getDesigners);
+router.post("/from-lead",    protect, isAdmin, createProjectFromLead);
+router.put("/:id/assign",    protect, isAdmin, assignDesigner);
+router.put("/:id/status",    protect, isAdmin, updateProjectStatus);
+router.put("/:id/images",    protect, isAdmin, updateProjectImages);
+router.delete("/:id",        protect, isAdmin, deleteProject);
+
+module.exports = router;
+
+
+===== ./server/routes/shared/leadGenerationRoutes.js =====
+const router = require("express").Router();
+const { protect, isAdmin } = require("../../middleware/authMiddleware");
+const {
+  createLead,
+  getAllLeads,
+  getLeadById,
+  updateLeadStatus,
+  deleteLead,
+  convertLeadToProject,
+} = require("../../controllers/shared/leadGenerationController");
+
+const LeadGeneration = require("../../models/shared/LeadGeneration");
+const User = require("../../models/shared/User"); 
+
+router.get("/meta/designers", protect, isAdmin, async (req, res) => {
+  try {
+    const designers = await User.find(
+      { role: "designer", isActive: true },
+      "name email _id"
+    ).lean();
+
+    console.log("Designers Found:", designers);
+
+    res.json(designers);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Could not fetch designers" });
+  }
+});
+
+router.post("/",           protect, createLead);
+router.get("/",             protect, isAdmin, getAllLeads);
+router.get("/:id",         protect, isAdmin, getLeadById);
+router.put("/:id/status",  protect, isAdmin, updateLeadStatus);
+router.put("/:id/convert", protect, isAdmin, convertLeadToProject);
+router.delete("/:id",      protect, isAdmin, deleteLead);
+
+router.put("/:id/assign", protect, isAdmin, async (req, res) => {
+  try {
+    const { designerId } = req.body;
+    if (!designerId) return res.status(400).json({ message: "designerId required" });
+
+    const lead = await LeadGeneration.findByIdAndUpdate(
+      req.params.id,
+      {
+        assignedDesigner: designerId,
+        assignedAt: new Date(),
+        status: "assigned",
+      },
+      { new: true }
+    ).populate("assignedDesigner", "name email _id");
+
+    if (!lead) return res.status(404).json({ message: "Lead not found" });
+    res.json(lead);
+  } catch (err) {
+    console.error("Assign Error:", err);
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.put("/:id/unassign", protect, isAdmin, async (req, res) => {
+  try {
+    const lead = await LeadGeneration.findByIdAndUpdate(
+      req.params.id,
+      {
+        assignedDesigner: null,
+        assignedAt: null,
+        status: "contacted",
+      },
+      { new: true }
+    ).populate("assignedDesigner", "name email _id");
+
+    if (!lead) return res.status(404).json({ message: "Lead not found" });
+    res.json(lead);
+  } catch (err) {
+    console.error("Unassign Error:", err);
+    res.status(500).json({ message: err.message });
+  }
+});
+
+module.exports = router;
+
+
+===== ./server/routes/designer/designerRoutes.js =====
+const express = require("express");
+const router = express.Router();
+const { protect, isDesigner } = require("../../middleware/authMiddleware");
+
+const {
+  getDashboard, getMyProjects, getLeads, acceptLead, rejectLead,
+  getMyQuotations, createQuotation, getAppointments, updateAppointment,
+  getPayments, getInvoices, createInvoice, approveInvoice, rejectInvoice,
+  getRevenue, getProfile, updateProfile, deleteProfile, getPortfolio, addPortfolioItem,
+  updatePortfolioItem, deletePortfolioItem, updateDesignerInfo,
+  getChatCustomers, getChatMessages, getAssignedRequests,
+} = require("../../controllers/designer/designerController");
+
+router.get("/dashboard",               protect, isDesigner, getDashboard);
+router.get("/projects",                protect, isDesigner, getMyProjects);
+router.get("/leads",                   protect, isDesigner, getLeads);
+router.patch("/leads/:id/accept",      protect, isDesigner, acceptLead);
+router.patch("/leads/:id/reject",      protect, isDesigner, rejectLead);
+router.get("/assigned-requests",       protect, isDesigner, getAssignedRequests);
+router.get("/revenue",                 protect, isDesigner, getRevenue);
+router.get("/appointments",            protect, isDesigner, getAppointments);
+router.put("/appointments/:id/status", protect, isDesigner, updateAppointment);
+router.get("/quotations",              protect, isDesigner, getMyQuotations);
+router.post("/quotations",             protect, isDesigner, createQuotation);
+router.get("/invoices",                protect, isDesigner, getInvoices);
+router.post("/invoices",               protect, isDesigner, createInvoice);
+router.patch("/invoices/:id/approve",  protect, isDesigner, approveInvoice);
+router.patch("/invoices/:id/reject",   protect, isDesigner, rejectInvoice);
+router.get("/payments",                protect, isDesigner, getPayments);
+router.get("/profile",                 protect, isDesigner, getProfile);
+router.put("/profile",                 protect, isDesigner, updateProfile);
+router.delete("/profile",              protect, isDesigner, deleteProfile);
+router.put("/designer-info",           protect, isDesigner, updateDesignerInfo);
+router.get("/portfolio",               protect, isDesigner, getPortfolio);
+router.post("/portfolio",              protect, isDesigner, addPortfolioItem);
+router.put("/portfolio/:itemId",       protect, isDesigner, updatePortfolioItem);
+router.delete("/portfolio/:itemId",    protect, isDesigner, deletePortfolioItem);
+router.get("/chat/customers",          protect, isDesigner, getChatCustomers);
+router.get("/chat/:customerId",        protect, isDesigner, getChatMessages);
+
+module.exports = router;
+
+
+===== ./server/routes/customer/customerRoutes.js =====
+const express = require("express");
+const router = express.Router();
+const { protect, isCustomer } = require("../../middleware/authMiddleware");
+const { getDashboard, getProfile, updateProfile, getProjects, createProject, getQuotations, respondToQuotation, getPayments, getPendingPayments, createRazorpayOrder, verifyPayment, getInvoices, downloadInvoice, getChatDesigners, getChatMessages, getDesignersList } = require("../../controllers/customer/customerController");
+const { getMyLeads } = require("../../controllers/shared/leadGenerationController");
+
+router.get("/dashboard",              protect, isCustomer, getDashboard);
+router.get("/profile",                protect, isCustomer, getProfile);
+router.put("/profile",                protect, isCustomer, updateProfile);
+router.get("/projects",               protect, isCustomer, getProjects);
+router.post("/projects",              protect, isCustomer, createProject);
+router.get("/leads",                  protect, isCustomer, getMyLeads);  
+router.get("/designers/list",         protect, isCustomer, getDesignersList);
+router.get("/quotations",             protect, isCustomer, getQuotations);
+router.put("/quotations/:id/:action", protect, isCustomer, respondToQuotation);
+router.get("/payments",               protect, isCustomer, getPayments);
+router.get("/payments/pending",       protect, isCustomer, getPendingPayments);
+router.post("/payments/create-order", protect, isCustomer, createRazorpayOrder);
+router.post("/payments/verify",       protect, isCustomer, verifyPayment);
+router.get("/invoices",               protect, isCustomer, getInvoices);
+router.get("/invoices/:id/download",  protect, isCustomer, downloadInvoice);
+router.get("/chat/designers",         protect, isCustomer, getChatDesigners);
+router.get("/chat/:designerId",       protect, isCustomer, getChatMessages);
+
+module.exports = router;
+
+
+===== ./server/app.js =====
+const express = require("express");
+const cors = require("cors");
+const dotenv = require("dotenv");
+const path = require("path");
+const http = require("http");
+const { Server } = require("socket.io");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const hpp = require("hpp");
+const discoverRoutes = require('./routes/shared/discoverRoutes');
+const uploadRoutes = require('./routes/upload.routes');
+const paymentRoutes = require("./routes/shared/payment");
+
+dotenv.config();
+const connectDB = require("./config/db");
+
+console.log("ENV CHECK -> PORT:", process.env.PORT);
+console.log("ENV CHECK -> MONGODB_URI present:", !!process.env.MONGODB_URI);
+console.log("ENV CHECK -> MONGODB_URI present:", !!process.env.MONGODB_URI);
+
+connectDB()
+  .then(() => console.log("✅ MongoDB connected successfully"))
+  .catch((err) => console.error("❌ MongoDB connection FAILED:", err.message));
+
+const app    = express();
+const server = http.createServer(app);
+const io     = new Server(server, {
+  cors: { origin: "*", methods: ["GET", "POST"] },
+});
+
+const userSockets = {};
+io.on("connection", (socket) => {
+  socket.on("join", (userId) => {
+    userSockets[userId] = socket.id;
+    console.log(`User ${userId} joined socket ${socket.id}`);
+  });
+  socket.on("disconnect", () => {
+    for (const [uid, sid] of Object.entries(userSockets)) {
+      if (sid === socket.id) { delete userSockets[uid]; break; }
+    }
+  });
+});
+
+app.set("io", io);
+app.set("userSockets", userSockets);
+
+// ---- CORS ----
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://interiorvista-7sss.onrender.com",
+  'https://somyalaya.up.railway.app',
+  'https://accurate.up.railway.app',
+  'http://localhost:5173'
+  
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true); // curl/mobile/server-to-server
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    console.warn("⚠️ CORS blocked for origin:", origin);
+    return callback(new Error(`CORS policy: ${origin} allowed nahi hai`), false);
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
+
+// ---- Security: Helmet (includes clickjacking protection) ----
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  frameguard: { action: "deny" }, // X-Frame-Options: DENY — clickjacking block
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      frameAncestors: ["'none'"], // modern CSP clickjacking block
+    },
+  },
+  hsts: {
+    maxAge: 31536000,        // 1 year — browser will only use HTTPS for this domain
+    includeSubDomains: true, // enforce on subdomains too
+    preload: true,           // eligible for browsers' HSTS preload list
+  },
+}));
+
+// ---- Security: HTTP Param Pollution ----
+app.use(hpp());
+
+// ---- Security: NoSQL Injection sanitizer (Express 5 compatible) ----
+// express-mongo-sanitize crashes with Express 5 (req.query is read-only)
+// so we're using a custom middleware instead
+app.use((req, res, next) => {
+  const sanitize = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    for (const key of Object.keys(obj)) {
+      if (key.startsWith('$') || key.includes('.')) {
+        delete obj[key];
+      } else if (typeof obj[key] === 'object') {
+        sanitize(obj[key]);
+      }
+    }
+  };
+  sanitize(req.body);
+  sanitize(req.params);
+  // req.query is read-only in Express 5, so we don't touch it
+  next();
+});
+
+// ---- Rate limiting ----
+const { authLimiter, leadSubmissionLimiter } = require("./middleware/rateLimiter");
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+app.use("/api/leads", leadSubmissionLimiter); // lead submission spam protection
+
+// ---- Body parser + static files ----
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// ---- Request logger ----
+app.use("/api", (req, res, next) => {
+  console.log(`➡️  ${req.method} ${req.originalUrl}`);
+  next();
+});
+
+// ---- Routes ----
+app.use("/api", require("./routes/index"));
+app.use("/api/customer",         require("./routes/customer/Customer.quoterequests"));
+app.use("/api/public/portfolio", require("./routes/designer/publicPortfolio"));
+app.use("/api/city-services",    require("./routes/shared/Cityserviceroutes"));
+app.use('/api/discover',         discoverRoutes);
+app.use('/api/upload',           uploadRoutes);
+
+app.get("/", (req, res) => res.send("API Running"));
+
+// ---- Health check ----
+app.get("/api/health", (req, res) => {
+  const mongoose = require("mongoose");
+  res.json({
+    status: "ok",
+    dbConnected: mongoose.connection.readyState === 1,
+    env: process.env.NODE_ENV || "not set",
+  });
+});
+
+// ---- Global error handler ----
+app.use((err, req, res, next) => {
+  console.error("GLOBAL ERROR:", err.stack);
+  const isDev = process.env.NODE_ENV === "development";
+  res.status(err.status || 500).json({
+    message: isDev ? err.message : "Something went wrong",
+    ...(isDev && { stack: err.stack }),
+  });
+});
+app.use("/api/payment", require("./routes/shared/payment"));
+
+const PORT = process.env.PORT || 5001;
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
