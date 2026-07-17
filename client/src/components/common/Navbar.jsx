@@ -33,6 +33,13 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
+  // FIXED LOGOUT HANDLER
+  // Earlier this was dispatching a raw plain object: { type: 'auth/logoutUser' }
+  // which didn't match any reducer case (the real reducer action type is 'auth/logout'),
+  // so state.auth never updated even though localStorage was cleared.
+  // Fix: dispatch the actual `logout` action creator imported from authSlice.
+  // Note: the `logout` reducer in authSlice already clears 'user' and 'token'
+  // from localStorage itself, so we don't need to do it again here.
   const handleLogoutClick = () => {
     dispatch(logout());
     navigate('/');
