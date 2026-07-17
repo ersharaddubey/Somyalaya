@@ -3,7 +3,6 @@ import { getAdminOrdersApi, updateOrderStatusApi } from '../../../api/orderApi';
 
 const STATUS_OPTIONS = ['placed', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 
-// 🎨 Dark-theme friendly badge colors (solid-ish bg + light text, works on dark cards)
 const statusColor = {
   placed: 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/20',
   confirmed: 'bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/20',

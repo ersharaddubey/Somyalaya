@@ -25,4 +25,6 @@ server/scripts/designers_seed_data.json
 # Ignore user uploaded assets
 server/uploads/
 
-client/public/googlea91f5fd5f5572e8e.html
+client/public/googlea91f5fd5f5572e8e.htmlnode_modules/
+client/node_modules/
+server/node_modules/
