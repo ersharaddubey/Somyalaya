@@ -98,13 +98,10 @@ const AdminPaletteStaging = () => {
     }
   };
   const openAddNew = () => {
-<<<<<<< HEAD
     if (showForm && !isEditing) {
       setShowForm(false);
       return;
     }
-=======
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     setForm({
       title: '',
       subCategory: 'MODULAR KITCHEN',
@@ -172,15 +169,9 @@ const AdminPaletteStaging = () => {
   };
   return <div className="min-h-screen bg-babyblossom p-6">
       <PaletteHeader activeSubCategory={activeSubCategory} leftContent={leftContent} totalItems={filteredMaterials.length} onAddNew={openAddNew} onEditLeftContent={openLeftEditor} />
-<<<<<<< HEAD
       <PaletteForm showForm={showForm} isEditing={isEditing} form={form} setForm={setForm} isSubmitting={isSubmitting} onFileChange={handleFileChange} onSubmit={handleSubmit} onClose={() => setShowForm(false)} />
       <PaletteBody filteredMaterials={filteredMaterials} loading={loading} activeSubCategory={activeSubCategory} setActiveSubCategory={setActiveSubCategory} onEdit={openEdit} onDelete={handleDelete} />
       <PaletteLeftContentForm showLeftForm={showLeftForm} leftForm={leftForm} setLeftForm={setLeftForm} isLeftSubmitting={isLeftSubmitting} onSubmit={handleLeftSubmit} onClose={() => setShowLeftForm(false)} />
-=======
-      <PaletteBody filteredMaterials={filteredMaterials} loading={loading} activeSubCategory={activeSubCategory} setActiveSubCategory={setActiveSubCategory} onEdit={openEdit} onDelete={handleDelete} />
-      <PaletteLeftContentForm showLeftForm={showLeftForm} leftForm={leftForm} setLeftForm={setLeftForm} isLeftSubmitting={isLeftSubmitting} onSubmit={handleLeftSubmit} onClose={() => setShowLeftForm(false)} />
-      <PaletteForm showForm={showForm} isEditing={isEditing} form={form} setForm={setForm} isSubmitting={isSubmitting} onFileChange={handleFileChange} onSubmit={handleSubmit} onClose={() => setShowForm(false)} />
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     </div>;
 };
 export default AdminPaletteStaging;

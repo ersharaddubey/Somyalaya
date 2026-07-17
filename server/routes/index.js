@@ -22,7 +22,6 @@ router.use('/designer/wallet', require('./designer/walletRoutes'));
 router.use('/admin/portfolio', require('./admin/adminPortfolioRoutes'));
 router.use('/public/portfolio-faqs', require('./designer/publicPortfolioFaqRoutes'));
 router.use('/unsplash', require('./shared/unsplashRoutes'));
-<<<<<<< HEAD
 
 // Decor Store (Custom E-commerce Section)
 router.use('/admin/products', require('./admin/productRoutes'));
@@ -31,6 +30,4 @@ router.use('/products', require('./shared/productRoutes'));
 router.use('/customer/cart', require('./customer/cartRoutes'));
 router.use('/customer/orders', require('./customer/orderRoutes'));
 
-=======
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 module.exports = router;

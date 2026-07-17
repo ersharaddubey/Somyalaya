@@ -2,13 +2,9 @@ import React, { useState, useEffect } from 'react';
 import LeadsHeader from './LeadsHeader';
 import LeadsForm from './LeadsForm';
 import LeadsBody from './LeadsBody';
-<<<<<<< HEAD
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
-=======
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 const authHeaders = () => {
   const token = localStorage.getItem('token');
   return {
@@ -16,7 +12,6 @@ const authHeaders = () => {
     Authorization: `Bearer ${token}`
   };
 };
-<<<<<<< HEAD
 
 const ClientLeads = () => {
   const [allLeads, setAllLeads] = useState([]);
@@ -25,12 +20,6 @@ const ClientLeads = () => {
   const [loadingContact, setLoadingContact] = useState(true);
   const [activeTab, setActiveTab] = useState('lead-gen');
 
-=======
-const ClientLeads = () => {
-  const [allLeads, setAllLeads] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('lead-gen');
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   const fetchLeads = async () => {
     setLoading(true);
     try {
@@ -45,7 +34,6 @@ const ClientLeads = () => {
       setLoading(false);
     }
   };
-<<<<<<< HEAD
 
   const fetchContactLeads = async () => {
     setLoadingContact(true);
@@ -67,11 +55,6 @@ const ClientLeads = () => {
     fetchContactLeads();
   }, []);
 
-=======
-  useEffect(() => {
-    fetchLeads();
-  }, []);
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   const handleDelete = async id => {
     try {
       await fetch(`${API_BASE}/api/leads/${id}`, {
@@ -83,7 +66,6 @@ const ClientLeads = () => {
       console.error(err);
     }
   };
-<<<<<<< HEAD
 
   const handleDeleteContactLead = async id => {
     try {
@@ -159,23 +141,3 @@ const ClientLeads = () => {
 };
 
 export default ClientLeads;
-=======
-  const leadGenLeads = allLeads.filter(l => l.type !== 'consultation');
-  const bookConsultList = allLeads.filter(l => l.type === 'consultation');
-  const TABS = [{
-    id: 'lead-gen',
-    label: '🎯 Quote Requests',
-    count: leadGenLeads.length
-  }, {
-    id: 'consult',
-    label: '📅 Book Consultation',
-    count: bookConsultList.length
-  }];
-  return <div className="max-w-5xl mx-auto mt-6">
-      <LeadsHeader activeTab={activeTab} setActiveTab={setActiveTab} tabs={TABS} />
-      <LeadsForm onRefreshAll={fetchLeads} />
-      <LeadsBody activeTab={activeTab} bookConsultList={bookConsultList} loadingC={loading} onDeleteConsultation={handleDelete} leadGenLeads={leadGenLeads} loadingLG={loading} onDeleteLeadGen={handleDelete} />
-    </div>;
-};
-export default ClientLeads;
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6

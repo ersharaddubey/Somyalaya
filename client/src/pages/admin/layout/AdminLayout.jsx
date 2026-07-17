@@ -76,7 +76,6 @@ const NAV_ITEMS = [{
   section: 'wallets',
   match: s => s === 'wallets',
   onClick: set => set('wallets')
-<<<<<<< HEAD
 }, {
   label: '🛋️ Decor Store Products',
   section: 'products',
@@ -98,9 +97,6 @@ const NAV_ITEMS = [{
   }
 }
 ];
-=======
-}];
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 const AdminLayout = ({
   children,
   currentSection,

@@ -14,10 +14,7 @@
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.0",
     "axios": "^1.18.0",
-<<<<<<< HEAD
     "cors": "^2.8.6",
-=======
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     "express": "^5.2.1",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
@@ -41,8 +38,6 @@
     "tailwindcss": "^4.3.0",
     "vite": "^8.0.12"
   }
-<<<<<<< HEAD
+
 }
-=======
-}
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
+

@@ -26,12 +26,9 @@ const NAV_ITEMS = [{
   label: "🛡️ My Warranties",
   path: "/customer/warranties"
 }, {
-<<<<<<< HEAD
   label: "🛍️ My Orders",
   path: "/customer/orders"
 }, {
-=======
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   label: "🧾 Wallet",
   path: "/customer/Wallet"
 }, {

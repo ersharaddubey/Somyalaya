@@ -18,7 +18,6 @@ export default function FullPageContact() {
   const themes = ['Minimalist', 'Luxury Modern', 'Japandi', 'Industrial'];
   const timelines = ['Immediate', '1-3 Months', '3+ Months'];
 
-<<<<<<< HEAD
  const handleSubmit = async (e) => {
   e.preventDefault();
   try {
@@ -37,11 +36,6 @@ export default function FullPageContact() {
     }
 
     console.log('Saved:', await res.json());
-=======
-  const handleSubmit = e => {
-    e.preventDefault();
-    console.log('Premium Architectural Request Data:', formData);
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     setSubmitted(true);
     setFormData({
       name: '',
@@ -53,16 +47,11 @@ export default function FullPageContact() {
       message: ''
     });
     setTimeout(() => setSubmitted(false), 4000);
-<<<<<<< HEAD
   } catch (err) {
     console.error('Submission error:', err);
     alert('Something went wrong. Please try again.'); // ya koi error UI state use kar sakte ho
   }
 };
-=======
-  };
-
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   return (
     <div className="min-h-screen bg-babyblossom text-obsidianplum flex flex-col antialiased">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 flex-grow">

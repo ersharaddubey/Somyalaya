@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-<<<<<<< HEAD
 
 const contactInquirySchema = new mongoose.Schema(
   {
@@ -52,28 +51,3 @@ const contactInquirySchema = new mongoose.Schema(
 );
 
 module.exports = mongoose.model('ContactInquiry', contactInquirySchema);
-=======
-const contactSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  email: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  phone: {
-    type: String,
-    trim: true
-  },
-  message: {
-    type: String,
-    trim: true
-  }
-}, {
-  timestamps: true
-});
-module.exports = mongoose.models.Contact || mongoose.model('Contact', contactSchema);
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6

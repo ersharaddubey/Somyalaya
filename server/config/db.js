@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
@@ -17,20 +16,10 @@ const connectDB = async () => {
   if (!dbURI) {
     console.error("❌ MONGODB_URI not found in .env file — DB-dependent routes will fail until this is set.");
     return false;
-=======
-require('dotenv').config();
-const mongoose = require('mongoose');
-const connectDB = async () => {
-  const dbURI = process.env.MONGODB_URI;
-  if (!dbURI) {
-    console.error("❌ MONGODB_URI not found in .env file");
-    process.exit(1);
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   }
   try {
     await mongoose.connect(dbURI);
     console.log(`🔥 MongoDB Connected Successfully to: ${mongoose.connection.name}`);
-<<<<<<< HEAD
     return true;
   } catch (err) {
     console.error("❌ MongoDB Connection Failed (server will keep running and mongoose will keep retrying):", err.message);
@@ -44,13 +33,4 @@ mongoose.connection.on('reconnected', () => console.log("✅ Mongoose Reconnecte
 // 🛠️ FIX: just log DB errors, never exit the process because of them.
 mongoose.connection.on('error', err => console.error("Mongoose Error:", err.message));
 
-=======
-  } catch (err) {
-    console.error("❌ MongoDB Connection Failed:", err.message);
-    process.exit(1);
-  }
-};
-mongoose.connection.on('connected', () => console.log("✅ Mongoose Connected"));
-mongoose.connection.on('error', err => console.error("Mongoose Error:", err));
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 module.exports = connectDB;
