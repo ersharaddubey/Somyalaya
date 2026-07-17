@@ -70,6 +70,7 @@ const PaletteForm = ({
   onClose
 }) => {
   if (!showForm) return null;
+<<<<<<< HEAD
   return <div className="bg-babyblossom rounded-2xl w-full shadow-md border-2 border-obsidianplum/20 overflow-hidden mb-8">
       <div className="px-6 py-4 border-b border-onionwhite flex justify-between items-center bg-babyblossom">
           <h2 className="text-base font-bold text-obsidianplum">
@@ -78,6 +79,17 @@ const PaletteForm = ({
           <button onClick={onClose} className="text-greycarmine hover:text-greycarmine"><X size={18} /></button>
         </div>
         <form onSubmit={onSubmit} className="p-6 space-y-4">
+=======
+  return <div className="fixed inset-0 bg-onionwhite/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-babyblossom rounded-2xl w-full max-w-lg shadow-xl border border-onionwhite overflow-hidden">
+        <div className="px-6 py-4 border-b border-onionwhite flex justify-between items-center bg-babyblossom">
+          <h2 className="text-base font-bold text-obsidianplum">
+            {isEditing ? 'Update Material Specification' : 'Append New Material Leaf'}
+          </h2>
+          <button onClick={onClose} className="text-greycarmine hover:text-greycarmine"><X size={18} /></button>
+        </div>
+        <form onSubmit={onSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
           <div>
             <label className="block text-xs font-bold uppercase text-greycarmine mb-1.5">Structural Sub Category</label>
             <select value={form.subCategory} onChange={e => setForm({
@@ -128,6 +140,10 @@ const PaletteForm = ({
             </button>
           </div>
         </form>
+<<<<<<< HEAD
+=======
+      </div>
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     </div>;
 };
 export default PaletteForm;

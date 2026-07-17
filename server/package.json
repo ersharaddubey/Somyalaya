@@ -16,7 +16,10 @@
     "cashfree-pg": "^6.0.4",
     "cloudinary": "^2.10.0",
     "cors": "^2.8.6",
+<<<<<<< HEAD
     "csv-parser": "^3.2.1",
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.2",

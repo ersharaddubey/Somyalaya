@@ -11,8 +11,12 @@ const discoverRoutes = require('./routes/shared/discoverRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const paymentRoutes = require("./routes/shared/paymentRoutes");
 
+<<<<<<< HEAD
 // 🛠️ FIX: dotenv.config() setup for proper .env tracking from root or server folder
 dotenv.config({ path: path.join(__dirname, '.env') });
+=======
+dotenv.config();
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 const connectDB = require("./config/db");
 
 console.log("ENV CHECK -> PORT:", process.env.PORT);
@@ -20,11 +24,15 @@ console.log("ENV CHECK -> MONGODB_URI present:", !!process.env.MONGODB_URI);
 
 // Connect Database
 connectDB()
+<<<<<<< HEAD
   .then(isConnected => {
     if (!isConnected) {
       console.error("❌ MongoDB is NOT connected — DB-dependent routes will fail until MONGODB_URI is fixed and the server restarted.");
       return;
     }
+=======
+  .then(() => {
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     console.log("✅ MongoDB connected successfully");
     try {
       require('./models/customer/quoteRequestModel'); 
@@ -37,6 +45,7 @@ connectDB()
 
 const app = express();
 const server = http.createServer(app);
+<<<<<<< HEAD
 
 // 🛠️ Allowed Origins Array
 const allowedOrigins = [
@@ -63,6 +72,12 @@ const io = new Server(server, {
     origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     credentials: true
+=======
+const io = new Server(server, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   }
 });
 
@@ -86,6 +101,7 @@ io.on("connection", socket => {
 app.set("io", io);
 app.set("userSockets", userSockets);
 
+<<<<<<< HEAD
 // 🛠️ CORS Middleware
 app.use(cors({
   origin: checkOrigin,
@@ -99,6 +115,30 @@ app.use(cors({
     "x-request-timestamp", 
     "x-request-nonce"     
   ]
+=======
+// 🛠️ FIX: Added your new custom domains to avoid CORS blocks in production
+const allowedOrigins = [
+  "http://localhost:5173", 
+  "http://localhost:3000", 
+  "https://somyalaya.up.railway.app", 
+  "https://accurate.up.railway.app",
+  "https://somyalaya.com",        
+  "https://www.somyalaya.com"    
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    // allow any localhost with any port (useful for Vite dev server choosing ports)
+    if (/^http:\/\/localhost(:\d+)?$/.test(origin)) return callback(null, true);
+    console.warn("⚠️ CORS blocked for origin:", origin);
+    return callback(new Error(`CORS policy: ${origin} allowed nahi hai`), false);
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 }));
 
 app.use(helmet({
@@ -123,6 +163,7 @@ app.use(helmet({
 
 app.use(hpp());
 
+<<<<<<< HEAD
 const { authLimiter, leadSubmissionLimiter } = require("./middleware/rateLimiterMiddleware");
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
@@ -132,6 +173,8 @@ app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
 // 🛠️ Sanitation layers pipeline
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 app.use((req, res, next) => {
   const sanitize = obj => {
     if (!obj || typeof obj !== 'object') return;
@@ -148,6 +191,16 @@ app.use((req, res, next) => {
   next();
 });
 
+<<<<<<< HEAD
+=======
+const { authLimiter, leadSubmissionLimiter } = require("./middleware/rateLimiterMiddleware");
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 app.use((req, res, next) => {
   if (!req.body || typeof req.body !== "object") req.body = {};
   next();
@@ -160,6 +213,7 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
+<<<<<<< HEAD
 // ==========================================
 // 🚀 App Routes
 // ==========================================
@@ -172,6 +226,10 @@ app.use("/api", require("./routes/index"));
 // 🆕 Direct integration for product routes to handle /api/products/bulk-import safely
 app.use("/api/products", require("./routes/admin/productRoutes")); 
 
+=======
+// App Routes
+app.use("/api", require("./routes/index"));
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 app.use("/api/customer", require("./routes/customer/quoteRequestRoutes"));
 app.use("/api/public/portfolio", require("./routes/designer/publicPortfolioRoutes"));
 app.use("/api/public/projects", require("./routes/designer/publicProjectRoutes"));
@@ -202,7 +260,11 @@ app.use((err, req, res, next) => {
   });
 });
 
+<<<<<<< HEAD
 // Server Start
+=======
+// 🛠️ FIX: Hardcoded host hatakar "0.0.0.0" lagaya taaki Railway proxies external traffic properly route kar sakein
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 const PORT = process.env.PORT || 5001;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);

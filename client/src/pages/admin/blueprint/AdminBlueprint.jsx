@@ -43,10 +43,13 @@ export default function AdminBlueprint() {
     fetchBlueprints();
   }, []);
   const handleAddNew = () => {
+<<<<<<< HEAD
     if (showModal && !isEditing) {
       setShowModal(false);
       return;
     }
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     setFormData(emptyForm);
     setImageFile(null);
     setImagePreview('');
@@ -115,7 +118,12 @@ export default function AdminBlueprint() {
   };
   return <div className="min-h-screen bg-babyblossom">
       <BlueprintHeader total={designs.length} onAddNew={handleAddNew} />
+<<<<<<< HEAD
       <BlueprintForm showModal={showModal} isEditing={isEditing} formData={formData} imageFile={imageFile} imagePreview={imagePreview} currentImage={currentImage} saving={saving} onChange={handleChange} onImageChange={handleImageChange} onSubmit={handleSubmit} onClose={() => setShowModal(false)} />
       <BlueprintBody designs={designs} loading={loading} onAddNew={handleAddNew} onEdit={handleEdit} onDelete={handleDelete} />
+=======
+      <BlueprintBody designs={designs} loading={loading} onAddNew={handleAddNew} onEdit={handleEdit} onDelete={handleDelete} />
+      <BlueprintForm showModal={showModal} isEditing={isEditing} formData={formData} imageFile={imageFile} imagePreview={imagePreview} currentImage={currentImage} saving={saving} onChange={handleChange} onImageChange={handleImageChange} onSubmit={handleSubmit} onClose={() => setShowModal(false)} />
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
     </div>;
 }

@@ -21,12 +21,21 @@ const BlueprintForm = ({
   onClose
 }) => {
   if (!showModal) return null;
+<<<<<<< HEAD
   return <div className="bg-[#1c2e3b] border-2 border-border-glass-light rounded-2xl w-full shadow-glass-depth p-8 mb-8 animate-fade-in">
+=======
+  return <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+      <div className="bg-[#1c2e3b] border border-border-glass-light rounded-2xl w-full max-w-lg shadow-glass-depth p-8 max-h-[90vh] overflow-y-auto custom-scrollbar animate-scale-up" onClick={e => e.stopPropagation()}>
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
         
         <div className="flex justify-between items-start mb-6">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/50 mb-1">
+<<<<<<< HEAD
               {isEditing ? 'Edit Entry' : '🆕 New Entry'}
+=======
+              {isEditing ? 'Edit Entry' : 'New Entry'}
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
             </p>
             <h2 className="text-xl font-black uppercase tracking-wide text-white">
               {isEditing ? 'Update Blueprint' : 'Add Blueprint'}
@@ -115,6 +124,10 @@ const BlueprintForm = ({
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
             {isEditing ? 'Update' : 'Save'}
           </div>
+<<<<<<< HEAD
+=======
+        </div>
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
       </div>
     </div>;
 };

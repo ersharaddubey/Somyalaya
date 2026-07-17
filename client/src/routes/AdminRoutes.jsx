@@ -12,15 +12,21 @@ import AdminProjects from '../pages/admin/projects/AdminProjects';
 import QuotationApprovals from '../pages/admin/Quotations/QuotationApprovals';
 import AdminDiscover from '../pages/admin/discover/AdminDiscover';
 import AdminWallets from '../pages/admin/wallets/AdminWallets';
+<<<<<<< HEAD
 import AdminProducts from '../pages/admin/products/AdminProducts';
 import AdminOrders from '../pages/admin/products/AdminOrders';
 import BulkImport from '../pages/admin/BulkImport'; 
 
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 export default function AdminRoutes() {
   const [currentSection, setCurrentSection] = useState('home');
   const [category, setCategory] = useState('');
   const resetEditState = () => {};
+<<<<<<< HEAD
 
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
   const renderPage = () => {
     switch (currentSection) {
       case 'home':
@@ -45,6 +51,7 @@ export default function AdminRoutes() {
         return <AdminDiscover />;
       case 'wallets':
         return <AdminWallets />;
+<<<<<<< HEAD
       case 'products':
         return <AdminProducts />;
       case 'decor-orders':
@@ -56,10 +63,15 @@ export default function AdminRoutes() {
       case 'bulk-import':
         return <BulkImport />;
         
+=======
+      case 'quotation-approvals':
+        return <QuotationApprovals />;
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
       default:
         return <DashboardHome setCurrentSection={setCurrentSection} />;
     }
   };
+<<<<<<< HEAD
 
   return (
     <AdminLayout 
@@ -73,3 +85,9 @@ export default function AdminRoutes() {
     </AdminLayout>
   );
 }
+=======
+  return <AdminLayout currentSection={currentSection} setCurrentSection={setCurrentSection} resetEditState={resetEditState} category={category} setCategory={setCategory}>
+      {renderPage()}
+    </AdminLayout>;
+}
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6

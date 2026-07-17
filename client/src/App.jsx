@@ -21,11 +21,14 @@ import PaletteStagingView from './components/public/Home/PaletteStagingView';
 import PortfolioCategory from './pages/public/Portfolio/PortfolioCategory';
 import Discover from './pages/public/Discover/discover';
 import CuratedDesigns from './pages/public/Inspiration/CuratedDesigns';
+<<<<<<< HEAD
 import DecorStore from './pages/public/DecorStore/DecorStore';
 import ProductDetail from './pages/public/DecorStore/ProductDetail';
 import CartPage from './pages/public/DecorStore/Cart';
 import Checkout from './pages/public/DecorStore/Checkout';
 import OrderSuccess from './pages/public/DecorStore/OrderSuccess';
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 import CustomerRoutes from './routes/CustomerRoutes';
 import AdminRoutes from './routes/AdminRoutes';
 import DesignerRoutes from './routes/DesignerRoutes';
@@ -75,11 +78,14 @@ const AppContent = () => {
         <Route path="/portfolio/:category/:subCategory" element={<PortfolioCategory />} />
         <Route path="/Discover" element={<Discover />} />
         <Route path="/inspiration/:slug" element={<CuratedDesigns />} />
+<<<<<<< HEAD
         <Route path="/decor-store" element={<DecorStore />} />
         <Route path="/decor-store/cart" element={<CartPage />} />
         <Route path="/decor-store/checkout" element={<Checkout />} />
         <Route path="/decor-store/order-success" element={<OrderSuccess />} />
         <Route path="/decor-store/:slug" element={<ProductDetail />} />
+=======
+>>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
