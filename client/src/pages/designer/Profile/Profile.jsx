@@ -5,6 +5,16 @@ import { logout } from '../../../redux/authSlice';
 
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
+// 🛠️ FIX 1: Field कॉम्पोनेंट को Profile से बाहर निकाला, ताकि यह री-रेंडर पर अनमाउंट न हो
+const Field = ({ label, children, span2 = false }) => (
+  <div className={span2 ? 'md:col-span-2' : ''}>
+    <label className="text-xs font-semibold text-greycarmine block mb-1.5 tracking-wide">
+      {label}
+    </label>
+    {children}
+  </div>
+);
+
 export default function Profile() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -41,7 +51,6 @@ export default function Profile() {
   const snapshot = useRef(null);
   const token = localStorage.getItem('token');
 
-  // सुनिश्चित करता है कि सर्वर से आने वाला डेटाबेस का अवतार स्टेट में सही से सिंक हो
   const mergeProfile = (prev, incoming) => ({
     ...prev,
     ...incoming,
@@ -68,10 +77,27 @@ export default function Profile() {
       .finally(() => setLoading(false));
   }, [token]);
 
+  // 🛠️ FIX 2: स्टेबल चेंज हैंडलर्स
+  const handleChange = (field, value) => {
+    setProfile(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleSocialChange = (platformKey, value) => {
+    setProfile(prev => ({
+      ...prev,
+      socials: {
+        ...prev.socials,
+        [platformKey]: value
+      }
+    }));
+  };
+
   const handleImageChange = e => {
     const file = e.target.files[0];
     if (file) {
-      // 10MB से बड़ी इमेज होने पर फ्रंटएंड पर ही अलर्ट दें
       if (file.size > 10 * 1024 * 1024) {
         setErrorMsg('इमेज का साइज़ 10MB से कम होना चाहिए।');
         return;
@@ -80,7 +106,7 @@ export default function Profile() {
       reader.onloadend = () => {
         setProfile(prev => ({
           ...prev,
-          avatar: reader.result // Base64 स्ट्रिंग स्टेट में स्टोर होगी
+          avatar: reader.result
         }));
       };
       reader.readAsDataURL(file);
@@ -179,17 +205,9 @@ export default function Profile() {
     }
   };
 
-  const inputCls = (extra = '') => `w-full px-5 py-3 rounded-2xl border text-sm transition-colors outline-none
+  // 🛠️ FIX 3: inputCls को एक नॉर्मल स्ट्रिंग फंक्शन रखा, लेकिन इसके अंदर कोई भी रैंडम डायनामिक जनरेशन नहीं है
+  const getInputCls = (extra = '') => `w-full px-5 py-3 rounded-2xl border text-sm transition-colors outline-none
      ${editing ? 'border-onionwhite focus:border-obsidianplum bg-babyblossom' : 'bg-babyblossom border-onionwhite text-greycarmine'} ${extra}`;
-
-  const Field = ({ label, children, span2 = false }) => (
-    <div className={span2 ? 'md:col-span-2' : ''}>
-      <label className="text-xs font-semibold text-greycarmine block mb-1.5 tracking-wide">
-        {label}
-      </label>
-      {children}
-    </div>
-  );
 
   if (loading) return (
     <div className="flex items-center justify-center h-96">
@@ -281,11 +299,11 @@ export default function Profile() {
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Field label="Full Name">
-                  <input type="text" value={profile.name} disabled={!editing} onChange={e => setProfile({ ...profile, name: e.target.value })} className={inputCls()} />
+                  <input key="p-name" type="text" value={profile.name} disabled={!editing} onChange={e => handleChange('name', e.target.value)} className={getInputCls()} />
                 </Field>
 
                 <Field label="Professional Headline">
-                  <input type="text" value={profile.headline} disabled={!editing} placeholder="e.g. Interior Designer" onChange={e => setProfile({ ...profile, headline: e.target.value })} className={inputCls()} />
+                  <input key="p-headline" type="text" value={profile.headline} disabled={!editing} placeholder="e.g. Interior Designer" onChange={e => handleChange('headline', e.target.value)} className={getInputCls()} />
                 </Field>
 
                 <Field label="Country">
@@ -293,19 +311,19 @@ export default function Profile() {
                 </Field>
 
                 <Field label="State">
-                  <input type="text" value={profile.state} disabled={!editing} placeholder="e.g. Maharashtra" onChange={e => setProfile({ ...profile, state: e.target.value })} className={inputCls()} />
+                  <input key="p-state" type="text" value={profile.state} disabled={!editing} placeholder="e.g. Maharashtra" onChange={e => handleChange('state', e.target.value)} className={getInputCls()} />
                 </Field>
 
                 <Field label="City">
-                  <input type="text" value={profile.city} disabled={!editing} placeholder="e.g. Mumbai" onChange={e => setProfile({ ...profile, city: e.target.value })} className={inputCls()} />
+                  <input key="p-city" type="text" value={profile.city} disabled={!editing} placeholder="e.g. Mumbai" onChange={e => handleChange('city', e.target.value)} className={getInputCls()} />
                 </Field>
 
                 <Field label="Phone">
-                  <input type="tel" value={profile.phone} disabled={!editing} onChange={e => setProfile({ ...profile, phone: e.target.value })} className={inputCls()} />
+                  <input key="p-phone" type="tel" value={profile.phone} disabled={!editing} onChange={e => handleChange('phone', e.target.value)} className={getInputCls()} />
                 </Field>
 
                 <Field label="Email Address" span2>
-                  <input type="email" value={profile.email} disabled={!editing} onChange={e => setProfile({ ...profile, email: e.target.value })} className={inputCls()} />
+                  <input key="p-email" type="email" value={profile.email} disabled={!editing} onChange={e => handleChange('email', e.target.value)} className={getInputCls()} />
                 </Field>
               </div>
             </section>
@@ -316,7 +334,7 @@ export default function Profile() {
                 2. Professional Summary
               </h4>
               <Field label="About Me / Design Philosophy">
-                <textarea rows={4} value={profile.bio} disabled={!editing} placeholder="Write a short professional bio..." onChange={e => setProfile({ ...profile, bio: e.target.value })} className={inputCls('resize-y')} />
+                <textarea key="p-bio" rows={4} value={profile.bio} disabled={!editing} placeholder="Write a short professional bio..." onChange={e => handleChange('bio', e.target.value)} className={getInputCls('resize-y')} />
               </Field>
             </section>
 
@@ -327,7 +345,7 @@ export default function Profile() {
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Field label="Signature Design Style">
-                  <select value={profile.signatureStyle} disabled={!editing} onChange={e => setProfile(prev => ({ ...prev, signatureStyle: e.target.value }))} className={inputCls()}>
+                  <select key="p-style" value={profile.signatureStyle} disabled={!editing} onChange={e => handleChange('signatureStyle', e.target.value)} className={getInputCls()}>
                     <option value="">Select Style</option>
                     <option value="Minimalist Modern">Minimalist Modern</option>
                     <option value="Contemporary Luxury">Contemporary Luxury</option>
@@ -338,7 +356,7 @@ export default function Profile() {
                 </Field>
 
                 <Field label="Specialization">
-                  <select value={profile.specialization} disabled={!editing} onChange={e => setProfile(prev => ({ ...prev, specialization: e.target.value }))} className={inputCls()}>
+                  <select key="p-spec" value={profile.specialization} disabled={!editing} onChange={e => handleChange('specialization', e.target.value)} className={getInputCls()}>
                     <option value="">Select Specialization</option>
                     <option value="Luxury Residential">Luxury Residential</option>
                     <option value="High-end Villas">High-end Villas</option>
@@ -378,10 +396,7 @@ export default function Profile() {
                     <div key={key} className="flex gap-3 items-end">
                       <div className="flex-1">
                         <label className="text-xs font-semibold text-greycarmine block mb-1">{key}</label>
-                        <input type="url" value={profile.socials[key]} disabled={!editing} onChange={e => setProfile({
-                          ...profile,
-                          socials: { ...profile.socials, [key]: e.target.value }
-                        })} className={inputCls()} />
+                        <input key={`social-${key}`} type="url" value={profile.socials[key]} disabled={!editing} onChange={e => handleSocialChange(key, e.target.value)} className={getInputCls()} />
                       </div>
                       {editing && (
                         <button type="button" onClick={() => handleRemoveSocialLink(key)} className="text-greycarmine hover:text-obsidianplum pb-3 transition-colors text-lg leading-none">

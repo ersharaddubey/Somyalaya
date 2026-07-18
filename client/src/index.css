@@ -3,12 +3,9 @@
 @theme {
   --font-sans: "Poppins", sans-serif;
 
-  /* Smart Home UI - Dark Theme Backgrounds */
-  --color-bg-start: #2A2B30;      /* Dark Slate Gray (Top/Ambient gradient) */
-  --color-bg-end: #121316;        /* Deep Black (Bottom shadow depth) */
-  
-  /* Vibrant Lime-Yellow Accents (From active toggles/sliders) */
-  --color-accent-lime: #E5FF45;   /* Electric Lime/Yellow */
+  --color-bg-start: #2A2B30;    
+  --color-bg-end: #121316;      
+  --color-accent-lime: #E5FF45;  
   --color-accent-lime-glow: rgba(229, 255, 69, 0.25);
 
   /* Frosted Glass Panels (Neutral tones matching the UI cards) */
