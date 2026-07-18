@@ -137,7 +137,7 @@ export default function Ourdesigners() {
                   key={service}
                   onClick={() => setActiveService(prev => prev === service ? '' : service)}
                   title={service}
-                  className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border ${
+                  className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider duration-200 border ${
                     activeService === service ? 'bg-white/10 text-white border-white/30 shadow-md' : 'bg-transparent text-white border-white/10 hover:border-white/30'
                   }`}
                 >
@@ -156,7 +156,7 @@ export default function Ourdesigners() {
                 <button
                   key={loc}
                   onClick={() => setActiveLocation(prev => prev === loc ? '' : loc)}
-                  className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border ${
+                  className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider duration-200 border ${
                     activeLocation === loc ? 'bg-white/10 text-white border-white/30 shadow-md' : 'bg-transparent text-white border-white/10 hover:border-white/30'
                   }`}
                 >
@@ -230,47 +230,57 @@ export default function Ourdesigners() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {visibleDesigners.map(d => {
-                  // Resolve correct profile image URL setup
+                  // Profile Image Mapping
                   const imgUrl = d.avatar || d.profileImage;
-                  const finalImgSrc = imgUrl ? (imgUrl.startsWith('http') ? imgUrl : `${API_BASE}${imgUrl}`) : null;
+                  const finalImgSrc = imgUrl ? ((imgUrl.startsWith('http') || imgUrl.startsWith('data:')) ? imgUrl : `${API_BASE}${imgUrl}`) : null;
 
-                  // Dynamic Cover Image Placeholder Logic if dynamic image loading isn't fully integrated here
-                  const coverImageSrc = d.portfolio?.[0]?.image || '';
+                  // Fixed Banner/Cover Image Resolution Logic
+                  const portfolioItem = d.portfolio?.[0];
+                  let rawCoverUrl = '';
+                  if (portfolioItem) {
+                    rawCoverUrl = portfolioItem.image || portfolioItem.imageUrl || portfolioItem.cover || (Array.isArray(portfolioItem.images) ? portfolioItem.images[0] : '');
+                  }
+                  
+                  // Safe fallback to Unsplash placeholder matching designer's headline if portfolio image is absent
+                  const coverImageSrc = rawCoverUrl 
+                    ? ((rawCoverUrl.startsWith('http') || rawCoverUrl.startsWith('data:')) ? rawCoverUrl : `${API_BASE}${rawCoverUrl}`) 
+                    : `https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80`;
 
                   return (
                     <div 
                       key={d._id} 
+                      onClick={() => navigate(`/designers/${d._id}`)}
                       className="bg-transparent border border-white/20 rounded-2xl hover:border-white/40 transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative"
                     >
                       {/* Top Cover Image Area */}
                       <div className="relative w-full h-28 shrink-0">
                         <div className="absolute inset-0 w-full h-full bg-[#111a22] border-b border-white/10 rounded-t-2xl overflow-hidden">
-                          {coverImageSrc ? (
-                            <div className="absolute inset-0 w-full h-full">
-                              <img 
-                                src={coverImageSrc} 
-                                alt={d.name} 
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-[#0d151c]/90 to-transparent" />
-                            </div>
-                          ) : (
-                            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent" />
-                          )}
+                          <div className="absolute inset-0 w-full h-full">
+                            <img 
+                              src={coverImageSrc} 
+                              alt={d.name} 
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0d151c]/90 to-transparent" />
+                          </div>
                         </div>
 
-                        {/* Overlay Profile Badge - Conditional Rendering Logic */}
+                        {/* Overlay Profile Badge */}
                         <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-white/20 bg-[#16222c] shadow-md flex items-center justify-center z-20 p-1 overflow-hidden">
                           {finalImgSrc ? (
                             <img 
                               src={finalImgSrc} 
                               alt={d.name} 
                               className="w-full h-full object-cover"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = 'https://www.somyalaya.com/logo.png';
+                                e.currentTarget.className = 'w-full h-full object-contain opacity-90';
+                              }}
                             />
                           ) : (
-                            /* Somyalaya Logo appears only if profile photo doesn't exist */
                             <img 
                               src="https://www.somyalaya.com/logo.png" 
                               alt="Somyalaya Logo" 

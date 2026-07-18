@@ -83,13 +83,6 @@ export default function DesignerProfile() {
     });
   }, [id]);
 
-  // NEW: if the shared link has a ?project=<slug>-<index> (or legacy
-  // numeric) param, scroll to that specific project, highlight it briefly,
-  // and set a project-specific document title (SEO / link-preview friendly).
-  // Category filter is forced to 'All' so the index always lines up with
-  // the full, unfiltered portfolio array.
-  // KEPT for backward compatibility: older shared links still use this
-  // query-param format. New shares now go straight to /projects/:slug.
   useEffect(() => {
     if (loading || !designer) return;
     const params = new URLSearchParams(window.location.search);
@@ -122,7 +115,6 @@ export default function DesignerProfile() {
     }, 400);
 
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [designer, loading]);
 
   const handleLikeToggle = idx => {
