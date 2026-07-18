@@ -10,6 +10,7 @@ const QuoteRequest = require("../../models/customer/quoteRequestModel");
 const LeadGeneration = require("../../models/shared/leadGenerationModel");
 const ArchivedFaq = require("../../models/shared/archivedFaqModel");
 const slugify = require("../../utils/slugify");
+
 const archiveApprovedFaqs = async designer => {
   if (!designer || !designer.portfolio) return;
   const allFaqs = [];
@@ -30,6 +31,7 @@ const archiveApprovedFaqs = async designer => {
     await ArchivedFaq.insertMany(allFaqs);
   }
 };
+
 const deleteProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
@@ -47,6 +49,7 @@ const deleteProfile = async (req, res) => {
     });
   }
 };
+
 const getDashboard = async (req, res) => {
   try {
     const designerId = req.user._id;
@@ -74,6 +77,7 @@ const getDashboard = async (req, res) => {
     });
   }
 };
+
 const getMyProjects = async (req, res) => {
   try {
     const projects = await Project.find({
@@ -88,6 +92,7 @@ const getMyProjects = async (req, res) => {
     });
   }
 };
+
 const getLeads = async (req, res) => {
   try {
     const leads = await LeadGeneration.find({
@@ -102,6 +107,7 @@ const getLeads = async (req, res) => {
     });
   }
 };
+
 const acceptLead = async (req, res) => {
   try {
     const lead = await LeadGeneration.findOne({
@@ -151,19 +157,20 @@ const acceptLead = async (req, res) => {
     });
   }
 };
+
 const rejectLead = async (req, res) => {
   try {
-    const lead = await LeadGeneration.findOne({
+    const deleteLead = await LeadGeneration.findOne({
       _id: req.params.id,
       assignedDesigner: req.user._id
     });
-    if (!lead) return res.status(404).json({
+    if (!deleteLead) return res.status(404).json({
       message: "Lead nahi mili"
     });
-    lead.assignedDesigner = null;
-    lead.assignedAt = null;
-    lead.status = "new";
-    await lead.save();
+    deleteLead.assignedDesigner = null;
+    deleteLead.assignedAt = null;
+    deleteLead.status = "new";
+    await deleteLead.save();
     res.json({
       message: "Lead reject ho gayi, admin ko wapas gayi"
     });
@@ -173,24 +180,21 @@ const rejectLead = async (req, res) => {
     });
   }
 };
+
 const submitDesignLink = async (req, res) => {
   try {
-    // Accept either multiple links ({ links: [...] }) ya purana single-link
-    // format ({ link: "..." }) - dono support karte hain.
     const rawLinks = Array.isArray(req.body.links)
       ? req.body.links
       : (req.body.link ? [req.body.link] : []);
 
     const linkList = rawLinks.map(l => (l || "").trim()).filter(Boolean);
 
-    // Basic validation
     if (linkList.length === 0) {
       return res.status(400).json({ 
         message: "Kam se kam ek link zaroori hai" 
       });
     }
 
-    // URL validation - har link individually check hoga
     const validatedLinks = [];
     for (const link of linkList) {
       let parsedUrl;
@@ -210,7 +214,6 @@ const submitDesignLink = async (req, res) => {
       validatedLinks.push(parsedUrl.toString());
     }
 
-    // Project check
     const project = await Project.findOne({
       _id: req.params.id,
       designer: req.user._id
@@ -222,7 +225,6 @@ const submitDesignLink = async (req, res) => {
       });
     }
 
-    // Update project
     project.designLinks = validatedLinks;
     project.designLinkStatus = "pending_admin";
     project.designLinkSubmittedAt = new Date();
@@ -231,8 +233,6 @@ const submitDesignLink = async (req, res) => {
     project.customerDesignDecision = "pending";
     project.customerDesignRespondedAt = null;
 
-    // 🔥 Automatic status change: designer ne kaam shuru kar diya hai,
-    // isliye admin ko manually "in-progress" set karne ki zaroorat nahi.
     if (project.status === "pending") {
       project.status = "in-progress";
     }
@@ -254,6 +254,7 @@ const submitDesignLink = async (req, res) => {
     });
   }
 };
+
 const getMyQuotations = async (req, res) => {
   try {
     const quotations = await Quotation.find({
@@ -268,6 +269,7 @@ const getMyQuotations = async (req, res) => {
     });
   }
 };
+
 const createQuotation = async (req, res) => {
   try {
     const {
@@ -339,6 +341,7 @@ const createQuotation = async (req, res) => {
     });
   }
 };
+
 const getAppointments = async (req, res) => {
   try {
     const appointments = await Appointment.find({
@@ -353,6 +356,7 @@ const getAppointments = async (req, res) => {
     });
   }
 };
+
 const updateAppointment = async (req, res) => {
   try {
     const {
@@ -380,6 +384,7 @@ const updateAppointment = async (req, res) => {
     });
   }
 };
+
 const getPayments = async (req, res) => {
   try {
     const payments = await Payment.find({
@@ -394,6 +399,7 @@ const getPayments = async (req, res) => {
     });
   }
 };
+
 const getInvoices = async (req, res) => {
   try {
     const invoices = await Invoice.find({
@@ -408,6 +414,7 @@ const getInvoices = async (req, res) => {
     });
   }
 };
+
 const createInvoice = async (req, res) => {
   try {
     const {
@@ -445,6 +452,7 @@ const createInvoice = async (req, res) => {
     });
   }
 };
+
 const approveInvoice = async (req, res) => {
   try {
     const invoice = await Invoice.findOne({
@@ -466,6 +474,7 @@ const approveInvoice = async (req, res) => {
     });
   }
 };
+
 const rejectInvoice = async (req, res) => {
   try {
     const invoice = await Invoice.findOne({
@@ -487,6 +496,7 @@ const rejectInvoice = async (req, res) => {
     });
   }
 };
+
 const getRevenue = async (req, res) => {
   try {
     const quotations = await Quotation.find({
@@ -516,6 +526,7 @@ const getRevenue = async (req, res) => {
     });
   }
 };
+
 const getProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user._id).select("-password");
@@ -531,34 +542,83 @@ const getProfile = async (req, res) => {
     });
   }
 };
+
+// =========================================================
+// 🛠️ FIXES APPLIED IN THIS FUNCTION (ALL MISSING FIELDS ADDED)
+// =========================================================
 const updateProfile = async (req, res) => {
   try {
     const {
       name,
+      headline,
       phone,
       address,
+      state,
       city,
-      profileImage,
-      profileImageId
+      bio,
+      avatar,               // 👈 React Profile component sends 'avatar' for Base64 image
+      profileImage,         // Backup fields kept intact
+      profileImageId,
+      signatureStyle,       // 👈 Added missing field from profile dropdown
+      specialization,       // 👈 Added missing field from profile dropdown
+      socials               // 👈 Added missing dynamic object for portfolio links
     } = req.body;
-    const user = await User.findByIdAndUpdate(req.user._id, {
+
+    // Direct assignment payload object to push into MongoDB safely
+    const updatePayload = {
       name,
+      headline,
       phone,
       address,
+      state,
       city,
-      profileImage,
-      profileImageId
-    }, {
-      new: true,
-      runValidators: true
-    }).select("-password");
-    res.json(user);
+      bio,
+      signatureStyle,
+      specialization,
+      socials
+    };
+
+    // React components are passing 'avatar' state for Base64 uploads, 
+    // sync both database schema variants to clear ambiguities.
+    if (avatar !== undefined) {
+      updatePayload.avatar = avatar;
+      updatePayload.profileImage = avatar; 
+    } else if (profileImage !== undefined) {
+      updatePayload.avatar = profileImage;
+      updatePayload.profileImage = profileImage;
+    }
+
+    if (profileImageId !== undefined) {
+      updatePayload.profileImageId = profileImageId;
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user._id, 
+      { $set: updatePayload }, 
+      {
+        new: true,
+        runValidators: true
+      }
+    ).select("-password");
+
+    if (!user) {
+      return res.status(404).json({ message: "User nahi mila" });
+    }
+
+    const userData = user.toObject();
+    if (user.socials instanceof Map) {
+      userData.socials = Object.fromEntries(user.socials);
+    }
+
+    res.json(userData);
   } catch (err) {
+    console.error("Update Profile Error:", err);
     res.status(500).json({
       message: err.message
     });
   }
 };
+
 const getPortfolio = async (req, res) => {
   try {
     const user = await User.findById(req.user._id).select("portfolio bio experience skills");
@@ -574,6 +634,7 @@ const getPortfolio = async (req, res) => {
     });
   }
 };
+
 const parseGalleryUrls = galleryUrlsField => {
   if (!galleryUrlsField) return [];
   if (Array.isArray(galleryUrlsField)) return galleryUrlsField.filter(Boolean);
@@ -588,6 +649,7 @@ const parseGalleryUrls = galleryUrlsField => {
   }
   return [];
 };
+
 const addPortfolioItem = async (req, res) => {
   try {
     const {
@@ -616,9 +678,6 @@ const addPortfolioItem = async (req, res) => {
     }
     const finalTitle = title || subCategory || category;
 
-    // NEW: pre-generate the subdocument's _id ourselves so we can build a
-    // stable, globally-unique slug (title-slug + last 6 chars of the id)
-    // right away, without needing a second DB round-trip.
     const itemId = new mongoose.Types.ObjectId();
     const slug = `${slugify(finalTitle) || 'project'}-${itemId.toString().slice(-6)}`;
 
@@ -648,6 +707,7 @@ const addPortfolioItem = async (req, res) => {
     });
   }
 };
+
 const updatePortfolioItem = async (req, res) => {
   try {
     const {
@@ -683,10 +743,6 @@ const updatePortfolioItem = async (req, res) => {
     }
     const finalTitle = subCategory || category;
 
-    // NEW: slug must stay stable once assigned, even if the title changes
-    // later — that's what keeps previously-shared links working forever.
-    // So we only generate a slug here if this item doesn't already have one
-    // (i.e. it's an older item created before this feature existed).
     const existingUser = await User.findOne({
       _id: req.user._id,
       "portfolio._id": itemId
@@ -733,6 +789,7 @@ const updatePortfolioItem = async (req, res) => {
     });
   }
 };
+
 const deletePortfolioItem = async (req, res) => {
   try {
     const user = await User.findByIdAndUpdate(req.user._id, {
@@ -751,6 +808,7 @@ const deletePortfolioItem = async (req, res) => {
     });
   }
 };
+
 const updateDesignerInfo = async (req, res) => {
   try {
     const {
@@ -772,6 +830,7 @@ const updateDesignerInfo = async (req, res) => {
     });
   }
 };
+
 const getAssignedRequests = async (req, res) => {
   try {
     const requests = await QuoteRequest.find({
@@ -789,6 +848,7 @@ const getAssignedRequests = async (req, res) => {
     });
   }
 };
+
 const getChatCustomers = async (req, res) => {
   try {
     const projects = await Project.find({
@@ -805,6 +865,7 @@ const getChatCustomers = async (req, res) => {
     });
   }
 };
+
 const getChatMessages = async (req, res) => {
   try {
     const {
@@ -823,6 +884,7 @@ const getChatMessages = async (req, res) => {
     });
   }
 };
+
 module.exports = {
   getDashboard,
   getMyProjects,

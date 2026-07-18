@@ -5,7 +5,6 @@ const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
 const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
 const hpp = require("hpp");
 const discoverRoutes = require('./routes/shared/discoverRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
@@ -123,20 +122,22 @@ app.use(helmet({
 
 app.use(hpp());
 
-const { authLimiter, leadSubmissionLimiter } = require("./middleware/rateLimiterMiddleware");
+const { authLimiter } = require("./middleware/rateLimiterMiddleware");
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
 
-// 🛠️ Request size thresholding updates
-app.use(express.json({ limit: '5mb' }));
-app.use(express.urlencoded({ extended: true, limit: '5mb' }));
+// 🛠️ Request size thresholding updates (UPDATED TO 50MB FOR IMAGES)
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// 🛠️ Sanitation layers pipeline
+// 🛠️ Sanitation layers pipeline (MongoDB Injection Shield)
 app.use((req, res, next) => {
   const sanitize = obj => {
     if (!obj || typeof obj !== 'object') return;
     for (const key of Object.keys(obj)) {
       if (key.startsWith('$') || key.includes('.')) {
+        // 'avatar' फील्ड के अंदर इमेज डेटा (Base64) हो सकता है, इसलिए इसे डिलीट होने से बचाएं
+        if (key === 'avatar') continue; 
         delete obj[key];
       } else if (typeof obj[key] === 'object') {
         sanitize(obj[key]);
@@ -164,14 +165,9 @@ app.use("/api", (req, res, next) => {
 // 🚀 App Routes
 // ==========================================
 
-// 👇 Contact route ab yahan hai — express.json() ke BAAD, isliye req.body sahi se parse hoga
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
-
 app.use("/api", require("./routes/index"));
-
-// 🆕 Direct integration for product routes to handle /api/products/bulk-import safely
 app.use("/api/products", require("./routes/admin/productRoutes")); 
-
 app.use("/api/customer", require("./routes/customer/quoteRequestRoutes"));
 app.use("/api/public/portfolio", require("./routes/designer/publicPortfolioRoutes"));
 app.use("/api/public/projects", require("./routes/designer/publicProjectRoutes"));

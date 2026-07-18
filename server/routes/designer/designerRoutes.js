@@ -1,6 +1,9 @@
-const router = require("express").Router();
-const { protect } = require("../../middleware/authMiddleware");
+const express = require("express");
+const router = express.Router();
 
+// =========================================================
+// 📥 कंट्रोलर इम्पोर्ट (सही रिलेटिव पाथ के साथ)
+// =========================================================
 const {
   getDashboard,
   getMyProjects,
@@ -30,6 +33,16 @@ const {
   getChatMessages,
   getAssignedRequests
 } = require("../../controllers/designer/designerController");
+
+// =========================================================
+// 🔒 मिडलवेयर इम्पोर्ट
+// =========================================================
+const { protect } = require("../../middleware/authMiddleware");
+// यदि आपके पास मल्टीपार्ट डेटा (इमेज अपलोड) के लिए मिडलवेयर है, तो उसे यहाँ इम्पोर्ट कर सकते हैं
+// const upload = require("../../middleware/uploadMiddleware"); 
+
+// 💡 बार-बार हर राउट में 'protect' लिखने के बजाय, आप चाहें तो यहाँ router.use(protect) भी लगा सकते हैं।
+// अभी के लिए आपके ओरिजिनल स्ट्रक्चर के हिसाब से इसे हर राउट में इनलाइन रखा गया है।
 
 // ----------------------------------------------------------------
 // 📥 Leads & Dashboard Routes
@@ -73,7 +86,7 @@ router.get("/appointments", protect, getAppointments);
 router.put("/appointments/:id/status", protect, updateAppointment);
 
 router.get("/profile", protect, getProfile);
-router.put("/profile", protect, updateProfile);
+router.put("/profile", protect, updateProfile); // 👈 प्रोफाइल अपडेट (Base64/Text fields) के लिए
 router.delete("/profile", protect, deleteProfile);
 
 // ----------------------------------------------------------------

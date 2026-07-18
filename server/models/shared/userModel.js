@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
+
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
@@ -36,6 +37,13 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: "India"
   },
+  
+  // 🛠️ फिक्स 1: 'avatar' फ़ील्ड यहाँ जोड़ी गई है ताकि फ्रंटएंड की Base64 स्ट्रिंग इग्नोर न हो
+  avatar: {
+    type: String,
+    default: ""
+  },
+  
   profileImage: {
     type: String,
     default: ""
@@ -129,9 +137,6 @@ const userSchema = new mongoose.Schema({
       type: String,
       default: ""
     },
-    // NEW: stable, SEO/LLM-friendly slug for this project (e.g. "legal-firm-interiors-8f2e20").
-    // Generated once when the item is created/first updated and never changes afterwards,
-    // even if the title is edited later — so shared links never break.
     slug: {
       type: String,
       index: true
@@ -177,13 +182,16 @@ const userSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
+
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
+
 userSchema.methods.toJSON = function () {
   const obj = this.toObject();
   delete obj.password;
@@ -195,4 +203,5 @@ userSchema.methods.toJSON = function () {
   delete obj.__v;
   return obj;
 };
+
 module.exports = mongoose.model("User", userSchema);

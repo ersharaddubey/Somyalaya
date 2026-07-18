@@ -19,7 +19,7 @@ export default function TestimonialForm({
     setText('');
     onClose();
   };
-  return <form onSubmit={handleSubmit} className="mx-4 my-3 bg-babyblossom border border-onionwhite rounded-xl p-4 space-y-3 mt-52">
+  return <form onSubmit={handleSubmit} className="mx-4 my-3 bg-babyblossom border border-onionwhite rounded-xl p-4 space-y-3">
       <div className="flex items-center justify-between">
         <h4 className="text-xs font-bold uppercase tracking-widest text-greycarmine">
           Add Testimonial
