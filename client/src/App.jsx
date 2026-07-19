@@ -38,6 +38,7 @@ import CommissionDisclosure from './pages/Approval/CommissionDisclosure';
 import BecomePartner from "./pages/Approval/BecomePartner";
 import Workasfreelancer from './pages/Approval/Workasfreelancer';
 import Collaboratewithus from './pages/Approval/Collaboratewithus';
+import Sitemap from './pages/public/Sitemap/Sitemap';
 
 const AppContent = () => {
   const location = useLocation();
@@ -86,8 +87,9 @@ const AppContent = () => {
         <Route path="/customer/*" element={<ProtectedRoute role="customer"><CustomerRoutes /></ProtectedRoute>} />
         <Route path="/admin/*" element={<ProtectedRoute role="admin"><AdminRoutes /></ProtectedRoute>} />
         <Route path="/designer/*" element={<ProtectedRoute role="designer"><DesignerRoutes /></ProtectedRoute>} />
-
+        <Route path="/sitemap" element={<Sitemap />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        
       </Routes>
       {!hideFooter && <Footer />}
     </>;
