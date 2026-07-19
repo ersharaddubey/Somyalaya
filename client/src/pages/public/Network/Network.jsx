@@ -6,7 +6,6 @@ import LeadGeneration from '../../../components/common/LeadGeneration';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
-// Provided Unsplash Helper Function
 export const fetchUnsplashImages = async (query, perPage = 8) => {
   try {
     const params = new URLSearchParams({
@@ -38,8 +37,6 @@ export default function CityInteriorServices() {
   const [showQuoteModal, setShowQuoteModal] = React.useState(false);
   const [quoteSource, setQuoteSource] = React.useState('');
   const [searchTerm, setSearchTerm] = React.useState('');
-  
-  // State to store mapped dynamic background images for each keyword text
   const [bgImages, setBgImages] = useState({});
 
   useEffect(() => {
@@ -57,10 +54,8 @@ export default function CityInteriorServices() {
     setShowQuoteModal(true);
   };
 
-  // 100% Dynamic Formatter
   const formatCityText = (text) => {
     if (!text || !activeCity?.name) return text || '';
-    
     return text
       .replace(/{CITY}/gi, activeCity.name)
       .replace(/delhi ncr/gi, activeCity.name)
@@ -69,10 +64,8 @@ export default function CityInteriorServices() {
       .replace(/mumbai/gi, activeCity.name);
   };
 
-  // Pure Case-Insensitive Search Filter
   const filteredKeywords = useMemo(() => {
     if (!activeCity?.keywords) return [];
-    
     const searchLower = searchTerm.toLowerCase().trim();
     if (!searchLower) return activeCity.keywords;
 
@@ -84,7 +77,6 @@ export default function CityInteriorServices() {
     });
   }, [activeCity, searchTerm]);
 
-  // Dynamic Background Image Loader Effect based on text context
   useEffect(() => {
     if (!filteredKeywords.length) return;
 
@@ -130,30 +122,31 @@ export default function CityInteriorServices() {
 
   return (
     <>
-      <div className="min-h-screen bg-[#0d151c] text-white antialiased font-sans px-4 md:px-12 pt-42 pb-12">
+      <div className="min-h-screen bg-[#0d151c] text-white antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12">
         
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
           
-          {/* LEFT SIDEBAR */}
-          <div className="md:col-span-1 border border-white/20 rounded-2xl p-5 bg-transparent sticky top-28">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white mb-4 px-2 text-center md:text-left opacity-50">
+          {/* FIXED SIDEBAR: Responsive layout that turns into a horizontal bar on mobile */}
+          <div className="md:col-span-1 border border-white/10 rounded-2xl p-4 md:p-5 bg-[#111a22] md:bg-transparent md:sticky md:top-28 z-20 w-full">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white mb-3 md:mb-4 px-2 text-left opacity-50">
               COLLECTIONS
             </p>
             
-            <div className="flex flex-col gap-2.5 max-h-[calc(100vh-16rem)] overflow-y-auto pr-1">
+            {/* Added flex-row for mobile view and overflow-x-auto for swipe navigation */}
+            <div className="flex flex-row md:flex-col gap-2.5 overflow-x-auto md:overflow-y-auto max-h-none md:max-h-[calc(100vh-16rem)] pr-1 pb-2 md:pb-0 scrollbar-none snap-x">
               {cities.map(city => {
                 const isSelected = activeCity?._id === city._id;
                 return (
                   <button
                     key={city._id}
                     onClick={() => dispatch(setActiveCity(city))}
-                    className={`w-full flex items-center justify-center px-6 py-3 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border ${
+                    className={`flex items-center justify-center px-5 py-2.5 md:py-3 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border shrink-0 snap-clamp ${
                       isSelected 
                         ? 'bg-white/10 text-white border-white/30 shadow-md' 
-                        : 'bg-transparent text-white border-white/10 hover:border-white/30 hover:text-white'
+                        : 'bg-transparent text-white border-white/10 hover:border-white/30'
                     }`}
                   >
-                    <span className="text-center text-white tracking-widest">{city.name}</span>
+                    <span className="text-center text-white tracking-widest whitespace-nowrap">{city.name}</span>
                   </button>
                 );
               })}
@@ -161,7 +154,7 @@ export default function CityInteriorServices() {
           </div>
 
           {/* RIGHT CONTENT GRID */}
-          <div className="md:col-span-3 flex flex-col gap-6">
+          <div className="md:col-span-3 flex flex-col gap-6 w-full">
             
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
@@ -174,7 +167,7 @@ export default function CityInteriorServices() {
               </div>
 
               {/* Search Box */}
-              <div className="relative">
+              <div className="relative w-full sm:w-auto">
                 <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50" />
                 <input 
                   type="text" 
@@ -197,18 +190,16 @@ export default function CityInteriorServices() {
                   const finalQuestion = formatCityText(kw.question);
                   const finalDisplay = formatCityText(kw.displayText);
                   const firstLetter = finalQuestion ? finalQuestion.charAt(0).toUpperCase() : 'S';
-                  
                   const coverImageSrc = bgImages[finalQuestion];
 
                   return (
                     <div 
                       key={kw._id || Math.random().toString()} 
                       onClick={() => openQuote(finalQuestion)} 
-                      className="bg-transparent border border-white/20 rounded-2xl hover:border-white/40 transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative"
+                      className="bg-[#111a22]/40 border border-white/10 rounded-2xl hover:border-white/30 transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative overflow-hidden"
                     >
-                      {/* Container wrapper for header element to separate overflow boundaries */}
                       <div className="relative w-full h-28 shrink-0">
-                        <div className="absolute inset-0 w-full h-full bg-[#111a22] border-b border-white/10 rounded-t-2xl overflow-hidden">
+                        <div className="absolute inset-0 w-full h-full bg-[#111a22] border-b border-white/10 overflow-hidden">
                           {coverImageSrc ? (
                             <div className="absolute inset-0 w-full h-full">
                               <img 
@@ -218,15 +209,15 @@ export default function CityInteriorServices() {
                                 decoding="async"
                                 className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-[#0d151c]/90 to-transparent" />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#0d151c] to-transparent" />
                             </div>
                           ) : (
                             <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent" />
                           )}
                         </div>
 
-                        {/* Profile Logo Image Overlay Badge - Positioned with high z-index over the edge */}
-                        <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-white/20 bg-[#16222c] shadow-md flex items-center justify-center z-20 p-2 overflow-hidden">
+                        {/* Profile Logo Image Overlay Badge */}
+                        <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-white/20 bg-[#16222c] shadow-md flex items-center justify-center z-10 p-2 overflow-hidden">
                           <img 
                             src="https://www.somyalaya.com/logo.png" 
                             alt="Somyalaya Logo" 
