@@ -126,11 +126,11 @@ const ImageUpload = ({
     }
   };
   return <div className={`space-y-2 ${className}`}>
-      {label && <p className="text-xs font-semibold text-greycarmine uppercase tracking-wider">{label}</p>}
+      {label && <p className="text-xs font-semibold uppercase tracking-wider">{label}</p>}
 
-      {mode === 'single' && <input type="file" accept={accept} onChange={handleSingle} disabled={loading || disabled} className="w-full text-sm text-greycarmine file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-obsidianplum file:text-white hover:file:bg-onionwhite cursor-pointer" />}
+      {mode === 'single' && <input type="file" accept={accept} onChange={handleSingle} disabled={loading || disabled} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />}
 
-      {mode === 'multiple' && <input type="file" accept={accept} multiple onChange={handleMultiple} disabled={loading || disabled} className="w-full text-sm text-greycarmine file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-obsidianplum file:text-white hover:file:bg-onionwhite cursor-pointer" />}
+      {mode === 'multiple' && <input type="file" accept={accept} multiple onChange={handleMultiple} disabled={loading || disabled} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />}
 
       {mode === 'fields' && <div className="space-y-3">
           {fields.map(({
@@ -138,25 +138,25 @@ const ImageUpload = ({
         maxCount,
         label: fieldLabel
       }) => <div key={name}>
-              <label className="text-xs text-greycarmine block mb-1">{fieldLabel || name}</label>
-              <input type="file" accept={accept} multiple={maxCount > 1} ref={el => inputRefs.current[name] = el} className="w-full text-sm text-greycarmine file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-obsidianplum file:text-white hover:file:bg-onionwhite cursor-pointer" />
+              <label className="text-xs block mb-1">{fieldLabel || name}</label>
+              <input type="file" accept={accept} multiple={maxCount > 1} ref={el => inputRefs.current[name] = el} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />
             </div>)}
-          <button onClick={handleFields} disabled={loading} className="px-5 py-2.5 bg-obsidianplum text-white rounded-xl text-sm font-medium hover:bg-onionwhite transition disabled:opacity-50">
+          <button onClick={handleFields} disabled={loading} className="px-5 py-2.5 rounded-xl text-sm font-medium bg-card transition disabled:opacity-50">
             {loading ? 'Uploading...' : 'Upload karo'}
           </button>
         </div>}
 
-      {loading && <div className="flex items-center gap-2 text-xs text-greycarmine">
-          <div className="w-3 h-3 border-2 border-obsidianplum border-t-transparent rounded-full animate-spin" />
+      {loading && <div className="flex items-center gap-2 text-xs">
+          <div className="w-3 h-3 border-2 border-t-transparent rounded-full animate-spin" />
           Uploading...
         </div>}
 
-      {error && <p className="text-xs text-red-500 font-medium">❌ {error}</p>}
+      {error && <p className="text-xs font-medium">❌ {error}</p>}
 
       {previews.length > 0 && <div className="flex flex-wrap gap-2 mt-2">
-          {previews.map((src, i) => <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-onionwhite shadow-sm">
+          {previews.map((src, i) => <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border shadow-sm">
               <img src={src} alt={`preview-${i}`} className="w-full h-full object-cover" />
-              <button onClick={() => setPreviews(p => p.filter((_, idx) => idx !== i))} className="absolute top-0.5 right-0.5 bg-red-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">✕</button>
+              <button onClick={() => setPreviews(p => p.filter((_, idx) => idx !== i))} className="absolute top-0.5 right-0.5 text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">✕</button>
             </div>)}
         </div>}
     </div>;

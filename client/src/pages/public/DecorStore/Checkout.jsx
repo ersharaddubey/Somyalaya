@@ -96,17 +96,17 @@ const Checkout = () => {
     }
   };
 
-  const inputStyle = "w-full px-4 py-3 rounded-xl bg-black/20 border border-white/10 text-white placeholder-white/40 text-sm outline-none focus:border-white/30 transition-all";
+  const inputStyle = "w-full px-4 py-3 rounded-xl  border    text-sm outline-none  transition-all";
 
   return (
-    <div className="min-h-screen bg-[#0d151c] text-white pt-28 pb-20 px-6 md:px-12">
+    <div className="min-h-screen pt-28 pb-20 px-6 md:px-12">
       <div className="max-w-[900px] mx-auto">
-        <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white mb-8">Checkout</h1>
-        {error && <div className="mb-6 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold px-5 py-3 rounded-xl">{error}</div>}
+        <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-8">Checkout</h1>
+        {error && <div className="mb-6 border text-xs font-bold px-5 py-3 rounded-xl">{error}</div>}
         
         <div className="grid md:grid-cols-[1.5fr_1fr] gap-8">
-          <div className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6">
-            <h2 className="text-sm font-black uppercase tracking-widest text-white/70 mb-5">Shipping Address</h2>
+          <div className="bg-card border backdrop-blur-md rounded-2xl p-6">
+            <h2 className="text-sm font-black uppercase tracking-widest mb-5">Shipping Address</h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <input name="fullName" value={address.fullName} onChange={handleChange} placeholder="Full Name" className={`${inputStyle} sm:col-span-2`} />
               <input name="phone" value={address.phone} onChange={handleChange} placeholder="Phone Number" className={`${inputStyle} sm:col-span-2`} />
@@ -117,26 +117,26 @@ const Checkout = () => {
             </div>
           </div>
 
-          <div className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 h-fit">
-            <h2 className="text-sm font-black uppercase tracking-widest text-white/70 mb-5">Order Summary</h2>
+          <div className="bg-card border backdrop-blur-md rounded-2xl p-6 h-fit">
+            <h2 className="text-sm font-black uppercase tracking-widest mb-5">Order Summary</h2>
             <div className="space-y-2 mb-4 max-h-64 overflow-y-auto">
               {items.map(item => (
-                <div key={item.product} className="flex justify-between text-xs text-white/80">
+                <div key={item.product} className="flex justify-between text-xs">
                   <span className="truncate pr-2">
                     {item.name}{item.size ? ` (${item.size})` : ''} × {item.quantity}
                     {item.additionalOptions?.length > 0 && (
-                      <span className="block text-[10px] text-white/40">+ {item.additionalOptions.join(', ')}</span>
+                      <span className="block text-[10px]">+ {item.additionalOptions.join(', ')}</span>
                     )}
                   </span>
                   <span className="font-bold shrink-0">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                 </div>
               ))}
             </div>
-            <div className="border-t border-white/10 pt-4 flex justify-between items-center mb-6">
-              <span className="text-white/50 text-xs uppercase font-bold tracking-widest">Total</span>
-              <span className="text-xl font-black text-white">₹{total.toLocaleString('en-IN')}</span>
+            <div className="border-t pt-4 flex justify-between items-center mb-6">
+              <span className="text-xs uppercase font-bold tracking-widest">Total</span>
+              <span className="text-xl font-black">₹{total.toLocaleString('en-IN')}</span>
             </div>
-            <button disabled={placing || items.length === 0} onClick={handlePlaceOrder} className="w-full bg-white text-[#152530] px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white/90 transition-all shadow-md">
+            <button disabled={placing || items.length === 0} onClick={handlePlaceOrder} className="w-full bg-card px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-all shadow-md">
               {placing ? 'Processing...' : '💳 Pay & Place Order'}
             </button>
           </div>

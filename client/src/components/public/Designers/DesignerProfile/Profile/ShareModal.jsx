@@ -30,48 +30,48 @@ export default function ShareModal({
   const channels = [{
     name: 'WhatsApp',
     href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
-    color: 'bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white',
+    color: '   ',
     icon: <WhatsAppIcon />
   }, {
     name: 'X / Twitter',
     href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-    color: 'bg-white/10 text-white hover:bg-white hover:text-black',
+    color: 'bg-card  bg-card ',
     icon: <XTwitterIcon />
   }, {
     name: 'Facebook',
     href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    color: 'bg-[#1877F2]/10 text-[#1877F2] hover:bg-[#1877F2] hover:text-white',
+    color: '   ',
     icon: <FacebookIcon />
   }, {
     name: 'LinkedIn',
     href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    color: 'bg-[#0077B5]/10 text-[#0077B5] hover:bg-[#0077B5] hover:text-white',
+    color: '   ',
     icon: <LinkedinIcon />
   }, {
     name: 'Telegram',
     href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
-    color: 'bg-[#24A1DE]/10 text-[#24A1DE] hover:bg-[#24A1DE] hover:text-white',
+    color: '   ',
     icon: <TelegramIcon />
   }, {
     name: 'Reddit',
     href: `https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
-    color: 'bg-[#FF4500]/10 text-[#FF4500] hover:bg-[#FF4500] hover:text-white',
+    color: '   ',
     icon: <RedditIcon />
   }, {
     name: 'Email',
     href: `mailto:?subject=${encodedTitle}&body=Check%20this%20out:%20${encodedUrl}`,
-    color: 'bg-white/5 text-gray-300 hover:bg-white/20 hover:text-white',
+    color: 'bg-card  bg-card ',
     icon: <Mail size={18} />
   }];
-  return <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-md" onClick={onClose}>
+  return <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 backdrop-blur-md" onClick={onClose}>
       
-      <div className="bg-glass-staging border border-glass-light shadow-glass-depth backdrop-blur-xl rounded-2xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
+      <div className="bg-card border backdrop-blur-xl rounded-2xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
         
-        <div className="flex items-center justify-between px-6 py-4 border-b border-glass-subtle">
-          <h3 className="text-base font-semibold text-white tracking-wide font-sans">
+        <div className="flex items-center justify-between px-6 py-4 border-b">
+          <h3 className="text-base font-semibold tracking-wide font-sans">
             Share this link
           </h3>
-          <button onClick={onClose} className="text-white/60 hover:text-white transition p-1.5 rounded-lg hover:bg-white/10">
+          <button onClick={onClose} className="transition p-1.5 rounded-lg bg-card">
             <X size={18} />
           </button>
         </div>
@@ -79,12 +79,12 @@ export default function ShareModal({
         <div className="p-6 space-y-6">
           
           <div>
-            <label className="block text-xs font-medium text-white/70 mb-2 font-sans">
+            <label className="block text-xs font-medium mb-2 font-sans">
               Page Link
             </label>
-            <div className="flex items-center gap-2 bg-black/20 border border-glass-subtle rounded-xl p-2 pl-3">
-              <input type="text" readOnly value={url} className="bg-transparent text-xs text-white/90 w-full focus:outline-none overflow-ellipsis whitespace-nowrap select-all font-sans" />
-              <button onClick={onCopyLink} className="flex items-center gap-1.5 bg-white text-[#152530] font-semibold text-xs px-4 py-2 rounded-lg transition shrink-0 hover:bg-white/90 active:scale-95 shadow-sm font-sans">
+            <div className="flex items-center gap-2 border rounded-xl p-2 pl-3">
+              <input type="text" readOnly value={url} className="bg-transparent text-xs w-full focus:outline-none overflow-ellipsis whitespace-nowrap select-all font-sans" />
+              <button onClick={onCopyLink} className="flex items-center gap-1.5 bg-card font-semibold text-xs px-4 py-2 rounded-lg transition shrink-0 bg-card active:scale-95 shadow-sm font-sans">
                 <Send size={12} /> Copy
               </button>
             </div>
@@ -92,11 +92,11 @@ export default function ShareModal({
 
           
           <div className="relative flex items-center">
-            <div className="flex-grow border-t border-glass-subtle" />
-            <span className="flex-shrink mx-3 text-xs font-medium text-white/50 font-sans">
+            <div className="flex-grow border-t" />
+            <span className="flex-shrink mx-3 text-xs font-medium font-sans">
               Or share via social media
             </span>
-            <div className="flex-grow border-t border-glass-subtle" />
+            <div className="flex-grow border-t" />
           </div>
 
           
@@ -105,7 +105,7 @@ export default function ShareModal({
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 group-hover:scale-105 ${channel.color}`}>
                   {channel.icon}
                 </div>
-                <span className="text-[11px] font-medium text-white/70 group-hover:text-white transition truncate w-full px-1 font-sans">
+                <span className="text-[11px] font-medium transition truncate w-full px-1 font-sans">
                   {channel.name}
                 </span>
               </a>)}

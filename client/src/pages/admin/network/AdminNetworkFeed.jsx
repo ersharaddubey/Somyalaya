@@ -13,36 +13,36 @@ export default function AdminNetworkFeed() {
   return <div className="max-w-7xl mx-auto space-y-6">
       
       <div>
-        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/50 mb-1">
+        <p className="text-[10px] font-black uppercase tracking-[0.3em] mb-1">
           Designer Network
         </p>
-        <h1 className="text-3xl font-black uppercase tracking-wide text-white">
+        <h1 className="text-3xl font-black uppercase tracking-wide">
           All Registered Designers
         </h1>
-        <p className="text-xs font-semibold text-white/40 mt-1 uppercase tracking-wider">
+        <p className="text-xs font-semibold mt-1 uppercase tracking-wider">
           {designers.length} designers registered within system
         </p>
       </div>
 
       
-      {loading && <div className="bg-glass-sidebar border border-border-glass-subtle rounded-2xl overflow-hidden shadow-glass-depth">
-          <div className="flex items-center justify-center py-24 gap-3 text-white/50 font-bold uppercase tracking-widest text-xs">
-            <div className="animate-spin rounded-full h-6 w-6 border-t border-t-white/60 border-white/10" />
+      {loading && <div className="bg-card border rounded-2xl overflow-hidden">
+          <div className="flex items-center justify-center py-24 gap-3 font-bold uppercase tracking-widest text-xs">
+            <div className="animate-spin rounded-full h-6 w-6 border-t" />
             <span>Fetching network profiles...</span>
           </div>
         </div>}
 
       
-      {!loading && designers.length === 0 && <div className="bg-glass-sidebar border border-border-glass-subtle rounded-2xl overflow-hidden p-20 text-center text-white/40 text-xs font-black uppercase tracking-widest">
+      {!loading && designers.length === 0 && <div className="bg-card border rounded-2xl overflow-hidden p-20 text-center text-xs font-black uppercase tracking-widest">
           Koi designer registered nahi hai
         </div>}
 
       
-      {!loading && designers.length > 0 && <div className="bg-glass-sidebar border border-border-glass-subtle rounded-2xl overflow-hidden shadow-glass-depth">
+      {!loading && designers.length > 0 && <div className="bg-card border rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="text-[10px] font-black uppercase tracking-[0.25em] text-white/50 border-b border-border-glass-subtle bg-black/10">
+                <tr className="text-[10px] font-black uppercase tracking-[0.25em] border-b">
                   <th className="px-6 py-4">Designer</th>
                   <th className="px-6 py-4">City</th>
                   <th className="px-6 py-4">Experience</th>
@@ -51,33 +51,33 @@ export default function AdminNetworkFeed() {
                   <th className="px-6 py-4 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border-glass-subtle/30">
-                {designers.map(d => <tr key={d._id} className="hover:bg-white/5 transition-colors group">
+              <tbody className="divide-y">
+                {designers.map(d => <tr key={d._id} className="bg-card transition-colors group">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl overflow-hidden bg-white/5 border border-border-glass-subtle shrink-0 flex items-center justify-center shadow-md">
-                          {d.profileImage ? <img src={`${API_BASE}${d.profileImage}`} alt={d.name} className="w-full h-full object-cover" /> : <span className="text-white/60 text-xs font-black uppercase">{d.name?.charAt(0)}</span>}
+                        <div className="w-9 h-9 rounded-xl overflow-hidden bg-card border shrink-0 flex items-center justify-center shadow-md">
+                          {d.profileImage ? <img src={`${API_BASE}${d.profileImage}`} alt={d.name} className="w-full h-full object-cover" /> : <span className="text-xs font-black uppercase">{d.name?.charAt(0)}</span>}
                         </div>
                         <div>
-                          <p className="font-black uppercase tracking-wide text-white text-sm">{d.name}</p>
-                          <p className="text-xs text-white/40 font-medium tracking-wide mt-0.5">{d.headline || '—'}</p>
+                          <p className="font-black uppercase tracking-wide text-sm">{d.name}</p>
+                          <p className="text-xs font-medium tracking-wide mt-0.5">{d.headline || '—'}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-white/60 font-semibold uppercase tracking-wider text-xs">{d.city || '—'}</td>
-                    <td className="px-6 py-4 text-white/80 font-bold text-xs">{d.experience ? `${d.experience} Yrs` : '—'}</td>
-                    <td className="px-6 py-4 text-white/60 font-semibold uppercase tracking-wider text-xs">{d.specialization || '—'}</td>
+                    <td className="px-6 py-4 font-semibold uppercase tracking-wider text-xs">{d.city || '—'}</td>
+                    <td className="px-6 py-4 font-bold text-xs">{d.experience ? `${d.experience} Yrs` : '—'}</td>
+                    <td className="px-6 py-4 font-semibold uppercase tracking-wider text-xs">{d.specialization || '—'}</td>
                     <td className="px-6 py-4">
                       <div className="flex flex-wrap gap-1.5">
-                        {d.featuredServices?.length > 0 ? d.featuredServices.slice(0, 2).map((s, i) => <span key={i} className="bg-glass-leads border border-border-glass-subtle text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md">
+                        {d.featuredServices?.length > 0 ? d.featuredServices.slice(0, 2).map((s, i) => <span key={i} className="bg-card border text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md">
                               {s}
-                            </span>) : <span className="text-white/30 text-xs">—</span>}
+                            </span>) : <span className="text-xs">—</span>}
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
                       <div role="button" tabIndex={0} onClick={() => setSelected(d)} onKeyDown={e => {
                   if (e.key === 'Enter' || e.key === ' ') setSelected(d);
-                }} className="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-white/5 text-white border border-border-glass-subtle hover:bg-white hover:text-[#152530] hover:border-white shadow-sm transition-all duration-200 cursor-pointer select-none">
+                }} className="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-card border bg-card shadow-sm transition-all duration-200 cursor-pointer select-none">
                         View Profile
                       </div>
                     </td>
@@ -88,23 +88,23 @@ export default function AdminNetworkFeed() {
         </div>}
 
       
-      {selected && <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in" onClick={() => setSelected(null)}>
-          <div className="bg-[#1c2e3b] border border-border-glass-light rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8 shadow-glass-depth custom-scrollbar animate-scale-up" onClick={e => e.stopPropagation()}>
+      {selected && <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in" onClick={() => setSelected(null)}>
+          <div className="border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8 custom-scrollbar animate-scale-up" onClick={e => e.stopPropagation()}>
             
-            <div className="flex justify-between items-start mb-6 border-b border-border-glass-subtle pb-6">
+            <div className="flex justify-between items-start mb-6 border-b pb-6">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-white/5 border border-border-glass-subtle flex items-center justify-center shadow-glass-depth shrink-0">
-                  {selected.profileImage ? <img src={`${API_BASE}${selected.profileImage}`} className="w-full h-full object-cover" alt={selected.name} /> : <span className="text-white text-xl font-black uppercase">{selected.name?.charAt(0)}</span>}
+                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-card border flex items-center justify-center shrink-0">
+                  {selected.profileImage ? <img src={`${API_BASE}${selected.profileImage}`} className="w-full h-full object-cover" alt={selected.name} /> : <span className="text-xl font-black uppercase">{selected.name?.charAt(0)}</span>}
                 </div>
                 <div>
-                  <h2 className="text-xl font-black uppercase tracking-wide text-white">{selected.name}</h2>
-                  <p className="text-xs text-white/50 font-medium tracking-wider uppercase mt-0.5">{selected.headline || 'Interior Professional'}</p>
-                  <p className="text-xs text-white/40 font-semibold tracking-wider uppercase mt-1">📍 {selected.city || 'Not Specified'}</p>
+                  <h2 className="text-xl font-black uppercase tracking-wide">{selected.name}</h2>
+                  <p className="text-xs font-medium tracking-wider uppercase mt-0.5">{selected.headline || 'Interior Professional'}</p>
+                  <p className="text-xs font-semibold tracking-wider uppercase mt-1">📍 {selected.city || 'Not Specified'}</p>
                 </div>
               </div>
               <div role="button" tabIndex={0} onClick={() => setSelected(null)} onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') setSelected(null);
-          }} className="p-2 text-white/40 hover:text-white hover:bg-white/5 border border-transparent hover:border-border-glass-subtle rounded-xl cursor-pointer select-none transition">
+          }} className="p-2 bg-card border border-transparent hover: rounded-xl cursor-pointer select-none transition">
                 ✕
               </div>
             </div>
@@ -123,33 +123,33 @@ export default function AdminNetworkFeed() {
           }, {
             label: 'Specialization',
             value: selected.specialization || '—'
-          }].map((item, i) => <div key={i} className="bg-white/5 border border-border-glass-subtle rounded-xl p-4">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-white/40">{item.label}</p>
-                  <p className="text-xs font-black uppercase tracking-wide text-white mt-1.5 truncate">{item.value}</p>
+          }].map((item, i) => <div key={i} className="bg-card border rounded-xl p-4">
+                  <p className="text-[9px] font-black uppercase tracking-widest">{item.label}</p>
+                  <p className="text-xs font-black uppercase tracking-wide mt-1.5 truncate">{item.value}</p>
                 </div>)}
             </div>
 
             
-            {selected.bio && <div className="mb-6 bg-white/5 border border-border-glass-subtle rounded-xl p-5">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2">Professional Biography</p>
-                <p className="text-sm text-white/70 leading-relaxed font-medium">{selected.bio}</p>
+            {selected.bio && <div className="mb-6 bg-card border rounded-xl p-5">
+                <p className="text-[10px] font-black uppercase tracking-widest mb-2">Professional Biography</p>
+                <p className="text-sm leading-relaxed font-medium">{selected.bio}</p>
               </div>}
 
             
             {selected.featuredServices?.length > 0 && <div className="mb-6">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-3">Core Expertise & Offerings</p>
+                <p className="text-[10px] font-black uppercase tracking-widest mb-3">Core Expertise & Offerings</p>
                 <div className="flex flex-wrap gap-2">
-                  {selected.featuredServices.map((s, i) => <span key={i} className="bg-glass-slider border border-border-glass-light text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">
+                  {selected.featuredServices.map((s, i) => <span key={i} className="bg-card border text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">
                       {s}
                     </span>)}
                 </div>
               </div>}
 
             
-            {selected.socials && Object.keys(selected.socials).length > 0 && <div className="border-t border-border-glass-subtle pt-5">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-3">Network Integrations</p>
+            {selected.socials && Object.keys(selected.socials).length > 0 && <div className="border-t pt-5">
+                <p className="text-[10px] font-black uppercase tracking-widest mb-3">Network Integrations</p>
                 <div className="flex flex-wrap gap-2">
-                  {Object.entries(selected.socials).map(([k, v]) => v && <a key={k} href={v} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 bg-white/5 border border-border-glass-subtle hover:bg-white/10 hover:border-border-glass-light text-white text-xs font-semibold uppercase tracking-wider px-3 py-2 rounded-xl transition">
+                  {Object.entries(selected.socials).map(([k, v]) => v && <a key={k} href={v} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 bg-card border bg-card hover: text-xs font-semibold uppercase tracking-wider px-3 py-2 rounded-xl transition">
                       {k} <span className="text-[10px] opacity-40">↗</span>
                     </a>)}
                 </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-import AdminLayout from '../../admin/layout/AdminLayout';
+import AdminLayout from '../../../layouts/AdminLayout';
 import DashboardHome from '../../admin/dashboard/DashboardHome';
 import CreateConcept from '../../admin/concept/CreateConcept';
 import RepositoryList from '../../admin/repository/RepositoryList';

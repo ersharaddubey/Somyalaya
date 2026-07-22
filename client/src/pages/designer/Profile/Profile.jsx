@@ -8,7 +8,7 @@ const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 // 🛠️ FIX 1: Field कॉम्पोनेंट को Profile से बाहर निकाला, ताकि यह री-रेंडर पर अनमाउंट न हो
 const Field = ({ label, children, span2 = false }) => (
   <div className={span2 ? 'md:col-span-2' : ''}>
-    <label className="text-xs font-semibold text-greycarmine block mb-1.5 tracking-wide">
+    <label className="text-xs font-semibold block mb-1.5 tracking-wide">
       {label}
     </label>
     {children}
@@ -207,11 +207,11 @@ export default function Profile() {
 
   // 🛠️ FIX 3: inputCls को एक नॉर्मल स्ट्रिंग फंक्शन रखा, लेकिन इसके अंदर कोई भी रैंडम डायनामिक जनरेशन नहीं है
   const getInputCls = (extra = '') => `w-full px-5 py-3 rounded-2xl border text-sm transition-colors outline-none
-     ${editing ? 'border-onionwhite focus:border-obsidianplum bg-babyblossom' : 'bg-babyblossom border-onionwhite text-greycarmine'} ${extra}`;
+     ${editing ? '  ' : '  '} ${extra}`;
 
   if (loading) return (
     <div className="flex items-center justify-center h-96">
-      <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-obsidianplum" />
+      <div className="animate-spin rounded-full h-10 w-10 border-t-2" />
     </div>
   );
 
@@ -219,70 +219,70 @@ export default function Profile() {
     <div className="max-w-6xl mx-auto pb-20 px-4">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h2 className="text-3xl font-bold text-obsidianplum">My Professional Profile</h2>
-          <p className="text-sm text-greycarmine mt-0.5">Update your personal interior design profile</p>
+          <h2 className="text-3xl font-bold">My Professional Profile</h2>
+          <p className="text-sm mt-0.5">Update your personal interior design profile</p>
         </div>
         <div className="flex gap-3">
           {!editing && (
-            <button onClick={startEditing} className="bg-obsidianplum text-babyblossom px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-greycarmine transition-colors">
+            <button onClick={startEditing} className="px-6 py-3 rounded-2xl text-sm font-semibold transition-colors">
               Edit Profile
             </button>
           )}
           {!editing && (
-            <button type="button" onClick={handleDeleteProfile} className="bg-red-500 text-white px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-red-600 transition-colors">
+            <button type="button" onClick={handleDeleteProfile} className="px-6 py-3 rounded-2xl text-sm font-semibold transition-colors">
               Delete Profile
             </button>
           )}
         </div>
       </div>
 
-      {msg && <div className="mb-6 p-4 bg-creamypeach/20 text-obsidianplum rounded-2xl border border-creamypeach/40">{msg}</div>}
-      {errorMsg && <div className="mb-6 p-4 bg-greycarmine/10 text-greycarmine rounded-2xl border border-greycarmine/30">{errorMsg}</div>}
+      {msg && <div className="mb-6 p-4 rounded-2xl border">{msg}</div>}
+      {errorMsg && <div className="mb-6 p-4 rounded-2xl border">{errorMsg}</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Card - Avatar */}
         <div className="space-y-6">
-          <div className="bg-babyblossom rounded-3xl p-8 border border-onionwhite shadow-sm text-center">
+          <div className="rounded-3xl p-8 border shadow-sm text-center">
             <div className="relative w-32 h-32 mx-auto mb-6 group">
               {profile.avatar ? (
-                <img src={profile.avatar} alt="Profile" className="w-32 h-32 rounded-2xl object-cover shadow-lg ring-4 ring-white" />
+                <img src={profile.avatar} alt="Profile" className="w-32 h-32 rounded-2xl object-cover shadow-lg ring-4" />
               ) : (
-                <div className="w-32 h-32 rounded-2xl bg-obsidianplum flex items-center justify-center text-babyblossom text-5xl font-bold">
+                <div className="w-32 h-32 rounded-2xl flex items-center justify-center text-5xl font-bold">
                   {profile.name?.[0]?.toUpperCase() || 'ID'}
                 </div>
               )}
               {editing && (
-                <label className="absolute inset-0 bg-obsidianplum/60 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer text-xs font-medium text-babyblossom transition-opacity">
+                <label className="absolute inset-0 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 cursor-pointer text-xs font-medium transition-opacity">
                   Change Photo
                   <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
                 </label>
               )}
             </div>
 
-            <h2 className="text-2xl font-bold text-obsidianplum">{profile.name || 'Your Name'}</h2>
-            <p className="text-base text-greycarmine mt-1">{profile.headline || 'Interior Designer'}</p>
+            <h2 className="text-2xl font-bold">{profile.name || 'Your Name'}</h2>
+            <p className="text-base mt-1">{profile.headline || 'Interior Designer'}</p>
 
             {(profile.city || profile.state) && (
-              <p className="text-sm text-greycarmine/70 mt-1">
+              <p className="text-sm mt-1">
                 {[profile.city, profile.state, profile.country].filter(Boolean).join(', ')}
               </p>
             )}
 
             <div className="flex flex-wrap justify-center gap-2 mt-4">
               {profile.signatureStyle && (
-                <span className="text-xs bg-onionwhite text-greycarmine px-3 py-1 rounded-full font-medium">
+                <span className="text-xs bg-card px-3 py-1 rounded-full font-medium">
                   {profile.signatureStyle}
                 </span>
               )}
               {profile.specialization && (
-                <span className="text-xs bg-obsidianplum text-babyblossom px-3 py-1 rounded-full font-medium">
+                <span className="text-xs px-3 py-1 rounded-full font-medium">
                   {profile.specialization}
                 </span>
               )}
             </div>
 
             {profile.bio && (
-              <p className="mt-6 text-sm text-greycarmine italic leading-relaxed border-t border-onionwhite pt-6">
+              <p className="mt-6 text-sm italic leading-relaxed border-t pt-6">
                 "{profile.bio}"
               </p>
             )}
@@ -290,11 +290,11 @@ export default function Profile() {
         </div>
 
         {/* Right Card - Form Fields */}
-        <div className="lg:col-span-2 bg-babyblossom rounded-3xl p-8 border border-onionwhite shadow-sm">
+        <div className="lg:col-span-2 rounded-3xl p-8 border shadow-sm">
           <div className="space-y-10">
             {/* 1. Personal Information */}
             <section>
-              <h4 className="uppercase text-xs font-bold tracking-widest text-greycarmine mb-5">
+              <h4 className="uppercase text-xs font-bold tracking-widest mb-5">
                 1. Personal Information
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -307,7 +307,7 @@ export default function Profile() {
                 </Field>
 
                 <Field label="Country">
-                  <input type="text" value="India" disabled className="w-full px-5 py-3 rounded-2xl border text-sm bg-onionwhite/50 text-greycarmine/70 border-onionwhite cursor-not-allowed" />
+                  <input type="text" value="India" disabled className="w-full px-5 py-3 rounded-2xl border text-sm bg-card cursor-not-allowed" />
                 </Field>
 
                 <Field label="State">
@@ -330,7 +330,7 @@ export default function Profile() {
 
             {/* 2. Professional Summary */}
             <section>
-              <h4 className="uppercase text-xs font-bold tracking-widest text-greycarmine mb-5">
+              <h4 className="uppercase text-xs font-bold tracking-widest mb-5">
                 2. Professional Summary
               </h4>
               <Field label="About Me / Design Philosophy">
@@ -340,7 +340,7 @@ export default function Profile() {
 
             {/* 3. Design Preferences */}
             <section>
-              <h4 className="uppercase text-xs font-bold tracking-widest text-greycarmine mb-5">
+              <h4 className="uppercase text-xs font-bold tracking-widest mb-5">
                 3. Design Preferences
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -369,20 +369,20 @@ export default function Profile() {
 
             {/* 4. Digital Portfolio Links */}
             <section>
-              <h4 className="uppercase text-xs font-bold tracking-widest text-greycarmine mb-5">
+              <h4 className="uppercase text-xs font-bold tracking-widest mb-5">
                 4. Digital Portfolio Links
               </h4>
               {editing && (
                 <div className="flex flex-col md:flex-row gap-3 mb-6 items-end">
                   <div className="flex-1 w-full">
-                    <label className="text-xs font-semibold text-greycarmine block mb-1">Platform Name</label>
-                    <input type="text" placeholder="e.g. Behance" value={customPlatform} onChange={e => setCustomPlatform(e.target.value)} className="w-full px-4 py-3 rounded-2xl border text-sm border-onionwhite focus:border-obsidianplum outline-none" />
+                    <label className="text-xs font-semibold block mb-1">Platform Name</label>
+                    <input type="text" placeholder="e.g. Behance" value={customPlatform} onChange={e => setCustomPlatform(e.target.value)} className="w-full px-4 py-3 rounded-2xl border text-sm outline-none" />
                   </div>
                   <div className="flex-[2] w-full">
-                    <label className="text-xs font-semibold text-greycarmine block mb-1">Portfolio Link / URL</label>
-                    <input type="url" placeholder="https://..." value={customLink} onChange={e => setCustomLink(e.target.value)} className="w-full px-4 py-3 rounded-2xl border text-sm border-onionwhite focus:border-obsidianplum outline-none" />
+                    <label className="text-xs font-semibold block mb-1">Portfolio Link / URL</label>
+                    <input type="url" placeholder="https://..." value={customLink} onChange={e => setCustomLink(e.target.value)} className="w-full px-4 py-3 rounded-2xl border text-sm outline-none" />
                   </div>
-                  <button type="button" onClick={handleAddSocialLink} className="bg-obsidianplum text-babyblossom px-6 py-3 h-[46px] rounded-2xl text-sm font-medium hover:bg-greycarmine transition-colors w-full md:w-auto">
+                  <button type="button" onClick={handleAddSocialLink} className="px-6 py-3 h-[46px] rounded-2xl text-sm font-medium transition-colors w-full md:w-auto">
                     Add Link
                   </button>
                 </div>
@@ -390,16 +390,16 @@ export default function Profile() {
 
               <div className="space-y-4">
                 {Object.keys(profile.socials).length === 0 ? (
-                  <p className="text-sm text-greycarmine/70 italic">No links added yet.</p>
+                  <p className="text-sm italic">No links added yet.</p>
                 ) : (
                   Object.keys(profile.socials).map(key => (
                     <div key={key} className="flex gap-3 items-end">
                       <div className="flex-1">
-                        <label className="text-xs font-semibold text-greycarmine block mb-1">{key}</label>
+                        <label className="text-xs font-semibold block mb-1">{key}</label>
                         <input key={`social-${key}`} type="url" value={profile.socials[key]} disabled={!editing} onChange={e => handleSocialChange(key, e.target.value)} className={getInputCls()} />
                       </div>
                       {editing && (
-                        <button type="button" onClick={() => handleRemoveSocialLink(key)} className="text-greycarmine hover:text-obsidianplum pb-3 transition-colors text-lg leading-none">
+                        <button type="button" onClick={() => handleRemoveSocialLink(key)} className="pb-3 transition-colors text-lg leading-none">
                           ✕
                         </button>
                       )}
@@ -411,11 +411,11 @@ export default function Profile() {
 
             {/* Save/Cancel Actions */}
             {editing && (
-              <div className="flex gap-4 pt-8 border-t border-onionwhite">
-                <button onClick={handleSave} disabled={saving} className="flex-1 bg-obsidianplum text-babyblossom py-4 rounded-2xl font-semibold hover:bg-greycarmine transition-colors disabled:opacity-60">
+              <div className="flex gap-4 pt-8 border-t">
+                <button onClick={handleSave} disabled={saving} className="flex-1 py-4 rounded-2xl font-semibold transition-colors disabled:opacity-60">
                   {saving ? 'Saving…' : 'Save Profile'}
                 </button>
-                <button onClick={cancelEditing} className="flex-1 bg-onionwhite text-greycarmine py-4 rounded-2xl font-medium hover:bg-onionwhite/70 transition-colors">
+                <button onClick={cancelEditing} className="flex-1 bg-card py-4 rounded-2xl font-medium bg-card transition-colors">
                   Cancel
                 </button>
               </div>

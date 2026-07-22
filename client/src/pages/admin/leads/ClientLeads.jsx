@@ -96,28 +96,28 @@ const ClientLeads = () => {
       {activeTab === 'contact' ? (
         <div className="mt-4 space-y-3">
           {loadingContact ? (
-            <p className="text-sm text-gray-500">Loading contact leads...</p>
+            <p className="text-sm">Loading contact leads...</p>
           ) : contactLeads.length === 0 ? (
-            <p className="text-sm text-gray-500">Koi contact lead nahi mila.</p>
+            <p className="text-sm">Koi contact lead nahi mila.</p>
           ) : (
             contactLeads.map(lead => (
               <div
                 key={lead._id}
-                className="border border-gray-200 rounded-xl p-4 bg-white shadow-sm flex justify-between items-start gap-4"
+                className="border rounded-xl p-4 bg-card shadow-sm flex justify-between items-start gap-4"
               >
                 <div className="text-sm space-y-1">
-                  <p className="font-semibold text-gray-900">{lead.name} — {lead.email}</p>
-                  <p className="text-gray-600">
+                  <p className="font-semibold">{lead.name} — {lead.email}</p>
+                  <p className="">
                     {lead.projectScope} · {lead.budgetRange} · {lead.designTheme} · {lead.timeline}
                   </p>
-                  <p className="text-gray-700">{lead.message}</p>
-                  <p className="text-xs text-gray-400">
+                  <p className="">{lead.message}</p>
+                  <p className="text-xs">
                     {new Date(lead.createdAt).toLocaleString()}
                   </p>
                 </div>
                 <button
                   onClick={() => handleDeleteContactLead(lead._id)}
-                  className="text-xs font-semibold text-red-600 hover:text-red-800 shrink-0"
+                  className="text-xs font-semibold shrink-0"
                 >
                   Delete
                 </button>

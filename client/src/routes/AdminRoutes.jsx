@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import AdminNetworkFeed from '../pages/admin/network/AdminNetworkFeed';
 import AdminInvoices from '../pages/admin/Invoices/AdminInvoices';
 import AdminAppointments from '../pages/admin/Appointments/Appointments';
-import AdminLayout from '../pages/admin/layout/AdminLayout';
+import AdminLayout from '../layouts/AdminLayout';
 import DashboardHome from '../pages/admin/dashboard/DashboardHome';
 import AdminSlider from '../pages/admin/slider/AdminSlider';
 import AdminPaletteStaging from '../pages/admin/palette/AdminPaletteStaging';

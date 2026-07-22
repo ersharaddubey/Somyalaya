@@ -4,9 +4,9 @@ const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 function DesignLinkStatusBadge({ status }) {
   const map = {
     none: null,
-    pending_admin: { label: '⏳ Admin Review Pending', cls: 'bg-white/5 border-border-glass-subtle text-white/60' },
-    approved: { label: '✓ Approved by Admin', cls: 'bg-glass-leads border-border-glass-light text-white' },
-    rejected: { label: '✕ Rejected by Admin', cls: 'bg-red-500/10 border-red-500/30 text-red-400' }
+    pending_admin: { label: '⏳ Admin Review Pending', cls: 'bg-card  ' },
+    approved: { label: '✓ Approved by Admin', cls: 'bg-card  ' },
+    rejected: { label: '✕ Rejected by Admin', cls: '  ' }
   };
   const info = map[status];
   if (!info) return null;
@@ -20,20 +20,20 @@ function DesignLinkStatusBadge({ status }) {
 function CustomerDecisionBadge({ decision }) {
   if (decision === 'approved') {
     return (
-      <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 bg-glass-leads border-border-glass-light text-white">
+      <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 bg-card">
         ★ Customer Approved
       </span>
     );
   }
   if (decision === 'rejected') {
     return (
-      <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 bg-red-500/10 border-red-500/30 text-red-400">
+      <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0">
         Customer Rejected
       </span>
     );
   }
   return (
-    <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 bg-white/5 border-border-glass-subtle text-white/60">
+    <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 bg-card">
       Waiting on Customer
     </span>
   );
@@ -42,9 +42,9 @@ function CustomerDecisionBadge({ decision }) {
 function CustomerRejectReason({ project }) {
   if (project.customerDesignDecision !== 'rejected' || !project.customerDesignRejectReason) return null;
   return (
-    <div className="mt-2 bg-red-500/5 border border-red-500/20 rounded-lg px-3 py-2">
-      <p className="text-[10px] font-black uppercase tracking-widest text-red-400 mb-0.5">Customer ne kyu reject kiya:</p>
-      <p className="text-xs text-white/70 leading-relaxed">{project.customerDesignRejectReason}</p>
+    <div className="mt-2 border rounded-lg px-3 py-2">
+      <p className="text-[10px] font-black uppercase tracking-widest mb-0.5">Customer ne kyu reject kiya:</p>
+      <p className="text-xs leading-relaxed">{project.customerDesignRejectReason}</p>
     </div>
   );
 }
@@ -60,7 +60,7 @@ function SubmittedLinksList({ links }) {
           href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80 hover:text-white hover:border-white/30 transition-colors truncate max-w-full"
+          className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl transition-colors truncate max-w-full"
         >
           🔗 {list.length > 1 ? `Portfolio ${i + 1}: ` : ''}{link}
         </a>
@@ -93,14 +93,14 @@ function MultiLinkForm({ onSubmit, submitting, buttonLabel }) {
             value={link}
             onChange={e => updateLink(i, e.target.value)}
             placeholder={`Portfolio link ${links.length > 1 ? i + 1 : ''} paste karein (e.g. https://...)`}
-            className="flex-1 text-xs font-medium px-3 py-2 bg-white/5 border border-border-border-glass-subtle rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-white/40"
+            className="flex-1 text-xs font-medium px-3 py-2 bg-card border rounded-xl focus:outline-none"
           />
           <div className="flex gap-2 shrink-0">
             {links.length > 1 && (
               <button
                 type="button"
                 onClick={() => removeLink(i)}
-                className="text-xs font-black px-3 py-2 rounded-xl border border-border-glass-subtle bg-white/5 text-white/50 hover:text-red-400 hover:border-red-500/30 transition-colors"
+                className="text-xs font-black px-3 py-2 rounded-xl border bg-card transition-colors"
                 aria-label="Remove link"
               >
                 ✕
@@ -110,7 +110,7 @@ function MultiLinkForm({ onSubmit, submitting, buttonLabel }) {
               <button
                 type="button"
                 onClick={addLink}
-                className="text-xs font-black px-3 py-2 rounded-xl border border-border-glass-subtle bg-white/5 text-white/70 hover:text-white hover:border-white/40 transition-colors"
+                className="text-xs font-black px-3 py-2 rounded-xl border bg-card transition-colors"
                 aria-label="Add another link"
               >
                 +
@@ -125,8 +125,8 @@ function MultiLinkForm({ onSubmit, submitting, buttonLabel }) {
         onClick={() => onSubmit(cleanedLinks)}
         className={`w-full sm:w-auto text-xs font-black uppercase tracking-widest px-4 py-2 rounded-xl border transition-all duration-200 ${
           submitting || cleanedLinks.length === 0
-            ? 'opacity-40 cursor-not-allowed bg-white/5 border-border-glass-subtle text-white/40'
-            : 'bg-white text-[#152530] border-white hover:bg-white/90 cursor-pointer'
+            ? 'opacity-40 cursor-not-allowed bg-card  '
+            : 'bg-card   bg-card cursor-pointer'
         }`}
       >
         {submitting ? 'Submitting...' : (buttonLabel || 'Submit Link')}
@@ -161,7 +161,7 @@ function DesignLinkForm({ project, onSubmit, submitting }) {
   return (
     <div className="mt-4 space-y-2">
       {status === 'rejected' && project.designLinkRejectReason && (
-        <p className="text-xs text-red-400 font-medium">
+        <p className="text-xs font-medium">
           Admin ne reject kiya: {project.designLinkRejectReason}
         </p>
       )}
@@ -169,7 +169,7 @@ function DesignLinkForm({ project, onSubmit, submitting }) {
         <>
           <CustomerRejectReason project={project} />
           <SubmittedLinksList links={project.designLinks} />
-          <p className="text-xs text-white/60 font-medium">
+          <p className="text-xs font-medium">
             Customer ke liye ek naya (doosra) portfolio bhejein:
           </p>
         </>
@@ -280,7 +280,7 @@ export default function Projects() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <div className="animate-spin rounded-full h-10 w-10 border-t border-t-white/60 border-white/10" />
+      <div className="animate-spin rounded-full h-10 w-10 border-t" />
     </div>
   );
 
@@ -288,38 +288,38 @@ export default function Projects() {
     <div className="max-w-6xl mx-auto space-y-8">
       {leads.length > 0 && (
         <div>
-          <h2 className="text-sm font-black uppercase tracking-[0.3em] text-white/50 mb-4 flex items-center gap-2">
+          <h2 className="text-sm font-black uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
             📥 New Leads
-            <span className="text-[10px] bg-glass-slider border border-border-glass-light text-white px-2 py-0.5 rounded-md font-black">
+            <span className="text-[10px] bg-card border px-2 py-0.5 rounded-md font-black">
               {leads.length}
             </span>
           </h2>
           <div className="space-y-4">
             {leads.map(lead => (
-              <div key={lead._id} className="bg-glass-sidebar border border-border-glass-subtle rounded-2xl p-5 shadow-glass-depth transition-all duration-200 hover:-translate-y-0.5">
+              <div key={lead._id} className="bg-card border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5">
                 <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
                   <div className="flex-1">
-                    <h3 className="text-base font-black uppercase tracking-wide text-white">{lead.name}</h3>
-                    {lead.scope && <p className="text-xs text-white/60 font-medium mt-1 uppercase tracking-wider">{lead.scope}</p>}
+                    <h3 className="text-base font-black uppercase tracking-wide">{lead.name}</h3>
+                    {lead.scope && <p className="text-xs font-medium mt-1 uppercase tracking-wider">{lead.scope}</p>}
                     <div className="flex gap-2 mt-4 flex-wrap">
-                      {lead.phone && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">📞 +91 {lead.phone}</span>}
-                      {lead.city && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">📍 {lead.city}</span>}
-                      {lead.budget && <span className="text-xs font-semibold px-3 py-1.5 bg-glass-slider border border-border-glass-light text-white">💰 {lead.budget}</span>}
-                      {lead.propertyType && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">🏠 {lead.propertyType}</span>}
-                      {lead.timeline && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">⏱ {lead.timeline}</span>}
+                      {lead.phone && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">📞 +91 {lead.phone}</span>}
+                      {lead.city && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">📍 {lead.city}</span>}
+                      {lead.budget && <span className="text-xs font-semibold px-3 py-1.5 bg-card border">💰 {lead.budget}</span>}
+                      {lead.propertyType && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">🏠 {lead.propertyType}</span>}
+                      {lead.timeline && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">⏱ {lead.timeline}</span>}
                     </div>
                   </div>
                   
                   <div className="flex sm:flex-col gap-2 shrink-0 w-full sm:w-auto">
                     <div role="button" tabIndex={0} onClick={() => handleAccept(lead._id.toString())} onKeyDown={e => {
                       if (e.key === 'Enter' || e.key === ' ') handleAccept(lead._id.toString());
-                    }} className={`flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all duration-200 cursor-pointer select-none ${!!actionLoading ? 'opacity-40 cursor-not-allowed bg-white/5 border-border-glass-subtle text-white/40' : 'bg-white text-[#152530] border-white hover:bg-white/90 shadow-glass-depth'}`}>
+                    }} className={`flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all duration-200 cursor-pointer select-none ${!!actionLoading ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card   bg-card '}`}>
                       {actionLoading === lead._id + '_accept' ? 'Processing...' : '✓ Accept'}
                     </div>
                     
                     <div role="button" tabIndex={0} onClick={() => handleReject(lead._id.toString())} onKeyDown={e => {
                       if (e.key === 'Enter' || e.key === ' ') handleReject(lead._id.toString());
-                    }} className={`flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all duration-200 cursor-pointer select-none ${!!actionLoading ? 'opacity-40 cursor-not-allowed bg-white/5 border-border-glass-subtle text-white/40' : 'bg-white/5 text-red-400 border-border-glass-subtle hover:bg-red-500/10 hover:border-red-500/30'}`}>
+                    }} className={`flex-1 sm:flex-none text-center px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all duration-200 cursor-pointer select-none ${!!actionLoading ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card    '}`}>
                       {actionLoading === lead._id + '_reject' ? '...' : '✕ Reject'}
                     </div>
                   </div>
@@ -331,26 +331,26 @@ export default function Projects() {
       )}
 
       <div>
-        <h2 className="text-sm font-black uppercase tracking-[0.3em] text-white/50 mb-4">
+        <h2 className="text-sm font-black uppercase tracking-[0.3em] mb-4">
           Active Projects
         </h2>
         {projects.length === 0 ? (
-          <div className="bg-glass-sidebar border border-border-glass-subtle rounded-2xl p-10 text-center shadow-sm">
-            <p className="text-white/40 text-sm font-black uppercase tracking-wider">No projects assigned yet</p>
+          <div className="bg-card border rounded-2xl p-10 text-center shadow-sm">
+            <p className="text-sm font-black uppercase tracking-wider">No projects assigned yet</p>
           </div>
         ) : (
           <div className="space-y-4">
             {projects.map(p => (
-              <div key={p._id} className="bg-glass-sidebar border border-border-glass-subtle rounded-2xl p-5 shadow-glass-depth transition-all duration-200 hover:-translate-y-0.5">
+              <div key={p._id} className="bg-card border rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5">
                 <div className="flex justify-between items-start gap-4">
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-base font-black uppercase tracking-wide text-white">{p.name}</h3>
-                    {p.description && <p className="text-xs text-white/60 font-medium mt-1 leading-relaxed max-w-2xl">{p.description}</p>}
+                    <h3 className="text-base font-black uppercase tracking-wide">{p.name}</h3>
+                    {p.description && <p className="text-xs font-medium mt-1 leading-relaxed max-w-2xl">{p.description}</p>}
                     <div className="flex gap-2 mt-4 flex-wrap">
-                      {p.city && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">📍 {p.city}</span>}
-                      {p.budget && <span className="text-xs font-semibold px-3 py-1.5 bg-glass-slider border border-border-glass-light text-white">💰 {p.budget}</span>}
-                      {p.category && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">🏠 {p.category}</span>}
-                      {p.timeline && <span className="text-xs font-semibold px-3 py-1.5 bg-white/5 border border-border-glass-subtle rounded-xl text-white/80">⏱ {p.timeline}</span>}
+                      {p.city && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">📍 {p.city}</span>}
+                      {p.budget && <span className="text-xs font-semibold px-3 py-1.5 bg-card border">💰 {p.budget}</span>}
+                      {p.category && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">🏠 {p.category}</span>}
+                      {p.timeline && <span className="text-xs font-semibold px-3 py-1.5 bg-card border rounded-xl">⏱ {p.timeline}</span>}
                     </div>
 
                     <DesignLinkForm
@@ -360,7 +360,7 @@ export default function Projects() {
                     />
                   </div>
                   
-                  <span className={`text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 ${p.status === 'completed' ? 'bg-glass-leads border-border-glass-light text-white' : p.status === 'in-progress' ? 'bg-glass-projects border-border-glass-subtle text-white/90' : 'bg-white/5 border-border-glass-subtle text-white/60'}`}>
+                  <span className={`text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-md border shrink-0 ${p.status === 'completed' ? 'bg-card  ' : p.status === 'in-progress' ? 'bg-card  ' : 'bg-card  '}`}>
                     {p.status}
                   </span>
                 </div>

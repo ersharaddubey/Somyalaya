@@ -146,10 +146,10 @@ const Discover = () => {
     <div className="fixed inset-x-0 top-20 bottom-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden z-40 mt-24">
       
       {/* LEFT SIDEBAR - AUTOMATIC INFINITE UP-SLIDER */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r border-white/10 bg-neutral-950/40 backdrop-blur-xl p-4 overflow-hidden relative">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r backdrop-blur-xl p-4 overflow-hidden relative">
         <div className="flex items-center gap-2 px-1 mb-3 shrink-0 z-10 bg-transparent">
-          <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse" />
-          <span className="text-[10px] font-bold tracking-widest text-white/40 uppercase">Featured Spaces</span>
+          <Sparkles className="w-4 h-4 animate-pulse" />
+          <span className="text-[10px] font-bold tracking-widest uppercase">Featured Spaces</span>
         </div>
         
         {/* Infinite Scroller Track Container */}
@@ -157,49 +157,49 @@ const Discover = () => {
           <div className="absolute top-0 left-0 right-0 animate-infinite-vertical flex flex-col gap-4">
             {/* First Set of Images */}
             {TRENDS_IMAGES.map((src, i) => (
-              <div key={`left-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+              <div key={`left-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
                 <img src={src} alt="Interior Concept" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
             {/* Duplicated Set for Smooth Endless Looping */}
             {TRENDS_IMAGES.map((src, i) => (
-              <div key={`left-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+              <div key={`left-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
                 <img src={src} alt="Interior Concept Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
           </div>
         </div>
-        <div className="text-[9px] font-bold tracking-widest text-white/20 text-center border-t border-white/5 pt-2 mt-3 shrink-0 uppercase z-10">Premium Network</div>
+        <div className="text-[9px] font-bold tracking-widest text-center border-t pt-2 mt-3 shrink-0 uppercase z-10">Premium Network</div>
       </aside>
 
       {/* CENTER CHAT MAIN INTERFACE */}
-      <div className="col-span-1 lg:col-span-8 flex flex-col h-full overflow-hidden bg-gradient-to-b from-transparent to-black/20">
-        <div className="p-6 border-b border-white/10 shrink-0 bg-(--color-glass-sidebar) backdrop-blur-xl flex items-center justify-between">
+      <div className="col-span-1 lg:col-span-8 flex flex-col h-full overflow-hidden bg-gradient-to-b from-transparent">
+        <div className="p-6 border-b shrink-0 backdrop-blur-xl flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-semibold text-white/90 tracking-wide">Interior Design Assistant</h1>
-            <p className="text-sm text-white/50">Ask anything — concepts, materials, or structural processes</p>
+            <h1 className="text-xl font-semibold tracking-wide">Interior Design Assistant</h1>
+            <p className="text-sm">Ask anything — concepts, materials, or structural processes</p>
           </div>
-          <div className="hidden sm:flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="text-[11px] font-medium text-emerald-400 tracking-wide">AI Expert Active</span>
+          <div className="hidden sm:flex items-center gap-2 border px-3 py-1.5 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full animate-pulse"></span>
+            <span className="text-[11px] font-medium tracking-wide">AI Expert Active</span>
           </div>
         </div>
 
         <main className="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
           {messages.map(msg => (
             <div key={msg.id} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[85%] md:max-w-[70%] rounded-3xl px-6 py-4 text-[15px] leading-relaxed border ${msg.type === 'user' ? 'bg-gradient-to-br from-indigo-600/70 to-violet-600/70 text-white rounded-tr-none border-violet-500/20 shadow-[0_4px_24px_rgba(99,102,241,0.15)]' : msg.isInfo ? 'bg-white/[0.08] border-white/10 text-white rounded-tl-none' : 'bg-white/[0.04] border-white/5 text-white/90 rounded-tl-none'}`}>
+              <div className={`max-w-[85%] md:max-w-[70%] rounded-3xl px-6 py-4 text-[15px] leading-relaxed border ${msg.type === 'user' ? 'bg-gradient-to-br    rounded-tr-none  shadow-[0_4px_24px_rgba(99,102,241,0.15)]' : msg.isInfo ? 'bg-card/[0.08]   rounded-tl-none' : 'bg-card/[0.04]   rounded-tl-none'}`}>
                 <p className="whitespace-pre-line">{msg.text}</p>
                 {msg.isDesignerFaq && msg.designerName && (
-                  <a href={`/designers/${msg.designerId}`} className="inline-block mt-4 text-xs font-medium text-indigo-400 hover:text-indigo-300 underline transition-colors">
+                  <a href={`/designers/${msg.designerId}`} className="inline-block mt-4 text-xs font-medium underline transition-colors">
                     View {msg.designerName} Profile →
                   </a>
                 )}
                 {msg.relatedQuestions && msg.relatedQuestions.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
-                    <p className="text-xs text-white/40 uppercase tracking-wide">Related</p>
+                  <div className="mt-4 pt-4 border-t space-y-2">
+                    <p className="text-xs uppercase tracking-wide">Related</p>
                     {msg.relatedQuestions.map((rq, i) => (
-                      <button key={i} onClick={() => sendMessage(rq)} className="block w-full text-left text-sm text-indigo-300 hover:text-indigo-200 transition-colors">
+                      <button key={i} onClick={() => sendMessage(rq)} className="block w-full text-left text-sm transition-colors">
                         {rq}
                       </button>
                     ))}
@@ -211,11 +211,11 @@ const Discover = () => {
 
           {loading && (
             <div className="flex justify-start">
-              <div className="bg-white/[0.04] border border-white/5 rounded-3xl px-6 py-4 rounded-tl-none flex items-center gap-2">
+              <div className="bg-card/[0.04] border rounded-3xl px-6 py-4 rounded-tl-none flex items-center gap-2">
                 <div className="flex gap-1">
-                  <div className="w-2 h-2 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                  <div className="w-2 h-2 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                  <div className="w-2 h-2 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                  <div className="w-2 h-2 bg-card rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                  <div className="w-2 h-2 bg-card rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                  <div className="w-2 h-2 bg-card rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
                 </div>
               </div>
             </div>
@@ -223,11 +223,11 @@ const Discover = () => {
           <div ref={messagesEndRef} />
         </main>
 
-        <div className="p-6 border-t border-white/10 bg-(--color-glass-sidebar) backdrop-blur-xl relative">
+        <div className="p-6 border-t backdrop-blur-xl relative">
           {suggestions.length > 0 && (
-            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-neutral-900/95 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl z-50 max-h-60 overflow-y-auto">
+            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-card border rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl z-50 max-h-60 overflow-y-auto">
               {suggestions.map((s, i) => (
-                <button key={i} onClick={() => sendMessage(s)} className="w-full text-left px-5 py-3.5 text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors border-b border-white/5 last:border-b-0">
+                <button key={i} onClick={() => sendMessage(s)} className="w-full text-left px-5 py-3.5 text-sm bg-card transition-colors border-b last:border-b-0">
                   {s}
                 </button>
               ))}
@@ -235,28 +235,28 @@ const Discover = () => {
           )}
 
           {suggestLoading && suggestions.length === 0 && (
-            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-neutral-900/95 border border-white/10 rounded-2xl px-5 py-3 text-xs text-white/40 z-50">
+            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-card border rounded-2xl px-5 py-3 text-xs z-50">
               Searching...
             </div>
           )}
 
-          <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-2 focus-within:border-indigo-500/40 transition-all focus-within:bg-white/[0.05]">
+          <div className="bg-card/[0.03] border rounded-3xl p-2 transition-all bg-card/[0.05]">
             <div className="flex items-center gap-3 px-4">
-              <textarea ref={inputRef} value={input} onChange={handleInputChange} onKeyDown={handleKeyDown} placeholder="Ask anything about interior design..." rows={1} className="flex-1 bg-transparent outline-none text-white placeholder-white/30 resize-none py-4 text-[15px]" />
-              <button onClick={() => sendMessage()} disabled={!input.trim() || loading} className="bg-white text-(--color-bg-end) px-8 py-3 rounded-2xl font-semibold shadow-none border-none tracking-normal normal-case hover:bg-white/95 active:scale-100 shrink-0">
+              <textarea ref={inputRef} value={input} onChange={handleInputChange} onKeyDown={handleKeyDown} placeholder="Ask anything about interior design..." rows={1} className="flex-1 bg-transparent outline-none resize-none py-4 text-[15px]" />
+              <button onClick={() => sendMessage()} disabled={!input.trim() || loading} className="bg-card px-8 py-3 rounded-2xl font-semibold shadow-none border-none tracking-normal normal-case bg-card active:scale-100 shrink-0">
                 Send
               </button>
             </div>
           </div>
-          <p className="text-center text-[10px] text-white/30 mt-3 tracking-wide">Enter to send • Shift + Enter for new line</p>
+          <p className="text-center text-[10px] mt-3 tracking-wide">Enter to send • Shift + Enter for new line</p>
         </div>
       </div>
 
       {/* RIGHT SIDEBAR - AUTOMATIC INFINITE UP-SLIDER */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-l border-white/10 bg-neutral-950/40 backdrop-blur-xl p-4 overflow-hidden relative">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-l backdrop-blur-xl p-4 overflow-hidden relative">
         <div className="flex items-center gap-2 px-1 mb-3 shrink-0 z-10 bg-transparent">
-          <MessageSquare className="w-4 h-4 text-violet-400" />
-          <span className="text-[10px] font-bold tracking-widest text-white/40 uppercase">Hot Trends</span>
+          <MessageSquare className="w-4 h-4" />
+          <span className="text-[10px] font-bold tracking-widest uppercase">Hot Trends</span>
         </div>
 
         {/* Infinite Scroller Track Container (Reverse order setup layout for variation) */}
@@ -264,19 +264,19 @@ const Discover = () => {
           <div className="absolute top-0 left-0 right-0 animate-infinite-vertical flex flex-col gap-4" style={{ animationDuration: '35s' }}>
             {/* First Set of Images */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
-              <div key={`right-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+              <div key={`right-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
                 <img src={src} alt="Trending Interior" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
             {/* Duplicated Set for Seamless Looping */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
-              <div key={`right-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+              <div key={`right-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
                 <img src={src} alt="Trending Interior Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
           </div>
         </div>
-        <div className="text-[9px] font-bold tracking-widest text-white/20 text-center border-t border-white/5 pt-2 mt-3 shrink-0 uppercase z-10">Studio Architecture</div>
+        <div className="text-[9px] font-bold tracking-widest text-center border-t pt-2 mt-3 shrink-0 uppercase z-10">Studio Architecture</div>
       </aside>
 
       {/* GLOBAL CSS INJECT FOR NO SCROLLBAR AND SEAMLESS LOOPING KEYFRAMES */}

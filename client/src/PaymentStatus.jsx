@@ -39,7 +39,7 @@ function PaymentStatus() {
 
       {details && <pre style={{
       textAlign: "left",
-      background: "#f4f4f4",
+      background: "#8C6E42",
       padding: 10
     }}>
           {JSON.stringify(details, null, 2)}

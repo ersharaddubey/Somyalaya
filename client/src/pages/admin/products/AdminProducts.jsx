@@ -310,8 +310,8 @@ export default function AdminProducts() {
     }
   };
 
-  const inputCls = "w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/5 text-white placeholder-white/20 text-sm outline-none focus:bg-white/[0.07] transition-all";
-  const labelCls = "text-[10px] font-black uppercase tracking-wider text-white/60 mb-1.5 block";
+  const inputCls = "w-full px-4 py-3 rounded-xl bg-card/[0.04] border    text-sm outline-none bg-card/[0.07] transition-all";
+  const labelCls = "text-[10px] font-black uppercase tracking-wider  mb-1.5 block";
 
   // 🆕 Sirf visibleCount tak ke products dikhao, baaki "View More" per aayenge
   const visibleProducts = products.slice(0, visibleCount);
@@ -321,16 +321,16 @@ export default function AdminProducts() {
   // (edit ke case me us product card ke turant neeche, add ke case me sabse upar)
   const renderForm = () => (
     <div ref={formRef} className="mb-8 sm:col-span-2 lg:col-span-3">
-      <div className="bg-[#121212] border border-white/10 rounded-3xl w-full p-6 md:p-8 shadow-xl relative block text-left">
+      <div className="border rounded-3xl w-full p-6 md:p-8 shadow-xl relative block text-left">
 
-        <div className="border-b border-white/5 pb-4 mb-6">
-          <h2 className="text-xl font-black uppercase tracking-wider text-white">
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-black uppercase tracking-wider">
             {isEditing ? 'Edit Product Details' : '🆕 Add New Product'}
           </h2>
         </div>
 
         {formError && (
-          <div className="mb-5 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold px-4 py-3 rounded-xl">
+          <div className="mb-5 border text-xs font-bold px-4 py-3 rounded-xl">
             {formError}
           </div>
         )}
@@ -353,10 +353,10 @@ export default function AdminProducts() {
         </div>
 
         {/* SIZES & PRICING */}
-        <div className="mb-6 bg-white/[0.02] p-4 rounded-2xl border border-white/5">
+        <div className="mb-6 bg-card/[0.02] p-4 rounded-2xl border">
           <div className="flex justify-between items-center mb-3">
             <label className={labelCls}>Sizes & Pricing *</label>
-            <button type="button" onClick={addSizeRow} className="text-[10px] font-black uppercase text-white/70 hover:text-white">+ Add Size</button>
+            <button type="button" onClick={addSizeRow} className="text-[10px] font-black uppercase">+ Add Size</button>
           </div>
           <div className="space-y-2">
             {formData.sizes.map((s, i) => (
@@ -365,27 +365,27 @@ export default function AdminProducts() {
                 <input type="number" placeholder="Price" value={s.price} onChange={e => updateSizeRow(i, 'price', e.target.value)} className={inputCls} />
                 <input type="number" placeholder="Discount Price" value={s.discountPrice} onChange={e => updateSizeRow(i, 'discountPrice', e.target.value)} className={inputCls} />
                 <input type="number" placeholder="Stock" value={s.stock} onChange={e => updateSizeRow(i, 'stock', e.target.value)} className={inputCls} />
-                <button type="button" onClick={() => removeSizeRow(i)} className="text-red-400 text-xs font-black px-2">✕</button>
+                <button type="button" onClick={() => removeSizeRow(i)} className="text-xs font-black px-2">✕</button>
               </div>
             ))}
           </div>
         </div>
 
         {/* ADDITIONAL OPTIONS */}
-        <div className="mb-6 bg-white/[0.02] p-4 rounded-2xl border border-white/5">
+        <div className="mb-6 bg-card/[0.02] p-4 rounded-2xl border">
           <div className="flex justify-between items-center mb-3">
             <label className={labelCls}>Additional Options (add-ons)</label>
-            <button type="button" onClick={addOptionRow} className="text-[10px] font-black uppercase text-white/70 hover:text-white">+ Add Option</button>
+            <button type="button" onClick={addOptionRow} className="text-[10px] font-black uppercase">+ Add Option</button>
           </div>
           <div className="space-y-2">
             {formData.additionalOptions.map((o, i) => (
               <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
                 <input placeholder="e.g. Stain Resistant Coating" value={o.name} onChange={e => updateOptionRow(i, 'name', e.target.value)} className={inputCls} />
                 <input type="number" placeholder="Extra Price" value={o.price} onChange={e => updateOptionRow(i, 'price', e.target.value)} className={inputCls} />
-                <button type="button" onClick={() => removeOptionRow(i)} className="text-red-400 text-xs font-black px-2">✕</button>
+                <button type="button" onClick={() => removeOptionRow(i)} className="text-xs font-black px-2">✕</button>
               </div>
             ))}
-            {formData.additionalOptions.length === 0 && <p className="text-[10px] text-white/30">Koi add-on nahi hai.</p>}
+            {formData.additionalOptions.length === 0 && <p className="text-[10px]">Koi add-on nahi hai.</p>}
           </div>
         </div>
 
@@ -441,60 +441,60 @@ export default function AdminProducts() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-6 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/5">
-          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider text-white cursor-pointer select-none">
-            <input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} className="w-4 h-4 rounded accent-white cursor-pointer" />
+        <div className="flex flex-wrap gap-6 mb-6 bg-card/[0.02] p-3 rounded-xl border">
+          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider cursor-pointer select-none">
+            <input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} className="w-4 h-4 rounded cursor-pointer" />
             Active on Store
           </label>
-          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider text-white cursor-pointer select-none">
-            <input type="checkbox" name="isFeatured" checked={formData.isFeatured} onChange={handleChange} className="w-4 h-4 rounded accent-white cursor-pointer" />
+          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider cursor-pointer select-none">
+            <input type="checkbox" name="isFeatured" checked={formData.isFeatured} onChange={handleChange} className="w-4 h-4 rounded cursor-pointer" />
             Featured Catalog
           </label>
-          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider text-white cursor-pointer select-none">
-            <input type="checkbox" name="areaRug" checked={formData.areaRug} onChange={handleChange} className="w-4 h-4 rounded accent-white cursor-pointer" />
+          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider cursor-pointer select-none">
+            <input type="checkbox" name="areaRug" checked={formData.areaRug} onChange={handleChange} className="w-4 h-4 rounded cursor-pointer" />
             Is Area Rug Category
           </label>
-          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider text-white cursor-pointer select-none">
-            <input type="checkbox" name="isHandmade" checked={formData.isHandmade} onChange={handleChange} className="w-4 h-4 rounded accent-white cursor-pointer" />
+          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider cursor-pointer select-none">
+            <input type="checkbox" name="isHandmade" checked={formData.isHandmade} onChange={handleChange} className="w-4 h-4 rounded cursor-pointer" />
             Handmade
           </label>
-          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider text-white cursor-pointer select-none">
-            <input type="checkbox" name="isSustainable" checked={formData.isSustainable} onChange={handleChange} className="w-4 h-4 rounded accent-white cursor-pointer" />
+          <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider cursor-pointer select-none">
+            <input type="checkbox" name="isSustainable" checked={formData.isSustainable} onChange={handleChange} className="w-4 h-4 rounded cursor-pointer" />
             Sustainable
           </label>
         </div>
 
         {existingImages.length > 0 && (
-          <div className="mb-4 bg-white/[0.02] p-4 rounded-2xl border border-white/5">
-            <p className="text-[10px] font-black uppercase tracking-wider text-white/40 mb-2">Current Assets (Click to delete)</p>
+          <div className="mb-4 bg-card/[0.02] p-4 rounded-2xl border">
+            <p className="text-[10px] font-black uppercase tracking-wider mb-2">Current Assets (Click to delete)</p>
             <div className="flex gap-2.5 flex-wrap">
               {existingImages.map(img => (
-                <button key={img} role="button" type="button" onClick={() => toggleRemoveExisting(img)} className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${removeImages.includes(img) ? 'border-red-500 opacity-40 scale-95' : 'border-white/10'}`}>
+                <button key={img} role="button" type="button" onClick={() => toggleRemoveExisting(img)} className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${removeImages.includes(img) ? ' opacity-40 scale-95' : ''}`}>
                   <img src={getImageUrl(img)} alt="" className="w-full h-full object-cover" />
-                  {removeImages.includes(img) && <div className="absolute inset-0 bg-red-600/40 flex items-center justify-center text-white font-black text-sm">❌</div>}
+                  {removeImages.includes(img) && <div className="absolute inset-0 flex items-center justify-center font-black text-sm">❌</div>}
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        <div className="mb-6 bg-white/[0.02] p-4 rounded-2xl border border-white/5">
-          <label className="text-[10px] font-black uppercase tracking-wider text-white/40 mb-2 block">Upload Assets</label>
-          <input type="file" accept="image/*" multiple onChange={handleImageChange} className="text-xs text-white/60 block w-full file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-white file:text-black file:cursor-pointer transition-all" />
+        <div className="mb-6 bg-card/[0.02] p-4 rounded-2xl border">
+          <label className="text-[10px] font-black uppercase tracking-wider mb-2 block">Upload Assets</label>
+          <input type="file" accept="image/*" multiple onChange={handleImageChange} className="text-xs block w-full file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase bg-card file:cursor-pointer transition-all" />
           {imagePreviews.length > 0 && (
-            <div className="flex gap-2.5 flex-wrap mt-3 pt-3 border-t border-white/5">
+            <div className="flex gap-2.5 flex-wrap mt-3 pt-3 border-t">
               {imagePreviews.map((src, i) => (
-                <img key={i} src={src} alt="" className="w-16 h-16 rounded-xl object-cover border border-white/10" />
+                <img key={i} src={src} alt="" className="w-16 h-16 rounded-xl object-cover border" />
               ))}
             </div>
           )}
         </div>
 
-        <div className="flex gap-3 pt-4 border-t border-white/5">
-          <button role="button" type="button" onClick={() => setShowModal(false)} className="flex-1 bg-white/5 text-white border border-white/5 px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white/10 transition-colors">
+        <div className="flex gap-3 pt-4 border-t">
+          <button role="button" type="button" onClick={() => setShowModal(false)} className="flex-1 bg-card border px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-colors">
             Cancel
           </button>
-          <button role="button" type="button" disabled={saving} onClick={handleSubmit} className="flex-1 bg-white text-black px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50 transition-opacity shadow-lg">
+          <button role="button" type="button" disabled={saving} onClick={handleSubmit} className="flex-1 bg-card px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50 transition-opacity shadow-lg">
             {saving ? 'Saving...' : isEditing ? 'Update Product' : 'Create Product'}
           </button>
         </div>
@@ -503,20 +503,20 @@ export default function AdminProducts() {
   );
 
   return (
-    <div className="min-h-screen bg-babyblossom p-6 md:p-10 text-white">
+    <div className="min-h-screen p-6 md:p-10">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <p className="text-[10px] text-greycarmine font-black uppercase tracking-[0.3em] mb-1">Decor Store</p>
-          <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white">Products ({products.length})</h1>
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] mb-1">Decor Store</p>
+          <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Products ({products.length})</h1>
         </div>
         <div className="flex gap-3 w-full sm:w-auto">
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search products..."
-            className="flex-1 sm:w-56 px-4 py-2.5 rounded-xl bg-onionwhite/10 border border-white/10 text-white placeholder-white/40 text-sm outline-none shadow-sm focus:border-white/30 transition-all"
+            className="flex-1 sm:w-56 px-4 py-2.5 rounded-xl bg-card border text-sm outline-none shadow-sm transition-all"
           />
-          <button role="button" onClick={() => (showModal ? setShowModal(false) : handleAddNew())} className="bg-white hover:bg-white/90 text-black px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest whitespace-nowrap transition-all shadow-md active:scale-95">
+          <button role="button" onClick={() => (showModal ? setShowModal(false) : handleAddNew())} className="bg-card bg-card px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest whitespace-nowrap transition-all shadow-md active:scale-95">
             {showModal ? '✕ Cancel' : '+ Add Product'}
           </button>
         </div>
@@ -524,13 +524,13 @@ export default function AdminProducts() {
 
       {loading ? (
         <div className="flex items-center justify-center py-24">
-          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-white"></div>
+          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2"></div>
         </div>
       ) : products.length === 0 ? (
-        <div className="text-center py-24 border border-white/5 bg-white/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
+        <div className="text-center py-24 border bg-card/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛋️</p>
-          <p className="text-white/70 font-bold uppercase tracking-wider text-xs mb-4">Koi product nahi hai.</p>
-          <button role="button" onClick={handleAddNew} className="bg-white text-black px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white/90 transition-all">
+          <p className="font-bold uppercase tracking-wider text-xs mb-4">Koi product nahi hai.</p>
+          <button role="button" onClick={handleAddNew} className="bg-card px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-all">
             + Add First Product
           </button>
         </div>
@@ -538,12 +538,12 @@ export default function AdminProducts() {
         <>
           {/* 🆕 Bulk select bar */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <label className="flex items-center gap-2 text-xs font-bold text-white/70 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs font-bold cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={visibleProducts.length > 0 && visibleProducts.every(p => selectedIds.includes(p._id))}
                 onChange={toggleSelectAll}
-                className="w-4 h-4 accent-white rounded"
+                className="w-4 h-4 rounded"
               />
               Select All (this page) {selectedIds.length > 0 && `(${selectedIds.length} selected)`}
             </label>
@@ -551,13 +551,13 @@ export default function AdminProducts() {
               <>
                 <button
                   onClick={() => setShowBulkBar(v => !v)}
-                  className="bg-white text-black px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest"
+                  className="bg-card px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest"
                 >
                   Bulk Update ({selectedIds.length})
                 </button>
                 <button
                   onClick={() => setSelectedIds([])}
-                  className="text-white/40 hover:text-white/70 text-[10px] font-black uppercase tracking-widest"
+                  className="text-[10px] font-black uppercase tracking-widest"
                 >
                   Clear Selection
                 </button>
@@ -567,11 +567,11 @@ export default function AdminProducts() {
 
           {/* 🆕 Bulk update panel */}
           {showBulkBar && (
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 mb-6 flex flex-wrap items-center gap-3">
+            <div className="bg-card/[0.03] border rounded-2xl p-4 mb-6 flex flex-wrap items-center gap-3">
               <select
                 value={bulkMode}
                 onChange={e => setBulkMode(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs outline-none"
+                className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none"
               >
                 <option value="field">Field Update</option>
                 <option value="discount">Discount %</option>
@@ -586,7 +586,7 @@ export default function AdminProducts() {
                       setBulkField(f);
                       setBulkValue(BULK_TOGGLE_FIELDS.includes(f) ? 'true' : '');
                     }}
-                    className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs outline-none"
+                    className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none"
                   >
                     <optgroup label="Toggle (true/false)">
                       <option value="isActive">Active on Store</option>
@@ -615,7 +615,7 @@ export default function AdminProducts() {
                     <select
                       value={bulkValue}
                       onChange={e => setBulkValue(e.target.value)}
-                      className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs outline-none"
+                      className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none"
                     >
                       <option value="true">True</option>
                       <option value="false">False</option>
@@ -625,7 +625,7 @@ export default function AdminProducts() {
                       value={bulkValue}
                       onChange={e => setBulkValue(e.target.value)}
                       placeholder="New value"
-                      className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs outline-none w-48"
+                      className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none w-48"
                     />
                   )}
                 </>
@@ -637,14 +637,14 @@ export default function AdminProducts() {
                   placeholder="Discount % e.g. 10"
                   min="0"
                   max="100"
-                  className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs outline-none w-40"
+                  className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none w-40"
                 />
               )}
 
               <button
                 onClick={handleBulkApply}
                 disabled={bulkSaving}
-                className="bg-white text-black px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest disabled:opacity-50"
+                className="bg-card px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest disabled:opacity-50"
               >
                 {bulkSaving ? 'Applying...' : `Apply to ${selectedIds.length}`}
               </button>
@@ -659,15 +659,15 @@ export default function AdminProducts() {
               const cheapest = item.startingPrice ?? item.sizes?.[0]?.price ?? 0;
               return (
                 <React.Fragment key={item._id}>
-                  <div className="bg-white/[0.03] rounded-2xl overflow-hidden border border-white/5 shadow-xl hover:border-white/10 transition-all group">
-                    <div className="aspect-square w-full bg-white/[0.02] overflow-hidden relative">
+                  <div className="bg-card/[0.03] rounded-2xl overflow-hidden border shadow-xl transition-all group">
+                    <div className="aspect-square w-full bg-card/[0.02] overflow-hidden relative">
                       {/* 🆕 Bulk select checkbox on card */}
                       <input
                         type="checkbox"
                         checked={selectedIds.includes(item._id)}
                         onChange={() => toggleSelect(item._id)}
                         onClick={e => e.stopPropagation()}
-                        className="absolute top-2 left-2 z-10 w-5 h-5 accent-white rounded cursor-pointer"
+                        className="absolute top-2 left-2 z-10 w-5 h-5 rounded cursor-pointer"
                       />
                       {item.images?.[0] ? (
                         <img src={getImageUrl(item.images[0])} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -677,19 +677,19 @@ export default function AdminProducts() {
                     </div>
                     <div className="p-4">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-[9px] font-black uppercase tracking-widest text-greycarmine">{item.category || 'General'}</p>
-                        {!item.isActive && <span className="text-[9px] font-black uppercase text-red-400">Inactive</span>}
+                        <p className="text-[9px] font-black uppercase tracking-widest">{item.category || 'General'}</p>
+                        {!item.isActive && <span className="text-[9px] font-black uppercase">Inactive</span>}
                       </div>
-                      <h3 className="text-sm font-bold text-white line-clamp-1 mb-1"><span className="select-all">{item.name}</span></h3>
+                      <h3 className="text-sm font-bold line-clamp-1 mb-1"><span className="select-all">{item.name}</span></h3>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-white font-black text-sm">From ₹{cheapest?.toLocaleString('en-IN')}</span>
+                        <span className="font-black text-sm">From ₹{cheapest?.toLocaleString('en-IN')}</span>
                       </div>
-                      <p className="text-[10px] text-white/50 font-bold uppercase mb-3">{item.sizes?.length || 0} size variant(s)</p>
+                      <p className="text-[10px] font-bold uppercase mb-3">{item.sizes?.length || 0} size variant(s)</p>
                       <div className="flex gap-2">
-                        <button role="button" onClick={() => handleEdit(item)} className="flex-1 bg-white/5 hover:bg-white/10 text-white px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
+                        <button role="button" onClick={() => handleEdit(item)} className="flex-1 bg-card bg-card px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
                           Edit
                         </button>
-                        <button role="button" onClick={() => handleDelete(item._id)} className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
+                        <button role="button" onClick={() => handleDelete(item._id)} className="flex-1 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
                           Delete
                         </button>
                       </div>
@@ -708,7 +708,7 @@ export default function AdminProducts() {
             <div className="flex justify-center mt-8">
               <button
                 onClick={() => setVisibleCount(v => v + PAGE_SIZE)}
-                className="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all"
+                className="bg-card bg-card border px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all"
               >
                 View More ({products.length - visibleCount} left)
               </button>

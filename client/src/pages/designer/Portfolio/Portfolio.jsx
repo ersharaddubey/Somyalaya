@@ -210,22 +210,22 @@ export default function Portfolio() {
   }));
   const filteredPortfolio = galleryFilter === 'All' ? portfolio : portfolio.filter(item => item.category === galleryFilter);
   if (loading) return <div className="flex items-center justify-center h-64">
-      <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-obsidianplum" />
+      <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2" />
     </div>;
   return <div className="max-w-5xl mx-auto pb-20 px-4" ref={formRef}>
       
       
-      {lightbox.open && <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center" onClick={closeLightbox}>
-          <button onClick={closeLightbox} className="absolute top-4 right-4 text-white text-2xl font-bold bg-babyblossom/10 hover:bg-babyblossom/20 rounded-full w-10 h-10 flex items-center justify-center">✕</button>
+      {lightbox.open && <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={closeLightbox}>
+          <button onClick={closeLightbox} className="absolute top-4 right-4 text-2xl font-bold rounded-full w-10 h-10 flex items-center justify-center">✕</button>
           {lightbox.images.length > 1 && <>
               <button onClick={e => {
           e.stopPropagation();
           prevImage();
-        }} className="absolute left-4 text-white text-2xl bg-babyblossom/10 hover:bg-babyblossom/20 rounded-full w-10 h-10 flex items-center justify-center">‹</button>
+        }} className="absolute left-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center">‹</button>
               <button onClick={e => {
           e.stopPropagation();
           nextImage();
-        }} className="absolute right-4 text-white text-2xl bg-babyblossom/10 hover:bg-babyblossom/20 rounded-full w-10 h-10 flex items-center justify-center">›</button>
+        }} className="absolute right-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center">›</button>
             </>}
           <img src={imgSrc(lightbox.images[lightbox.index])} alt="Preview" className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl shadow-2xl" onClick={e => e.stopPropagation()} />
         </div>}
@@ -233,15 +233,15 @@ export default function Portfolio() {
       
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h2 className="text-2xl text-obsidianplum font-medium">My Portfolio & Studio Gallery</h2>
-          <p className="text-sm text-greycarmine mt-1">{portfolio.length} projects uploaded</p>
+          <h2 className="text-2xl font-medium">My Portfolio & Studio Gallery</h2>
+          <p className="text-sm mt-1">{portfolio.length} projects uploaded</p>
         </div>
-        <button onClick={() => showForm ? handleCancel() : setShowForm(true)} className="px-5 py-2.5 bg-obsidianplum text-white rounded-xl text-sm hover:bg-onionwhite transition">
+        <button onClick={() => showForm ? handleCancel() : setShowForm(true)} className="px-5 py-2.5 rounded-xl text-sm bg-card transition">
           {showForm ? '✕ Close Form' : '+ Add Project'}
         </button>
       </div>
 
-      {msg.text && <div className={`mb-4 p-3 rounded-xl text-white text-sm font-medium shadow-sm ${msg.type === 'error' ? 'bg-red-600' : 'bg-obsidianplum'}`}>
+      {msg.text && <div className={`mb-4 p-3 rounded-xl  text-sm font-medium shadow-sm ${msg.type === 'error' ? '' : ''}`}>
           {msg.text}
         </div>}
 
@@ -249,19 +249,19 @@ export default function Portfolio() {
       {showForm && <PortfolioForm form={form} setForm={setForm} isEditing={isEditing} existingGallery={existingGallery} removeExistingGalleryImage={removeExistingGalleryImage} galleryUrls={galleryUrls} removeNewGalleryImage={removeNewGalleryImage} handleGalleryUploadSuccess={handleGalleryUploadSuccess} handleServiceChange={handleServiceChange} addFaq={addFaq} removeFaq={removeFaq} updateFaq={updateFaq} handleSavePortfolio={handleSavePortfolio} handleCancel={handleCancel} saving={saving} showMsg={showMsg} imgSrc={imgSrc} />}
 
       
-      <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2 border-b border-onionwhite">
+      <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-2 border-b">
         {['All', ...Object.keys(CATEGORIES_DATA)].map(cat => {
         const count = cat === 'All' ? portfolio.length : portfolio.filter(item => item.category === cat).length;
         if (cat !== 'All' && count === 0) return null;
-        return <button key={cat} onClick={() => setGalleryFilter(cat)} className={`px-4 py-2 text-xs font-medium rounded-full transition whitespace-nowrap ${galleryFilter === cat ? 'bg-obsidianplum text-white' : 'bg-babyblossom border text-greycarmine hover:bg-babyblossom'}`}>
+        return <button key={cat} onClick={() => setGalleryFilter(cat)} className={`px-4 py-2 text-xs font-medium rounded-full transition whitespace-nowrap ${galleryFilter === cat ? ' ' : ' border  '}`}>
               {cat} ({count})
             </button>;
       })}
       </div>
 
       
-      {filteredPortfolio.length === 0 ? <div className="bg-babyblossom rounded-2xl p-12 text-center border border-onionwhite">
-          <p className="text-greycarmine text-lg">Koi project nahi mila</p>
+      {filteredPortfolio.length === 0 ? <div className="rounded-2xl p-12 text-center border">
+          <p className="text-lg">Koi project nahi mila</p>
         </div> : <div className="space-y-8">
           {filteredPortfolio.map(item => <PortfolioCard key={item._id} item={item} handleEditClick={handleEditClick} handleDelete={handleDelete} openLightbox={openLightbox} expandedFaqs={expandedFaqs} toggleFaqExpand={toggleFaqExpand} imgSrc={imgSrc} />)}
         </div>}

@@ -34,7 +34,7 @@ export default function NotificationToast({
   }, [role]);
   if (toasts.length === 0) return null;
   return <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm">
-      {toasts.map(t => <div key={t.id} className={`px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-start gap-3 animate-fade-in ${t.type === "success" ? "bg-green-600 text-white" : t.type === "error" ? "bg-red-600 text-white" : "bg-obsidianplum text-white"}`}>
+      {toasts.map(t => <div key={t.id} className={`px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-start gap-3 animate-fade-in ${t.type === "success" ? " " : t.type === "error" ? " " : " "}`}>
           <span>{t.type === "success" ? "✅" : t.type === "error" ? "❌" : "🔔"}</span>
           <span>{t.msg}</span>
           <button onClick={() => setToasts(prev => prev.filter(x => x.id !== t.id))} className="ml-auto opacity-70 hover:opacity-100 text-lg leading-none">

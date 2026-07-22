@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Menu, X } from 'lucide-react';
 import { logout } from '../redux/authSlice';
 import NotificationToast from "../components/common/NotificationToast";
+import SEO from "../components/common/SEO";
 const NAV = [{
   label: '📊 Dashboard',
   path: 'dashboard'
@@ -50,39 +51,47 @@ export default function DesignerLayout() {
     dispatch(logout());
     navigate('/login');
   };
-  return <div className="flex flex-col lg:flex-row h-screen bg-babyblossom text-obsidianplum overflow-hidden">
+  return <div className="flex flex-col lg:flex-row h-screen overflow-hidden">
+      <SEO
+        title="Designer Studio | Somyalaya"
+        description="Manage your projects, quotations, portfolio, revenue and appointments on Somyalaya's Designer Studio."
+        image="https://www.somyalaya.com/og/designer-studio.jpg"
+        url="https://www.somyalaya.com/designer/dashboard"
+        organization={false}
+        noIndex
+      />
       
       {}
-      <div className="lg:hidden flex items-center justify-between h-16 px-4 bg-onionwhite border-b border-onionwhite shrink-0 z-30">
-        <h1 className="text-base font-bold text-white">Somyalaya <span className="text-greycarmine text-xs font-normal">Designer</span></h1>
-        <button type="button" aria-label="Toggle menu" onClick={() => setIsSidebarOpen(o => !o)} className="text-white p-2 rounded-lg hover:bg-greycarmine/40 transition-colors">
+      <div className="lg:hidden flex items-center justify-between h-16 px-4 bg-card border-b shrink-0 z-30">
+        <h1 className="text-base font-bold">Somyalaya <span className="text-xs font-normal">Designer</span></h1>
+        <button type="button" aria-label="Toggle menu" onClick={() => setIsSidebarOpen(o => !o)} className="p-2 rounded-lg transition-colors">
           {isSidebarOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
      
       {}
-      {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setIsSidebarOpen(false)} />}
+      {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40" onClick={() => setIsSidebarOpen(false)} />}
 
       {}
-      <div className={`w-64 max-w-[85vw] bg-onionwhite text-white fixed lg:static inset-y-0 left-0 h-full flex flex-col justify-between z-50 p-5 rounded-none transition-transform lg:transition-all duration-300 transform border-r border-creamypeach/40 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+      <div className={`w-64 max-w-[85vw] bg-card  fixed lg:static inset-y-0 left-0 h-full flex flex-col justify-between z-50 p-5 rounded-none transition-transform lg:transition-all duration-300 transform border-r  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
   <div>
     <div className="mb-8">
-      <h1 className="text-xl font-bold text-white text-center">Somyalaya</h1>
-      <p className="text-xs text-greycarmine mt-1 text-center">Designer Panel</p>
+      <h1 className="text-xl font-bold text-center">Somyalaya</h1>
+      <p className="text-xs mt-1 text-center">Designer Panel</p>
     </div>
-    <div className="border-t border-onionwhite -mx-5 px-5 pt-4 mb-4"></div>
+    <div className="border-t -mx-5 px-5 pt-4 mb-4"></div>
     
     <nav className="space-y-1.5">
       {NAV.map(item => <NavLink key={item.path} to={item.path} className={({
             isActive
-          }) => `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left ${isActive ? 'bg-obsidianplum text-creamypeach border border-creamypeach/20 shadow-xs font-semibold scale-[0.98]' : 'text-greycarmine hover:bg-greycarmine/20 hover:text-white'}`}>
+          }) => `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left ${isActive ? '  border  shadow-xs font-semibold scale-[0.98]' : '  '}`}>
           {item.label}
         </NavLink>)}
     </nav>
   </div>
 
-  <div className="border-t border-onionwhite -mx-5 px-5 pt-4">
-    <button onClick={handleLogout} className="w-full px-4 py-3 rounded-xl text-sm font-medium text-red-400 hover:bg-obsidianplum hover:text-red-300 transition-all text-left">
+  <div className="border-t -mx-5 px-5 pt-4">
+    <button onClick={handleLogout} className="w-full px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
       🚪 Logout
     </button>
   </div>

@@ -8,6 +8,7 @@ import ShareModal from './Profile/ShareModal';
 import DesignerHeader from './Profile/DesignerHeader';
 import ProjectFeed from './Profile/ProjectFeed';
 import Sidebar from './Profile/Sidebar';
+import SEO from '../../../common/SEO';
 
 const parseProjectParam = (param, portfolioLength) => {
   if (param === null || param === undefined || !portfolioLength) return null;
@@ -88,9 +89,9 @@ export default function DesignerProfile() {
       const el = document.getElementById(`project-case-${idx}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.add('ring-2', 'ring-obsidianplum', 'ring-offset-2');
+        el.classList.add('ring-2', '', 'ring-offset-2');
         setTimeout(() => {
-          el.classList.remove('ring-2', 'ring-obsidianplum', 'ring-offset-2');
+          el.classList.remove('ring-2', '', 'ring-offset-2');
         }, 3000);
       }
     }, 400);
@@ -189,16 +190,32 @@ export default function DesignerProfile() {
     setTimeout(() => setShareToast(null), 2000);
   };
   if (loading) {
-    return <div className="flex items-center justify-center min-h-screen bg-babyblossom">
-        <div className="animate-spin h-10 w-10 border-t-2 border-b-2 border-obsidianplum rounded-full" />
+    return <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin h-10 w-10 border-t-2 border-b-2 rounded-full" />
       </div>;
   }
   if (!designer) {
-    return <div className="text-center py-24 text-greycarmine">
+    return <div className="text-center py-24">
         Designer profile not found
       </div>;
   }
-  return <div className="min-h-screen bg-[#111c24] text-white relative mb-42 pt-16">
+  return <div className="min-h-screen relative mb-42 pt-16">
+
+      <SEO
+        schemaOnly
+        person={{
+          name: designer.name || 'Designer',
+          jobTitle: designer.title || 'Interior Designer',
+          image: designer.avatar ? imgSrc(designer.avatar) : undefined,
+          description: designer.bio || `${designer.name || 'Designer'} — Interior Designer at Somyalaya.`,
+          sameAs: designer.socialLinks ? Object.values(designer.socialLinks).filter(Boolean) : [],
+        }}
+        breadcrumbs={[
+          { name: 'Home', url: 'https://www.somyalaya.com' },
+          { name: 'Designers', url: 'https://www.somyalaya.com/designers' },
+          { name: designer.name || 'Designer', url: `https://www.somyalaya.com/designers/${id}` },
+        ]}
+      />
 
       <ToastNotification message={shareToast} />
 
@@ -208,9 +225,9 @@ export default function DesignerProfile() {
     }))} onCopyLink={handleCopyLink} />
 
       
-      <div className="sticky top-16 bg-[#111c24]/90 border-glass-subtle backdrop-blur-md z-40 h-14 flex items-center shadow-sm mt-16">
+      <div className="sticky top-16  backdrop-blur-md z-40 h-14 flex items-center shadow-sm mt-16">
         <div className="max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
-          <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white border border-glass-light rounded-lg px-3 py-1.5 bg-white/5 transition-all">
+          <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold border rounded-lg px-3 py-1.5 bg-card transition-all">
             <ArrowLeft size={13} /> Back
           </button>
         </div>
@@ -222,9 +239,9 @@ export default function DesignerProfile() {
 
           <DesignerHeader designer={designer} imgSrc={imgSrc} onShare={handleShareProfile} />
 
-          {designer.bio && <div className="bg-glass-sidebar p-6 rounded-xl border border-glass-light backdrop-blur-md">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-3 border-b border-glass-subtle pb-1">Creative Bio</h3>
-              <p className="text-xs text-white/80 leading-relaxed whitespace-pre-line font-light">
+          {designer.bio && <div className="bg-card p-6 rounded-xl border backdrop-blur-md">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest mb-3 border-b pb-1">Creative Bio</h3>
+              <p className="text-xs leading-relaxed whitespace-pre-line font-light">
                 {designer.bio}
               </p>
             </div>}

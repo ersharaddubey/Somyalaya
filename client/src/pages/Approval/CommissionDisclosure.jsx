@@ -3,43 +3,43 @@ const Section = ({
   title,
   children
 }) => <div className="mb-8">
-    <h2 className="text-white text-xl font-bold mb-3">{title}</h2>
-    <div className="text-greycarmine/80 text-sm leading-relaxed space-y-2">{children}</div>
+    <h2 className="text-xl font-bold mb-3">{title}</h2>
+    <div className="text-sm leading-relaxed space-y-2">{children}</div>
   </div>;
 const CommissionDisclosure = () => {
-  return <div className="min-h-screen bg-obsidianplum px-6 py-16">
+  return <div className="min-h-screen px-6 py-16">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-white text-4xl font-black tracking-tighter mb-2">
-          Commission Disclosure<span className="text-creamypeach">.</span>
+        <h1 className="text-4xl font-black tracking-tighter mb-2">
+          Commission Disclosure<span className="">.</span>
         </h1>
-        <p className="text-greycarmine/60 text-xs mb-10">Last updated: June 2025</p>
+        <p className="text-xs mb-10">Last updated: June 2025</p>
 
         <Section title="1. What Is a Platform Commission?">
           <p>Somyalaya charges a platform commission on every project completed through the platform. This commission covers matchmaking, payment infrastructure, dispute resolution, and ongoing platform maintenance.</p>
         </Section>
 
         <Section title="2. Commission Structure">
-          <div className="bg-white/5 rounded-lg p-4 mt-2 space-y-3">
-            <div className="flex justify-between items-center border-b border-white/10 pb-3">
+          <div className="bg-card rounded-lg p-4 mt-2 space-y-3">
+            <div className="flex justify-between items-center border-b pb-3">
               <div>
-                <p className="font-semibold text-white">Standard Project</p>
+                <p className="font-semibold">Standard Project</p>
                 <p className="text-xs opacity-60">All verified designers</p>
               </div>
-              <span className="text-creamypeach font-bold text-lg">15%</span>
+              <span className="font-bold text-lg">15%</span>
             </div>
-            <div className="flex justify-between items-center border-b border-white/10 pb-3">
+            <div className="flex justify-between items-center border-b pb-3">
               <div>
-                <p className="font-semibold text-white">Premium / Featured Designer</p>
+                <p className="font-semibold">Premium / Featured Designer</p>
                 <p className="text-xs opacity-60">Top-rated badge holders</p>
               </div>
-              <span className="text-creamypeach font-bold text-lg">18%</span>
+              <span className="font-bold text-lg">18%</span>
             </div>
             <div className="flex justify-between items-center">
               <div>
-                <p className="font-semibold text-white">First Project (New Designer)</p>
+                <p className="font-semibold">First Project (New Designer)</p>
                 <p className="text-xs opacity-60">First 3 projects on platform</p>
               </div>
-              <span className="text-creamypeach font-bold text-lg">10%</span>
+              <span className="font-bold text-lg">10%</span>
             </div>
           </div>
           <p className="text-xs opacity-50 mt-2">Commission is calculated on the total project fee agreed between customer and designer before GST.</p>
@@ -61,10 +61,10 @@ const CommissionDisclosure = () => {
 
         <Section title="6. Commission Changes">
           <p>Somyalaya may revise commission rates with a minimum of 30 days' prior notice. Existing projects at the time of notice will continue at the old rate until completion.</p>
-          <p>For questions, contact <span className="text-creamypeach">accounts@somyalaya.com</span></p>
+          <p>For questions, contact <span className="">accounts@somyalaya.com</span></p>
         </Section>
 
-        <div className="mt-12 pt-8 border-t border-white/10 text-xs text-greycarmine/40 text-center">
+        <div className="mt-12 pt-8 border-t text-xs text-center">
           © {new Date().getFullYear()} Somyalaya. All Rights Reserved.
         </div>
       </div>

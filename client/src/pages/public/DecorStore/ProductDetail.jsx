@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getProductBySlugApi } from '../../../api/productApi';
 import { addItemToCart } from '../../../redux/cartSlice';
+import SEO from '../../../components/common/SEO';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const getImageUrl = imgPath => {
@@ -14,17 +15,17 @@ const getImageUrl = imgPath => {
 const AccordionRow = ({ title, icon, children }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-white/10">
+    <div className="border-b">
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
         className="w-full flex items-center justify-between py-4 text-left focus:outline-none group bg-transparent border-0 cursor-pointer"
       >
-        <span className="flex items-center gap-3 text-sm font-normal text-white group-hover:text-white/100 opacity-85 transition-opacity">
+        <span className="flex items-center gap-3 text-sm font-normal opacity-85 transition-opacity">
           {icon && <span className="text-base">{icon}</span>}
           {title}
         </span>
-        <span className="text-white/40 text-xl font-light transition-transform duration-200">
+        <span className="text-xl font-light transition-transform duration-200">
           {open ? '−' : '+'}
         </span>
       </button>
@@ -34,7 +35,7 @@ const AccordionRow = ({ title, icon, children }) => {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="text-white/70 text-sm leading-relaxed whitespace-pre-line pl-7">
+          <p className="text-sm leading-relaxed whitespace-pre-line pl-7">
             {children || 'Details coming soon.'}
           </p>
         </div>
@@ -54,7 +55,7 @@ const ImageSlider = ({ images, productName }) => {
 
   if (!images || images.length === 0) {
     return (
-      <div className="w-full aspect-[4/3] flex items-center justify-center text-white/40 border border-white/10 rounded-lg bg-white/5">
+      <div className="w-full aspect-[4/3] flex items-center justify-center border rounded-lg bg-card">
         No Image Available
       </div>
     );
@@ -66,7 +67,7 @@ const ImageSlider = ({ images, productName }) => {
   return (
     <div className="w-full">
       {/* Main full-width slide */}
-      <div className="relative w-full aspect-[4/3] overflow-hidden rounded-lg border border-white/10 bg-white/5 group">
+      <div className="relative w-full aspect-[4/3] overflow-hidden rounded-lg border bg-card group">
         <img
           key={activeIndex}
           alt={`${productName} - image ${activeIndex + 1}`}
@@ -80,7 +81,7 @@ const ImageSlider = ({ images, productName }) => {
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/60 cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full border opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
               ‹
             </button>
@@ -88,13 +89,13 @@ const ImageSlider = ({ images, productName }) => {
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/60 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full border opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
               ›
             </button>
 
             {/* Slide counter */}
-            <div className="absolute bottom-3 right-3 text-xs font-medium text-white bg-black/50 border border-white/10 rounded-full px-3 py-1">
+            <div className="absolute bottom-3 right-3 text-xs font-medium border rounded-full px-3 py-1">
               {activeIndex + 1} / {images.length}
             </div>
 
@@ -107,7 +108,7 @@ const ImageSlider = ({ images, productName }) => {
                   aria-label={`Go to image ${i + 1}`}
                   onClick={() => setActiveIndex(i)}
                   className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer border-0 ${
-                    i === activeIndex ? 'bg-white w-4' : 'bg-white/40'
+                    i === activeIndex ? 'bg-card w-4' : 'bg-card'
                   }`}
                 />
               ))}
@@ -125,8 +126,8 @@ const ImageSlider = ({ images, productName }) => {
               type="button"
               onClick={() => setActiveIndex(i)}
               aria-label={`View image ${i + 1}`}
-              className={`aspect-square overflow-hidden rounded-md border bg-white/5 transition-all cursor-pointer ${
-                i === activeIndex ? 'border-white' : 'border-white/10 opacity-60 hover:opacity-100'
+              className={`aspect-square overflow-hidden rounded-md border bg-card transition-all cursor-pointer ${
+                i === activeIndex ? '' : ' opacity-60 hover:opacity-100'
               }`}
             >
               <img
@@ -227,8 +228,8 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-transparent">
         <div className="relative w-8 h-8">
-          <div className="absolute inset-0 rounded-full border border-white/20 animate-pulse"></div>
-          <div className="absolute inset-0 rounded-full border-t border-white animate-spin"></div>
+          <div className="absolute inset-0 rounded-full border animate-pulse"></div>
+          <div className="absolute inset-0 rounded-full border-t animate-spin"></div>
         </div>
       </div>
     );
@@ -237,8 +238,8 @@ const ProductDetail = () => {
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center text-center px-6 bg-transparent">
-        <p className="text-white font-medium text-sm mb-2">Product Not Found</p>
-        <Link to="/decor-store" className="inline-flex text-xs font-semibold tracking-wider uppercase text-white border-b border-white pb-0.5 transition-opacity hover:opacity-80">
+        <p className="font-medium text-sm mb-2">Product Not Found</p>
+        <Link to="/decor-store" className="inline-flex text-xs font-semibold tracking-wider uppercase border-b pb-0.5 transition-opacity hover:opacity-80">
           ← Back to Store
         </Link>
       </div>
@@ -251,7 +252,25 @@ const ProductDetail = () => {
   const imagesList = product.images || [];
 
   return (
-    <div className="min-h-screen pt-24 pb-24 px-6 md:px-12 text-white bg-transparent animate-fade-in">
+    <div className="min-h-screen pt-24 pb-24 px-6 md:px-12 bg-transparent animate-fade-in">
+      <SEO
+        schemaOnly
+        product={{
+          name: product.name,
+          description: product.description || `${product.name} — premium home decor from Somyalaya.`,
+          image: getImageUrl(imagesList[0]),
+          sku: product._id,
+          price: unitPrice,
+          currency: 'INR',
+          availability: outOfStock ? 'OutOfStock' : 'InStock',
+          url: `https://www.somyalaya.com/decor-store/${slug}`,
+        }}
+        breadcrumbs={[
+          { name: 'Home', url: 'https://www.somyalaya.com' },
+          { name: 'Decor Store', url: 'https://www.somyalaya.com/decor-store' },
+          { name: product.name, url: `https://www.somyalaya.com/decor-store/${slug}` },
+        ]}
+      />
       <div className="max-w-[1200px] mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
 
@@ -260,7 +279,7 @@ const ProductDetail = () => {
             <ImageSlider images={imagesList} productName={product.name} />
 
             {/* Accordions Section */}
-            <div className="border-t border-white/10 mt-8">
+            <div className="border-t mt-8">
               <AccordionRow title="Description" icon="📄">{product.description}</AccordionRow>
               <AccordionRow title="Rug Care & Maintenance" icon="🌿">{product.careInstructions}</AccordionRow>
               <AccordionRow title="Shipping Details" icon="">{product.shippingDetails}</AccordionRow>
@@ -270,9 +289,9 @@ const ProductDetail = () => {
 
           {/* RIGHT COLUMN: Buy Panel & Specs */}
           <div className="lg:col-span-5 flex flex-col">
-            <h1 className="text-2xl font-normal text-white tracking-tight mb-3">{product.name}</h1>
+            <h1 className="text-2xl font-normal tracking-tight mb-3">{product.name}</h1>
 
-            <div className="flex items-center gap-6 mb-6 text-sm text-white/60 font-light">
+            <div className="flex items-center gap-6 mb-6 text-sm font-light">
               {product.isHandmade && <span className="flex items-center gap-2">🧶 Handmade</span>}
               {product.isSustainable && <span className="flex items-center gap-2">🌿 Sustainable</span>}
             </div>
@@ -280,20 +299,20 @@ const ProductDetail = () => {
             {/* Price */}
             <div className="mb-6">
               <div className="flex items-baseline gap-3">
-                <span className="text-2xl font-normal text-white">Rs. {unitPrice?.toLocaleString('en-IN')}.00</span>
+                <span className="text-2xl font-normal">Rs. {unitPrice?.toLocaleString('en-IN')}.00</span>
                 {hasDiscount && (
-                  <span className="text-white/40 line-through text-base">
+                  <span className="line-through text-base">
                     Rs. {selectedSize.price?.toLocaleString('en-IN')}.00
                   </span>
                 )}
               </div>
-              <p className="text-xs text-white/50 mt-1 font-light">(Inclusive of all taxes)</p>
+              <p className="text-xs mt-1 font-light">(Inclusive of all taxes)</p>
             </div>
 
             {/* Sizes */}
             {product.sizes?.length > 0 && (
               <div className="mb-6">
-                <p className="text-xs font-medium text-white mb-3">Size</p>
+                <p className="text-xs font-medium mb-3">Size</p>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map((s, i) => (
                     <button
@@ -303,8 +322,8 @@ const ProductDetail = () => {
                       onClick={() => setSelectedSizeIdx(i)}
                       className={`border px-5 py-2.5 text-sm transition-all cursor-pointer ${
                         selectedSizeIdx === i
-                          ? 'bg-white text-black border-white'
-                          : 'bg-transparent text-white border-white/20 hover:border-white'
+                          ? 'bg-card  '
+                          : 'bg-transparent   '
                       } disabled:opacity-30 disabled:cursor-not-allowed`}
                     >
                       {s.size}
@@ -316,20 +335,20 @@ const ProductDetail = () => {
 
             {/* Quantity */}
             <div className="mb-6 flex items-center gap-4">
-              <span className="text-xs font-medium text-white">QUANTITY</span>
-              <div className="flex items-center border border-white/20 bg-black/20 rounded-md overflow-hidden">
+              <span className="text-xs font-medium">QUANTITY</span>
+              <div className="flex items-center border rounded-md overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                  className="px-4 py-2 text-white hover:bg-white/10 transition-colors font-light border-r border-white/20 cursor-pointer"
+                  className="px-4 py-2 bg-card transition-colors font-light border-r cursor-pointer"
                 >
                   −
                 </button>
-                <span className="px-4 text-sm font-medium text-white min-w-[40px] text-center">{quantity}</span>
+                <span className="px-4 text-sm font-medium min-w-[40px] text-center">{quantity}</span>
                 <button
                   type="button"
                   onClick={() => setQuantity(q => Math.min(selectedSize?.stock || 1, q + 1))}
-                  className="px-4 py-2 text-white hover:bg-white/10 transition-colors font-light border-l border-white/20 cursor-pointer"
+                  className="px-4 py-2 bg-card transition-colors font-light border-l cursor-pointer"
                 >
                   +
                 </button>
@@ -339,7 +358,7 @@ const ProductDetail = () => {
             {/* Custom Option Checkbox */}
             {product.additionalOptions?.length > 0 && (
               <div className="mb-6">
-                <p className="text-xs font-medium text-white mb-3">Additional</p>
+                <p className="text-xs font-medium mb-3">Additional</p>
                 <div className="space-y-3">
                   {product.additionalOptions.map(opt => {
                     const isChecked = selectedOptions.includes(opt.name);
@@ -349,9 +368,9 @@ const ProductDetail = () => {
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleOption(opt.name)}
-                          className="w-4 h-4 border-white/30 text-white bg-black/20 focus:ring-white rounded-sm"
+                          className="w-4 h-4 rounded-sm"
                         />
-                        <span className="text-sm text-white/80">
+                        <span className="text-sm">
                           {opt.name} {selectedSize?.size} (+Rs. {opt.price.toLocaleString('en-IN')}.00)
                         </span>
                       </label>
@@ -361,7 +380,7 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {message && <div className="mb-4 text-sm font-normal text-emerald-400">{message}</div>}
+            {message && <div className="mb-4 text-sm font-normal">{message}</div>}
 
             {/* Add to Cart Button */}
             <div className="mb-6">
@@ -369,61 +388,61 @@ const ProductDetail = () => {
                 type="button"
                 disabled={adding || outOfStock}
                 onClick={() => handleAddToCart({ redirectToCart: false })}
-                className="w-full bg-brand-primary text-black text-sm font-semibold py-4 px-6 transition-all duration-300 hover:bg-brand-primary-hover disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer rounded-md shadow-md"
+                className="w-full text-sm font-semibold py-4 px-6 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer rounded-md shadow-md"
               >
                 {adding ? 'Adding...' : 'Add to cart'}
               </button>
             </div>
 
             {/* Talk to Our Expert */}
-            <div className="mb-6 border border-white/10 rounded-lg p-5 bg-white/5 shadow-glass-depth backdrop-blur-md">
+            <div className="mb-6 border rounded-lg p-5 bg-card backdrop-blur-md">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-bold tracking-wide uppercase text-white">Talk To Our Expert</span>
+                <span className="text-sm font-bold tracking-wide uppercase">Talk To Our Expert</span>
                 <div className="flex items-center gap-2">
-                  <a href="tel:+918922096699" className="w-9 h-9 flex items-center justify-center border border-white/20 rounded-full hover:bg-white/10 transition-colors text-white">
+                  <a href="tel:+918922096699" className="w-9 h-9 flex items-center justify-center border rounded-full bg-card transition-colors">
                     📞
                   </a>
-                  <a href="https://wa.me/918922096699" target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center border border-white/20 rounded-full hover:bg-white/10 transition-colors text-white">
+                  <a href="https://wa.me/918922096699" target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center border rounded-full bg-card transition-colors">
                     💬
                   </a>
-                  <button type="button" className="text-xs font-semibold tracking-wide uppercase bg-white text-black px-4 py-2 rounded-full border-0 hover:bg-white/90 transition-colors cursor-pointer">
+                  <button type="button" className="text-xs font-semibold tracking-wide uppercase bg-card px-4 py-2 rounded-full border-0 bg-card transition-colors cursor-pointer">
                     Book An Appointment
                   </button>
                 </div>
               </div>
-              <p className="text-sm text-white/70 font-light leading-relaxed">
+              <p className="text-sm font-light leading-relaxed">
                 Our Design Experts Are Always At Your Service To Find The Perfect Rugs For Your Place.
               </p>
             </div>
 
             {/* Specs Grid */}
-            <div className="border-t border-b border-white/10 py-5 mb-6">
-              <div className="grid grid-cols-5 gap-4 text-center divide-x divide-white/10">
+            <div className="border-t border-b py-5 mb-6">
+              <div className="grid grid-cols-5 gap-4 text-center divide-x">
                 <div>
-                  <span className="text-xs text-white/50 block uppercase mb-1 font-semibold tracking-wide">PSFT</span>
-                  <span className="text-sm text-white font-medium block">Rs. {product.pricePerSqft || '1,400.00'}</span>
+                  <span className="text-xs block uppercase mb-1 font-semibold tracking-wide">PSFT</span>
+                  <span className="text-sm font-medium block">Rs. {product.pricePerSqft || '1,400.00'}</span>
                 </div>
                 <div>
-                  <span className="text-xs text-white/50 block uppercase mb-1 font-semibold tracking-wide">Material</span>
-                  <span className="text-sm text-white font-medium block truncate capitalize">{product.material || 'NZ WOOL'}</span>
+                  <span className="text-xs block uppercase mb-1 font-semibold tracking-wide">Material</span>
+                  <span className="text-sm font-medium block truncate capitalize">{product.material || 'NZ WOOL'}</span>
                 </div>
                 <div>
-                  <span className="text-xs text-white/50 block uppercase mb-1 font-semibold tracking-wide">Weaving</span>
-                  <span className="text-sm text-white font-medium block truncate capitalize">{product.weaving || 'HAND KNOTTED'}</span>
+                  <span className="text-xs block uppercase mb-1 font-semibold tracking-wide">Weaving</span>
+                  <span className="text-sm font-medium block truncate capitalize">{product.weaving || 'HAND KNOTTED'}</span>
                 </div>
                 <div>
-                  <span className="text-xs text-white/50 block uppercase mb-1 font-semibold tracking-wide">Texture</span>
-                  <span className="text-sm text-white font-medium block truncate capitalize">{product.texture || 'SOFT'}</span>
+                  <span className="text-xs block uppercase mb-1 font-semibold tracking-wide">Texture</span>
+                  <span className="text-sm font-medium block truncate capitalize">{product.texture || 'SOFT'}</span>
                 </div>
                 <div>
-                  <span className="text-xs text-white/50 block uppercase mb-1 font-semibold tracking-wide">Pile</span>
-                  <span className="text-sm text-gray-100 font-medium block">{product.pileThickness || '10/12MM'}</span>
+                  <span className="text-xs block uppercase mb-1 font-semibold tracking-wide">Pile</span>
+                  <span className="text-sm font-medium block">{product.pileThickness || '10/12MM'}</span>
                 </div>
               </div>
             </div>
 
             {/* Trust Highlights */}
-            <div className="grid grid-cols-3 gap-4 text-sm text-white/70 pt-2">
+            <div className="grid grid-cols-3 gap-4 text-sm pt-2">
               <div className="flex items-center gap-2 justify-center">
                 <span className="text-lg">📦</span>
                 <span>Customized</span>

@@ -88,77 +88,77 @@ const BlueprintSequence = () => {
       desc: "Final contextual placement of premium artifacts, gallery art wraps, task table illuminations, and custom organic setups."
     }]
   }];
-  return <section className="bg-babyblossom py-32 px-6 md:px-16 max-w-[1440px] mx-auto select-none relative overflow-hidden antialiased">
+  return <section className="py-32 px-6 md:px-16 max-w-[1440px] mx-auto select-none relative overflow-hidden antialiased">
 
       
-      <div className="absolute top-0 right-0 w-96 h-96 bg-creamypeach/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none" />
 
       
-      <div className="max-w-4xl border-b border-onionwhite pb-10 mb-20">
-        <span className="text-creamypeach font-bold text-[10px] uppercase tracking-[0.3em]">
+      <div className="max-w-4xl border-b pb-10 mb-20">
+        <span className="font-bold text-[10px] uppercase tracking-[0.3em]">
           Execution Framework
         </span>
-        <h2 className="text-3xl md:text-5xl font-black tracking-tight uppercase mt-3 leading-tight text-obsidianplum">
+        <h2 className="text-3xl md:text-5xl font-black tracking-tight uppercase mt-3 leading-tight">
           The Project Design Lifecycle
         </h2>
       </div>
 
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
-        {stepsData.map((seq, idx) => <div key={idx} onClick={() => setSelectedPhase(seq)} className="p-6 rounded-2xl bg-babyblossom border border-onionwhite hover:border-creamypeach-dark/40 hover:bg-babyblossom hover:shadow-[0_15px_30px_-10px_rgba(120,113,108,0.15)] transition-all duration-300 group flex flex-col justify-between cursor-pointer h-64 min-h-[250px]">
+        {stepsData.map((seq, idx) => <div key={idx} onClick={() => setSelectedPhase(seq)} className="p-6 rounded-2xl border hover:shadow-[0_15px_30px_-10px_rgba(120,113,108,0.15)] transition-all duration-300 group flex flex-col justify-between cursor-pointer h-64 min-h-[250px]">
             <div>
               
-              <div className="text-4xl font-extralight text-creamypeach/20 mb-8 group-hover:text-creamypeach/40 transition-colors duration-300">
+              <div className="text-4xl font-extralight mb-8 transition-colors duration-300">
                 {seq.phase}
               </div>
               
-              <h4 className="text-xs font-bold text-obsidianplum uppercase tracking-wide leading-snug group-hover:text-creamypeach transition-colors duration-300">
+              <h4 className="text-xs font-bold uppercase tracking-wide leading-snug transition-colors duration-300">
                 {seq.name}
               </h4>
             </div>
 
             
-            <div className="flex items-center justify-between pt-4 border-t border-onionwhite/80">
-              <span className="text-[9px] uppercase tracking-widest font-bold text-greycarmine group-hover:text-greycarmine transition-colors">
+            <div className="flex items-center justify-between pt-4 border-t">
+              <span className="text-[9px] uppercase tracking-widest font-bold transition-colors">
                 Explore Sub-tasks
               </span>
-              <ArrowUpRight size={12} className="text-greycarmine group-hover:text-creamypeach group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
           </div>)}
       </div>
 
       
-      {selectedPhase && <div className="fixed inset-0 bg-obsidianplum/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
-          <div className="bg-onionwhite border border-onionwhite rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+      {selectedPhase && <div className="fixed inset-0 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
+          <div className="bg-card border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
             
-            <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 text-greycarmine hover:text-obsidianplum bg-onionwhite border border-onionwhite p-2.5 rounded-xl transition-all">
+            <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 bg-card border p-2.5 rounded-xl transition-all">
               <X size={14} />
             </button>
 
             
-            <div className="p-8 border-b border-onionwhite bg-babyblossom">
-              <span className="text-[9px] font-bold text-creamypeach tracking-[0.2em] uppercase block">
+            <div className="p-8 border-b">
+              <span className="text-[9px] font-bold tracking-[0.2em] uppercase block">
                 PHASE {selectedPhase.phase} — WORKFLOW SPECS
               </span>
-              <h2 className="text-lg font-bold text-obsidianplum mt-1.5 uppercase tracking-wide">
+              <h2 className="text-lg font-bold mt-1.5 uppercase tracking-wide">
                 {selectedPhase.name}
               </h2>
-              <p className="text-xs text-babyblossom0 font-bold mt-1 uppercase tracking-wider">
+              <p className="text-xs 0 font-bold mt-1 uppercase tracking-wider">
                 {selectedPhase.headline}
               </p>
             </div>
 
             
-            <div className="p-8 overflow-y-auto space-y-4 no-scrollbar bg-onionwhite">
-              {selectedPhase.subTasks.map((task, sIdx) => <div key={sIdx} className="flex gap-4 p-4 rounded-xl bg-babyblossom border border-onionwhite/80 transition-all hover:border-onionwhite">
+            <div className="p-8 overflow-y-auto space-y-4 no-scrollbar bg-card">
+              {selectedPhase.subTasks.map((task, sIdx) => <div key={sIdx} className="flex gap-4 p-4 rounded-xl border transition-all">
                   <div className="flex-shrink-0 pt-0.5">
-                    <CheckCircle2 size={14} className="text-creamypeach" />
+                    <CheckCircle2 size={14} className="" />
                   </div>
                   <div className="space-y-1">
-                    <h5 className="text-xs font-bold text-obsidianplum uppercase tracking-wide">
+                    <h5 className="text-xs font-bold uppercase tracking-wide">
                       {task.title}
                     </h5>
-                    <p className="text-[11px] text-babyblossom0 font-medium leading-relaxed">
+                    <p className="text-[11px] 0 font-medium leading-relaxed">
                       {task.desc}
                     </p>
                   </div>
@@ -166,8 +166,8 @@ const BlueprintSequence = () => {
             </div>
 
             
-            <div className="p-6 bg-babyblossom border-t border-onionwhite flex justify-end">
-              <button onClick={() => setSelectedPhase(null)} className="px-5 py-2.5 bg-obsidianplum text-white hover:bg-creamypeach border border-obsidianplum rounded-xl text-[10px] font-bold tracking-widest uppercase transition-all shadow-sm">
+            <div className="p-6 border-t flex justify-end">
+              <button onClick={() => setSelectedPhase(null)} className="px-5 py-2.5 border rounded-xl text-[10px] font-bold tracking-widest uppercase transition-all shadow-sm">
                 Close View
               </button>
             </div>

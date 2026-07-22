@@ -59,60 +59,60 @@ const PaletteStaging = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += 320;
   };
-  return <section className="py-20 bg-babyblossom select-none">
+  return <section className="py-20 select-none">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div>
-            <span className="text-creamypeach font-bold text-[10px] uppercase tracking-[0.3em] block mb-2">
+            <span className="font-bold text-[10px] uppercase tracking-[0.3em] block mb-2">
               Interior Finishes
             </span>
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
-              <span className="font-light italic text-creamypeach">Home Staging,  Real Finishes</span>
+              <span className="font-light italic">Home Staging,  Real Finishes</span>
             </h2>
-            <p className="text-[11px] text-babyblossom0 font-bold uppercase tracking-wider mt-2.5">
+            <p className="text-[11px] 0 font-bold uppercase tracking-wider mt-2.5">
               Explore premium structures and interior finishes
             </p>
           </div>
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} aria-label="Scroll left" className="h-12 w-12 rounded-xl bg-obsidianplum border border-obsidianplum flex items-center justify-center text-white hover:bg-creamypeach hover:border-obsidianplum transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideLeft} aria-label="Scroll left" className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
               <ChevronLeft size={20} />
             </button>
-            <button onClick={slideRight} aria-label="Scroll right" className="h-12 w-12 rounded-xl bg-obsidianplum border border-obsidianplum flex items-center justify-center text-white hover:bg-creamypeach hover:border-obsidianplum transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideRight} aria-label="Scroll right" className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
               <ChevronRight size={20} />
             </button>
           </div>
         </div>
 
         
-        {!loading && materials.length > 0 && <div className="flex flex-wrap gap-2 mb-8 bg-onionwhite border border-onionwhite p-1.5 rounded-2xl w-fit">
-            {availableCategories.map(cat => <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeCategory === cat ? 'bg-creamypeach text-white shadow-md' : 'text-greycarmine hover:text-obsidianplum hover:bg-onionwhite'}`}>
+        {!loading && materials.length > 0 && <div className="flex flex-wrap gap-2 mb-8 bg-card border p-1.5 rounded-2xl w-fit">
+            {availableCategories.map(cat => <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeCategory === cat ? '  shadow-md' : '  bg-card'}`}>
                 {cat === 'ALL' ? 'All' : cat}
               </button>)}
           </div>}
 
         
         {loading && <div className="flex flex-col items-center justify-center py-24 gap-4">
-            <Loader2 className="animate-spin text-creamypeach" size={36} />
-            <p className="text-babyblossom0 text-xs font-bold uppercase tracking-wider">Loading Staging Items...</p>
+            <Loader2 className="animate-spin" size={36} />
+            <p className="0 text-xs font-bold uppercase tracking-wider">Loading Staging Items...</p>
           </div>}
 
         
         {error && !loading && <div className="flex flex-col items-center justify-center py-24 gap-3">
-            <ImageIcon size={40} className="text-obsidianplum" />
-            <p className="text-greycarmine text-sm">Data load nahi ho saka.</p>
-            <button onClick={fetchMaterials} className="mt-2 px-5 py-2 bg-creamypeach text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-creamypeach transition-colors cursor-pointer">
+            <ImageIcon size={40} className="" />
+            <p className="text-sm">Data load nahi ho saka.</p>
+            <button onClick={fetchMaterials} className="mt-2 px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer">
               Retry
             </button>
           </div>}
 
         
         {!loading && !error && filtered.length === 0 && !fallbackLoading && <div className="flex flex-col items-center justify-center py-24 gap-3">
-            <Layers size={40} className="text-obsidianplum" />
-            <p className="text-greycarmine text-sm">No items found in this category.</p>
+            <Layers size={40} className="" />
+            <p className="text-sm">No items found in this category.</p>
           </div>}
 
         
@@ -122,54 +122,54 @@ const PaletteStaging = () => {
         }}>
               {filtered.map((item, idx) => {
             const coverImage = getImageUrl(item);
-            return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-onionwhite border border-onionwhite rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 hover:border-creamypeach-dark/40 snap-start cursor-pointer flex-shrink-0">
+            return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-card border rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 snap-start cursor-pointer flex-shrink-0">
                     
-                    <div className="relative h-52 bg-onionwhite overflow-hidden border-b border-onionwhite">
-                      {coverImage ? <img src={coverImage} alt={item.title || 'Material'} className="w-full h-full object-cover  group-hover:scale-102 transition-all duration-500" onError={e => {
+                    <div className="relative h-52 bg-card overflow-hidden border-b">
+                      {coverImage ? <img src={coverImage} alt={item.title || 'Material'} className="w-full h-full object-cover group-hover:scale-102 transition-all duration-500" onError={e => {
                   e.target.style.display = 'none';
                   if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
                 }} /> : null}
 
                       
-                      <div className="w-full h-full flex items-center justify-center bg-onionwhite" style={{
+                      <div className="w-full h-full flex items-center justify-center bg-card" style={{
                   display: coverImage ? 'none' : 'flex'
                 }}>
                         <div className="flex flex-col items-center gap-2">
-                          <ImageIcon size={36} className="text-obsidianplum" />
-                          <span className="text-greycarmine text-xs">No image yet</span>
+                          <ImageIcon size={36} className="" />
+                          <span className="text-xs">No image yet</span>
                         </div>
                       </div>
 
                       
-                      {item.subCategory && <span className="absolute top-3 left-3 bg-onionwhite/90 backdrop-blur-sm text-creamypeach text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border border-onionwhite shadow-sm">
+                      {item.subCategory && <span className="absolute top-3 left-3 bg-card backdrop-blur-sm text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                           {item.subCategory.replace(/_/g, ' ')}
                         </span>}
 
-                      {item.isFeatured && <span className="absolute top-3 right-3 bg-creamypeach text-white text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-md shadow-sm flex items-center gap-1">
+                      {item.isFeatured && <span className="absolute top-3 right-3 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-md shadow-sm flex items-center gap-1">
                           <Sparkles size={9} /> Featured
                         </span>}
                     </div>
 
                     
-                    <div className="p-5 bg-onionwhite">
-                      <h4 className="text-[13px] font-bold uppercase tracking-wide text-obsidianplum group-hover:text-creamypeach transition-colors duration-300 leading-snug line-clamp-1 mb-1">
+                    <div className="p-5 bg-card">
+                      <h4 className="text-[13px] font-bold uppercase tracking-wide transition-colors duration-300 leading-snug line-clamp-1 mb-1">
                         {item.title || 'Untitled Finish'}
                       </h4>
 
-                      {item.look && <p className="text-[10px] text-babyblossom0 font-bold uppercase tracking-wider mb-3">
+                      {item.look && <p className="text-[10px] 0 font-bold uppercase tracking-wider mb-3">
                           {item.look}
                         </p>}
 
-                      {item.description && <p className="text-[11px] text-greycarmine line-clamp-2 leading-relaxed mb-4">
+                      {item.description && <p className="text-[11px] line-clamp-2 leading-relaxed mb-4">
                           {item.description}
                         </p>}
 
                       
-                      <div className="flex items-center justify-between pt-4 border-t border-onionwhite">
-                        <span className="text-[9px] font-bold text-babyblossom0 uppercase tracking-widest">
+                      <div className="flex items-center justify-between pt-4 border-t">
+                        <span className="text-[9px] font-bold 0 uppercase tracking-widest">
                           Interior Finish
                         </span>
-                        <span className="text-[9px] font-bold text-creamypeach tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex items-center gap-1">
+                        <span className="text-[9px] font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex items-center gap-1">
                           VIEW <ArrowRight size={9} />
                         </span>
                       </div>
@@ -185,8 +185,8 @@ const PaletteStaging = () => {
 
         
         {fallbackLoading && <div className="flex justify-center pb-4">
-            <div className="flex items-center gap-2 text-greycarmine text-xs font-bold uppercase tracking-wider">
-              <Loader2 size={14} className="animate-spin text-creamypeach" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+              <Loader2 size={14} className="animate-spin" />
               <span>Fetching more inspiration...</span>
             </div>
           </div>}

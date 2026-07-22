@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { logout } from '../../../redux/authSlice';
-import NotificationToast from '../../../components/common/NotificationToast';
+import { logout } from '../redux/authSlice';
+import NotificationToast from '../components/common/NotificationToast';
+import SEO from '../components/common/SEO';
 const NAV_ITEMS = [{
   label: '📊 Console Home',
   section: 'home',
@@ -122,35 +123,43 @@ const AdminLayout = ({
     item.onClick(setCurrentSection, resetEditState, setCategory);
     setIsSidebarOpen(false);
   };
-  return <div className="h-screen w-screen max-w-full bg-babyblossom text-obsidianplum antialiased overflow-hidden lg:flex">
+  return <div className="h-screen w-screen max-w-full antialiased overflow-hidden lg:flex">
+      <SEO
+        title="Admin Console | Somyalaya"
+        description="Somyalaya internal admin console."
+        image="https://www.somyalaya.com/og/admin-console.jpg"
+        url="https://www.somyalaya.com/admin"
+        organization={false}
+        noIndex
+      />
 
       
-      <div className="lg:hidden flex items-center justify-between h-16 px-4 bg-onionwhite border-b border-white/20 shrink-0">
+      <div className="lg:hidden flex items-center justify-between h-16 px-4 bg-card border-b shrink-0">
         <div className="flex items-center gap-1 cursor-pointer select-none" onClick={() => setCurrentSection('home')}>
-          <h2 className="text-sm font-bold tracking-tight text-creamypeach uppercase leading-none">
-            Somyalaya <span className="text-white font-light italic lowercase">studio.</span>
+          <h2 className="text-sm font-bold tracking-tight uppercase leading-none">
+            Somyalaya <span className="font-light italic lowercase">studio.</span>
           </h2>
         </div>
-        <button type="button" aria-label="Toggle menu" onClick={() => setIsSidebarOpen(o => !o)} className="text-white p-2 rounded-lg hover:bg-obsidianplum/60 transition-colors">
+        <button type="button" aria-label="Toggle menu" onClick={() => setIsSidebarOpen(o => !o)} className="p-2 rounded-lg transition-colors">
           {isSidebarOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       
-      {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setIsSidebarOpen(false)} />}
+      {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40" onClick={() => setIsSidebarOpen(false)} />}
 
       
-      <div className={`fixed lg:static inset-y-0 left-0 z-50 w-[18rem] max-w-[85vw] h-full bg-onionwhite text-white p-6 shadow-xl flex flex-col justify-between overflow-hidden border-r border-white/20 shrink-0 transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+      <div className={`fixed lg:static inset-y-0 left-0 z-50 w-[18rem] max-w-[85vw] h-full bg-card  p-6 shadow-xl flex flex-col justify-between overflow-hidden border-r  shrink-0 transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
         
         <div className="mt-4 mb-6 px-2 cursor-pointer select-none shrink-0" onClick={() => {
         setCurrentSection('home');
         setIsSidebarOpen(false);
       }}>
-          <h2 className="text-lg font-bold tracking-tight text-creamypeach uppercase leading-none">
+          <h2 className="text-lg font-bold tracking-tight uppercase leading-none">
              Somyalaya<br />
-            <span className="text-white text-3xl font-light italic tracking-normal lowercase">studio.</span>
+            <span className="text-3xl font-light italic tracking-normal lowercase">studio.</span>
           </h2>
-          <p className="text-[9px] text-greycarmine font-bold mt-2 uppercase tracking-[0.2em]">Administrative Control</p>
+          <p className="text-[9px] font-bold mt-2 uppercase tracking-[0.2em]">Administrative Control</p>
         </div>
 
         
@@ -161,19 +170,19 @@ const AdminLayout = ({
             if (e.key === 'Enter' || e.key === ' ') {
               handleNavClick(item);
             }
-          }} className={`w-full text-left px-4 py-3.5 rounded-xl font-bold transition-all text-[11px] uppercase tracking-widest flex items-center gap-3 cursor-pointer select-none ${isActive ? 'bg-obsidianplum text-creamypeach' : 'text-greycarmine hover:text-white hover:bg-obsidianplum/60'}`}>
+          }} className={`w-full text-left px-4 py-3.5 rounded-xl font-bold transition-all text-[11px] uppercase tracking-widest flex items-center gap-3 cursor-pointer select-none ${isActive ? ' ' : '  '}`}>
                 {item.label}
               </div>;
         })}
         </div>
 
         
-        <div className="px-2 pb-2 border-t border-white/10 pt-4 bg-onionwhite shrink-0">
+        <div className="px-2 pb-2 border-t pt-4 bg-card shrink-0">
           <div role="button" tabIndex={0} onClick={handleLogout} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') {
             handleLogout();
           }
-        }} className="w-full px-4 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest text-red-400 hover:text-red-300 hover:bg-obsidianplum transition-all flex items-center gap-2 cursor-pointer select-none">
+        }} className="w-full px-4 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer select-none">
             🚪 Logout
           </div>
         </div>

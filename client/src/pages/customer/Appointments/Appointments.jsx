@@ -147,100 +147,100 @@ const Appointments = () => {
   const statusConfig = {
     pending: {
       label: "Pending — Admin Review",
-      class: "bg-onionwhite text-amber-800 border border-amber-200"
+      class: "bg-card  border "
     },
     assigned: {
       label: "Designer Assigned",
-      class: "bg-blueloneliness text-blue-800 border border-blue-200"
+      class: "  border "
     },
     confirmed: {
       label: "Confirmed",
-      class: "bg-emerald-100 text-emerald-800 border border-emerald-200"
+      class: "  border "
     },
     cancelled: {
       label: "Cancelled",
-      class: "bg-onionwhite text-greycarmine border border-onionwhite"
+      class: "bg-card  border "
     },
     completed: {
       label: "Completed",
-      class: "bg-purple-100 text-purple-800 border border-purple-200"
+      class: "  border "
     }
   };
-  if (loading) return <div className="flex items-center justify-center min-h-screen bg-babyblossom">
-      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-obsidianplum" />
+  if (loading) return <div className="flex items-center justify-center min-h-screen">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2" />
     </div>;
-  return <div className="min-h-screen bg-babyblossom text-obsidianplum p-6">
+  return <div className="min-h-screen p-6">
 
       
       <div className="mb-8">
-        <h1 className="text-3xl font-black tracking-tight text-obsidianplum">Appointments</h1>
-        <p className="text-greycarmine mt-1 text-sm">Apne designer meetings yahan track karein</p>
+        <h1 className="text-3xl font-black tracking-tight">Appointments</h1>
+        <p className="mt-1 text-sm">Apne designer meetings yahan track karein</p>
       </div>
 
       <div className="flex justify-end mb-6">
         
         <span role="button" tabIndex={0} onClick={() => setShowForm(!showForm)} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') setShowForm(!showForm);
-      }} className={`px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition cursor-pointer select-none outline-none ${showForm ? "bg-onionwhite text-greycarmine hover:bg-onionwhite border border-greycarmine" : "bg-obsidianplum text-white hover:bg-greycarmine"}`}>
+      }} className={`px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition cursor-pointer select-none outline-none ${showForm ? "bg-card  bg-card border " : "  "}`}>
           {showForm ? "✕ Close Form" : "+ Book Appointment"}
         </span>
       </div>
 
-      {message && <div className="mb-4 p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-semibold border border-emerald-200 shadow-sm">{message}</div>}
+      {message && <div className="mb-4 p-4 rounded-xl text-sm font-semibold border shadow-sm">{message}</div>}
 
       
-      {showForm && <div className="bg-babyblossom border border-onionwhite shadow-md rounded-2xl p-6 mb-6 space-y-4">
-          <h2 className="text-lg font-black text-obsidianplum">New Appointment Request</h2>
-          <p className="text-greycarmine text-xs">Admin aapke liye best designer assign karega.</p>
+      {showForm && <div className="border shadow-md rounded-2xl p-6 mb-6 space-y-4">
+          <h2 className="text-lg font-black">New Appointment Request</h2>
+          <p className="text-xs">Admin aapke liye best designer assign karega.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-greycarmine font-semibold text-xs block mb-1">Date</label>
+              <label className="font-semibold text-xs block mb-1">Date</label>
               <input type="date" value={form.date} onChange={e => setForm({
             ...form,
             date: e.target.value
-          })} className="w-full px-4 py-2.5 rounded-xl bg-babyblossom border border-onionwhite text-obsidianplum text-sm focus:outline-none focus:border-greycarmine transition" />
+          })} className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" />
             </div>
             <div>
-              <label className="text-greycarmine font-semibold text-xs block mb-1">Time</label>
+              <label className="font-semibold text-xs block mb-1">Time</label>
               <input type="time" value={form.time} onChange={e => setForm({
             ...form,
             time: e.target.value
-          })} className="w-full px-4 py-2.5 rounded-xl bg-babyblossom border border-onionwhite text-obsidianplum text-sm focus:outline-none focus:border-greycarmine transition" />
+          })} className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" />
             </div>
             <div className="sm:col-span-2">
-              <label className="text-greycarmine font-semibold text-xs block mb-1">Note (Optional)</label>
+              <label className="font-semibold text-xs block mb-1">Note (Optional)</label>
               <input type="text" value={form.note} placeholder="Koi bhi requirement..." onChange={e => setForm({
             ...form,
             note: e.target.value
-          })} className="w-full px-4 py-3 rounded-xl bg-babyblossom border border-onionwhite text-obsidianplum text-sm focus:outline-none focus:border-greycarmine transition" />
+          })} className="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition" />
             </div>
           </div>
           <span role="button" tabIndex={0} onClick={!submitting ? handleBook : undefined} onKeyDown={e => {
         if ((e.key === 'Enter' || e.key === ' ') && !submitting) handleBook();
-      }} className={`bg-obsidianplum text-white hover:bg-greycarmine px-6 py-2.5 rounded-xl font-bold text-sm transition shadow-sm inline-block cursor-pointer select-none ${submitting ? "opacity-50 pointer-events-none" : ""}`}>
+      }} className={`   px-6 py-2.5 rounded-xl font-bold text-sm transition shadow-sm inline-block cursor-pointer select-none ${submitting ? "opacity-50 pointer-events-none" : ""}`}>
             {submitting ? "Booking..." : "Submit Request"}
           </span>
         </div>}
 
       
-      {appointments.length === 0 ? <div className="text-center py-20 bg-babyblossom rounded-2xl border border-onionwhite shadow-sm text-greycarmine/70">
+      {appointments.length === 0 ? <div className="text-center py-20 rounded-2xl border shadow-sm">
           <p className="text-5xl mb-3 opacity-60">📅</p>
           <p className="font-medium">Koi appointment nahi hai abhi.</p>
         </div> : <div className="space-y-4">
-          {appointments.map(appt => <div key={appt._id} className="bg-babyblossom border border-onionwhite rounded-2xl p-5 space-y-4 shadow-sm transition hover:shadow-md">
+          {appointments.map(appt => <div key={appt._id} className="border rounded-2xl p-5 space-y-4 shadow-sm transition hover:shadow-md">
               <div className="flex flex-col sm:flex-row justify-between gap-4">
                 <div>
-                  <p className="font-bold text-obsidianplum text-base">
+                  <p className="font-bold text-base">
                     {appt.designer ? `👤 ${appt.designer.name}` : "⏳ Designer assign hone ka wait karein"}
                   </p>
-                  {appt.designer?.email && <p className="text-greycarmine text-xs mt-0.5">{appt.designer.email}</p>}
-                  <p className="text-greycarmine text-sm font-medium mt-2">
+                  {appt.designer?.email && <p className="text-xs mt-0.5">{appt.designer.email}</p>}
+                  <p className="text-sm font-medium mt-2">
                     📅 {new Date(appt.date).toLocaleDateString("en-IN")} &nbsp;&nbsp;⏰ {appt.time}
                   </p>
-                  {appt.note && <p className="text-greycarmine text-xs italic mt-1.5 bg-babyblossom px-3 py-1.5 border border-onionwhite rounded-lg inline-block">Note: {appt.note}</p>}
+                  {appt.note && <p className="text-xs italic mt-1.5 px-3 py-1.5 border rounded-lg inline-block">Note: {appt.note}</p>}
                 </div>
                 <div className="flex flex-col items-start sm:items-end gap-2.5">
-                  <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${statusConfig[appt.status]?.class || "bg-onionwhite text-greycarmine"}`}>
+                  <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${statusConfig[appt.status]?.class || "bg-card "}`}>
                     {statusConfig[appt.status]?.label || appt.status}
                   </span>
                   <div className="flex gap-2 select-none">
@@ -259,13 +259,13 @@ const Appointments = () => {
                     time: ""
                   });
                 }
-              }} className="text-xs font-bold px-3 py-1.5 rounded-xl bg-onionwhite hover:bg-onionwhite text-greycarmine border border-greycarmine transition cursor-pointer">
+              }} className="text-xs font-bold px-3 py-1.5 rounded-xl bg-card bg-card border transition cursor-pointer">
                         🔄 Reschedule
                       </span>}
                     
                     <span role="button" tabIndex={0} onClick={deletingId !== appt._id ? () => handleDelete(appt._id) : undefined} onKeyDown={e => {
                 if ((e.key === 'Enter' || e.key === ' ') && deletingId !== appt._id) handleDelete(appt._id);
-              }} className={`text-xs font-bold px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition cursor-pointer ${deletingId === appt._id ? "opacity-50 pointer-events-none" : ""}`}>
+              }} className={`text-xs font-bold px-3 py-1.5 rounded-xl    border  transition cursor-pointer ${deletingId === appt._id ? "opacity-50 pointer-events-none" : ""}`}>
                       {deletingId === appt._id ? "Deleting..." : "🗑️ Delete"}
                     </span>
                   </div>
@@ -273,33 +273,33 @@ const Appointments = () => {
               </div>
 
               
-              {rescheduleId === appt._id && <div className="bg-babyblossom rounded-xl p-4 space-y-3 border border-onionwhite shadow-inner">
-                  <p className="text-xs font-black text-greycarmine uppercase tracking-wider">🔄 Nai Date & Time Set Karo</p>
+              {rescheduleId === appt._id && <div className="rounded-xl p-4 space-y-3 border shadow-inner">
+                  <p className="text-xs font-black uppercase tracking-wider">🔄 Nai Date & Time Set Karo</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-greycarmine font-semibold text-xs block mb-1">Nai Date</label>
+                      <label className="font-semibold text-xs block mb-1">Nai Date</label>
                       <input type="date" value={rescheduleForm.date} onChange={e => setRescheduleForm({
                 ...rescheduleForm,
                 date: e.target.value
-              })} className="w-full px-3 py-2 rounded-xl bg-babyblossom border border-onionwhite text-obsidianplum text-sm focus:outline-none focus:border-greycarmine transition" />
+              })} className="w-full px-3 py-2 rounded-xl border text-sm focus:outline-none transition" />
                     </div>
                     <div>
-                      <label className="text-greycarmine font-semibold text-xs block mb-1">Nai Time</label>
+                      <label className="font-semibold text-xs block mb-1">Nai Time</label>
                       <input type="time" value={rescheduleForm.time} onChange={e => setRescheduleForm({
                 ...rescheduleForm,
                 time: e.target.value
-              })} className="w-full px-3 py-2 rounded-xl bg-babyblossom border border-onionwhite text-obsidianplum text-sm focus:outline-none focus:border-greycarmine transition" />
+              })} className="w-full px-3 py-2 rounded-xl border text-sm focus:outline-none transition" />
                     </div>
                   </div>
                   <div className="flex gap-2 pt-1 select-none">
                     <span role="button" tabIndex={0} onClick={!rescheduling ? () => handleReschedule(appt._id) : undefined} onKeyDown={e => {
               if ((e.key === 'Enter' || e.key === ' ') && !rescheduling) handleReschedule(appt._id);
-            }} className={`bg-obsidianplum text-white hover:bg-greycarmine text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer ${rescheduling ? "opacity-50 pointer-events-none" : ""}`}>
+            }} className={`   text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition cursor-pointer ${rescheduling ? "opacity-50 pointer-events-none" : ""}`}>
                       {rescheduling ? "Saving..." : "Confirm Reschedule"}
                     </span>
                     <span role="button" tabIndex={0} onClick={() => setRescheduleId(null)} onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') setRescheduleId(null);
-            }} className="bg-onionwhite hover:bg-onionwhite text-greycarmine text-xs font-bold px-4 py-2 rounded-xl border border-greycarmine transition cursor-pointer">
+            }} className="bg-card bg-card text-xs font-bold px-4 py-2 rounded-xl border transition cursor-pointer">
                       Cancel
                     </span>
                   </div>

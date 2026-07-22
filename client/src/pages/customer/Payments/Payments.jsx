@@ -75,7 +75,7 @@ const Payments = () => {
           email: localStorage.getItem("userEmail") || ""
         },
         theme: {
-          color: "#2563eb"
+          color: "#8C6E42"
         }
       };
       const rzp = new window.Razorpay(options);
@@ -86,30 +86,30 @@ const Payments = () => {
       setPaying(null);
     }
   };
-  if (loading) return <div className="flex items-center justify-center min-h-screen bg-babyblossom">
-      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blueloneliness"></div>
+  if (loading) return <div className="flex items-center justify-center min-h-screen">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2"></div>
     </div>;
-  return <div className="min-h-screen bg-babyblossom text-obsidianplum p-6">
+  return <div className="min-h-screen p-6">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-obsidianplum">Payments</h1>
-        <p className="text-greycarmine mt-1">Pending aur completed payments</p>
+        <h1 className="text-3xl font-bold">Payments</h1>
+        <p className="mt-1">Pending aur completed payments</p>
       </div>
 
       
       {pendingPayments.length > 0 && <div className="mb-8">
-          <h2 className="text-xl font-semibold mb-4 text-amber-600 flex items-center gap-2">
+          <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
             ⏳ Pending Payments
           </h2>
           <div className="space-y-4">
-            {pendingPayments.map((p, i) => <div key={i} className="bg-babyblossom border border-amber-200 shadow-sm rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            {pendingPayments.map((p, i) => <div key={i} className="border shadow-sm rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <p className="font-semibold text-obsidianplum">{p.description || "Payment"}</p>
-                  <p className="text-greycarmine text-sm">Project: {p.projectName || "N/A"}</p>
-                  <p className="text-greycarmine/70 text-xs mt-0.5">{new Date(p.createdAt).toLocaleDateString("en-IN")}</p>
+                  <p className="font-semibold">{p.description || "Payment"}</p>
+                  <p className="text-sm">Project: {p.projectName || "N/A"}</p>
+                  <p className="text-xs mt-0.5">{new Date(p.createdAt).toLocaleDateString("en-IN")}</p>
                 </div>
                 <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
-                  <p className="text-xl font-bold text-obsidianplum">₹{p.amount?.toLocaleString("en-IN")}</p>
-                  <button onClick={() => handlePay(p)} disabled={paying === p._id} className="bg-blueloneliness hover:bg-blueloneliness text-white px-5 py-2.5 rounded-xl text-sm font-medium transition disabled:opacity-50 shadow-sm">
+                  <p className="text-xl font-bold">₹{p.amount?.toLocaleString("en-IN")}</p>
+                  <button onClick={() => handlePay(p)} disabled={paying === p._id} className="px-5 py-2.5 rounded-xl text-sm font-medium transition disabled:opacity-50 shadow-sm">
                     {paying === p._id ? "Processing..." : "Pay Now"}
                   </button>
                 </div>
@@ -119,28 +119,28 @@ const Payments = () => {
 
       
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-obsidianplum">Payment History</h2>
-        {payments.length === 0 ? <div className="text-center py-16 text-greycarmine/70 bg-babyblossom border border-onionwhite rounded-2xl shadow-sm">
+        <h2 className="text-xl font-semibold mb-4">Payment History</h2>
+        {payments.length === 0 ? <div className="text-center py-16 border rounded-2xl shadow-sm">
             <p className="text-5xl mb-3 opacity-60">💳</p>
             <p className="font-medium">Koi payment history nahi hai.</p>
-          </div> : <div className="bg-babyblossom rounded-2xl border border-onionwhite overflow-hidden shadow-sm">
+          </div> : <div className="rounded-2xl border overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-babyblossom text-greycarmine font-medium border-b border-onionwhite/80">
+                  <tr className="font-medium border-b">
                     <th className="text-left py-3.5 px-4">Description</th>
                     <th className="text-left py-3.5 px-4">Amount</th>
                     <th className="text-left py-3.5 px-4">Date</th>
                     <th className="text-left py-3.5 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-onionwhite">
-                  {payments.map((p, i) => <tr key={i} className="hover:bg-babyblossom/60 transition">
-                      <td className="py-3.5 px-4 font-medium text-obsidianplum">{p.description || "Payment"}</td>
-                      <td className="py-3.5 px-4 font-semibold text-obsidianplum">₹{p.amount?.toLocaleString("en-IN")}</td>
-                      <td className="py-3.5 px-4 text-greycarmine">{new Date(p.createdAt).toLocaleDateString("en-IN")}</td>
+                <tbody className="divide-y">
+                  {payments.map((p, i) => <tr key={i} className="transition">
+                      <td className="py-3.5 px-4 font-medium">{p.description || "Payment"}</td>
+                      <td className="py-3.5 px-4 font-semibold">₹{p.amount?.toLocaleString("en-IN")}</td>
+                      <td className="py-3.5 px-4">{new Date(p.createdAt).toLocaleDateString("en-IN")}</td>
                       <td className="py-3.5 px-4">
-                        <span className="bg-green-50 text-green-700 border border-green-200 px-2.5 py-1 rounded-full text-xs font-semibold">
+                        <span className="border px-2.5 py-1 rounded-full text-xs font-semibold">
                           Paid
                         </span>
                       </td>

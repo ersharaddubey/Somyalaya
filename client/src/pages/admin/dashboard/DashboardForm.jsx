@@ -3,15 +3,15 @@ const DashboardForm = () => <div className="mt-8 flex flex-wrap gap-3">
     {[{
     label: 'Backend',
     status: 'Live',
-    color: 'bg-green-50 text-green-600 border-green-100'
+    color: '  '
   }, {
     label: 'Port',
     status: '5001',
-    color: 'bg-zinc-50 text-zinc-500 border-zinc-200'
+    color: '  '
   }, {
     label: 'DB',
     status: 'MongoDB',
-    color: 'bg-blue-50 text-blue-600 border-blue-100'
+    color: '  '
   }].map(({
     label,
     status,

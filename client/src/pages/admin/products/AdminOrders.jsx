@@ -4,19 +4,19 @@ import { getAdminOrdersApi, updateOrderStatusApi } from '../../../api/orderApi';
 const STATUS_OPTIONS = ['placed', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 
 const statusColor = {
-  placed: 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/20',
-  confirmed: 'bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/20',
-  shipped: 'bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-500/20',
-  delivered: 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/20',
-  cancelled: 'bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/20'
+  placed: '  ring-1 ',
+  confirmed: '  ring-1 ',
+  shipped: '  ring-1 ',
+  delivered: '  ring-1 ',
+  cancelled: '  ring-1 '
 };
 
 const statusDot = {
-  placed: 'bg-amber-400',
-  confirmed: 'bg-blue-400',
-  shipped: 'bg-indigo-400',
-  delivered: 'bg-emerald-400',
-  cancelled: 'bg-rose-400'
+  placed: '',
+  confirmed: '',
+  shipped: '',
+  delivered: '',
+  cancelled: ''
 };
 
 export default function AdminOrders() {
@@ -52,11 +52,11 @@ export default function AdminOrders() {
   };
 
   return (
-    <div className="min-h-screen bg-babyblossom p-6 md:p-10 text-white">
+    <div className="min-h-screen p-6 md:p-10">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <p className="text-[10px] text-greycarmine font-black uppercase tracking-[0.3em] mb-1">Decor Store</p>
-          <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white">Orders ({orders.length})</h1>
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] mb-1">Decor Store</p>
+          <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Orders ({orders.length})</h1>
         </div>
         <div className="flex gap-2 flex-wrap">
           {['ALL', ...STATUS_OPTIONS].map(s => (
@@ -66,8 +66,8 @@ export default function AdminOrders() {
               onClick={() => setFilter(s)}
               className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                 filter === s
-                  ? 'bg-white text-black shadow-md'
-                  : 'bg-white/[0.04] text-white/50 border border-white/5 hover:bg-white/[0.08] hover:text-white/80'
+                  ? 'bg-card  shadow-md'
+                  : 'bg-card/[0.04]  border  bg-card/[0.08] '
               }`}
             >
               {s}
@@ -78,31 +78,31 @@ export default function AdminOrders() {
 
       {loading ? (
         <div className="flex items-center justify-center py-24">
-          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-white"></div>
+          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2"></div>
         </div>
       ) : orders.length === 0 ? (
-        <div className="text-center py-24 border border-white/5 bg-white/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
+        <div className="text-center py-24 border bg-card/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛍️</p>
-          <p className="text-white/70 font-bold uppercase tracking-wider text-xs">Koi order nahi mila.</p>
+          <p className="font-bold uppercase tracking-wider text-xs">Koi order nahi mila.</p>
         </div>
       ) : (
         <div className="space-y-5">
           {orders.map(order => (
             <div
               key={order._id}
-              className="bg-white/[0.03] border border-white/5 rounded-2xl p-6 shadow-xl hover:border-white/10 transition-all"
+              className="bg-card/[0.03] border rounded-2xl p-6 shadow-xl transition-all"
             >
               {/* HEADER ROW */}
-              <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-5 pb-5 border-b border-white/5">
+              <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-5 pb-5 border-b">
                 <div>
                   <div className="flex items-center gap-2.5 mb-1.5">
                     <span className={`w-2 h-2 rounded-full ${statusDot[order.orderStatus]}`} />
-                    <p className="font-black text-white text-lg tracking-tight">#{order.orderNumber}</p>
+                    <p className="font-black text-lg tracking-tight">#{order.orderNumber}</p>
                   </div>
-                  <p className="text-white/50 text-xs font-medium">
-                    {order.customer?.name} <span className="text-white/20 mx-1">·</span> {order.customer?.email} <span className="text-white/20 mx-1">·</span> {order.customer?.phone}
+                  <p className="text-xs font-medium">
+                    {order.customer?.name} <span className="mx-1">·</span> {order.customer?.email} <span className="mx-1">·</span> {order.customer?.phone}
                   </p>
-                  <p className="text-white/30 text-[11px] font-bold uppercase tracking-wider mt-1.5">
+                  <p className="text-[11px] font-bold uppercase tracking-wider mt-1.5">
                     {new Date(order.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                   </p>
                 </div>
@@ -111,8 +111,8 @@ export default function AdminOrders() {
                   <span
                     className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                       order.paymentStatus === 'paid'
-                        ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/20'
-                        : 'bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/20'
+                        ? '  ring-1 '
+                        : '  ring-1 '
                     }`}
                   >
                     {order.paymentStatus}
@@ -129,7 +129,7 @@ export default function AdminOrders() {
                     }}
                   >
                     {STATUS_OPTIONS.map(s => (
-                      <option key={s} value={s} className="bg-[#121212] text-white">
+                      <option key={s} value={s} className="">
                         {s}
                       </option>
                     ))}
@@ -138,31 +138,31 @@ export default function AdminOrders() {
               </div>
 
               {/* SHIPPING ADDRESS */}
-              <div className="bg-white/[0.02] rounded-xl p-4 mb-4 border border-white/5">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1.5">Shipping Address</p>
-                <p className="text-xs text-white/70 leading-relaxed">
+              <div className="bg-card/[0.02] rounded-xl p-4 mb-4 border">
+                <p className="text-[10px] font-black uppercase tracking-widest mb-1.5">Shipping Address</p>
+                <p className="text-xs leading-relaxed">
                   {order.shippingAddress?.fullName}, {order.shippingAddress?.addressLine}, {order.shippingAddress?.city}, {order.shippingAddress?.state} - {order.shippingAddress?.pincode}
                 </p>
               </div>
 
               {/* ITEMS */}
-              <div className="bg-white/[0.02] rounded-xl border border-white/5 overflow-hidden">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/40 px-4 pt-3.5 pb-1">
+              <div className="bg-card/[0.02] rounded-xl border overflow-hidden">
+                <p className="text-[10px] font-black uppercase tracking-widest px-4 pt-3.5 pb-1">
                   Items ({order.items?.length || 0})
                 </p>
                 <div className="px-4 pb-3.5 space-y-2 mt-1.5">
                   {order.items?.map((item, i) => (
                     <div key={i} className="flex justify-between items-center text-xs">
-                      <span className="text-white/70">
-                        {item.name} <span className="text-white/30">× {item.quantity}</span>
+                      <span className="">
+                        {item.name} <span className="">× {item.quantity}</span>
                       </span>
-                      <span className="font-bold text-white/90">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
+                      <span className="font-bold">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-white/5 px-4 py-3.5 flex justify-between items-center bg-white/[0.015]">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white/50">Total</span>
-                  <span className="text-base font-black text-white">₹{order.totalAmount?.toLocaleString('en-IN')}</span>
+                <div className="border-t px-4 py-3.5 flex justify-between items-center bg-card/[0.015]">
+                  <span className="text-[10px] font-black uppercase tracking-widest">Total</span>
+                  <span className="text-base font-black">₹{order.totalAmount?.toLocaleString('en-IN')}</span>
                 </div>
               </div>
             </div>

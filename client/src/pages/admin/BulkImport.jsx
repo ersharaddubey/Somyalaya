@@ -96,9 +96,9 @@ const BulkImport = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 bg-slate-900 text-white rounded-xl shadow-md border border-slate-800">
-      <h2 className="text-2xl font-bold mb-4 text-center text-emerald-400">Bulk Import Carpets</h2>
-      <p className="text-sm text-slate-400 mb-6 text-center">
+    <div className="max-w-xl mx-auto mt-10 p-6 bg-card rounded-xl shadow-md border">
+      <h2 className="text-2xl font-bold mb-4 text-center">Bulk Import Carpets</h2>
+      <p className="text-sm mb-6 text-center">
         Apni generated 500 carpets ki CSV file yahan drop karo ya select karo.
       </p>
 
@@ -110,8 +110,8 @@ const BulkImport = () => {
         onDrop={handleDrop}
         className={`relative p-8 border-2 border-dashed rounded-lg text-center transition-colors duration-200 ${
           isDragActive 
-            ? 'border-emerald-400 bg-slate-800/50' 
-            : 'border-slate-700 hover:border-slate-500 bg-slate-800/20'
+            ? ' bg-card' 
+            : '  bg-card'
         }`}
       >
         <input
@@ -124,7 +124,7 @@ const BulkImport = () => {
         
         <label htmlFor="csv-upload" className="cursor-pointer block w-full h-full">
           <svg
-            className="mx-auto h-12 w-12 text-slate-400 mb-3 pointer-events-none"
+            className="mx-auto h-12 w-12 mb-3 pointer-events-none"
             stroke="currentColor"
             fill="none"
             viewBox="0 0 48 48"
@@ -139,13 +139,13 @@ const BulkImport = () => {
           </svg>
           
           {file ? (
-            <p className="text-emerald-400 font-medium break-all pointer-events-none">Selected: {file.name}</p>
+            <p className="font-medium break-all pointer-events-none">Selected: {file.name}</p>
           ) : (
-            <p className="text-slate-300 pointer-events-none">
-              CSV file ko yahan <span className="text-emerald-400 font-medium">Drag & Drop</span> karein ya <span className="underline">Browse</span> karein
+            <p className="pointer-events-none">
+              CSV file ko yahan <span className="font-medium">Drag & Drop</span> karein ya <span className="underline">Browse</span> karein
             </p>
           )}
-          <p className="text-xs text-slate-500 mt-1 pointer-events-none">Sirf .csv files allowed hain</p>
+          <p className="text-xs mt-1 pointer-events-none">Sirf .csv files allowed hain</p>
         </label>
       </div>
 
@@ -157,7 +157,7 @@ const BulkImport = () => {
               setFile(null);
               setMessage({ type: '', text: '', details: null });
             }}
-            className="flex-1 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg font-medium transition"
+            className="flex-1 px-4 py-2 bg-card rounded-lg font-medium transition"
             disabled={loading}
           >
             Cancel
@@ -168,8 +168,8 @@ const BulkImport = () => {
           disabled={!file || loading}
           className={`flex-1 px-4 py-2 rounded-lg font-medium transition text-center ${
             !file || loading
-              ? 'bg-slate-800 text-slate-600 cursor-not-allowed'
-              : 'bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold'
+              ? 'bg-card  cursor-not-allowed'
+              : '   font-bold'
           }`}
         >
           {loading ? 'Processing 500 Products...' : 'Import Products'}
@@ -181,15 +181,15 @@ const BulkImport = () => {
         <div
           className={`mt-4 p-4 rounded-lg text-sm transition-all duration-300 ${
             message.type === 'success'
-              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-left'
-              : 'bg-rose-500/10 text-rose-400 border border-rose-500/20 text-left'
+              ? '  border  text-left'
+              : '  border  text-left'
           }`}
         >
           <div className="font-semibold text-center mb-1">{message.text}</div>
           
           {/* 🆕 Loop built to render array details inside screen blocks cleanly if they ever fail */}
           {message.details && Array.isArray(message.details) && (
-            <ul className="mt-2 list-disc list-inside text-xs text-rose-300 space-y-1 bg-black/20 p-2 rounded border border-rose-500/10">
+            <ul className="mt-2 list-disc list-inside text-xs space-y-1 p-2 rounded border">
               {message.details.map((detail, index) => (
                 <li key={index}>{detail}</li>
               ))}

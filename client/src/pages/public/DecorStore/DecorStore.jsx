@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { getProductsApi } from '../../../api/productApi';
+import SEO from '../../../components/common/SEO';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
@@ -141,8 +142,8 @@ const DecorStore = () => {
     const startingPrice = product.startingPrice ?? product.sizes?.[0]?.price ?? 0;
     return (
       <div className="flex items-center gap-2">
-        <span className="text-[9px] text-greycarmine font-bold uppercase tracking-wider mr-0.5">From</span>
-        <span className="text-obsidianplum font-black text-base">
+        <span className="text-[9px] font-bold uppercase tracking-wider mr-0.5">From</span>
+        <span className="font-black text-base">
           ₹{startingPrice?.toLocaleString('en-IN')}
         </span>
       </div>
@@ -155,34 +156,50 @@ const DecorStore = () => {
   };
 
   return (
-    <div className="min-h-screen bg-babyblossom pt-28 pb-20 px-6 md:px-12">
+    <div className="min-h-screen pt-28 pb-20 px-6 md:px-12">
+      <SEO
+        title="Decor Store | Buy Premium Home Decor Online | Somyalaya"
+        description="Shop premium home decor and rugs online at Somyalaya. Filter by style, material, construction, and room to find the perfect piece for your space."
+        url="https://www.somyalaya.com/decor-store"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://www.somyalaya.com/' },
+          { name: 'Decor Store', url: 'https://www.somyalaya.com/decor-store' },
+        ]}
+        customSchema={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Decor Store",
+          url: "https://www.somyalaya.com/decor-store",
+        }}
+      />
       <div className="max-w-[1440px] mx-auto">
-        
+        <h1 className="sr-only">Decor Store | Premium Home Decor</h1>
+
         {/* Layout Framework Grid mapping Sidebar */}
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Dynamic Sidebar Navigation Filters */}
-          <div className="w-full lg:w-64 shrink-0 bg-onionwhite/90 p-6 rounded-3xl h-fit border border-obsidianplum/5 shadow-sm max-h-[80vh] overflow-y-auto sticky top-28">
-            <div className="flex justify-between items-center mb-6 border-b border-obsidianplum/5 pb-3">
-              <h3 className="text-xs font-black uppercase tracking-widest text-obsidianplum">Filters</h3>
+          <div className="w-full lg:w-64 shrink-0 bg-card p-6 rounded-3xl h-fit border shadow-sm max-h-[80vh] overflow-y-auto sticky top-28">
+            <div className="flex justify-between items-center mb-6 border-b pb-3">
+              <h3 className="text-xs font-black uppercase tracking-widest">Filters</h3>
               <button 
                 onClick={handleResetFilters}
-                className="text-[9px] font-black uppercase text-greycarmine hover:text-obsidianplum transition-colors"
+                className="text-[9px] font-black uppercase transition-colors"
               >
                 Reset All
               </button>
             </div>
 
             {/* Area Rug Checkbox */}
-            <div className="mb-5 pb-4 border-b border-obsidianplum/10">
+            <div className="mb-5 pb-4 border-b">
               <label className="flex items-center gap-3 cursor-pointer select-none">
                 <input 
                   type="checkbox" 
                   checked={selectedFilters.areaRug}
                   onChange={() => handleCheckboxChange('areaRug')}
-                  className="w-4 h-4 rounded border-obsidianplum/20 accent-obsidianplum text-obsidianplum cursor-pointer"
+                  className="w-4 h-4 rounded cursor-pointer"
                 />
-                <span className="text-xs font-black text-obsidianplum uppercase tracking-wider">Area Rugs Only</span>
+                <span className="text-xs font-black uppercase tracking-wider">Area Rugs Only</span>
               </label>
             </div>
 
@@ -191,8 +208,8 @@ const DecorStore = () => {
               if (dynamicFilterPanel[category].length === 0) return null;
 
               return (
-                <div key={category} className="mb-5 pb-4 border-b border-obsidianplum/15 last:border-none last:pb-0">
-                  <h4 className="text-[10px] font-black uppercase tracking-wider text-greycarmine mb-3">
+                <div key={category} className="mb-5 pb-4 border-b last:border-none last:pb-0">
+                  <h4 className="text-[10px] font-black uppercase tracking-wider mb-3">
                     {formatLabel(category)}
                   </h4>
                   <div className="space-y-2">
@@ -202,9 +219,9 @@ const DecorStore = () => {
                           type="checkbox"
                           checked={selectedFilters[category]?.includes(opt) || false}
                           onChange={() => handleCheckboxChange(category, opt)}
-                          className="w-4 h-4 rounded border-obsidianplum/20 accent-obsidianplum text-obsidianplum cursor-pointer"
+                          className="w-4 h-4 rounded cursor-pointer"
                         />
-                        <span className="text-xs text-obsidianplum/70 font-bold group-hover:text-obsidianplum transition-colors">{opt}</span>
+                        <span className="text-xs font-bold transition-colors">{opt}</span>
                       </label>
                     ))}
                   </div>
@@ -217,12 +234,12 @@ const DecorStore = () => {
           <div className="flex-1">
             {loading ? (
               <div className="flex items-center justify-center py-24">
-                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-obsidianplum"></div>
+                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2"></div>
               </div>
             ) : products.length === 0 ? (
-              <div className="text-center py-24 border border-obsidianplum/10 bg-onionwhite/40 rounded-3xl">
+              <div className="text-center py-24 border bg-card rounded-3xl">
                 <p className="text-5xl mb-4 opacity-70">🛋️</p>
-                <p className="text-obsidianplum font-bold uppercase tracking-wider text-xs">Koi product nahi mila.</p>
+                <p className="font-bold uppercase tracking-wider text-xs">Koi product nahi mila.</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -230,9 +247,9 @@ const DecorStore = () => {
                   <Link
                     to={`/decor-store/${product.slug}`}
                     key={product._id}
-                    className="group bg-onionwhite rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+                    className="group bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
                   >
-                    <div className="aspect-square w-full overflow-hidden bg-babyblossom">
+                    <div className="aspect-square w-full overflow-hidden">
                       {product.images?.[0] ? (
                         <img
                           src={getImageUrl(product.images[0])}
@@ -244,11 +261,11 @@ const DecorStore = () => {
                       )}
                     </div>
                     <div className="p-4">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-creamypeach mb-1">{product.category}</p>
-                      <h3 className="text-sm font-bold text-obsidianplum line-clamp-1 mb-1.5">{product.name}</h3>
+                      <p className="text-[9px] font-black uppercase tracking-widest mb-1">{product.category}</p>
+                      <h3 className="text-sm font-bold line-clamp-1 mb-1.5">{product.name}</h3>
                       {priceLabel(product)}
                       {product.sizes?.every(s => s.stock === 0) && (
-                        <p className="text-[10px] text-red-500 font-black uppercase mt-1">Out of Stock</p>
+                        <p className="text-[10px] font-black uppercase mt-1">Out of Stock</p>
                       )}
                     </div>
                   </Link>

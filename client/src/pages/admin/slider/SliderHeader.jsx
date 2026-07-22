@@ -3,16 +3,16 @@ const SliderHeader = ({
   totalItems,
   showForm,
   onToggleForm
-}) => <div className="flex justify-between items-center border-b border-onionwhite pb-4">
+}) => <div className="flex justify-between items-center border-b pb-4">
     <div>
-      <h1 className="text-3xl font-black text-greycarmine uppercase tracking-tight">
+      <h1 className="text-3xl font-black uppercase tracking-tight">
         Design Repository Slider Management
       </h1>
-      <p className="text-xs text-greycarmine mt-1">
+      <p className="text-xs mt-1">
         Manage your design repository showcases — {totalItems} items
       </p>
     </div>
-    <button onClick={onToggleForm} className={`font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-xl transition-all ${showForm ? 'bg-onionwhite text-greycarmine hover:bg-onionwhite' : 'bg-onionwhite hover:bg-creamypeach text-white'}`}>
+    <button onClick={onToggleForm} className={`font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-xl transition-all ${showForm ? 'bg-card  bg-card' : 'bg-card  '}`}>
       {showForm ? '✕ Cancel' : '+ Add New Item'}
     </button>
   </div>;

@@ -21,20 +21,20 @@ const BlueprintForm = ({
   onClose
 }) => {
   if (!showModal) return null;
-  return <div className="bg-[#1c2e3b] border-2 border-border-glass-light rounded-2xl w-full shadow-glass-depth p-8 mb-8 animate-fade-in">
+  return <div className="border-2 rounded-2xl w-full p-8 mb-8 animate-fade-in">
         
         <div className="flex justify-between items-start mb-6">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/50 mb-1">
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] mb-1">
               {isEditing ? 'Edit Entry' : '🆕 New Entry'}
             </p>
-            <h2 className="text-xl font-black uppercase tracking-wide text-white">
+            <h2 className="text-xl font-black uppercase tracking-wide">
               {isEditing ? 'Update Blueprint' : 'Add Blueprint'}
             </h2>
           </div>
           <div role="button" tabIndex={0} onClick={onClose} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') onClose();
-        }} className="p-2 text-white/50 hover:text-white hover:bg-white/5 border border-transparent hover:border-border-glass-subtle rounded-xl transition cursor-pointer select-none">
+        }} className="p-2 bg-card border border-transparent hover: rounded-xl transition cursor-pointer select-none">
             <X size={18} />
           </div>
         </div>
@@ -42,19 +42,19 @@ const BlueprintForm = ({
         <div className="space-y-4">
           
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-1.5">
-              Title <span className="text-red-400">*</span>
+            <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">
+              Title <span className="">*</span>
             </label>
-            <input name="title" value={formData.title} onChange={onChange} placeholder="e.g. Luxury Minimal Closet" className="w-full bg-white/5 border border-border-glass-subtle rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-border-glass-light transition font-medium" />
+            <input name="title" value={formData.title} onChange={onChange} placeholder="e.g. Luxury Minimal Closet" className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium" />
           </div>
 
           
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-1.5">
-              Category <span className="text-red-400">*</span>
+            <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">
+              Category <span className="">*</span>
             </label>
-            <select name="category" value={formData.category} onChange={onChange} className="w-full bg-white/5 border border-border-glass-subtle rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-border-glass-light transition font-medium [&>optgroup]:bg-[#1c2e3b] [&>optgroup]:text-white [&>option]:bg-[#1c2e3b] [&>option]:text-white">
-              <option value="" className="text-white/40">-- Select Category --</option>
+            <select name="category" value={formData.category} onChange={onChange} className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium [&>optgroup]: [&>optgroup]: [&>option]: [&>option]:">
+              <option value="" className="">-- Select Category --</option>
               {Object.entries(CATEGORIES).map(([group, options]) => <optgroup key={group} label={group}>
                   {options.map(c => <option key={c} value={c}>{c}</option>)}
                 </optgroup>)}
@@ -63,39 +63,39 @@ const BlueprintForm = ({
 
           
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-1.5">Price (₹)</label>
-            <input name="price" type="number" value={formData.price} onChange={onChange} placeholder="e.g. 250000" className="w-full bg-white/5 border border-border-glass-subtle rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-border-glass-light transition font-medium" />
+            <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Price (₹)</label>
+            <input name="price" type="number" value={formData.price} onChange={onChange} placeholder="e.g. 250000" className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium" />
           </div>
 
           
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-1.5">Style</label>
-            <select name="style" value={formData.style} onChange={onChange} className="w-full bg-white/5 border border-border-glass-subtle rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-border-glass-light transition font-medium [&>option]:bg-[#1c2e3b]">
-              <option value="" className="text-white/40">-- Select Style --</option>
+            <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Style</label>
+            <select name="style" value={formData.style} onChange={onChange} className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium [&>option]:">
+              <option value="" className="">-- Select Style --</option>
               {STYLES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
 
           
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-1.5">Image</label>
-            <label className="flex items-center gap-3 border-2 border-dashed border-border-glass-subtle bg-white/5 rounded-xl px-4 py-4 cursor-pointer hover:border-border-glass-light hover:bg-white/10 transition group">
-              <Upload size={18} className="text-white/40 group-hover:text-white/80 transition" />
-              <span className="text-sm text-white/50 group-hover:text-white/80 transition font-medium">
+            <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Image</label>
+            <label className="flex items-center gap-3 border-2 border-dashed bg-card rounded-xl px-4 py-4 cursor-pointer hover: bg-card transition group">
+              <Upload size={18} className="transition" />
+              <span className="text-sm transition font-medium">
                 {imageFile ? imageFile.name : 'Click to upload image'}
               </span>
               <input type="file" accept="image/*" onChange={onImageChange} className="hidden" />
             </label>
             {(imagePreview || currentImage) && <div className="mt-3 relative inline-block">
-                <img src={imagePreview || currentImage} alt="Preview" className="h-24 w-24 object-cover rounded-xl border border-border-glass-subtle shadow-md" />
-                {imagePreview && <span className="absolute -top-1 -right-1 bg-emerald-500 text-white text-[8px] px-1.5 py-0.5 rounded-md font-black tracking-wider uppercase">NEW</span>}
+                <img src={imagePreview || currentImage} alt="Preview" className="h-24 w-24 object-cover rounded-xl border shadow-md" />
+                {imagePreview && <span className="absolute -top-1 -right-1 text-[8px] px-1.5 py-0.5 rounded-md font-black tracking-wider uppercase">NEW</span>}
               </div>}
           </div>
 
           
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-1.5">Description</label>
-            <textarea name="description" value={formData.description} onChange={onChange} rows={3} placeholder="Short description..." className="w-full bg-white/5 border border-border-glass-subtle rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-border-glass-light transition resize-none font-medium" />
+            <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Description</label>
+            <textarea name="description" value={formData.description} onChange={onChange} rows={3} placeholder="Short description..." className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition resize-none font-medium" />
           </div>
         </div>
 
@@ -103,7 +103,7 @@ const BlueprintForm = ({
         <div className="flex justify-end gap-3 mt-8">
           <div role="button" tabIndex={0} onClick={onClose} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') onClose();
-        }} className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-white/5 text-white/70 border border-border-glass-subtle hover:bg-white/10 hover:text-white cursor-pointer select-none transition">
+        }} className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-card border bg-card cursor-pointer select-none transition">
             Cancel
           </div>
           
@@ -111,7 +111,7 @@ const BlueprintForm = ({
           if (!saving) onSubmit();
         }} onKeyDown={e => {
           if (!saving && (e.key === 'Enter' || e.key === ' ')) onSubmit();
-        }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 border cursor-pointer select-none transition-all duration-200 ${saving ? 'opacity-40 cursor-not-allowed bg-white/5 border-border-glass-subtle text-white/40' : 'bg-white text-[#152530] border-white hover:bg-white/90 shadow-glass-depth'}`}>
+        }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 border cursor-pointer select-none transition-all duration-200 ${saving ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card   bg-card '}`}>
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
             {isEditing ? 'Update' : 'Save'}
           </div>

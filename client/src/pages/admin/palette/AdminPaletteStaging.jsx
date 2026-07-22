@@ -167,7 +167,7 @@ const AdminPaletteStaging = () => {
       console.error(err);
     }
   };
-  return <div className="min-h-screen bg-babyblossom p-6">
+  return <div className="min-h-screen p-6">
       <PaletteHeader activeSubCategory={activeSubCategory} leftContent={leftContent} totalItems={filteredMaterials.length} onAddNew={openAddNew} onEditLeftContent={openLeftEditor} />
       <PaletteForm showForm={showForm} isEditing={isEditing} form={form} setForm={setForm} isSubmitting={isSubmitting} onFileChange={handleFileChange} onSubmit={handleSubmit} onClose={() => setShowForm(false)} />
       <PaletteBody filteredMaterials={filteredMaterials} loading={loading} activeSubCategory={activeSubCategory} setActiveSubCategory={setActiveSubCategory} onEdit={openEdit} onDelete={handleDelete} />

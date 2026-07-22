@@ -113,7 +113,7 @@ export default function AdminBlueprint() {
       console.error('Delete error:', err);
     }
   };
-  return <div className="min-h-screen bg-babyblossom">
+  return <div className="min-h-screen">
       <BlueprintHeader total={designs.length} onAddNew={handleAddNew} />
       <BlueprintForm showModal={showModal} isEditing={isEditing} formData={formData} imageFile={imageFile} imagePreview={imagePreview} currentImage={currentImage} saving={saving} onChange={handleChange} onImageChange={handleImageChange} onSubmit={handleSubmit} onClose={() => setShowModal(false)} />
       <BlueprintBody designs={designs} loading={loading} onAddNew={handleAddNew} onEdit={handleEdit} onDelete={handleDelete} />

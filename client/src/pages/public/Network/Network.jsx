@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Search, ArrowUpRight } from 'lucide-react';
 import { fetchPublicCities, setActiveCity } from "./cityServicesSlice";
 import LeadGeneration from '../../../components/common/LeadGeneration';
+import SEO from '../../../components/common/SEO';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
@@ -104,17 +105,37 @@ export default function CityInteriorServices() {
     loadImages();
   }, [filteredKeywords]);
 
+  const networkSEO = (
+    <SEO
+      title="City-Wise Interior Design Services | Somyalaya Network"
+      description="Explore Somyalaya's network of interior design and architecture services available across cities in India, from full turnkey interiors to modular kitchens and lighting design."
+      url="https://www.somyalaya.com/network"
+      breadcrumbs={[
+        { name: 'Home', url: 'https://www.somyalaya.com/' },
+        { name: 'Network', url: 'https://www.somyalaya.com/network' },
+      ]}
+      customSchema={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "City-Wise Interior Design Services",
+        url: "https://www.somyalaya.com/network",
+      }}
+    />
+  );
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d151c] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-white/20 border-t-white rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center">
+        {networkSEO}
+        <div className="w-10 h-10 border-4 rounded-full animate-spin" />
       </div>
     );
   }
 
   if (error || !cities || cities.length === 0) {
     return (
-      <div className="min-h-screen bg-[#0d151c] flex items-center justify-center text-white">
+      <div className="min-h-screen flex items-center justify-center">
+        {networkSEO}
         {error ? "Failed to load data" : "No data available."}
       </div>
     );
@@ -122,13 +143,15 @@ export default function CityInteriorServices() {
 
   return (
     <>
-      <div className="min-h-screen bg-[#0d151c] text-white antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12">
-        
+      {networkSEO}
+      <div className="min-h-screen antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12">
+        <h1 className="sr-only">City-Wise Interior Design Services | Somyalaya</h1>
+
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
           
           {/* FIXED SIDEBAR: Responsive layout that turns into a horizontal bar on mobile */}
-          <div className="md:col-span-1 border border-white/10 rounded-2xl p-4 md:p-5 bg-[#111a22] md:bg-transparent md:sticky md:top-28 z-20 w-full">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white mb-3 md:mb-4 px-2 text-left opacity-50">
+          <div className="md:col-span-1 border rounded-2xl p-4 md:p-5 md:bg-transparent md:sticky md:top-28 z-20 w-full">
+            <p className="text-[10px] font-bold uppercase tracking-widest mb-3 md:mb-4 px-2 text-left opacity-50">
               COLLECTIONS
             </p>
             
@@ -142,11 +165,11 @@ export default function CityInteriorServices() {
                     onClick={() => dispatch(setActiveCity(city))}
                     className={`flex items-center justify-center px-5 py-2.5 md:py-3 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border shrink-0 snap-clamp ${
                       isSelected 
-                        ? 'bg-white/10 text-white border-white/30 shadow-md' 
-                        : 'bg-transparent text-white border-white/10 hover:border-white/30'
+                        ? 'bg-card   shadow-md' 
+                        : 'bg-transparent   '
                     }`}
                   >
-                    <span className="text-center text-white tracking-widest whitespace-nowrap">{city.name}</span>
+                    <span className="text-center tracking-widest whitespace-nowrap">{city.name}</span>
                   </button>
                 );
               })}
@@ -156,32 +179,32 @@ export default function CityInteriorServices() {
           {/* RIGHT CONTENT GRID */}
           <div className="md:col-span-3 flex flex-col gap-6 w-full">
             
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b">
               <div>
-                <h2 className="text-xl font-bold uppercase tracking-widest text-white">
+                <h2 className="text-xl font-bold uppercase tracking-widest">
                   {activeCity?.name || 'ALL MATERIALS'}
                 </h2>
-                <p className="text-[10px] uppercase tracking-widest text-white mt-1 opacity-60">
+                <p className="text-[10px] uppercase tracking-widest mt-1 opacity-60">
                   {filteredKeywords.length} Items Available
                 </p>
               </div>
 
               {/* Search Box */}
               <div className="relative w-full sm:w-auto">
-                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50" />
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input 
                   type="text" 
                   placeholder="SEARCH SERVICES..." 
                   value={searchTerm} 
                   onChange={e => setSearchTerm(e.target.value)} 
-                  className="pl-9 pr-4 py-2 text-[11px] font-semibold tracking-wider uppercase bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-white/30 w-full sm:w-60 transition-all" 
+                  className="pl-9 pr-4 py-2 text-[11px] font-semibold tracking-wider uppercase bg-card border rounded-xl focus:outline-none w-full sm:w-60 transition-all" 
                 />
               </div>
             </div>
 
             {/* Service Cards Grid */}
             {filteredKeywords.length === 0 ? (
-              <div className="text-center py-20 text-white text-xs uppercase tracking-widest border border-white/5 rounded-2xl">
+              <div className="text-center py-20 text-xs uppercase tracking-widest border rounded-2xl">
                 No services found matching "{searchTerm}"
               </div>
             ) : (
@@ -196,10 +219,10 @@ export default function CityInteriorServices() {
                     <div 
                       key={kw._id || Math.random().toString()} 
                       onClick={() => openQuote(finalQuestion)} 
-                      className="bg-[#111a22]/40 border border-white/10 rounded-2xl hover:border-white/30 transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative overflow-hidden"
+                      className=" border rounded-2xl transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative overflow-hidden"
                     >
                       <div className="relative w-full h-28 shrink-0">
-                        <div className="absolute inset-0 w-full h-full bg-[#111a22] border-b border-white/10 overflow-hidden">
+                        <div className="absolute inset-0 w-full h-full border-b overflow-hidden">
                           {coverImageSrc ? (
                             <div className="absolute inset-0 w-full h-full">
                               <img 
@@ -209,15 +232,15 @@ export default function CityInteriorServices() {
                                 decoding="async"
                                 className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-[#0d151c] to-transparent" />
+                              <div className="absolute inset-0 bg-gradient-to-t to-transparent" />
                             </div>
                           ) : (
-                            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-br /[0.02] to-transparent" />
                           )}
                         </div>
 
                         {/* Profile Logo Image Overlay Badge */}
-                        <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-white/20 bg-[#16222c] shadow-md flex items-center justify-center z-10 p-2 overflow-hidden">
+                        <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border shadow-md flex items-center justify-center z-10 p-2 overflow-hidden">
                           <img 
                             src="https://www.somyalaya.com/logo.png" 
                             alt="Somyalaya Logo" 
@@ -225,7 +248,7 @@ export default function CityInteriorServices() {
                             onError={(e) => {
                               e.target.style.display = 'none';
                               const fallbackText = document.createElement('span');
-                              fallbackText.className = "text-white text-xs font-bold tracking-widest uppercase opacity-70";
+                              fallbackText.className = " text-xs font-bold tracking-widest uppercase opacity-70";
                               fallbackText.innerText = firstLetter;
                               e.target.parentNode.appendChild(fallbackText);
                             }}
@@ -235,16 +258,16 @@ export default function CityInteriorServices() {
 
                       {/* Content Section */}
                       <div className="px-6 pt-9 flex-1 flex flex-col justify-start">
-                        <h3 className="text-white text-[13px] font-bold tracking-wide uppercase leading-relaxed group-hover:text-white/90 transition-colors">
+                        <h3 className="text-[13px] font-bold tracking-wide uppercase leading-relaxed transition-colors">
                           {finalQuestion}
                         </h3>
 
                         {kw.displayText && kw.displayText !== kw.question ? (
-                          <p className="text-[11px] text-white/50 font-medium tracking-wide normal-case mt-2 line-clamp-3">
+                          <p className="text-[11px] font-medium tracking-wide normal-case mt-2 line-clamp-3">
                             {finalDisplay}
                           </p>
                         ) : (
-                          <p className="text-[11px] text-white/40 font-medium tracking-wide normal-case mt-2">
+                          <p className="text-[11px] font-medium tracking-wide normal-case mt-2">
                             Premium Architecture & Spatial Spatial Concept Expert.
                           </p>
                         )}
@@ -252,8 +275,8 @@ export default function CityInteriorServices() {
 
                       {/* Pill Action Button Section */}
                       <div className="px-6 pb-6 pt-2 shrink-0">
-                        <div className="w-full border-t border-white/10 mb-4" />
-                        <button className="w-full flex items-center justify-center gap-2 border border-white/10 text-white bg-white/5 hover:bg-white hover:text-[#0d151c] transition-all rounded-full py-2.5 text-[10px] font-bold tracking-widest uppercase">
+                        <div className="w-full border-t mb-4" />
+                        <button className="w-full flex items-center justify-center gap-2 border bg-card bg-card transition-all rounded-full py-2.5 text-[10px] font-bold tracking-widest uppercase">
                           GET FREE QUOTE <ArrowUpRight size={12} className="opacity-70" />
                         </button>
                       </div>

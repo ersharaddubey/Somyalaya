@@ -44,24 +44,24 @@ export default function Dashboard() {
   }];
   return <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
       
-      <div className="border-b border-[var(--color-border-glass-subtle)] pb-4">
-        <h2 className="text-xl font-bold tracking-wide uppercase text-white">Dashboard & Navigator</h2>
-        <p className="text-xs text-white/40 font-medium mt-1">Select a core workspace module below</p>
+      <div className="border-b pb-4">
+        <h2 className="text-xl font-bold tracking-wide uppercase">Dashboard & Navigator</h2>
+        <p className="text-xs font-medium mt-1">Select a core workspace module below</p>
       </div>
       
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {navigationPages.map(page => <Link key={page.path} to={page.path} className="group block bg-[var(--color-glass-sidebar)] backdrop-blur-md rounded-2xl p-5 border border-[var(--color-border-glass-subtle)] shadow-[var(--shadow-glass-depth)] hover:bg-white/5 hover:border-[var(--color-border-glass-light)]/40 hover:scale-[1.02] transition-all duration-200">
+        {navigationPages.map(page => <Link key={page.path} to={page.path} className="group block backdrop-blur-md rounded-2xl p-5 border shadow-[var(--)] bg-card  hover:scale-[1.02] transition-all duration-200">
             
             <div className="text-2xl mb-3 group-hover:scale-110 transition-transform duration-200 inline-block">
               {page.icon}
             </div>
             
-            <div className="text-sm font-bold tracking-wide text-white uppercase group-hover:text-white/100 transition-colors">
+            <div className="text-sm font-bold tracking-wide uppercase transition-colors">
               {page.label}
             </div>
             
-            <p className="text-xs text-white/50 mt-1.5 line-clamp-2 font-medium leading-relaxed">
+            <p className="text-xs mt-1.5 line-clamp-2 font-medium leading-relaxed">
               {page.desc}
             </p>
           </Link>)}

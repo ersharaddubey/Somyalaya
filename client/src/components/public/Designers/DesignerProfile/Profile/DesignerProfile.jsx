@@ -90,9 +90,9 @@ export default function DesignerProfile() {
       const el = document.getElementById(`project-case-${idx}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.add('ring-2', 'ring-obsidianplum', 'ring-offset-2');
+        el.classList.add('ring-2', '', 'ring-offset-2');
         setTimeout(() => {
-          el.classList.remove('ring-2', 'ring-obsidianplum', 'ring-offset-2');
+          el.classList.remove('ring-2', '', 'ring-offset-2');
         }, 3000);
       }
     }, 400);
@@ -200,18 +200,18 @@ export default function DesignerProfile() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#111c24]">
-        <div className="animate-spin h-10 w-10 border-t-2 border-b-2 border-white rounded-full" />
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin h-10 w-10 border-t-2 border-b-2 rounded-full" />
       </div>
     );
   }
 
   if (!designer) {
-    return <div className="text-center py-24 text-gray-400">Designer profile not found</div>;
+    return <div className="text-center py-24">Designer profile not found</div>;
   }
 
   return (
-    <div className="min-h-screen bg-[#111c24] text-white relative pb-24 pt-16">
+    <div className="min-h-screen relative pb-24 pt-16">
       <ToastNotification message={shareToast} />
 
       <ShareModal 
@@ -222,9 +222,9 @@ export default function DesignerProfile() {
         onCopyLink={handleCopyLink} 
       />
 
-      <div className="sticky top-16 bg-[#111c24]/90 border-b border-white/10 backdrop-blur-md z-40 h-14 flex items-center shadow-sm">
+      <div className="sticky top-16  border-b backdrop-blur-md z-40 h-14 flex items-center shadow-sm">
         <div className="max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
-          <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-white border border-white/10 rounded-lg px-3 py-1.5 bg-white/5 transition-all">
+          <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold border rounded-lg px-3 py-1.5 bg-card transition-all">
             <ArrowLeft size={13} /> Back
           </button>
         </div>
@@ -235,9 +235,9 @@ export default function DesignerProfile() {
           <DesignerHeader designer={designer} imgSrc={imgSrc} onShare={handleShareProfile} />
 
           {designer.bio && (
-            <div className="bg-white/5 p-6 rounded-xl border border-white/10 backdrop-blur-md">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-3 border-b border-white/5 pb-1">Creative Bio</h3>
-              <p className="text-xs text-white/80 leading-relaxed whitespace-pre-line font-light">
+            <div className="bg-card p-6 rounded-xl border backdrop-blur-md">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest mb-3 border-b pb-1">Creative Bio</h3>
+              <p className="text-xs leading-relaxed whitespace-pre-line font-light">
                 {designer.bio}
               </p>
             </div>

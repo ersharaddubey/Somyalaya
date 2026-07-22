@@ -33,10 +33,10 @@ const DashboardBody = ({
     emoji,
     title,
     desc
-  }) => <div key={section} onClick={() => setCurrentSection(section)} className="p-8 bg-zinc-50 rounded-[2.5rem] border border-zinc-100 hover:border-orange-500 transition-all cursor-pointer group">
+  }) => <div key={section} onClick={() => setCurrentSection(section)} className="p-8 rounded-[2.5rem] border transition-all cursor-pointer group">
         <span className="text-3xl block mb-2">{emoji}</span>
-        <h3 className="font-black text-xl text-zinc-950 group-hover:text-orange-600 transition-colors">{title}</h3>
-        <p className="text-xs text-zinc-400 font-bold mt-1">{desc}</p>
+        <h3 className="font-black text-xl transition-colors">{title}</h3>
+        <p className="text-xs font-bold mt-1">{desc}</p>
       </div>)}
   </div>;
 export default DashboardBody;

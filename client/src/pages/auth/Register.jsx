@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Eye, EyeOff, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, UserPlus, UserCheck } from 'lucide-react';
 import { registerUser, clearError } from '../../redux/authSlice';
 
 const ROLES = [
@@ -41,7 +41,6 @@ export default function Register() {
 
   useEffect(() => {
     if (user) {
-      // SEQUENCE FIX: If 'fromPath' exists, send user back to their active session/cart
       if (fromPath) {
         navigate(fromPath, { replace: true });
         return;
@@ -50,7 +49,8 @@ export default function Register() {
       const redirects = {
         admin: '/admin/dashboard',
         customer: '/customer/dashboard',
-        designer: '/designer/dashboard'
+        designer: '/designer/dashboard',
+        guest: '/customer/dashboard' // Default redirect for guest
       };
       navigate(redirects[user.role] || '/', { replace: true });
     }
@@ -64,7 +64,6 @@ export default function Register() {
     e.preventDefault();
     setFormError('');
     
-    // ENGLISHED: Errors converted to standard English strings
     if (!form.name || !form.email || !form.password) {
       return setFormError('Please fill in all the required fields');
     }
@@ -84,25 +83,44 @@ export default function Register() {
     }));
   };
 
+  // Quick Guest Login Function
+  const handleGuestLogin = () => {
+    // Agar direct dashboard bhejna ho bina dispatch kiye:
+    // navigate('/customer/dashboard');
+
+    // Agar guest user create karke Redux me dispatch karna ho:
+    const guestData = {
+      name: 'Guest User',
+      email: `guest_${Date.now()}@somyalaya.com`,
+      phone: '',
+      password: 'GuestPassword123',
+      role: 'customer'
+    };
+    dispatch(registerUser(guestData));
+  };
+
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
 
-  const inputClass = "w-full box-border py-3 px-4 bg-white/10 border border-[var(--color-border-glass-subtle)] text-white placeholder-white/50 rounded-xl text-[14px] outline-none backdrop-blur-md focus:border-[var(--color-border-glass-light)] focus:bg-white/20 transition-all duration-200 [-webkit-text-fill-color:white] [transition:background-color_5000s_ease-in-out_0s]";
+  // Fixed text-color & removed background hover/fill artifacts
+  const inputClass = "w-full box-border py-3 px-4 bg-card border border-white/20 rounded-xl text-[14px] text-white placeholder-white/50 outline-none backdrop-blur-md transition-none";
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-5 mt-16">
-      <div className="bg-[var(--color-glass-staging)] border border-[var(--color-border-glass-light)] backdrop-blur-xl rounded-[24px] py-9 px-10 w-full max-w-[520px] shadow-[var(--shadow-glass-depth)]">
+    <div className="min-h-screen flex items-center justify-center p-5 text-white">
+      <div className="bg-card border border-white/20 backdrop-blur-xl rounded-[24px] py-9 px-10 w-full max-w-[520px] shadow-2xl">
         
+        {/* Header */}
         <div className="text-center mb-6">
-          <div className="w-[54px] h-[54px] rounded-xl bg-white/10 border border-[var(--color-border-glass-light)] text-white text-[26px] font-bold flex items-center justify-center mx-auto mb-2.5 shadow-sm">
+          <div className="w-[54px] h-[54px] rounded-xl bg-card border border-white/20 text-[26px] font-bold flex items-center justify-center mx-auto mb-2.5 text-white">
             G
           </div>
-          <h1 className="text-[26px] font-bold text-white tracking-wide m-0">Somyalaya</h1>
-          <p className="text-[12px] text-white/60 uppercase tracking-widest mt-1">Interior Design Platform</p>
+          <h1 className="text-[26px] font-bold tracking-wide m-0 text-white">Somyalaya</h1>
+          <p className="text-[12px] uppercase tracking-widest mt-1 text-white/70">Interior Design Platform</p>
         </div>
 
-        <h2 className="text-[20px] font-bold text-white mb-1 text-center tracking-wide">Create Account</h2>
-        <p className="text-[13px] text-white/50 text-center mb-6">Join thousands of happy customers</p>
+        <h2 className="text-[20px] font-bold mb-1 text-center tracking-wide text-white">Create Account</h2>
+        <p className="text-[13px] text-center mb-6 text-white/70">Join thousands of happy customers</p>
 
+        {/* Role Selection (No hover color change) */}
         <div className="grid grid-cols-2 gap-3 mb-5">
           {ROLES.map(r => {
             const isActive = form.role === r.value;
@@ -111,64 +129,95 @@ export default function Register() {
                 key={r.value} 
                 type="button" 
                 role="button" 
-                className={`flex flex-col gap-1 p-3.5 border rounded-xl cursor-pointer text-left backdrop-blur-md transition-all duration-300 ${isActive ? 'border-white bg-white text-[#152530] shadow-[var(--shadow-glass-depth)] font-bold' : 'border-[var(--color-border-glass-subtle)] bg-white/5 text-white opacity-70 hover:opacity-100'}`} 
+                className={`flex flex-col gap-1 p-3.5 border rounded-xl cursor-pointer text-left backdrop-blur-md transition-none !transform-none !bg-card ${
+                  isActive 
+                    ? 'border-white text-white font-bold opacity-100' 
+                    : 'border-white/20 text-white/60 opacity-60'
+                }`} 
                 onClick={() => set('role', r.value)}
               >
-                <span className={`text-[14px] font-bold ${isActive ? 'text-[#152530]' : 'text-white'}`}>{r.label}</span>
-                <span className={`text-[11px] font-medium ${isActive ? 'text-[#152530]/80' : 'text-white/60'}`}>{r.desc}</span>
+                <span className="text-[14px] font-bold text-white">{r.label}</span>
+                <span className="text-[11px] font-medium text-white/80">{r.desc}</span>
               </button>
             );
           })}
         </div>
 
+        {/* Error Alert */}
         {(error || formError) && (
-          <div className="bg-red-500/20 border border-red-500/40 text-red-200 py-2.5 px-3.5 rounded-xl text-[13px] mb-4 backdrop-blur-sm">
+          <div className="border border-red-400/30 bg-red-500/10 text-red-200 py-2.5 px-3.5 rounded-xl text-[13px] mb-4 backdrop-blur-sm">
             ⚠️ {formError || error}
           </div>
         )}
 
+        {/* Registration Form */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold text-white/70 uppercase tracking-[1px]">Full Name *</label>
+              <label className="text-[11px] font-bold uppercase tracking-[1px] text-white/80">Full Name *</label>
               <input className={inputClass} type="text" placeholder="John Doe" value={form.name} onChange={e => set('name', e.target.value)} required />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold text-white/70 uppercase tracking-[1px]">Phone</label>
+              <label className="text-[11px] font-bold uppercase tracking-[1px] text-white/80">Phone</label>
               <input className={inputClass} type="tel" placeholder="+1 234 567 890" value={form.phone} onChange={e => set('phone', e.target.value)} />
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-bold text-white/70 uppercase tracking-[1px]">Email Address *</label>
+            <label className="text-[11px] font-bold uppercase tracking-[1px] text-white/80">Email Address *</label>
             <input className={inputClass} type="email" placeholder="you@example.com" value={form.email} onChange={e => set('email', e.target.value)} required />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold text-white/70 uppercase tracking-[1px]">Password *</label>
+              <label className="text-[11px] font-bold uppercase tracking-[1px] text-white/80">Password *</label>
               <div className="relative">
                 <input className={`${inputClass} pr-11`} type={showPass ? 'text' : 'password'} placeholder="Min. 6 characters" value={form.password} onChange={e => set('password', e.target.value)} required />
-                <button type="button" role="button" className="absolute right-3.5 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer flex p-0 hover:bg-transparent shadow-none" onClick={() => setShowPass(p => !p)}>
-                  {showPass ? <EyeOff size={15} className="text-white/60 hover:text-white" /> : <Eye size={15} className="text-white/60 hover:text-white" />}
+                <button type="button" role="button" className="absolute right-3.5 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer flex p-0 shadow-none text-white/70 hover:text-white !transform-none" onClick={() => setShowPass(p => !p)}>
+                  {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold text-white/70 uppercase tracking-[1px]">Confirm Password *</label>
-              <input className={`${inputClass} ${form.confirmPassword && form.password !== form.confirmPassword ? 'border-red-500/50 focus:border-red-500' : ''}`} type="password" placeholder="Repeat password" value={form.confirmPassword} onChange={e => set('confirmPassword', e.target.value)} required />
+              <label className="text-[11px] font-bold uppercase tracking-[1px] text-white/80">Confirm Password *</label>
+              <input className={`${inputClass} ${form.confirmPassword && form.password !== form.confirmPassword ? 'border-red-400' : ''}`} type="password" placeholder="Repeat password" value={form.confirmPassword} onChange={e => set('confirmPassword', e.target.value)} required />
             </div>
           </div>
 
-          <button type="submit" role="button" className="w-full py-3.5 mt-2 text-[15px] font-bold rounded-xl border border-[var(--color-border-glass-light)] bg-white text-[#152530] hover:bg-white/90 hover:text-[#152530] transition-all duration-200 shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50" disabled={loading}>
+          {/* Submit Button */}
+          <button 
+            type="submit" 
+            role="button" 
+            className="w-full py-3.5 mt-2 text-[15px] font-bold rounded-xl border border-white/20 bg-card text-white flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 !transform-none active:scale-98" 
+            disabled={loading}
+          >
             {loading ? <span>Creating account...</span> : <><UserPlus size={16} /> Create Account</>}
           </button>
         </form>
 
-        <p className="text-center text-[14px] text-white/60 mt-5">
+        {/* Divider */}
+        <div className="relative my-5 text-center">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-white/20"></div>
+          </div>
+          <span className="relative bg-card px-3 text-[12px] uppercase text-white/60 tracking-wider">
+            OR
+          </span>
+        </div>
+
+        {/* Guest Login Button */}
+        <button
+          type="button"
+          onClick={handleGuestLogin}
+          disabled={loading}
+          className="w-full py-3 text-[14px] font-semibold rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
+        >
+          <UserCheck size={16} /> Continue as Guest
+        </button>
+
+        <p className="text-center text-[14px] mt-5 text-white/80">
           Already have an account?{' '}
-          {/* Ensure the state parameter passes down along through intermediate page-swaps if necessary */}
-          <Link to="/login" state={{ from: fromPath }} className="text-white font-bold no-underline hover:underline transition-all ml-1 border-b border-white/30 pb-0.5">
+          <Link to="/login" state={{ from: fromPath }} className="font-bold text-white no-underline hover:underline transition-all ml-1 border-b border-white pb-0.5">
             Sign in
           </Link>
         </p>

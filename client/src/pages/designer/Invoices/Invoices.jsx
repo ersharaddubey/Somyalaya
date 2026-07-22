@@ -113,29 +113,29 @@ const Invoices = () => {
     }
   };
   if (loading) return <div className="flex flex-col items-center justify-center min-h-screen bg-transparent">
-      <div className="animate-spin rounded-full h-10 w-10 border-2 border-t-white/80 border-white/10 mb-3"></div>
-      <p className="text-white/40 text-[10px] tracking-widest uppercase font-black">Syncing Ledger...</p>
+      <div className="animate-spin rounded-full h-10 w-10 border-2 mb-3"></div>
+      <p className="text-[10px] tracking-widest uppercase font-black">Syncing Ledger...</p>
     </div>;
-  return <div className="min-h-screen bg-transparent text-white/90 pb-12 pt-6">
+  return <div className="min-h-screen bg-transparent pb-12 pt-6">
       <div className="max-w-5xl mx-auto px-4 space-y-6">
         
         
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--color-border-glass-subtle)] pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b pb-4">
           <div>
-            <h1 className="text-xl font-bold tracking-wide uppercase text-white">Invoices Statement</h1>
-            <p className="text-xs text-white/40 font-medium mt-1">Apne projects ke liye milestone invoices banayein aur track karein.</p>
+            <h1 className="text-xl font-bold tracking-wide uppercase">Invoices Statement</h1>
+            <p className="text-xs font-medium mt-1">Apne projects ke liye milestone invoices banayein aur track karein.</p>
           </div>
-          <button type="button" onClick={() => setShowModal(true)} className="px-5 py-2.5 bg-white text-[#152530] font-black tracking-wide text-xs border border-white hover:bg-white/90 self-start sm:self-auto">
+          <button type="button" onClick={() => setShowModal(true)} className="px-5 py-2.5 bg-card font-black tracking-wide text-xs border bg-card self-start sm:self-auto">
             ➕ Create Invoice
           </button>
         </div>
 
         
-        <div className="bg-[var(--color-glass-sidebar)] backdrop-blur-md rounded-2xl overflow-hidden border border-[var(--color-border-glass-subtle)] shadow-[var(--shadow-glass-depth)]">
+        <div className="backdrop-blur-md rounded-2xl overflow-hidden border shadow-[var(--)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-black/20 text-white/40 text-[10px] font-bold uppercase tracking-widest border-b border-[var(--color-border-glass-subtle)]">
+                <tr className="text-[10px] font-bold uppercase tracking-widest border-b">
                   <th className="p-4 font-bold">Invoice ID</th>
                   <th className="p-4 font-bold">Project Target</th>
                   <th className="p-4 font-bold">Client Identity</th>
@@ -143,18 +143,18 @@ const Invoices = () => {
                   <th className="p-4 font-bold text-right">Status Flag</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y">
                 {invoices.length === 0 ? <tr>
-                    <td colSpan="5" className="p-8 text-center text-white/30 font-medium tracking-wide">
+                    <td colSpan="5" className="p-8 text-center font-medium tracking-wide">
                       No invoices issued inside this layout instance.
                     </td>
-                  </tr> : invoices.map(inv => <tr key={inv._id} className="hover:bg-white/5 transition-colors duration-150">
-                    <td className="p-4 font-bold text-white tracking-wider">#{inv.invoiceNumber || "INV-LOG"}</td>
-                    <td className="p-4 text-white/70 font-medium">{inv.project?.name || inv.projectName || "—"}</td>
-                    <td className="p-4 text-white/60 font-medium">{inv.customer?.name || "Unassigned"}</td>
-                    <td className="p-4 font-bold text-white">₹{inv.amount?.toLocaleString("en-IN")}</td>
+                  </tr> : invoices.map(inv => <tr key={inv._id} className="bg-card transition-colors duration-150">
+                    <td className="p-4 font-bold tracking-wider">#{inv.invoiceNumber || "INV-LOG"}</td>
+                    <td className="p-4 font-medium">{inv.project?.name || inv.projectName || "—"}</td>
+                    <td className="p-4 font-medium">{inv.customer?.name || "Unassigned"}</td>
+                    <td className="p-4 font-bold">₹{inv.amount?.toLocaleString("en-IN")}</td>
                     <td className="p-4 text-right">
-                      <span className={`inline-block px-2.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest ${inv.status === "paid" ? "bg-[var(--color-glass-slider)] border border-[var(--color-border-glass-light)]/30 text-white" : "bg-black/20 border border-white/5 text-white/50"}`}>
+                      <span className={`inline-block px-2.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest ${inv.status === "paid" ? " border  " : " border  "}`}>
                         {inv.status || "unpaid"}
                       </span>
                     </td>
@@ -166,77 +166,77 @@ const Invoices = () => {
       </div>
 
       
-      {showModal && <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in">
-          <form onSubmit={handleSubmitInvoice} className="bg-[#1b2b36] border border-[var(--color-border-glass-light)]/20 rounded-2xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto shadow-2xl text-white/90">
-            <div className="border-b border-white/10 pb-3">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-white">New Milestone Invoice</h2>
+      {showModal && <div className="fixed inset-0 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in">
+          <form onSubmit={handleSubmitInvoice} className="border  rounded-2xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="border-b pb-3">
+              <h2 className="text-sm font-bold uppercase tracking-widest">New Milestone Invoice</h2>
             </div>
 
             
             <div className="space-y-1.5">
-              <label className="text-[10px] text-white/40 font-bold uppercase tracking-widest block pl-1">Target Project</label>
-              <select onChange={handleProjectSelect} className="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-xs outline-none focus:border-white/30 text-white font-medium cursor-pointer" required>
-                <option value="" className="bg-[#1b2b36]">-- Select Target Pipeline --</option>
-                {projects.map(p => <option key={p._id} value={p._id} className="bg-[#1b2b36]">{p.name}</option>)}
+              <label className="text-[10px] font-bold uppercase tracking-widest block pl-1">Target Project</label>
+              <select onChange={handleProjectSelect} className="w-full border rounded-xl p-3 text-xs outline-none font-medium cursor-pointer" required>
+                <option value="" className="">-- Select Target Pipeline --</option>
+                {projects.map(p => <option key={p._id} value={p._id} className="">{p.name}</option>)}
               </select>
             </div>
 
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-[10px] text-white/40 font-bold uppercase tracking-widest block pl-1">Selected Name</label>
-                <input type="text" value={formData.projectName} readOnly className="w-full bg-black/10 border border-white/5 text-white/40 rounded-xl p-3 text-xs outline-none cursor-not-allowed font-medium" />
+                <label className="text-[10px] font-bold uppercase tracking-widest block pl-1">Selected Name</label>
+                <input type="text" value={formData.projectName} readOnly className="w-full border rounded-xl p-3 text-xs outline-none cursor-not-allowed font-medium" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[10px] text-white/40 font-bold uppercase tracking-widest block pl-1">Settlement Due Date</label>
+                <label className="text-[10px] font-bold uppercase tracking-widest block pl-1">Settlement Due Date</label>
                 <input type="date" value={formData.dueDate} onChange={e => setFormData({
               ...formData,
               dueDate: e.target.value
-            })} className="w-full bg-black/30 border border-white/10 rounded-xl p-3 text-xs outline-none focus:border-white/30 text-white font-medium" required />
+            })} className="w-full border rounded-xl p-3 text-xs outline-none font-medium" required />
               </div>
             </div>
 
             
-            <div className="border-t border-white/5 pt-4 space-y-3">
-              <label className="text-[10px] text-white/80 font-black uppercase tracking-widest block pl-1">Build Breakdown Items</label>
+            <div className="border-t pt-4 space-y-3">
+              <label className="text-[10px] font-black uppercase tracking-widest block pl-1">Build Breakdown Items</label>
               
               <div className="flex gap-2">
                 <input type="text" placeholder="Item Specification Name" value={currentItem.name} onChange={e => setCurrentItem({
               ...currentItem,
               name: e.target.value
-            })} className="flex-1 bg-black/30 border border-white/10 rounded-xl p-2.5 text-xs outline-none focus:border-white/30 text-white placeholder-white/20" />
+            })} className="flex-1 border rounded-xl p-2.5 text-xs outline-none" />
                 <input type="number" placeholder="Cost (₹)" value={currentItem.price || ''} onChange={e => setCurrentItem({
               ...currentItem,
               price: Number(e.target.value)
-            })} className="w-28 bg-black/30 border border-white/10 rounded-xl p-2.5 text-xs outline-none focus:border-white/30 text-white placeholder-white/20" />
+            })} className="w-28 border rounded-xl p-2.5 text-xs outline-none" />
               </div>
               
               <div className="flex gap-2">
                 <input type="text" placeholder="Warranty Flag (e.g. 2 Years Coverage) — Optional" value={currentItem.warrantyDuration} onChange={e => setCurrentItem({
               ...currentItem,
               warrantyDuration: e.target.value
-            })} className="flex-1 bg-black/30 border border-white/10 rounded-xl p-2.5 text-xs outline-none focus:border-white/30 text-white placeholder-white/20" />
-                <button type="button" onClick={handleAddItem} className="bg-white/10 hover:bg-white/10 text-white border border-white/20 text-xs px-4 rounded-xl font-bold transition duration-150">Add</button>
+            })} className="flex-1 border rounded-xl p-2.5 text-xs outline-none" />
+                <button type="button" onClick={handleAddItem} className="bg-card bg-card border text-xs px-4 rounded-xl font-bold transition duration-150">Add</button>
               </div>
 
               
-              <div className="bg-black/20 rounded-xl p-2 max-h-28 overflow-y-auto space-y-1.5 border border-white/5">
-                {formData.items.length === 0 ? <p className="text-[10px] text-white/20 text-center py-2 uppercase tracking-wide font-medium">No items inside manifest</p> : formData.items.map((it, idx) => <div key={idx} className="flex justify-between items-center text-[11px] text-white/70 bg-black/20 border border-white/5 px-3 py-2 rounded-lg shadow-inner">
+              <div className="rounded-xl p-2 max-h-28 overflow-y-auto space-y-1.5 border">
+                {formData.items.length === 0 ? <p className="text-[10px] text-center py-2 uppercase tracking-wide font-medium">No items inside manifest</p> : formData.items.map((it, idx) => <div key={idx} className="flex justify-between items-center text-[11px] border px-3 py-2 rounded-lg shadow-inner">
                     <span className="font-medium truncate max-w-[200px]">{it.name}</span>
                     <span className="flex items-center gap-2 flex-shrink-0">
-                      {it.warrantyDuration && <span className="text-[9px] bg-[var(--color-glass-leads)] border border-white/10 text-white px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider">{it.warrantyDuration}</span>}
-                      <span className="text-white font-bold">₹{it.price}</span>
+                      {it.warrantyDuration && <span className="text-[9px] border px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider">{it.warrantyDuration}</span>}
+                      <span className="font-bold">₹{it.price}</span>
                     </span>
                   </div>)}
               </div>
             </div>
 
             
-            <div className="pt-4 flex justify-between items-center border-t border-white/10">
-              <span className="text-sm font-black text-white tracking-wide">Total Manifest: ₹{(formData.amount || 0).toLocaleString("en-IN")}</span>
+            <div className="pt-4 flex justify-between items-center border-t">
+              <span className="text-sm font-black tracking-wide">Total Manifest: ₹{(formData.amount || 0).toLocaleString("en-IN")}</span>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border border-white/10 hover:bg-white/5 text-white/70 text-xs font-bold rounded-xl transition">Cancel</button>
-                <button type="submit" className="px-5 py-2 bg-white text-[#152530] border-white hover:bg-white/90 text-xs font-black uppercase tracking-wider rounded-xl transition">Issue Bill</button>
+                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border bg-card text-xs font-bold rounded-xl transition">Cancel</button>
+                <button type="submit" className="px-5 py-2 bg-card bg-card text-xs font-black uppercase tracking-wider rounded-xl transition">Issue Bill</button>
               </div>
             </div>
           </form>

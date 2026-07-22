@@ -110,31 +110,31 @@ const PaletteStagingView = () => {
   const totalCount = filteredMaterials.length;
   const remaining = Math.max(0, totalCount - visibleCount);
   const hasMore = remaining > 0 || visibleCount >= totalCount;
-  return <div className="min-h-screen bg-obsidianplum text-greycarmine antialiased select-none">
+  return <div className="min-h-screen antialiased select-none">
 
       <main className="max-w-[1600px] mx-auto px-8 py-8 flex flex-col xl:flex-row gap-8 mt-32">
         <div className="xl:w-72 flex-shrink-0">
-          <div className="xl:sticky xl:top-28 space-y-1.5 bg-obsidianplum p-4 rounded-2xl border border-onionwhite/70 max-h-[calc(100vh-10rem)] overflow-y-auto no-scrollbar">
-            <div className="px-3 py-2 text-[10px] font-black tracking-[0.2em] text-greycarmine uppercase">Collections</div>
+          <div className="xl:sticky xl:top-28 space-y-1.5 p-4 rounded-2xl border max-h-[calc(100vh-10rem)] overflow-y-auto no-scrollbar">
+            <div className="px-3 py-2 text-[10px] font-black tracking-[0.2em] uppercase">Collections</div>
 
-            <button onClick={() => handleCategoryChange('ALL')} className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === 'ALL' ? 'bg-obsidianplum text-creamypeach border border-onionwhite/40 shadow-lg' : 'text-greycarmine hover:text-greycarmine hover:bg-greycarmine/30'}`}>
+            <button onClick={() => handleCategoryChange('ALL')} className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${activeSubCategory === 'ALL' ? '  border  shadow-lg' : '  '}`}>
               <div className="flex items-center gap-2.5">
-                <Grid size={14} className="text-creamypeach" />
+                <Grid size={14} className="" />
                 <span>All Materials</span>
               </div>
-              <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${activeSubCategory === 'ALL' ? 'bg-greycarmine text-creamypeach' : 'bg-obsidianplum text-greycarmine'}`}>
+              <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold ${activeSubCategory === 'ALL' ? ' ' : ' '}`}>
                 {materials.length}
               </span>
             </button>
 
-            <div className="h-px bg-greycarmine/60 my-2" />
+            <div className="h-px my-2" />
 
             {SUB_CATEGORIES.map(cat => {
             const adminCount = materials.filter(m => (m.subCategory || '').toUpperCase().trim() === cat.toUpperCase().trim()).length;
             const displayCount = adminCount > 0 ? adminCount : activeSubCategory === cat ? filteredMaterials.length : 8;
-            return <button key={cat} onClick={() => handleCategoryChange(cat)} className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all ${activeSubCategory === cat ? 'bg-obsidianplum text-creamypeach border border-onionwhite/40 shadow-lg' : 'text-greycarmine hover:text-greycarmine hover:bg-greycarmine/20'}`}>
+            return <button key={cat} onClick={() => handleCategoryChange(cat)} className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all ${activeSubCategory === cat ? '  border  shadow-lg' : '  '}`}>
                   <span className="truncate pr-2">{cat}</span>
-                  <span className={`text-[9px] px-2 py-0.5 rounded-md font-black ${activeSubCategory === cat ? 'bg-greycarmine text-creamypeach' : 'bg-obsidianplum text-greycarmine'}`}>
+                  <span className={`text-[9px] px-2 py-0.5 rounded-md font-black ${activeSubCategory === cat ? ' ' : ' '}`}>
                     {displayCount}
                   </span>
                 </button>;
@@ -144,25 +144,25 @@ const PaletteStagingView = () => {
 
         
         <div className="flex-1">
-          {loading ? <div className="flex flex-col items-center justify-center py-32 text-greycarmine gap-3">
-              <Loader2 className="animate-spin text-creamypeach" size={32} />
+          {loading ? <div className="flex flex-col items-center justify-center py-32 gap-3">
+              <Loader2 className="animate-spin" size={32} />
               <p className="text-xs font-bold uppercase tracking-wider">Loading collection...</p>
-            </div> : filteredMaterials.length === 0 && !fallbackLoading ? <div className="text-center py-32 bg-obsidianplum rounded-2xl border border-dashed border-onionwhite">
-              <Layers className="mx-auto text-greycarmine mb-3" size={40} />
-              <p className="text-xs text-greycarmine uppercase tracking-wide">No items found in this category.</p>
+            </div> : filteredMaterials.length === 0 && !fallbackLoading ? <div className="text-center py-32 rounded-2xl border border-dashed">
+              <Layers className="mx-auto mb-3" size={40} />
+              <p className="text-xs uppercase tracking-wide">No items found in this category.</p>
             </div> : <div className="space-y-10">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {displayedMaterials.map((mat, idx) => <div key={mat._id || `item-${idx}`} onClick={() => setSelectedItem(mat)} className="group bg-obsidianplum rounded-2xl overflow-hidden border border-onionwhite/70 hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-                    <div className="aspect-square bg-onionwhite overflow-hidden border-b border-onionwhite/40">
+                {displayedMaterials.map((mat, idx) => <div key={mat._id || `item-${idx}`} onClick={() => setSelectedItem(mat)} className="group rounded-2xl overflow-hidden border hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                    <div className="aspect-square bg-card overflow-hidden border-b">
                       <img src={getImageUrl(mat)} alt={mat.title} className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" onError={e => {
                   e.target.src = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800';
                 }} />
                     </div>
-                    <div className="p-4 bg-obsidianplum">
-                      <span className="text-[9px] font-bold text-creamypeach uppercase block mb-1 tracking-widest">
+                    <div className="p-4">
+                      <span className="text-[9px] font-bold uppercase block mb-1 tracking-widest">
                         {mat.subCategory || activeSubCategory}
                       </span>
-                      <h3 className="font-bold text-xs text-greycarmine group-hover:text-creamypeach transition-colors line-clamp-2 uppercase tracking-wide leading-snug">
+                      <h3 className="font-bold text-xs transition-colors line-clamp-2 uppercase tracking-wide leading-snug">
                         {mat.title}
                       </h3>
                     </div>
@@ -171,26 +171,26 @@ const PaletteStagingView = () => {
                 
                 {fallbackLoading && Array.from({
               length: 4
-            }).map((_, i) => <div key={`skel-${i}`} className="bg-obsidianplum rounded-2xl overflow-hidden border border-onionwhite/70 animate-pulse">
-                    <div className="aspect-square bg-obsidianplum" />
+            }).map((_, i) => <div key={`skel-${i}`} className="rounded-2xl overflow-hidden border animate-pulse">
+                    <div className="aspect-square" />
                     <div className="p-4 space-y-2">
-                      <div className="h-2 bg-greycarmine rounded w-1/2" />
-                      <div className="h-3 bg-greycarmine rounded w-3/4" />
+                      <div className="h-2 rounded w-1/2" />
+                      <div className="h-3 rounded w-3/4" />
                     </div>
                   </div>)}
               </div>
 
               
               {hasMore && !fallbackLoading && <div className="flex justify-center pb-10">
-                  <button onClick={handleLoadMore} className="flex items-center gap-2 bg-obsidianplum border border-onionwhite text-greycarmine px-8 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-creamypeach hover:text-white hover:border-obsidianplum transition-all active:scale-95 shadow-md">
+                  <button onClick={handleLoadMore} className="flex items-center gap-2 border px-8 py-3.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all active:scale-95 shadow-md">
                     {remaining > 0 ? `Load More (${remaining} left)` : `Load More`}
                     <ChevronDown size={12} />
                   </button>
                 </div>}
 
               {fallbackLoading && <div className="flex justify-center pb-10">
-                  <div className="flex items-center gap-2 text-greycarmine text-xs font-bold uppercase tracking-wider">
-                    <Loader2 size={14} className="animate-spin text-creamypeach" />
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                    <Loader2 size={14} className="animate-spin" />
                     <span>Fetching...</span>
                   </div>
                 </div>}
@@ -199,24 +199,24 @@ const PaletteStagingView = () => {
       </main>
 
       
-      {selectedItem && <div className="fixed inset-0 bg-onionwhite/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
-          <div className="bg-obsidianplum border border-onionwhite rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
-            <div className="md:w-1/2 aspect-square bg-onionwhite">
+      {selectedItem && <div className="fixed inset-0 bg-card backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
+          <div className="border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+            <div className="md:w-1/2 aspect-square bg-card">
               <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover opacity-90" />
             </div>
-            <div className="p-6 md:w-1/2 flex flex-col relative bg-obsidianplum">
-              <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 text-greycarmine hover:text-greycarmine">
+            <div className="p-6 md:w-1/2 flex flex-col relative">
+              <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4">
                 <X size={18} />
               </button>
-              <span className="text-[9px] font-bold text-creamypeach tracking-widest uppercase mt-6 block">
+              <span className="text-[9px] font-bold tracking-widest uppercase mt-6 block">
                 {selectedItem.subCategory || activeSubCategory}
               </span>
-              <h2 className="text-lg font-bold mt-1 text-greycarmine uppercase tracking-wide leading-snug">{selectedItem.title}</h2>
-              {selectedItem.look && <span className="text-[10px] text-greycarmine font-bold uppercase mt-1 tracking-wider">{selectedItem.look}</span>}
-              <p className="text-xs text-greycarmine mt-4 leading-relaxed font-medium">
+              <h2 className="text-lg font-bold mt-1 uppercase tracking-wide leading-snug">{selectedItem.title}</h2>
+              {selectedItem.look && <span className="text-[10px] font-bold uppercase mt-1 tracking-wider">{selectedItem.look}</span>}
+              <p className="text-xs mt-4 leading-relaxed font-medium">
                 {selectedItem.description || 'No detailed specifications logged for this material variant.'}
               </p>
-              <button onClick={() => setSelectedItem(null)} className="mt-8 md:mt-auto px-5 py-2.5 bg-obsidianplum border border-onionwhite text-greycarmine rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-creamypeach hover:text-white hover:border-obsidianplum transition-colors">
+              <button onClick={() => setSelectedItem(null)} className="mt-8 md:mt-auto px-5 py-2.5 border rounded-xl text-[10px] font-bold uppercase tracking-widest transition-colors">
                 Close View
               </button>
             </div>

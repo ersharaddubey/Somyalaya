@@ -139,26 +139,26 @@ const CategorySlider = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += sliderRef.current.clientWidth;
   };
-  return <section className="py-20 select-none bg-babyblossom">
+  return <section className="py-20 select-none">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6 mb-12">
           <div>
-            <span className="text-creamypeach font-bold text-[10px] uppercase tracking-[0.3em] block mb-2">
+            <span className="font-bold text-[10px] uppercase tracking-[0.3em] block mb-2">
               Architectural Taxonomy
             </span>
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
-              <span className="font-light italic text-creamypeach"> Explore By Category Blueprint</span>
+              <span className="font-light italic"> Explore By Category Blueprint</span>
             </h2>
           </div>
 
           
-          <div className="flex flex-wrap gap-2 bg-onionwhite border border-onionwhite p-1.5 rounded-2xl">
+          <div className="flex flex-wrap gap-2 bg-card border p-1.5 rounded-2xl">
             {designCategories.map((tab, idx) => <button key={idx} onClick={() => {
             setActiveTab(idx);
             if (sliderRef.current) sliderRef.current.scrollLeft = 0;
-          }} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === idx ? 'bg-creamypeach text-white shadow-md' : 'text-babyblossom0 hover:text-obsidianplum hover:bg-onionwhite'}`}>
+          }} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === idx ? '  shadow-md' : '0  bg-card'}`}>
                 {tab.icon}
                 {tab.name}
               </button>)}
@@ -166,10 +166,10 @@ const CategorySlider = () => {
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} className="h-12 w-12 rounded-xl bg-obsidianplum border border-obsidianplum flex items-center justify-center font-black text-white hover:bg-creamypeach hover:border-obsidianplum transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideLeft} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
               &#8592;
             </button>
-            <button onClick={slideRight} className="h-12 w-12 rounded-xl bg-obsidianplum border border-obsidianplum flex items-center justify-center font-black text-white hover:bg-creamypeach hover:border-obsidianplum transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideRight} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
               &#8594;
             </button>
           </div>
@@ -180,22 +180,22 @@ const CategorySlider = () => {
           <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2" style={{
           scrollSnapType: 'x mandatory'
         }}>
-            {designCategories[activeTab].items.map((cat, idx) => <Link key={idx} to={`/Blueprint/${cat.slug}`} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-onionwhite border border-border-glass-light rounded-2xl py-12 px-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:bg-babyblossom hover:border-creamypeach-dark hover:shadow-lg hover:-translate-y-1.5 group snap-start cursor-pointer">
-                <div className="h-16 w-16 rounded-2xl bg-onionwhite border border-border-glass-light flex items-center justify-center text-babyblossom0 group-hover:text-white group-hover:bg-creamypeach group-hover:border-obsidianplum shadow-inner transition-all duration-300 group-hover:rotate-3">
+            {designCategories[activeTab].items.map((cat, idx) => <Link key={idx} to={`/Blueprint/${cat.slug}`} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-card border rounded-2xl py-12 px-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1.5 group snap-start cursor-pointer">
+                <div className="h-16 w-16 rounded-2xl bg-card border flex items-center justify-center 0 shadow-inner transition-all duration-300 group-hover:rotate-3">
                   {cat.icon}
                 </div>
-                <h4 className="mt-6 text-[11px] font-black uppercase tracking-wider text-obsidianplum group-hover:text-creamypeach transition-colors leading-snug">
+                <h4 className="mt-6 text-[11px] font-black uppercase tracking-wider transition-colors leading-snug">
                   {cat.name}
                 </h4>
-                <span className="text-[9px] font-bold text-creamypeach opacity-0 group-hover:opacity-100 transition-all mt-4 tracking-widest transform translate-y-1 group-hover:translate-y-0 duration-300">
+                <span className="text-[9px] font-bold opacity-0 group-hover:opacity-100 transition-all mt-4 tracking-widest transform translate-y-1 group-hover:translate-y-0 duration-300">
                   VIEW PORTAL &rarr;
                 </span>
               </Link>)}
           </div>
 
           
-          <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-babyblossom to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-babyblossom to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l to-transparent pointer-events-none" />
         </div>
 
       </div>
