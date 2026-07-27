@@ -1,14 +1,20 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+// ✅ Corrected code:
+const BASE_URL = import.meta.env.VITE_API_URL || ''; // Hardcoded localhost remove kar diya
+
 export const fetchUnsplashImages = async (query, perPage = 8) => {
   try {
     const params = new URLSearchParams({
       query: `Indian ${query} luxury interior`,
       perPage: String(perPage)
     });
+    
+    // BASE_URL empty hone par yeh relative path `/api/unsplash/...` se call karega (Same Origin)
     const res = await fetch(`${BASE_URL}/api/unsplash/search?${params}`);
+    
     if (!res.ok) throw new Error(`Backend returned ${res.status}`);
     const data = await res.json();
     if (!data.success || !Array.isArray(data.results)) return [];
+    
     return data.results.map(img => ({
       _id: img.id,
       title: img.alt_description ? img.alt_description.toUpperCase() : query.toUpperCase(),
