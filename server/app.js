@@ -196,9 +196,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// 🛠️ FIX FOR EXPRESS 5 / PATH-TO-REGEXP v8
-// Wildcard '*' ki jagah '(.*)' use kiya gaya hai taaki TypeError na aaye
-app.get("(.*)", (req, res) => {
+app.get(/(.*)/, (req, res) => {
   if (req.originalUrl.startsWith("/api")) {
     return res.status(404).json({ message: "API Route Not Found" });
   }
