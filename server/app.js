@@ -37,14 +37,15 @@ connectDB()
 const app = express();
 const server = http.createServer(app);
 
-// 🛠️ Allowed Origins Array
+// 🛠️ Allowed Origins Array (Render URL Added Here)
 const allowedOrigins = [
   "http://localhost:5173", 
   "http://localhost:3000", 
   "https://somyalaya.up.railway.app", 
   "https://accurate.up.railway.app",
   "https://somyalaya.com",        
-  "https://www.somyalaya.com"    
+  "https://www.somyalaya.com",
+  "https://somyalayaweb.onrender.com" // 👈 Added Render Domain
 ];
 
 // Helper function to validate dynamic origins
@@ -136,7 +137,6 @@ app.use((req, res, next) => {
     if (!obj || typeof obj !== 'object') return;
     for (const key of Object.keys(obj)) {
       if (key.startsWith('$') || key.includes('.')) {
-        // 'avatar' फील्ड के अंदर इमेज डेटा (Base64) हो सकता है, इसलिए इसे डिलीट होने से बचाएं
         if (key === 'avatar') continue; 
         delete obj[key];
       } else if (typeof obj[key] === 'object') {
@@ -162,7 +162,7 @@ app.use("/api", (req, res, next) => {
 });
 
 // ==========================================
-// 🚀 App Routes
+// 🚀 App API Routes
 // ==========================================
 
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
@@ -177,14 +177,37 @@ app.use('/api/discover', discoverRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use("/api/payment", paymentRoutes);
 
-app.get("/", (req, res) => res.send("API Running"));
+// ==========================================
+// 🚀 Serve Static Frontend & SPA Catch-All Route
+// ==========================================
 
+// Build folder path define kar rahe hain (Agar build output path 'dist' nahi 'build' hai toh adjust kar lena)
+const buildPath = path.join(__dirname, "dist"); 
+
+// Static production build files serve karna
+app.use(express.static(buildPath));
+
+// Healthcheck route
 app.get("/api/health", (req, res) => {
   const mongoose = require("mongoose");
   res.json({
     status: "ok",
     dbConnected: mongoose.connection.readyState === 1,
     env: process.env.NODE_ENV || "not set"
+  });
+});
+
+// CATCH-ALL ROUTE (MUST BE BEFORE GLOBAL ERROR HANDLER)
+// Saari non-API requests `/Network`, `/Dashboard` ko React ke index.html par redirect karega
+app.get("*", (req, res) => {
+  if (req.originalUrl.startsWith("/api")) {
+    return res.status(404).json({ message: "API Route Not Found" });
+  }
+  
+  res.sendFile(path.join(buildPath, "index.html"), (err) => {
+    if (err) {
+      res.status(500).send("Build index.html not found. Check build path configuration.");
+    }
   });
 });
 
