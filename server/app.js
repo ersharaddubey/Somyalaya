@@ -37,7 +37,7 @@ connectDB()
 const app = express();
 const server = http.createServer(app);
 
-// 🛠️ Allowed Origins Array (Render URL Added Here)
+// 🛠️ Allowed Origins Array (Render URL Included)
 const allowedOrigins = [
   "http://localhost:5173", 
   "http://localhost:3000", 
@@ -45,7 +45,7 @@ const allowedOrigins = [
   "https://accurate.up.railway.app",
   "https://somyalaya.com",        
   "https://www.somyalaya.com",
-  "https://somyalayaweb.onrender.com" // 👈 Added Render Domain
+  "https://somyalayaweb.onrender.com"
 ];
 
 // Helper function to validate dynamic origins
@@ -178,16 +178,15 @@ app.use('/api/upload', uploadRoutes);
 app.use("/api/payment", paymentRoutes);
 
 // ==========================================
-// 🚀 Serve Static Frontend & SPA Catch-All Route
+// 🚀 Static Build & SPA Catch-All Route
 // ==========================================
 
-// Build folder path define kar rahe hain (Agar build output path 'dist' nahi 'build' hai toh adjust kar lena)
 const buildPath = path.join(__dirname, "dist"); 
 
-// Static production build files serve karna
+// Serve Static Build Files
 app.use(express.static(buildPath));
 
-// Healthcheck route
+// Healthcheck Route
 app.get("/api/health", (req, res) => {
   const mongoose = require("mongoose");
   res.json({
@@ -197,9 +196,9 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// CATCH-ALL ROUTE (MUST BE BEFORE GLOBAL ERROR HANDLER)
-// Saari non-API requests `/Network`, `/Dashboard` ko React ke index.html par redirect karega
-app.get("*", (req, res) => {
+// 🛠️ FIX FOR EXPRESS 5 / PATH-TO-REGEXP v8
+// Wildcard '*' ki jagah '(.*)' use kiya gaya hai taaki TypeError na aaye
+app.get("(.*)", (req, res) => {
   if (req.originalUrl.startsWith("/api")) {
     return res.status(404).json({ message: "API Route Not Found" });
   }
