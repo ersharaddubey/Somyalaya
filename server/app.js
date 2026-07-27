@@ -177,12 +177,6 @@ app.use('/api/discover', discoverRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use("/api/payment", paymentRoutes);
 
-// ==========================================
-// 🚀 Google AdSense ads.txt Route
-// ==========================================
-app.get('/ads.txt', (req, res) => {
-  res.sendFile(path.join(__dirname, '../ads.txt'));
-});
 
 // ==========================================
 // 🚀 Static Build & SPA Catch-All Route
