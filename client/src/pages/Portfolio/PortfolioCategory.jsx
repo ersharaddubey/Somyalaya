@@ -168,8 +168,8 @@ export default function PortfolioCategoryPage() {
                   </div>
                 </div>)}
             </div> : items.length === 0 ? <div className="text-center py-24">
-              <p className="text-2xl font-light mb-2">Koi project nahi mila</p>
-              <p className="text-sm">Is category mein abhi koi designer ne project nahi daala.</p>
+              <p className="text-2xl font-light mb-2">No project found</p>
+              <p className="text-sm">No designer has added a project in this category yet.</p>
               <Link to="/" className="inline-flex items-center gap-2 mt-6 text-[11px] font-bold uppercase tracking-widest hover:underline">
                 <ArrowLeft size={12} /> Home par jaayein
               </Link>

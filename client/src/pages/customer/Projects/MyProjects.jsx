@@ -64,11 +64,9 @@ const MyProjects = () => {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Kuch galat hua");
-      // Design approve hone ke baad seedha appointments page par le jao,
-      // taaki customer apni site-visit / consultation book kar sake
       navigate("/customer/appointments");
     } catch (err) {
-      setDecisionError(err.message || "Kuch galat hua, dobara try karo");
+      setDecisionError(err.message || "Something went wrong, try again");
     } finally {
       setDecisionSubmitting(false);
     }
@@ -76,7 +74,7 @@ const MyProjects = () => {
 
   const handleRejectDesign = async project => {
     if (!rejectReason.trim()) {
-      setDecisionError("Reject karne ke liye reason batana zaroori hai");
+      setDecisionError("You must give a reason to reject");
       return;
     }
     setDecisionSubmitting(true);
@@ -98,7 +96,7 @@ const MyProjects = () => {
       setSelected(data.project);
       fetchProjects();
     } catch (err) {
-      setDecisionError(err.message || "Kuch galat hua, dobara try karo");
+      setDecisionError(err.message || "Something went wrong, try again");
     } finally {
       setDecisionSubmitting(false);
     }
@@ -286,7 +284,7 @@ const MyProjects = () => {
                   {/* Customer decision area */}
                   {selected.customerDesignDecision === "approved" ? (
                     <div className="border rounded-lg p-3 text-center">
-                      <p className="font-black text-[10px] uppercase tracking-widest">✓ Aapne is design ko approve kar diya hai</p>
+                      <p className="font-black text-[10px] uppercase tracking-widest">✓ You have approved this design</p>
                       <button
                         onClick={() => navigate("/customer/appointments")}
                         className="mt-2 text-[9px] font-black uppercase tracking-widest underline"
@@ -296,7 +294,7 @@ const MyProjects = () => {
                     </div>
                   ) : selected.customerDesignDecision === "rejected" ? (
                     <div className="border rounded-lg p-3">
-                      <p className="font-black text-[10px] uppercase tracking-widest mb-1">✕ Aapne is design ko reject kar diya hai</p>
+                      <p className="font-black text-[10px] uppercase tracking-widest mb-1">✕ You have rejected this design</p>
                       {selected.customerDesignRejectReason && (
                         <p className="text-[10px] leading-relaxed">Reason: {selected.customerDesignRejectReason}</p>
                       )}
@@ -326,7 +324,7 @@ const MyProjects = () => {
                       <textarea
                         value={rejectReason}
                         onChange={e => setRejectReason(e.target.value)}
-                        placeholder="Aap design kyu reject kar rahe hain? Designer ko ye reason dikhega..."
+                        placeholder="Why are you rejecting the design? This reason will be shown to the designer..."
                         rows={3}
                         className="w-full text-[11px] font-medium px-3 py-2.5 border rounded-lg focus:outline-none resize-none"
                       />

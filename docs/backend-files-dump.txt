@@ -864,7 +864,7 @@ const getMyQuotations = async (req, res) => {
 const createQuotation = async (req, res) => {
   try {
     const { quoteRequestId, projectId, customerId, projectName, amount, timeline, includes, note } = req.body;
-    if (!amount) return res.status(400).json({ message: "Amount required hai" });
+    if (!amount) return res.status(400).json({ message: "Amount is required" });
     let customer = customerId;
     let pName = projectName;
     let linkFields = {};
@@ -937,7 +937,7 @@ const getInvoices = async (req, res) => {
 const createInvoice = async (req, res) => {
   try {
     const { customerId, projectId, projectName, items, amount, dueDate, note } = req.body;
-    if (!customerId || !amount) return res.status(400).json({ message: "Customer aur amount required hai" });
+    if (!customerId || !amount) return res.status(400).json({ message: "Customer aur Amount is required" });
     if (!projectName) return res.status(400).json({ message: "Project name required hai" });
     const invoiceNumber = `INV-${Date.now()}`;
     const invoice = await Invoice.create({

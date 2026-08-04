@@ -57,7 +57,7 @@ const MyWarranties = () => {
       <div className="mb-8">
         <div className="text-[10px] mb-1 font-black uppercase tracking-[0.3em]">Products / Coverage</div>
         <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight">My Warranties</h1>
-        <p className="text-sm mt-1">Aapke purchase kiye gaye products ki warranty status yahan track karein.</p>
+        <p className="text-sm mt-1">Track the warranty status of your purchased products here.</p>
       </div>
 
       <div className="flex gap-2 mb-6">
@@ -80,8 +80,8 @@ const MyWarranties = () => {
 
       {filtered.length === 0 ? <div className="text-center py-24 border-2 border-dashed rounded-3xl shadow-sm">
           <p className="text-5xl mb-4 opacity-70">🛡️</p>
-          <p className="font-bold uppercase tracking-wider text-xs">Koi warranty record nahi mila.</p>
-          <p className="text-xs mt-1">Jab aapke invoice items mein warranty add hogi, yahan dikhegi.</p>
+          <p className="font-bold uppercase tracking-wider text-xs">No warranty record found.</p>
+          <p className="text-xs mt-1">When warranty is added to your invoice items, it will show here.</p>
         </div> : <div className="space-y-4 max-w-5xl">
           {filtered.map(w => <div key={w.itemId} className="border rounded-2xl p-6 transition-all duration-300 shadow-sm hover:shadow-md">
               <div className="flex flex-col sm:flex-row justify-between items-start gap-4">

@@ -123,7 +123,7 @@ const AdminInvoices = () => {
 
             
             <div>
-              <label className="text-[10px] font-bold uppercase block mb-1">Project Select Karo</label>
+              <label className="text-[10px] font-bold uppercase block mb-1">Select Project</label>
               <select onChange={handleProjectSelect} className="w-full border rounded-xl p-2.5 text-xs outline-none" required>
                 <option value="">-- Project Chunein --</option>
                 {projects.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
@@ -199,7 +199,7 @@ const AdminInvoices = () => {
           </thead>
           <tbody className="divide-y">
             {invoices.length === 0 ? <tr>
-                <td colSpan="6" className="p-8 text-center text-xs">Koi invoice nahi mila</td>
+                <td colSpan="6" className="p-8 text-center text-xs">No invoice found</td>
               </tr> : invoices.map(inv => <tr key={inv._id} className="transition">
                 <td className="p-4 font-bold">#{inv.invoiceNumber}</td>
                 <td className="p-4">{inv.projectName}</td>

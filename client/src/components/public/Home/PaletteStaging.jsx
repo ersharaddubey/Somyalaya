@@ -103,7 +103,7 @@ const PaletteStaging = () => {
         
         {error && !loading && <div className="flex flex-col items-center justify-center py-24 gap-3">
             <ImageIcon size={40} className="" />
-            <p className="text-sm">Data load nahi ho saka.</p>
+            <p className="text-sm">Data could not be loaded.</p>
             <button onClick={fetchMaterials} className="mt-2 px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer">
               Retry
             </button>

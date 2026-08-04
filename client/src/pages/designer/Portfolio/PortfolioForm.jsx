@@ -125,7 +125,7 @@ export default function PortfolioForm({
           <button type="button" onClick={addFaq} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-card transition">+ Add FAQ</button>
         </div>
         {form.faqs.length === 0 ? <div className="border border-dashed rounded-xl p-6 text-center">
-            <p className="text-sm">Koi FAQ nahi hai</p>
+            <p className="text-sm">There is no FAQ</p>
           </div> : <div className="space-y-3">
             {form.faqs.map((faq, idx) => <div key={idx} className="border rounded-xl p-4 space-y-2">
                 <div className="flex items-center justify-between mb-1">

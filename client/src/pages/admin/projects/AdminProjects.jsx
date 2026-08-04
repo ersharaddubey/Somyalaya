@@ -292,7 +292,7 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
               <div className="bg-card border rounded-xl p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest mb-1.5">Customer Message</p>
                 <p className="text-xs leading-relaxed font-medium whitespace-pre-wrap">
-                  {project.message || project.description || project.requirements || 'Customer ne koi message nahi diya hai.'}
+                  {project.message || project.description || project.requirements || 'The customer has not given any message.'}
                 </p>
               </div>
               {project.requirements && project.requirements !== project.message && (
@@ -327,7 +327,7 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs italic">Abhi tak designer ne koi link submit nahi kiya.</p>
+                  <p className="text-xs italic">The designer has not submitted any link yet.</p>
                 )}
               </div>
 
@@ -367,7 +367,7 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
             <>
               {relatedAppointments.length === 0 ? (
                 <div className="text-center py-10 text-xs font-semibold">
-                  Is customer ka koi appointment nahi mila.
+                  No appointment found for this customer.
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -795,7 +795,7 @@ export default function AdminProjects() {
             {projectsApproved.length === 0 && (
               <div className="rounded-2xl p-12 text-center border border-dashed flex flex-col items-center justify-center space-y-2">
                 <CheckCircle2 size={24} className="" />
-                <p className="text-sm font-semibold">Abhi tak koi design link approve nahi hua hai.</p>
+                <p className="text-sm font-semibold">hai.	No design link has been approved yet.</p>
               </div>
             )}
           </div>

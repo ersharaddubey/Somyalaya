@@ -127,7 +127,7 @@ const Discover = () => {
       setMessages(prev => [...prev, {
         id: Date.now() + 1,
         type: 'bot',
-        text: "⚠️ Server se connect nahi ho paya. Thodi der baad try karo.",
+        text: "⚠️ Could not connect to the server. Try again after a while.",
         isError: true
       }]);
     }

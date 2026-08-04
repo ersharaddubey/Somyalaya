@@ -34,13 +34,13 @@ const MyOrders = () => {
       <div className="mb-8">
         <div className="text-[10px] mb-1 font-black uppercase tracking-[0.3em]">Decor Store</div>
         <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight">My Orders</h1>
-        <p className="text-sm mt-1">Aapke Decor Store orders yahan track karein.</p>
+        <p className="text-sm mt-1">Track your Decor Store orders here.</p>
       </div>
 
       {orders.length === 0 ? (
         <div className="text-center py-24 border bg-card backdrop-blur-md shadow-[var(--)] rounded-3xl">
           <p className="text-5xl mb-4 opacity-70">🛍️</p>
-          <p className="font-bold uppercase tracking-wider text-xs">Koi order nahi mila.</p>
+          <p className="font-bold uppercase tracking-wider text-xs">No order found.</p>
         </div>
       ) : (
         <div className="space-y-4 max-w-5xl">

@@ -53,10 +53,10 @@ const AppointmentCard = ({
           </p>}
         
         {highlight && appt.status === "rescheduled" && <p className="text-[10px] font-black mt-3 uppercase tracking-widest bg-card border px-3 py-1.5 rounded-lg inline-block">
-            🔄 Customer ne reschedule kiya — designer reassign karo
+            🔄 Customer has rescheduled — reassign the designer
           </p>}
         {highlight && appt.status === "rejected_by_designer" && <p className="text-[10px] font-black mt-3 uppercase tracking-widest border px-3 py-1.5 rounded-lg inline-block">
-            🚫 Designer ne reject kiya — dusra designer assign karo
+            🚫 Designer has rejected — assign a different designer
           </p>}
       </div>
       
@@ -70,7 +70,7 @@ const AppointmentCard = ({
       ...prev,
       [appt._id]: e.target.value
     }))} className="flex-1 min-w-[200px] px-3 py-2.5 rounded-xl bg-card border text-sm focus:outline-none focus: transition font-medium [&>option]:">
-          <option value="" className="">Designer select karo...</option>
+          <option value="" className="">Select a designer...</option>
           {designers.map(d => <option key={d._id} value={d._id}>{d.name}</option>)}
         </select>
         
@@ -134,7 +134,7 @@ export default function AdminAppointments() {
   };
   const handleAssign = async apptId => {
     const designerId = selectedDesigner[apptId];
-    if (!designerId) return setMessage("Pehle designer select karo!");
+    if (!designerId) return setMessage("First select a designer!");
     const designer = designers.find(d => d._id === designerId);
     setAppointments(prev => prev.map(a => a._id === apptId ? {
       ...a,
@@ -212,7 +212,7 @@ export default function AdminAppointments() {
       <div>
         <div className="text-[10px] font-black uppercase tracking-[0.3em] mb-1">Admin / Appointments</div>
         <h1 className="text-3xl font-black uppercase tracking-wide">Appointment Control</h1>
-        <p className="text-xs font-semibold uppercase tracking-wider mt-1">Customer requests dekho aur designer assign karo.</p>
+        <p className="text-xs font-semibold uppercase tracking-wider mt-1">View customer requests and assign a designer.</p>
       </div>
 
       {message && <div className="p-4 rounded-xl border text-xs font-black uppercase tracking-widest shadow-md">
@@ -222,7 +222,7 @@ export default function AdminAppointments() {
       
       {rejectedByDsgn.length > 0 && <div>
           <h2 className="text-[10px] font-black uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
-            🚫 Rejected by Designer — Reassign Karo
+            🚫 Rejected by Designer — Reassign
             <span className="border text-[10px] px-2 py-0.5 rounded-md font-black">
               {rejectedByDsgn.length}
             </span>
@@ -235,7 +235,7 @@ export default function AdminAppointments() {
       
       {rescheduled.length > 0 && <div>
           <h2 className="text-[10px] font-black uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
-            🔄 Rescheduled — Reassign Karo
+            🔄 Rescheduled — Reassign
             <span className="bg-card border text-[10px] px-2 py-0.5 rounded-md font-black">{rescheduled.length}</span>
           </h2>
           <div className="space-y-4">
@@ -246,7 +246,7 @@ export default function AdminAppointments() {
       
       {pending.length > 0 && <div>
           <h2 className="text-[10px] font-black uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
-            ⏳ Pending — Assign Karo
+            ⏳ Pending — Assign
             <span className="bg-card border text-[10px] px-2 py-0.5 rounded-md font-black">{pending.length}</span>
           </h2>
           <div className="space-y-4">
@@ -275,7 +275,7 @@ export default function AdminAppointments() {
 
       {appointments.length === 0 && <div className="text-center py-20 border border-dashed bg-card rounded-2xl">
           <p className="text-3xl mb-3 opacity-40">📅</p>
-          <p className="text-xs uppercase tracking-widest font-black">Koi appointment nahi abhi</p>
+          <p className="text-xs uppercase tracking-widest font-black">There is no appointment right now</p>
         </div>}
     </div>;
 }

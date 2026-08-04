@@ -80,15 +80,15 @@ export default function Quotations() {
   const handleSend = async e => {
     e.preventDefault();
     if (!form.amount) {
-      flash('Amount required hai', 'error');
+      flash('Amount is required', 'error');
       return;
     }
     if (form.source === 'request' && !form.quoteRequestId) {
-      flash('Quote request select karo', 'error');
+      flash('Select a quote request', 'error');
       return;
     }
     if (form.source === 'project' && !form.projectId) {
-      flash('Project select karo', 'error');
+      flash('Select a project', 'error');
       return;
     }
     setSubmitting(true);

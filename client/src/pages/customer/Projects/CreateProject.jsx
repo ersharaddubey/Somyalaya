@@ -23,7 +23,7 @@ const CreateProject = () => {
 
   const handleSubmit = async () => {
     if (!form.name || !form.category) {
-      setError("Project name aur category required hai!");
+      setError("Project name and category are required!");
       return;
     }
     setLoading(true);
@@ -119,7 +119,7 @@ const CreateProject = () => {
             value={form.description} 
             onChange={handleChange} 
             rows={3} 
-            placeholder="Project ke baare mein briefly batao..." 
+            placeholder="Briefly tell us about the project..." 
             className="w-full px-4 py-3 rounded-xl border text-xs font-bold focus:outline-none transition resize-none leading-relaxed" 
           />
         </div>
@@ -158,7 +158,7 @@ const CreateProject = () => {
             value={form.requirements} 
             onChange={handleChange} 
             rows={4} 
-            placeholder="Koi specific requirements hain toh yahan likho..." 
+            placeholder="If there are any specific requirements, write them here..." 
             className="w-full px-4 py-3 rounded-xl border text-xs font-bold focus:outline-none transition resize-none leading-relaxed" 
           />
         </div>

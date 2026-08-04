@@ -122,7 +122,7 @@ export default function CustomerWallet() {
             Wallet Statement & History
           </h3>
           <div className="space-y-3">
-            {(walletData?.history || []).length === 0 ? <p className="text-center py-8">Koi transaction nahi mili abhi tak.</p> : walletData.history.map(tx => <div key={tx._id} className={`flex items-center justify-between p-4 rounded-xl border transition-all ${tx.isExpired ? '  opacity-50 select-none' : '  '}`}>
+            {(walletData?.history || []).length === 0 ? <p className="text-center py-8">No transaction found yet.</p> : walletData.history.map(tx => <div key={tx._id} className={`flex items-center justify-between p-4 rounded-xl border transition-all ${tx.isExpired ? '  opacity-50 select-none' : '  '}`}>
                   <div className="flex items-center gap-3.5">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tx.isExpired ? ' ' : tx.type === 'CREDIT' ? ' ' : ' '}`}>
                       {tx.isExpired ? <Clock size={18} /> : tx.type === 'CREDIT' ? <ArrowUpRight size={18} /> : <ArrowDownLeft size={18} />}

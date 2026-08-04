@@ -38,7 +38,7 @@ const Appointments = () => {
   };
   const handleBook = async () => {
     if (!form.date || !form.time) {
-      setMessage("Date aur time zaroori hai!");
+      setMessage("Date and time are required!");
       return;
     }
     setSubmitting(true);
@@ -53,7 +53,7 @@ const Appointments = () => {
         body: JSON.stringify(form)
       });
       if (res.ok) {
-        setMessage("Appointment booked! Admin jald designer assign karega. ✅");
+        setMessage("Appointment booked! Admin will assign a designer soon. ✅");
         setShowForm(false);
         setForm({
           date: "",
@@ -74,7 +74,7 @@ const Appointments = () => {
   };
   const handleReschedule = async apptId => {
     if (!rescheduleForm.date || !rescheduleForm.time) {
-      setMessage("Nai date aur time zaroori hai!");
+      setMessage("New date and time are required!");
       return;
     }
     setRescheduling(true);
@@ -174,7 +174,7 @@ const Appointments = () => {
       
       <div className="mb-8">
         <h1 className="text-3xl font-black tracking-tight">Appointments</h1>
-        <p className="mt-1 text-sm">Apne designer meetings yahan track karein</p>
+        <p className="mt-1 text-sm">Track your designer meetings here</p>
       </div>
 
       <div className="flex justify-end mb-6">
@@ -191,7 +191,7 @@ const Appointments = () => {
       
       {showForm && <div className="border shadow-md rounded-2xl p-6 mb-6 space-y-4">
           <h2 className="text-lg font-black">New Appointment Request</h2>
-          <p className="text-xs">Admin aapke liye best designer assign karega.</p>
+          <p className="text-xs">Admin will assign the best designer for you.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="font-semibold text-xs block mb-1">Date</label>
@@ -225,7 +225,7 @@ const Appointments = () => {
       
       {appointments.length === 0 ? <div className="text-center py-20 rounded-2xl border shadow-sm">
           <p className="text-5xl mb-3 opacity-60">📅</p>
-          <p className="font-medium">Koi appointment nahi hai abhi.</p>
+          <p className="font-medium">There is no appointment right now.</p>
         </div> : <div className="space-y-4">
           {appointments.map(appt => <div key={appt._id} className="border rounded-2xl p-5 space-y-4 shadow-sm transition hover:shadow-md">
               <div className="flex flex-col sm:flex-row justify-between gap-4">
@@ -274,7 +274,7 @@ const Appointments = () => {
 
               
               {rescheduleId === appt._id && <div className="rounded-xl p-4 space-y-3 border shadow-inner">
-                  <p className="text-xs font-black uppercase tracking-wider">🔄 Nai Date & Time Set Karo</p>
+                  <p className="text-xs font-black uppercase tracking-wider">🔄 Set New Date & Time</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="font-semibold text-xs block mb-1">Nai Date</label>

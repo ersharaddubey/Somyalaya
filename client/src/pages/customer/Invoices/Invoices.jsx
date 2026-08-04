@@ -64,7 +64,7 @@ const Invoices = () => {
     try {
       const scriptReady = await loadRazorpayScript();
       if (!scriptReady || !window.Razorpay) {
-        throw new Error("Razorpay load nahi ho paya. Internet check karke dobara try karein.");
+        throw new Error("Razorpay could not be loaded. Check your internet and try again.");
       }
       const token = localStorage.getItem("token");
       const res = await fetch(`${BASE_URL}/api/customer/invoices/${invoice._id}/razorpay/create-order`, {
@@ -98,12 +98,12 @@ const Invoices = () => {
             });
             if (!verifyRes.ok) {
               const errData = await verifyRes.json().catch(() => ({}));
-              throw new Error(errData.error || "Payment verify nahi ho paya");
+              throw new Error(errData.error || "PPayment could not be verified");
             }
             await fetchInvoices();
           } catch (err) {
             console.error("Verify error:", err);
-            setPayError(err.message || "Payment verify karte waqt error aayi.");
+            setPayError(err.message || "An error occurred while verifying the payment.");
           } finally {
             setPayingId(null);
           }
@@ -145,7 +145,7 @@ const Invoices = () => {
       <div className="mb-8">
         <div className="text-[10px] mb-1 font-black uppercase tracking-[0.3em]">Finance / Statements</div>
         <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight">My Invoices</h1>
-        <p className="text-sm mt-1">Apne projects ke milestone payments ki digital receipts aur pending bills yahan track karein.</p>
+        <p className="text-sm mt-1">Track the digital receipts and pending bills of your projects' milestone payments here.</p>
       </div>
 
       {payError && <div className="max-w-5xl mb-6 border text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-xl">
@@ -154,8 +154,8 @@ const Invoices = () => {
 
       {invoices.length === 0 ? <div className="text-center py-24 border bg-card backdrop-blur-md shadow-[var(--)] rounded-3xl">
           <p className="text-5xl mb-4 opacity-70">🧾</p>
-          <p className="font-bold uppercase tracking-wider text-xs">Koi invoice nahi mila.</p>
-          <p className="text-xs mt-1">Jab designer invoice approve karega, yahan dikhega.</p>
+          <p className="font-bold uppercase tracking-wider text-xs">No invoice found.</p>
+          <p className="text-xs mt-1">When the designer approves the invoice, it will show here.</p>
         </div> : <div className="space-y-4 max-w-5xl">
           {invoices.map(inv => <div key={inv._id} className="bg-card backdrop-blur-md border rounded-2xl p-6 transition-all duration-300 shadow-[var(--)]">
               <div className="flex flex-col sm:flex-row justify-between items-start gap-4">

@@ -125,10 +125,6 @@ export default function DesignerProfile() {
     });
   };
 
-  // UPDATED: ab stable, backend-generated `slug` field use karta hai aur
-  // dedicated /projects/:slug route pe point karta hai, purane
-  // ?project=slug-index query param ki jagah. Isse link tab bhi kaam
-  // karega jab designer ka portfolio order baad mein badal jaye.
   const handleShareProject = idx => {
     const project = designer?.portfolio?.[idx];
     const slug = project?.slug || slugify(project?.title) || 'project';

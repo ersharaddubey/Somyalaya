@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Eye, EyeOff, LogIn, UserCheck } from 'lucide-react';
-import { loginUser, registerUser, clearError } from '../../redux/authSlice';
+import { Eye, EyeOff, LogIn } from 'lucide-react';
+import { loginUser, clearError } from '../../redux/authSlice';
 
 const ROLE_REDIRECTS = {
   admin: '/admin/dashboard',
   customer: '/customer/dashboard',
-  designer: '/designer/dashboard',
-  guest: '/customer/dashboard'
+  designer: '/designer/dashboard'
 };
 
 export default function Login() {
@@ -28,7 +27,7 @@ export default function Login() {
 
   useEffect(() => {
     if (user) {
-      // If they were redirected from checkout/cart/product, bypass dashboards
+      // SEQUENCE FIX: If they were redirected from checkout/cart/product, bypass dashboards
       if (fromPath) {
         navigate(fromPath, { replace: true });
         return;
@@ -46,18 +45,6 @@ export default function Login() {
     e.preventDefault();
     if (!form.email || !form.password) return;
     dispatch(loginUser(form));
-  };
-
-  // Quick Guest Login Function
-  const handleGuestLogin = () => {
-    const guestData = {
-      name: 'Guest User',
-      email: `guest_${Date.now()}@somyalaya.com`,
-      phone: '',
-      password: 'GuestPassword123',
-      role: 'customer'
-    };
-    dispatch(registerUser(guestData));
   };
 
   return (
@@ -101,12 +88,7 @@ export default function Login() {
                 onChange={e => setForm({ ...form, password: e.target.value })} 
                 required 
               />
-              <button 
-                type="button" 
-                className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer flex p-0" 
-                onClick={() => setShowPass(p => !p)}
-                aria-label={showPass ? "Hide password" : "Show password"}
-              >
+              <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none cursor-pointer flex p-0" onClick={() => setShowPass(p => !p)}>
                 {showPass ? <EyeOff size={16} className="transition-colors" /> : <Eye size={16} className="transition-colors" />}
               </button>
             </div>
@@ -118,57 +100,32 @@ export default function Login() {
             </Link>
           </div>
 
-          <button 
-            type="submit" 
-            disabled={loading} 
-            className="flex items-center justify-center gap-2 bg-card border rounded-lg p-3.5 text-base font-semibold cursor-pointer mt-1 transition-all active:scale-[0.98] disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="flex items-center justify-center gap-2 bg-card border-none rounded-lg p-3.5 text-base font-semibold cursor-pointer mt-1 transition-all bg-card active:scale-[0.98] disabled:opacity-50">
             {loading ? <span>Signing in<span className="animate-pulse">...</span></span> : <><LogIn size={16} /> Sign In</>}
           </button>
         </form>
 
-        {/* Divider */}
-        <div className="relative my-5 text-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-white/20"></div>
-          </div>
-          <span className="relative bg-card px-3 text-[11px] uppercase tracking-wider text-opacity-60">
-            OR
-          </span>
-        </div>
-
-        {/* Guest Login Button */}
-        <button
-          type="button"
-          onClick={handleGuestLogin}
-          disabled={loading}
-          className="w-full py-3 text-[14px] font-semibold rounded-lg border border-white/30 bg-white/10 hover:bg-white/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98] disabled:opacity-50"
-        >
-          <UserCheck size={16} /> Continue as Guest
-        </button>
-
         <p className="text-center text-sm mt-5">
           Don't have an account?{' '}
+          {/* Keep the sequence forwarding intact if they bounce out to register instead */}
           <Link to="/register" state={{ from: fromPath }} className="no-underline font-semibold hover:underline">
             Create one
           </Link>
         </p>
 
-        {/* Quick Demo Credentials */}
         <div className="mt-5 p-3.5 rounded-lg border">
           <p className="text-[11px] uppercase tracking-wider text-center mb-2.5">
-            Select who you are 
+            Demo Credentials
           </p>
           <div className="flex gap-2 justify-center">
             {[
-              { role: 'Customer', email: 'customer@somyalaya.com', pass: 'Customer@123' },
-              { role: 'Designer', email: 'designer@somyalaya.com', pass: 'Admin@123' },
-              { role: 'Admin', email: 'admin@somyalaya.com', pass: 'Admin@123' }
+              { role: 'Customer', email: 'customer@demo.com', pass: 'demo123' },
+              { role: 'Designer', email: 'designer@demo.com', pass: 'demo123' },
+              { role: 'Admin', email: 'admin@demo.com', pass: 'demo123' }
             ].map(d => (
               <button 
                 key={d.role} 
-                type="button"
-                className="flex-1 p-1.5 border rounded-md bg-card text-[12px] cursor-pointer transition-all" 
+                className="flex-1 p-1.5 border rounded-md bg-card text-[12px] cursor-pointer bg-card transition-all" 
                 onClick={() => setForm({ email: d.email, password: d.pass })}
               >
                 {d.role}

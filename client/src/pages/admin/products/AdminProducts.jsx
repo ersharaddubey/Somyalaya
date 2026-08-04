@@ -35,10 +35,10 @@ const emptyForm = {
   additionalOptions: []
 };
 
-// 🆕 Bulk update ke liye fields ki list (backend allowedFields se match honi chahiye)
+// 🆕 List of fields for bulk update (should match backend allowedFields)
 const BULK_TOGGLE_FIELDS = ['isActive', 'isFeatured', 'areaRug', 'isHandmade', 'isSustainable'];
 
-// 🆕 Kitne products ek baar me dikhe, "View More" per itne hi aur add honge
+// 🆕 How many products show at once — "View More" adds that many more
 const PAGE_SIZE = 12;
 
 export default function AdminProducts() {
@@ -201,8 +201,8 @@ export default function AdminProducts() {
     setFormError('');
     const cleanedSizes = formData.sizes.filter(s => s.size?.trim() && s.price !== '');
     if (!formData.name || cleanedSizes.length === 0) {
-      alert('⚠️ VALIDATION FAILED: Name aur kam se kam ek Size + Price zaroori hai!');
-      setFormError('Name aur kam se kam ek Size + Price zaroori hai!');
+      alert('⚠️ VALIDATION FAILED: Name and at least one Size + Price are required!');
+      setFormError('Name and at least one Size + Price are required!');
       return;
     }
 
@@ -217,7 +217,7 @@ export default function AdminProducts() {
           const cleanedOptions = formData.additionalOptions.filter(o => o.name?.trim() && o.price !== '');
           data.append('additionalOptions', JSON.stringify(cleanedOptions));
         } else if (k === 'room') {
-          // 'room' स्ट्रिंग को कॉमा से एरे में क्लीन करके भेजें ताकि सर्वर पर एरर न आए
+          // Clean the 'room' string into a comma-separated array before sending so the server doesn't error
           const roomsArray = typeof v === 'string'
             ? v.split(',').map(r => r.trim()).filter(Boolean)
             : v;
@@ -238,7 +238,7 @@ export default function AdminProducts() {
         await createProductApi(data);
       }
 
-      alert('✅ SUCCESS! Product save ho gaya.');
+      alert('✅ SUCCESS! Product saved.');
       setShowModal(false);
       resetForm();
       fetchProducts();
@@ -247,14 +247,14 @@ export default function AdminProducts() {
       const status = err.response?.status;
       const msg = err.response?.data?.message || err.message;
       alert(`❌ FAILED\nStatus: ${status || 'no response / network error'}\nMessage: ${msg}`);
-      setFormError(msg || '❌ Save nahi hua');
+      setFormError(msg || '❌ Save failed');
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async id => {
-    if (!window.confirm('Ye product delete karna chahte ho?')) return;
+    if (!window.confirm('Do you want to delete this product?')) return;
     try {
       await deleteProductApi(id);
       fetchProducts();
@@ -263,7 +263,7 @@ export default function AdminProducts() {
     }
   };
 
-  // 🆕 Bulk selection helpers (sirf currently visible products per kaam karte hain)
+  // 🆕 Bulk selection helpers (only work on currently visible products)
   const toggleSelect = id => {
     setSelectedIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
   };
@@ -278,7 +278,7 @@ export default function AdminProducts() {
   };
 
   const handleBulkApply = async () => {
-    if (selectedIds.length === 0) return alert('Pehle products select karo');
+    if (selectedIds.length === 0) return alert('First select the products');
 
     setBulkSaving(true);
     try {
@@ -313,12 +313,12 @@ export default function AdminProducts() {
   const inputCls = "w-full px-4 py-3 rounded-xl bg-card/[0.04] border    text-sm outline-none bg-card/[0.07] transition-all";
   const labelCls = "text-[10px] font-black uppercase tracking-wider  mb-1.5 block";
 
-  // 🆕 Sirf visibleCount tak ke products dikhao, baaki "View More" per aayenge
+  // 🆕 Only show products up to visibleCount, the rest will appear via "View More"
   const visibleProducts = products.slice(0, visibleCount);
   const hasMore = visibleCount < products.length;
 
-  // 🆕 Add/Edit form ab ek function hai — ise grid ke andar, jahan zaroorat ho wahan render karte hain
-  // (edit ke case me us product card ke turant neeche, add ke case me sabse upar)
+  // 🆕 Add/Edit form is now a function — it's rendered inside the grid wherever needed
+  // (right below that product card in the edit case, at the very top in the add case)
   const renderForm = () => (
     <div ref={formRef} className="mb-8 sm:col-span-2 lg:col-span-3">
       <div className="border rounded-3xl w-full p-6 md:p-8 shadow-xl relative block text-left">
@@ -385,7 +385,7 @@ export default function AdminProducts() {
                 <button type="button" onClick={() => removeOptionRow(i)} className="text-xs font-black px-2">✕</button>
               </div>
             ))}
-            {formData.additionalOptions.length === 0 && <p className="text-[10px]">Koi add-on nahi hai.</p>}
+            {formData.additionalOptions.length === 0 && <p className="text-[10px]">There is no add-on.</p>}
           </div>
         </div>
 
@@ -529,7 +529,7 @@ export default function AdminProducts() {
       ) : products.length === 0 ? (
         <div className="text-center py-24 border bg-card/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛋️</p>
-          <p className="font-bold uppercase tracking-wider text-xs mb-4">Koi product nahi hai.</p>
+          <p className="font-bold uppercase tracking-wider text-xs mb-4">There is no product.</p>
           <button role="button" onClick={handleAddNew} className="bg-card px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-all">
             + Add First Product
           </button>
@@ -696,14 +696,14 @@ export default function AdminProducts() {
                     </div>
                   </div>
 
-                  {/* 🆕 Isi item ka edit form ho to card ke turant neeche (agli line/row) khulega */}
+                  {/* 🆕 If this item's edit form is open, it opens right below the card (next line/row) */}
                   {showModal && isEditing && editId === item._id && renderForm()}
                 </React.Fragment>
               );
             })}
           </div>
 
-          {/* 🆕 View More button — agle 12 products load karega */}
+          {/* 🆕 View More button — will load the next 12 products */}
           {hasMore && (
             <div className="flex justify-center mt-8">
               <button

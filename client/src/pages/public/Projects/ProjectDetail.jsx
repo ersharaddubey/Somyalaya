@@ -41,8 +41,8 @@ const ProjectDetail = () => {
         if (isMounted) {
           setError(
             err?.response?.status === 404
-              ? 'Ye project nahi mila.'
-              : 'Kuch gadbad ho gayi, dobara try karo.'
+              ? 'This project was not found.'
+              : 'Something went wrong, try again.'
           );
         }
       } finally {
@@ -87,9 +87,9 @@ const ProjectDetail = () => {
   if (error || !data) {
     return (
       <div className="min-h-screen w-full flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <p className="text-sm mb-4 font-medium">{error || 'Ye project nahi mila.'}</p>
+        <p className="text-sm mb-4 font-medium">{error || 'This project was not found.'}</p>
         <Link to="/designers" className="text-xs font-bold uppercase tracking-wider underline">
-          Sabhi designers dekho
+          View all designers
         </Link>
       </div>
     );

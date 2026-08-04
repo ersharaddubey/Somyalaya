@@ -82,7 +82,7 @@ export default function AdminBlueprint() {
   }));
   const handleSubmit = async () => {
     if (!formData.title || !formData.category) {
-      alert('Title aur Category required hai!');
+      alert('Title and Category are required!');
       return;
     }
     setSaving(true);
@@ -99,13 +99,13 @@ export default function AdminBlueprint() {
       fetchBlueprints();
     } catch (err) {
       console.error('Save error:', err);
-      alert('❌ Save nahi hua, console check karo');
+      alert('❌ Save did not happen, check the console');
     } finally {
       setSaving(false);
     }
   };
   const handleDelete = async id => {
-    if (!window.confirm('Ye blueprint delete karna chahte ho?')) return;
+    if (!window.confirm('Do you want to delete this blueprint?')) return;
     try {
       await axios.delete(`${BASE_URL}/api/blueprints/${id}`);
       fetchBlueprints();

@@ -6,7 +6,7 @@ export const fetchCart = createAsyncThunk('cart/fetch', async (_, { rejectWithVa
     const { data } = await getCartApi();
     return data.data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Cart load nahi hua');
+    return rejectWithValue(err.response?.data?.message || 'Cart failed to load');
   }
 });
 
@@ -15,7 +15,7 @@ export const addItemToCart = createAsyncThunk('cart/add', async ({ productId, qu
     const { data } = await addToCartApi(productId, quantity);
     return data.data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Cart me add nahi hua');
+    return rejectWithValue(err.response?.data?.message || 'Failed to add to cart');
   }
 });
 
@@ -24,7 +24,7 @@ export const updateCartItemQty = createAsyncThunk('cart/update', async ({ produc
     const { data } = await updateCartItemApi(productId, quantity);
     return data.data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Cart update nahi hua');
+    return rejectWithValue(err.response?.data?.message || 'Cart failed to update');
   }
 });
 
@@ -33,7 +33,7 @@ export const removeItemFromCart = createAsyncThunk('cart/remove', async (product
     const { data } = await removeCartItemApi(productId);
     return data.data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Item remove nahi hua');
+    return rejectWithValue(err.response?.data?.message || 'Item failed to be removed');
   }
 });
 
@@ -42,7 +42,7 @@ export const clearCartItems = createAsyncThunk('cart/clear', async (_, { rejectW
     const { data } = await clearCartApi();
     return data.data;
   } catch (err) {
-    return rejectWithValue(err.response?.data?.message || 'Cart clear nahi hua');
+    return rejectWithValue(err.response?.data?.message || 'Cart failed to clear');
   }
 });
 

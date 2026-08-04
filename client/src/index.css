@@ -3,81 +3,40 @@
 @theme {
   --font-sans: "Poppins", sans-serif;
 
-  /* Theme Colors with Translucency for Glass Effect */
+  /* Only two colors used across this project */
   --color-bg: #152530;
-  
-  /* Main background glassy overlay */
-  --glass-bg: rgba(21, 37, 48, 0.75); 
-  
-  /* Card background glass effect (teal/blue blend with high transparency) */
-  --glass-card: rgba(0, 120, 170, 0.25);
-  --glass-card-hover: rgba(0, 120, 170, 0.35);
-  
-  /* Subtle glass border */
-  --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-border-hover: rgba(255, 255, 255, 0.35);
+  --color-card: #0078AA;
 }
 
 /* Base Body Styles */
 body {
-  background-color: var(--color-bg);
-  /* Glassy background effect ke liye radial gradient glow */
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(0, 120, 170, 0.35) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(0, 120, 170, 0.2) 0px, transparent 50%);
-  background-attachment: fixed;
+  background: var(--color-bg);
   min-height: 100vh;
-  color: #F5F0E8;
+  color: #F5F0E8; /* readable light text on the dark background */
   font-family: var(--font-sans);
 }
 
-/* 1. Main Container/Background Glass Effect (Agar poore container ko glass dena ho) */
-.glass-container {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-}
-
-/* 2. Card Specific Glass Background */
+/* Every card surface in the app uses this single class */
 .bg-card {
-  background: var(--glass-card) !important;
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid var(--glass-border) !important;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  color: #F5F0E8;
-  transition: all 0.3s ease;
+  background-color: var(--color-card) !important;
+  color: #F5F0E8; /* readable light text on the card color */
 }
-
-.bg-card:hover {
-  background: var(--glass-card-hover) !important;
-  border-color: var(--glass-border-hover) !important;
-  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
-}
-
 .bg-card * {
   color: #F5F0E8;
 }
 
-/* Glassy Buttons/Toggles */
+/* Buttons/toggles */
 button:not([role="button"]) {
   @apply inline-flex items-center justify-center rounded-full px-5 py-2.5;
   @apply font-medium tracking-wide normal-case text-sm;
   @apply transition-all duration-300 ease-[cubic-bezier(0.25,0.8,0.25,1)];
-  
-  background: rgba(0, 120, 170, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--color-card);
   color: #F5F0E8;
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-card);
 
   &:hover {
-    background: rgba(0, 120, 170, 0.6);
-    border-color: var(--glass-border-hover);
+    opacity: 0.85;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 120, 170, 0.3);
   }
 
   &:active {

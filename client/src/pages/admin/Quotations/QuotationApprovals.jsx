@@ -90,7 +90,7 @@ export default function QuotationApprovals() {
         })
       });
       if (res.ok) {
-        flash("Quotation reject kar di gayi", "error");
+        flash("Quotation has been rejected", "error");
         setShowReject(p => ({
           ...p,
           [id]: false
@@ -153,7 +153,7 @@ export default function QuotationApprovals() {
 
       
       {filtered.length === 0 ? <div className="bg-card rounded-2xl p-16 text-center border">
-          <p className="text-xs uppercase font-black tracking-widest">Is category mein koi quotation nahi mila.</p>
+          <p className="text-xs uppercase font-black tracking-widest">No quotation found in this category.</p>
         </div> : <div className="space-y-4">
           {filtered.map(q => {
         const s = statusMeta[q.status] || statusMeta.pending_approval;

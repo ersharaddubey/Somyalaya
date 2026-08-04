@@ -122,7 +122,7 @@ const Payments = () => {
         <h2 className="text-xl font-semibold mb-4">Payment History</h2>
         {payments.length === 0 ? <div className="text-center py-16 border rounded-2xl shadow-sm">
             <p className="text-5xl mb-3 opacity-60">💳</p>
-            <p className="font-medium">Koi payment history nahi hai.</p>
+            <p className="font-medium">There is no payment history.</p>
           </div> : <div className="rounded-2xl border overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

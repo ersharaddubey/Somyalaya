@@ -58,7 +58,7 @@ const OrderSuccess = () => {
             </div>
           </>
         ) : (
-          <p className="text-sm mb-6">Aapka order successfully place ho gaya hai.</p>
+          <p className="text-sm mb-6">Your order has been placed successfully.</p>
         )}
         <Link to="/decor-store" className="inline-block px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all">
           Continue Shopping

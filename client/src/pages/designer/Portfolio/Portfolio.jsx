@@ -131,7 +131,7 @@ export default function Portfolio() {
   };
   const handleSavePortfolio = async () => {
     if (!form.category || !form.subCategory) {
-      showMsg('Main Category aur Sub-Category required hai ⚠️', 'error');
+      showMsg('Main Category and Sub-Category are required ⚠️', 'error');
       return;
     }
     const allGalleryUrls = [...existingGallery, ...galleryUrls];
@@ -173,7 +173,7 @@ export default function Portfolio() {
     }
   };
   const handleDelete = async itemId => {
-    if (!window.confirm('Is project ko delete karna hai?')) return;
+    if (!window.confirm('Do you want to delete this project?')) return;
     try {
       const res = await fetch(`${BASE}/api/designer/portfolio/${itemId}`, {
         method: 'DELETE',
@@ -261,7 +261,7 @@ export default function Portfolio() {
 
       
       {filteredPortfolio.length === 0 ? <div className="rounded-2xl p-12 text-center border">
-          <p className="text-lg">Koi project nahi mila</p>
+          <p className="text-lg">No project found</p>
         </div> : <div className="space-y-8">
           {filteredPortfolio.map(item => <PortfolioCard key={item._id} item={item} handleEditClick={handleEditClick} handleDelete={handleDelete} openLightbox={openLightbox} expandedFaqs={expandedFaqs} toggleFaqExpand={toggleFaqExpand} imgSrc={imgSrc} />)}
         </div>}

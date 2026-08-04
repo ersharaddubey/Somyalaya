@@ -83,7 +83,7 @@ const Invoices = () => {
   const handleSubmitInvoice = async e => {
     e.preventDefault();
     if (!formData.customerId) {
-      alert("❌ Error: Is project mein customer nahi mila. Pehle project ko sahi se select karein.");
+      alert("❌ Error: No customer found in this project. Please select the project correctly first.");
       return;
     }
     try {
@@ -123,7 +123,7 @@ const Invoices = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b pb-4">
           <div>
             <h1 className="text-xl font-bold tracking-wide uppercase">Invoices Statement</h1>
-            <p className="text-xs font-medium mt-1">Apne projects ke liye milestone invoices banayein aur track karein.</p>
+            <p className="text-xs font-medium mt-1">Create and track milestone invoices for your projects.</p>
           </div>
           <button type="button" onClick={() => setShowModal(true)} className="px-5 py-2.5 bg-card font-black tracking-wide text-xs border bg-card self-start sm:self-auto">
             ➕ Create Invoice

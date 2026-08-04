@@ -98,7 +98,7 @@ const ClientLeads = () => {
           {loadingContact ? (
             <p className="text-sm">Loading contact leads...</p>
           ) : contactLeads.length === 0 ? (
-            <p className="text-sm">Koi contact lead nahi mila.</p>
+            <p className="text-sm">No contact lead found.</p>
           ) : (
             contactLeads.map(lead => (
               <div

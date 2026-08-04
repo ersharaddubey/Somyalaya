@@ -34,7 +34,7 @@ export default function AdminNetworkFeed() {
 
       
       {!loading && designers.length === 0 && <div className="bg-card border rounded-2xl overflow-hidden p-20 text-center text-xs font-black uppercase tracking-widest">
-          Koi designer registered nahi hai
+          No designer is registered
         </div>}
 
       

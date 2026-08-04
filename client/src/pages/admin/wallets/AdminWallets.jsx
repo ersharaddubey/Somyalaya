@@ -48,7 +48,7 @@ export default function AdminWallets() {
             <Wallet className="" size={32} />
             Wallet Manager
           </h1>
-          <p className="text-sm mt-1">Customer aur Designer ke wallet balance aur referral stats dekho.</p>
+          <p className="text-sm mt-1">View the wallet balance and referral stats of Customers and Designers.</p>
         </div>
 
         <div className="flex gap-3 mb-6">
@@ -107,7 +107,7 @@ export default function AdminWallets() {
                   <td className="p-4 text-right font-semibold">{u.referrals}</td>
                   <td className="p-4 text-right font-semibold">₹{u.totalEarned.toLocaleString('en-IN')}</td>
                 </tr>)}
-              {filtered.length === 0 && <tr><td colSpan={6} className="p-8 text-center">Koi result nahi mila</td></tr>}
+              {filtered.length === 0 && <tr><td colSpan={6} className="p-8 text-center">No result found</td></tr>}
             </tbody>
           </table>
         </div>

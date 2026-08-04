@@ -31,7 +31,7 @@ const BulkImport = () => {
         setFile(droppedFile);
         setMessage({ type: '', text: '', details: null });
       } else {
-        setMessage({ type: 'error', text: 'Bhai, sirf CSV file hi allowed hai!', details: null });
+        setMessage({ type: 'error', text: 'Bro, only CSV files are allowed!', details: null });
       }
     }
   }, []);
@@ -44,7 +44,7 @@ const BulkImport = () => {
         setFile(selectedFile);
         setMessage({ type: '', text: '', details: null });
       } else {
-        setMessage({ type: 'error', text: 'Bhai, sirf CSV file hi allowed hai!', details: null });
+        setMessage({ type: 'error', text: 'Bro, only CSV files are allowed!', details: null });
       }
     }
   };
@@ -52,7 +52,7 @@ const BulkImport = () => {
   // Upload async connection block
   const handleUpload = async () => {
     if (!file) {
-      setMessage({ type: 'error', text: 'Pehle file toh select karo bhai!', details: null });
+      setMessage({ type: 'error', text: 'First select a file, bro!', details: null });
       return;
     }
 
@@ -73,7 +73,7 @@ const BulkImport = () => {
       if (response.data.success) {
         setMessage({ 
           type: 'success', 
-          text: response.data.message || 'Bhai, products kamyabi se import ho gaye!',
+          text: response.data.message || 'Bro, products have been imported successfully!',
           details: null 
         });
         setFile(null); 
@@ -99,7 +99,7 @@ const BulkImport = () => {
     <div className="max-w-xl mx-auto mt-10 p-6 bg-card rounded-xl shadow-md border">
       <h2 className="text-2xl font-bold mb-4 text-center">Bulk Import Carpets</h2>
       <p className="text-sm mb-6 text-center">
-        Apni generated 500 carpets ki CSV file yahan drop karo ya select karo.
+        Drop or select your generated CSV file of 500 carpets here.
       </p>
 
       {/* Drag and Drop Container Zone */}
@@ -145,7 +145,7 @@ const BulkImport = () => {
               CSV file ko yahan <span className="font-medium">Drag & Drop</span> karein ya <span className="underline">Browse</span> karein
             </p>
           )}
-          <p className="text-xs mt-1 pointer-events-none">Sirf .csv files allowed hain</p>
+          <p className="text-xs mt-1 pointer-events-none">Only .csv files are allowed</p>
         </label>
       </div>
 

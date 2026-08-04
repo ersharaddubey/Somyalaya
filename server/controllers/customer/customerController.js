@@ -160,7 +160,7 @@ const respondToDesignLink = async (req, res) => {
     });
     if (action === "reject" && (!reason || !reason.trim())) {
       return res.status(400).json({
-        message: "Reject karne ke liye reason batana zaroori hai"
+        message: "You must give a reason to reject"
       });
     }
     const project = await Project.findOne({

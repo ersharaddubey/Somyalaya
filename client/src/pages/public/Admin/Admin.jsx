@@ -112,7 +112,7 @@ const Admin = () => {
     }
   };
   const handleDelete = async id => {
-    if (!window.confirm("Delete karna chahte hain?")) return;
+    if (!window.confirm("Do you want to delete?")) return;
     try {
       await axios.delete(`${BASE_URL}/api/admin/blog/${id}`);
       alert("✅ Deleted");

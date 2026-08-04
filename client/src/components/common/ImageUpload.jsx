@@ -8,7 +8,7 @@ const ImageUpload = ({
   accept = 'image/*',
   onSuccess,
   onError,
-  label = 'Image Upload karo',
+  label = 'Upload image',
   previewUrl = null,
   className = '',
   disabled = false
@@ -142,7 +142,7 @@ const ImageUpload = ({
               <input type="file" accept={accept} multiple={maxCount > 1} ref={el => inputRefs.current[name] = el} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />
             </div>)}
           <button onClick={handleFields} disabled={loading} className="px-5 py-2.5 rounded-xl text-sm font-medium bg-card transition disabled:opacity-50">
-            {loading ? 'Uploading...' : 'Upload karo'}
+            {loading ? 'Uploading...' : 'Upload'}
           </button>
         </div>}
 

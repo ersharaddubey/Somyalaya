@@ -187,27 +187,27 @@ const AdminDiscover = () => {
   const approveFaq = async (portfolioId, faqIdx) => {
     try {
       await axios.patch(`${PORTFOLIO_API}/${portfolioId}/faqs/${faqIdx}/approve`, {}, authHeader());
-      showToast('✅ FAQ approved! Ab public ke liye visible hai.');
+      showToast('✅ FAQ approved! It is now visible to the public.');
       refreshFaqsAfterAction();
     } catch {
       showToast('❌ Approve karne mein error');
     }
   };
   const rejectFaq = async (portfolioId, faqIdx) => {
-    if (!window.confirm('Is FAQ ko reject karna hai?')) return;
+    if (!window.confirm('Do you want to reject this FAQ?')) return;
     try {
       await axios.patch(`${PORTFOLIO_API}/${portfolioId}/faqs/${faqIdx}/reject`, {}, authHeader());
-      showToast('🚫 FAQ reject kar diya gaya.');
+      showToast('🚫 FAQ has been rejected.');
       refreshFaqsAfterAction();
     } catch {
       showToast('❌ Reject karne mein error');
     }
   };
   const deleteFaq = async (portfolioId, faqIdx) => {
-    if (!window.confirm('Is FAQ ko permanently delete karna hai?')) return;
+    if (!window.confirm('Do you want to permanently delete this FAQ?')) return;
     try {
       await axios.delete(`${PORTFOLIO_API}/${portfolioId}/faqs/${faqIdx}`, authHeader());
-      showToast('🗑️ FAQ delete ho gaya.');
+      showToast('🗑️ FAQ deleted.');
       refreshFaqsAfterAction();
     } catch {
       showToast('❌ Delete karne mein error');
@@ -281,7 +281,7 @@ const AdminDiscover = () => {
         <div className="text-[10px] font-black uppercase tracking-[0.3em] mb-1">Knowledge Base / Community</div>
         <h1 className="text-3xl font-black uppercase tracking-wide">Discover Q&A Manager</h1>
         <p className="text-xs font-semibold uppercase tracking-wider mt-1">
-          User ke unanswered questions ka jawab do, naye questions add karo, ya designer FAQs approve karo
+          Answer users' unanswered questions, add new questions, or approve designer FAQs
         </p>
       </div>
 
@@ -295,7 +295,7 @@ const AdminDiscover = () => {
 
       {tab === 'unanswered' && <div className="space-y-4">
           {unanswered.length === 0 && <div className="bg-card rounded-2xl p-16 text-center border">
-              <p className="text-xs uppercase font-black tracking-widest">Koi unanswered question nahi hai 🎉</p>
+              <p className="text-xs uppercase font-black tracking-widest">There is no unanswered question 🎉</p>
             </div>}
           {unanswered.map(q => <div key={q._id} className="bg-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all duration-200">
               {editingId === q._id ? <div className="space-y-4">
@@ -395,7 +395,7 @@ const AdminDiscover = () => {
         </div>}
 
       {tab === 'add' && <div className="bg-card border rounded-2xl p-6 space-y-4">
-          <h2 className="font-black text-base uppercase tracking-wider">Naya Question Add Karo</h2>
+          <h2 className="font-black text-base uppercase tracking-wider">Add a New Question</h2>
 
           <div className="space-y-1">
             <label className="text-[9px] font-black uppercase tracking-widest block">Question Text</label>
@@ -477,7 +477,7 @@ const AdminDiscover = () => {
               <div className="animate-spin rounded-full h-8 w-8 border-t" />
             </div> : designerFaqs.length === 0 ? <div className="bg-card border rounded-2xl p-16 text-center">
               <p className="text-xs uppercase font-black tracking-widest">
-                {faqFilter === 'pending' ? 'Koi pending FAQ nahi hai 🎉' : 'Koi FAQ nahi mila'}
+                {faqFilter === 'pending' ? 'There is no pending FAQ 🎉' : 'No FAQ found'}
               </p>
             </div> : <>
               <div className="space-y-4">
@@ -535,14 +535,14 @@ const AdminDiscover = () => {
       {tab === 'archived' && <div className="space-y-5">
           <div className="border rounded-xl p-4">
             <p className="text-[10px] font-bold uppercase tracking-wider">
-              🗂️ Ye woh approved FAQs hain jinke designer profile delete ho chuki hai. Sirf Question aur Answer preserve kiya gaya hai — read-only.
+              🗂️ These are approved FAQs whose designer profile has been deleted. Only the Question and Answer have been preserved — read-only.
             </p>
           </div>
 
           {archivedLoading ? <div className="flex items-center justify-center py-16">
               <div className="animate-spin rounded-full h-8 w-8 border-t" />
             </div> : archivedFaqs.length === 0 ? <div className="bg-card border rounded-2xl p-16 text-center">
-              <p className="text-xs uppercase font-black tracking-widest">Koi archived FAQ nahi hai</p>
+              <p className="text-xs uppercase font-black tracking-widest">There is no archived FAQ</p>
             </div> : <>
               <div className="space-y-4">
                 {archivedFaqs.map(faq => <div key={faq._id} className="bg-card border rounded-2xl p-5">

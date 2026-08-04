@@ -79,15 +79,15 @@ export default function Quotations() {
   };
   const handleSend = async () => {
     if (!form.amount) {
-      flash('Amount required hai', 'error');
+      flash('Amount is required', 'error');
       return;
     }
     if (form.source === 'request' && !form.quoteRequestId) {
-      flash('Quote request select karo', 'error');
+      flash('Select a quote request', 'error');
       return;
     }
     if (form.source === 'project' && !form.projectId) {
-      flash('Project select karo', 'error');
+      flash('Select a project', 'error');
       return;
     }
     setSubmitting(true);
@@ -176,7 +176,7 @@ export default function Quotations() {
             
             {form.source === 'request' ? <div className="col-span-2">
                 <label className="text-xs block mb-1">Select Assigned Request</label>
-                {assignedReqs.length === 0 ? <p className="text-sm italic">Koi assigned request nahi abhi.</p> : <select value={form.quoteRequestId} onChange={e => {
+                {assignedReqs.length === 0 ? <p className="text-sm italic">No assigned request right now.</p> : <select value={form.quoteRequestId} onChange={e => {
             const r = assignedReqs.find(r => r._id === e.target.value);
             setForm({
               ...form,
@@ -192,7 +192,7 @@ export default function Quotations() {
                   </select>}
               </div> : <div className="col-span-2">
                 <label className="text-xs block mb-1">Select Project</label>
-                {projects.length === 0 ? <p className="text-sm italic">Koi project nahi assigned.</p> : <select value={form.projectId} onChange={e => {
+                {projects.length === 0 ? <p className="text-sm italic">No project is assigned.</p> : <select value={form.projectId} onChange={e => {
             const p = projects.find(p => p._id === e.target.value);
             setForm({
               ...form,
@@ -280,7 +280,7 @@ export default function Quotations() {
 
       
       {filtered.length === 0 ? <div className="rounded-2xl p-8 text-center border shadow-sm">
-          <p className="">Koi quotation nahi is category mein.</p>
+          <p className="">There is no quotation in this category.</p>
         </div> : <div className="space-y-3">
           {filtered.map(q => <div key={q._id} className="rounded-2xl p-5 border shadow-sm flex justify-between items-start">
               <div>

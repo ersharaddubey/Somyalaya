@@ -56,7 +56,7 @@ export default function PortfolioCard({
                 </div>
               </div>)}
           </div> : <div className="border border-dashed rounded-xl p-6 text-center">
-            <p className="text-sm">Koi gallery image nahi hai</p>
+            <p className="text-sm">There is no gallery image</p>
           </div>}
       </div>
 

@@ -239,7 +239,7 @@ const DecorStore = () => {
             ) : products.length === 0 ? (
               <div className="text-center py-24 border bg-card rounded-3xl">
                 <p className="text-5xl mb-4 opacity-70">🛋️</p>
-                <p className="font-bold uppercase tracking-wider text-xs">Koi product nahi mila.</p>
+                <p className="font-bold uppercase tracking-wider text-xs">No product found.</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5">

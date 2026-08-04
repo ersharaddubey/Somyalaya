@@ -83,7 +83,7 @@ export default function AdminOrders() {
       ) : orders.length === 0 ? (
         <div className="text-center py-24 border bg-card/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛍️</p>
-          <p className="font-bold uppercase tracking-wider text-xs">Koi order nahi mila.</p>
+          <p className="font-bold uppercase tracking-wider text-xs">No order found.</p>
         </div>
       ) : (
         <div className="space-y-5">

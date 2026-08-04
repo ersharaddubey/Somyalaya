@@ -36,7 +36,7 @@ const AdminSlider = ({
   };
   const handleAddSubmit = async e => {
     e.preventDefault();
-    if (!formTitle.trim()) return alert('Title zaroori hai!');
+    if (!formTitle.trim()) return alert('Title is required!');
     setIsSubmitting(true);
     try {
       const data = new FormData();

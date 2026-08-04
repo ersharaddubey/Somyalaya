@@ -43,7 +43,7 @@ function CustomerRejectReason({ project }) {
   if (project.customerDesignDecision !== 'rejected' || !project.customerDesignRejectReason) return null;
   return (
     <div className="mt-2 border rounded-lg px-3 py-2">
-      <p className="text-[10px] font-black uppercase tracking-widest mb-0.5">Customer ne kyu reject kiya:</p>
+      <p className="text-[10px] font-black uppercase tracking-widest mb-0.5">Why the customer rejected:</p>
       <p className="text-xs leading-relaxed">{project.customerDesignRejectReason}</p>
     </div>
   );
@@ -139,8 +139,8 @@ function DesignLinkForm({ project, onSubmit, submitting }) {
   const status = project.designLinkStatus || 'none';
   const customerRejected = status === 'approved' && project.customerDesignDecision === 'rejected';
 
-  // customerRejected: link admin se approve tha lekin customer ne mana kar diya —
-  // designer ko yahan doosra/naya portfolio bhejne ka mauka milta hai
+  // customerRejected: the link was approved by admin but the customer refused —
+  // the designer gets a chance here to send another/new portfolio
   const canEdit = status === 'none' || status === 'rejected' || customerRejected;
 
   if (!canEdit) {
@@ -170,7 +170,7 @@ function DesignLinkForm({ project, onSubmit, submitting }) {
           <CustomerRejectReason project={project} />
           <SubmittedLinksList links={project.designLinks} />
           <p className="text-xs font-medium">
-            Customer ke liye ek naya (doosra) portfolio bhejein:
+            Send a new (alternate) portfolio for the customer:
           </p>
         </>
       )}
@@ -220,7 +220,7 @@ export default function Projects() {
       if (!res.ok) throw new Error();
       fetchData();
     } catch {
-      alert('Kuch galat hua, dobara try karo');
+      alert('Something went wrong, try again');
     } finally {
       setActionLoading(null);
     }
@@ -228,7 +228,7 @@ export default function Projects() {
 
   const handleReject = async id => {
     if (!!actionLoading) return;
-    if (!window.confirm('Kya aap yeh lead reject karna chahte hain?')) return;
+    if (!window.confirm('Do you want to reject this lead?')) return;
     setActionLoading(id + '_reject');
     try {
       const res = await fetch(`${BASE}/api/designer/leads/${id}/reject`, {
@@ -238,21 +238,21 @@ export default function Projects() {
       if (!res.ok) throw new Error();
       fetchData();
     } catch {
-      alert('Kuch galat hua, dobara try karo');
+      alert('Something went wrong, try again');
     } finally {
       setActionLoading(null);
     }
   };
 
-  // 🔥 यहाँ एंडपॉइंट को बैकएंड के submitDesignLink से मैच किया गया है
-  // अब एक साथ कई (multiple) links bhej sakte hain
+  // 🔥 The endpoint here has been matched with the backend's submitDesignLink
+  // Now multiple links can be sent at once
   const handleSubmitDesignLink = async (projectId, links) => {
     if (linkSubmitting) return;
     setLinkSubmitting(projectId);
 
     try {
-      // आपके designerController के मुताबिक एंडपॉइंट /api/designer/projects/:id/submit-design-link होना चाहिए 
-      // या जो भी आपने अपने designerRoutes में इस फंक्शन के लिए डिफाइन किया है
+      // According to your designerController, the endpoint should be /api/designer/projects/:id/submit-design-link 
+      // or whatever you have defined for this function in your designerRoutes
       const res = await fetch(`${BASE}/api/designer/projects/${projectId}/submit-design-link`, {
         method: 'PATCH',
         headers: {
@@ -265,14 +265,14 @@ export default function Projects() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(data.message || 'Submit fail ho gaya');
+        throw new Error(data.message || 'Submit failed');
       }
 
-      alert(data.message || 'Design link submit ho gaya!');
+      alert(data.message || 'Design link submitted!');
       fetchData(); 
 
     } catch (err) {
-      alert(err.message || 'Kuch galat hua. Dobara try karo.');
+      alert(err.message || 'Something went wrong. Try again.');
     } finally {
       setLinkSubmitting(null);
     }

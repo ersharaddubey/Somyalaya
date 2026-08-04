@@ -283,7 +283,7 @@ const createQuotation = async (req, res) => {
       note
     } = req.body;
     if (!amount) return res.status(400).json({
-      message: "Amount required hai"
+      message: "Amount is required"
     });
     let customer = customerId;
     let pName = projectName;
@@ -427,7 +427,7 @@ const createInvoice = async (req, res) => {
       note
     } = req.body;
     if (!customerId || !amount) return res.status(400).json({
-      message: "Customer aur amount required hai"
+      message: "Customer aur Amount is required"
     });
     if (!projectName) return res.status(400).json({
       message: "Project name required hai"

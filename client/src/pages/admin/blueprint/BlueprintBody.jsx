@@ -24,9 +24,9 @@ const BlueprintBody = ({
   if (designs.length === 0) {
     return <div className="rounded-2xl border overflow-hidden shadow-sm">
         <div className="text-center py-20 text-sm">
-          Koi blueprint nahi mila.{' '}
+          No blueprint found.{' '}
           <span className="cursor-pointer" onClick={onAddNew}>
-            Pehla add karo →
+            Add the first one →
           </span>
         </div>
       </div>;
