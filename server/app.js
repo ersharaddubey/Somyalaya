@@ -1,4 +1,3 @@
-cat > server/app.js << 'EOF'
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -47,7 +46,6 @@ const allowedOrigins = [
   "https://somyalayaweb.onrender.com" // 👈 Added Render Domain
 ];
 
-// Helper function to validate dynamic origins
 const checkOrigin = (origin, callback) => {
   if (!origin) return callback(null, true);
   if (allowedOrigins.includes(origin)) return callback(null, true);
@@ -56,7 +54,6 @@ const checkOrigin = (origin, callback) => {
   return callback(new Error(`CORS policy: ${origin} allowed nahi hai`), false);
 };
 
-// 🛠️ Socket.io Setup
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins,
@@ -71,7 +68,7 @@ io.on("connection", socket => {
     userSockets[userId] = socket.id;
     console.log(`User ${userId} joined socket ${socket.id}`);
   });
-  
+
   socket.on("disconnect", () => {
     for (const [uid, sid] of Object.entries(userSockets)) {
       if (sid === socket.id) {
@@ -85,7 +82,6 @@ io.on("connection", socket => {
 app.set("io", io);
 app.set("userSockets", userSockets);
 
-// 🛠️ CORS Middleware
 app.use(cors({
   origin: checkOrigin,
   credentials: true,
@@ -126,11 +122,9 @@ const { authLimiter } = require("./middleware/rateLimiterMiddleware");
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
 
-// 🛠️ Request size thresholding updates (UPDATED TO 50MB FOR IMAGES)
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// 🛠️ Sanitation layers pipeline (MongoDB Injection Shield)
 app.use((req, res, next) => {
   const sanitize = obj => {
     if (!obj || typeof obj !== 'object') return;
@@ -160,10 +154,6 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
-// ==========================================
-// 🚀 App API Routes
-// ==========================================
-
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
 app.use("/api", require("./routes/index"));
 app.use("/api/products", require("./routes/admin/productRoutes")); 
@@ -175,10 +165,6 @@ app.use('/api/designer', require('./routes/designer/designerRoutes'));
 app.use('/api/discover', discoverRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use("/api/payment", paymentRoutes);
-
-// ==========================================
-// 🚀 Serve Static Frontend & SPA Catch-All Route
-// ==========================================
 
 const buildPath = path.join(__dirname, "dist"); 
 
@@ -197,7 +183,7 @@ app.get(/(.*)/, (req, res) => {
   if (req.originalUrl.startsWith("/api")) {
     return res.status(404).json({ message: "API Route Not Found" });
   }
-  
+
   res.sendFile(path.join(buildPath, "index.html"), (err) => {
     if (err) {
       res.status(500).send("Build index.html not found. Check build path configuration.");
@@ -218,4 +204,3 @@ const PORT = process.env.PORT || 5001;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
 });
-EOF
