@@ -2,19 +2,24 @@
 
 @theme {
   --font-sans: "Poppins", sans-serif;
-
-  /* Only two colors used across this project */
-  --color-bg: #152530;
-  --color-card: #0078AA;
+  --color-bg: #10151C;
+  --color-card: #7C9A82;    /* muted sage green */
 }
 
-/* Base Body Styles */
+.bg-card {
+  background-color: rgba(124, 154, 130, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(124, 154, 130, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  color: #F2EFE9;
+}
+
 body {
   background: var(--color-bg);
-  min-height: 100vh;
-  color: #F5F0E8; /* readable light text on the dark background */
-  font-family: var(--font-sans);
+  color: #EDE6DA; /* warm ivory text */
 }
+
 
 /* Every card surface in the app uses this single class */
 .bg-card {
