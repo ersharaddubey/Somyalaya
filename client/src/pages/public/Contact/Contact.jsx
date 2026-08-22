@@ -66,7 +66,7 @@ export default function FullPageContact() {
               <span className="inline-block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.3em] px-4 py-2 rounded-2xl border bg-card">
                 CONNECT WITH STUDIO
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter mt-4 md:mt-6 leading-[1.1] sm:leading-[1.05]">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tighter mt-4 md:mt-6 leading-[1.1] sm:leading-[1.05]">
                 TRANSFORMING SPACES<br className="hidden sm:inline" /> INTO REALITIES.
               </h1>
               <p className="mt-4 md:mt-6 text-sm max-w-md leading-relaxed">
