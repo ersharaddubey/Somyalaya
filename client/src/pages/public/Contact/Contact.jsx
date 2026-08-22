@@ -95,7 +95,16 @@ export default function FullPageContact() {
                   <p className="text-sm font-semibold mt-1 transition-colors">+91 8922096699</p>
                 </div>
               </div>
-
+              <div className="group flex items-start gap-4 p-4 sm:p-5 rounded-3xl bg-card border transition-all bg-card">
+                <div className="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 mt-0.5">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest">CONSULTATION</p>
+                  <p className="text-sm font-semibold mt-1 transition-colors">+1 (917)9094940</p>
+                </div>
+              </div>
+              
               <div className="group flex items-start gap-4 p-4 sm:p-5 rounded-3xl bg-card border transition-all bg-card">
                 <div className="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
