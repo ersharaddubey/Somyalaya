@@ -177,13 +177,11 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// API 404 handler
-app.use("/api/*", (req, res) => {
-  res.status(404).json({ message: "API Route Not Found" });
-});
-
-// Baaki sab requests
+// 404 handler (Express 5 compatible)
 app.use((req, res) => {
+  if (req.originalUrl.startsWith("/api")) {
+    return res.status(404).json({ message: "API Route Not Found" });
+  }
   res.status(404).json({ 
     message: "This is API server only. Frontend is at https://somyalaya.vercel.app" 
   });
