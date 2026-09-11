@@ -40,7 +40,7 @@ const allowedOrigins = [
   "http://localhost:5173", 
   "http://localhost:3000", 
   "https://somyalaya.vercel.app",
-  "https://somyalaya-server.vercel.app"
+  "https://somyalaya-server.vercel.app",
   "https://somyalaya.com",        
   "https://www.somyalaya.com",
   "https://somyalayaweb.onrender.com" // 👈 Added Render Domain
