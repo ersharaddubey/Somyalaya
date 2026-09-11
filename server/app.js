@@ -35,15 +35,15 @@ connectDB()
 const app = express();
 const server = http.createServer(app);
 
-// 🛠️ Allowed Origins Array (Render URL Added Here)
+// 🛠️ Allowed Origins
 const allowedOrigins = [
   "http://localhost:5173", 
   "http://localhost:3000", 
   "https://somyalaya.vercel.app",
-  "https://somyalaya-server.vercel.app",
+  "https://somyalaya-fnyd.vercel.app",
   "https://somyalaya.com",        
   "https://www.somyalaya.com",
-  "https://somyalayaweb.onrender.com" // 👈 Added Render Domain
+  "https://somyalayaweb.onrender.com"
 ];
 
 const checkOrigin = (origin, callback) => {
@@ -154,6 +154,7 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
+// Routes
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
 app.use("/api", require("./routes/index"));
 app.use("/api/products", require("./routes/admin/productRoutes")); 
@@ -166,10 +167,7 @@ app.use('/api/discover', discoverRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use("/api/payment", paymentRoutes);
 
-const buildPath = path.join(__dirname, "dist"); 
-
-app.use(express.static(buildPath));
-
+// Health check
 app.get("/api/health", (req, res) => {
   const mongoose = require("mongoose");
   res.json({
@@ -179,18 +177,19 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.get(/(.*)/, (req, res) => {
-  if (req.originalUrl.startsWith("/api")) {
-    return res.status(404).json({ message: "API Route Not Found" });
-  }
+// API 404 handler
+app.use("/api/*", (req, res) => {
+  res.status(404).json({ message: "API Route Not Found" });
+});
 
-  res.sendFile(path.join(buildPath, "index.html"), (err) => {
-    if (err) {
-      res.status(500).send("Build index.html not found. Check build path configuration.");
-    }
+// Baaki sab requests
+app.use((req, res) => {
+  res.status(404).json({ 
+    message: "This is API server only. Frontend is at https://somyalaya.vercel.app" 
   });
 });
 
+// Global error handler
 app.use((err, req, res, next) => {
   console.error("GLOBAL ERROR:", err.stack);
   const isDev = process.env.NODE_ENV === "development";
@@ -200,6 +199,7 @@ app.use((err, req, res, next) => {
   });
 });
 
+// Vercel + Local support
 if (process.env.VERCEL) {
   module.exports = app;
 } else {
