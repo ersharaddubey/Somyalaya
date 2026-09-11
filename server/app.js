@@ -39,8 +39,8 @@ const server = http.createServer(app);
 const allowedOrigins = [
   "http://localhost:5173", 
   "http://localhost:3000", 
-  "https://somyalaya.up.railway.app", 
-  "https://accurate.up.railway.app",
+  "https://somyalaya.vercel.app",
+  "https://somyalaya-server.vercel.app"
   "https://somyalaya.com",        
   "https://www.somyalaya.com",
   "https://somyalayaweb.onrender.com" // 👈 Added Render Domain
@@ -200,7 +200,11 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5001;
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  const PORT = process.env.PORT || 5001;
+  server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
