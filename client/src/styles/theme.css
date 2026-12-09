@@ -187,6 +187,32 @@ img {
   background: var(--sy-brand-soft);
 }
 
+/* Consistent neutral controls across public, customer, designer and admin screens. */
+button.bg-surface,
+button.bg-surface-soft {
+  color: var(--sy-ink);
+  border-color: var(--sy-line);
+}
+
+button.bg-surface:hover:not(:disabled),
+button.bg-surface-soft:hover:not(:disabled) {
+  color: var(--sy-brand);
+  border-color: var(--sy-brand);
+  background: var(--sy-brand-soft);
+}
+
+input.bg-surface,
+select.bg-surface,
+textarea.bg-surface {
+  color: var(--sy-ink);
+  border-color: var(--sy-line);
+}
+
+input.bg-surface::placeholder,
+textarea.bg-surface::placeholder {
+  color: var(--sy-muted);
+}
+
 
 @keyframes sy-fade-in {
   from { opacity: 0; transform: translateY(10px); }
