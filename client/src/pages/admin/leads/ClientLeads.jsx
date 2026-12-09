@@ -103,7 +103,7 @@ const ClientLeads = () => {
             contactLeads.map(lead => (
               <div
                 key={lead._id}
-                className="border rounded-xl p-4 bg-card shadow-sm flex justify-between items-start gap-4"
+                className="border rounded-xl p-4 bg-surface shadow-sm flex justify-between items-start gap-4"
               >
                 <div className="text-sm space-y-1">
                   <p className="font-semibold">{lead.name} — {lead.email}</p>
