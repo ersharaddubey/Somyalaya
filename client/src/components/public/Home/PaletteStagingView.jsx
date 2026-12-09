@@ -199,7 +199,7 @@ const PaletteStagingView = () => {
       </main>
 
       
-      {selectedItem && <div className="fixed inset-0 bg-card  z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
+      {selectedItem && <div className="fixed inset-0 bg-ink/60 bg-card  z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
           <div className="border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
             <div className="md:w-1/2 aspect-square bg-card">
               <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover opacity-90" />
