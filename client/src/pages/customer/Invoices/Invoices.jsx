@@ -152,12 +152,12 @@ const Invoices = () => {
           {payError}
         </div>}
 
-      {invoices.length === 0 ? <div className="text-center py-24 border bg-card backdrop-blur-md shadow-[var(--)] rounded-3xl">
+      {invoices.length === 0 ? <div className="text-center py-24 border bg-card  shadow-md rounded-3xl">
           <p className="text-5xl mb-4 opacity-70">🧾</p>
           <p className="font-bold uppercase tracking-wider text-xs">No invoice found.</p>
           <p className="text-xs mt-1">When the designer approves the invoice, it will show here.</p>
         </div> : <div className="space-y-4 max-w-5xl">
-          {invoices.map(inv => <div key={inv._id} className="bg-card backdrop-blur-md border rounded-2xl p-6 transition-all duration-300 shadow-[var(--)]">
+          {invoices.map(inv => <div key={inv._id} className="bg-card  border rounded-2xl p-6 transition-all duration-300 shadow-md">
               <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
                 <div className="flex-1 w-full">
                   <div className="flex items-center gap-3 mb-3">
