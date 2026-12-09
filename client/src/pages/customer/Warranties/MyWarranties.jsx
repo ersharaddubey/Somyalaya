@@ -40,7 +40,7 @@ const MyWarranties = () => {
     },
     unknown: {
       label: "—",
-      color: "bg-card  border "
+      color: "bg-surface  border "
     }
   };
   const filtered = filter === "all" ? warranties : warranties.filter(w => w.status === filter);
@@ -72,7 +72,7 @@ const MyWarranties = () => {
         label: "Expired"
       }].map(tab => <button key={tab.id} onClick={() => setFilter(tab.id)} className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${filter === tab.id ? "  " : "   "}`}>
             {tab.label}
-            <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${filter === tab.id ? " " : "bg-card "}`}>
+            <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${filter === tab.id ? " " : "bg-surface "}`}>
               {counts[tab.id]}
             </span>
           </button>)}
