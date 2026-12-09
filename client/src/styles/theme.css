@@ -142,6 +142,10 @@ img {
   box-shadow: var(--sy-shadow-sm);
 }
 
+.sy-image-overlay {
+  background: linear-gradient(to top, rgb(40 37 31 / 72%), transparent);
+}
+
 .sy-surface-soft {
   background: var(--sy-surface-soft);
   border: 1px solid var(--sy-line);
