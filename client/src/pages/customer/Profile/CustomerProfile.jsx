@@ -126,15 +126,15 @@ const CustomerProfile = () => {
       <div className="max-w-4xl mx-auto px-4 space-y-6">
 
         
-        {message && <div className="fixed top-6 right-6 z-50 p-4 rounded-xl bg-card backdrop-blur-xl border text-xs font-bold tracking-wider shadow-[var(--)] animate-slide-in">
+        {message && <div className="fixed top-6 right-6 z-50 p-4 rounded-xl bg-card  border text-xs font-bold tracking-wider shadow-md animate-slide-in">
             {message}
           </div>}
 
         
-        <div className="backdrop-blur-md rounded-2xl overflow-hidden border shadow-[var(--)] relative">
+        <div className=" rounded-2xl overflow-hidden border shadow-md relative">
           
           
-          <div className="h-44 bg-gradient-to-r relative border-b overflow-hidden">
+          <div className="h-44 bg-surface-soft relative border-b overflow-hidden">
             {profile.coverImage ? <img src={profile.coverImage} alt="cover" className="w-full h-full object-cover opacity-90 transition-opacity duration-300" /> : <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#8C6E42_1px,transparent_1px)] [background-size:16px_16px]"></div>}
           </div>
 
@@ -149,7 +149,7 @@ const CustomerProfile = () => {
               
               
               <div className="absolute -top-16 left-6 sm:static sm:transform-none">
-                <div className="w-28 h-28 rounded-full bg-card backdrop-blur-xl border-4 overflow-hidden flex items-center justify-center text-4xl font-extrabold shadow-[var(--)] uppercase select-none transition-transform hover:scale-105">
+                <div className="w-28 h-28 rounded-full bg-card  border-4 overflow-hidden flex items-center justify-center text-4xl font-extrabold shadow-md uppercase select-none transition-transform hover:scale-105">
                   {profile.profileImage ? <img src={profile.profileImage} alt="profile" className="w-full h-full object-cover" /> : profile.name ? profile.name[0] : "C"}
                 </div>
               </div>
@@ -181,7 +181,7 @@ const CustomerProfile = () => {
         </div>
 
         
-        <div className="backdrop-blur-md rounded-2xl p-6 border shadow-[var(--)] space-y-6">
+        <div className=" rounded-2xl p-6 border shadow-md space-y-6">
           <div className="flex justify-between items-center border-b pb-4">
             <h3 className="text-xs font-bold uppercase tracking-widest">Personal Specifications</h3>
             {editing && <span className="text-[9px] font-black uppercase tracking-widest animate-pulse bg-card px-2.5 py-1 rounded-md border">
