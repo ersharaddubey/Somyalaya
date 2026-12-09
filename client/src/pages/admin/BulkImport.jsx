@@ -96,7 +96,7 @@ const BulkImport = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 bg-card rounded-xl shadow-md border">
+    <div className="max-w-xl mx-auto mt-10 p-6 bg-surface rounded-xl shadow-md border">
       <h2 className="text-2xl font-bold mb-4 text-center">Bulk Import Carpets</h2>
       <p className="text-sm mb-6 text-center">
         Drop or select your generated CSV file of 500 carpets here.
@@ -110,8 +110,8 @@ const BulkImport = () => {
         onDrop={handleDrop}
         className={`relative p-8 border-2 border-dashed rounded-lg text-center transition-colors duration-200 ${
           isDragActive 
-            ? ' bg-card' 
-            : '  bg-card'
+            ? ' bg-surface' 
+            : '  bg-surface'
         }`}
       >
         <input
@@ -157,7 +157,7 @@ const BulkImport = () => {
               setFile(null);
               setMessage({ type: '', text: '', details: null });
             }}
-            className="flex-1 px-4 py-2 bg-card rounded-lg font-medium transition"
+            className="flex-1 px-4 py-2 bg-surface rounded-lg font-medium transition"
             disabled={loading}
           >
             Cancel
@@ -168,7 +168,7 @@ const BulkImport = () => {
           disabled={!file || loading}
           className={`flex-1 px-4 py-2 rounded-lg font-medium transition text-center ${
             !file || loading
-              ? 'bg-card  cursor-not-allowed'
+              ? 'bg-surface  cursor-not-allowed'
               : '   font-bold'
           }`}
         >
