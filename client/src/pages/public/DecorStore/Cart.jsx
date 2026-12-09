@@ -41,7 +41,7 @@ const CartPage = () => {
         <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-8">Your Cart</h1>
 
         {items.length === 0 ? (
-          <div className="text-center py-24 border bg-card backdrop-blur-md rounded-3xl">
+          <div className="text-center py-24 border bg-card  rounded-3xl">
             <p className="text-5xl mb-4 opacity-70">🛒</p>
             <p className="font-bold uppercase tracking-wider text-xs mb-4">Your cart is empty.</p>
             <Link to="/decor-store" className="font-black text-xs uppercase tracking-widest hover:underline">
@@ -52,7 +52,7 @@ const CartPage = () => {
           <>
             <div className="space-y-4 mb-8">
               {items.map(item => (
-                <div key={item._id} className="flex items-center gap-4 bg-card border backdrop-blur-md rounded-2xl p-4">
+                <div key={item._id} className="flex items-center gap-4 bg-card border  rounded-2xl p-4">
                   <div className="w-20 h-20 rounded-xl overflow-hidden bg-card shrink-0 border">
                     {item.image ? (
                       <img src={getImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
@@ -98,7 +98,7 @@ const CartPage = () => {
               ))}
             </div>
 
-            <div className="bg-card border backdrop-blur-md rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-card border  rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <p className="text-xs uppercase font-bold tracking-widest">Total Amount</p>
                 <p className="text-2xl font-black">₹{total.toLocaleString('en-IN')}</p>
