@@ -21,7 +21,7 @@ const finalizePaidOrder=async(order,providerPaymentId)=>{
  const paid=await Order.findOneAndUpdate({_id:order._id,paymentStatus:"pending"},{$set:{paymentStatus:"paid",orderStatus:"confirmed",paidAt:new Date(),...(providerPaymentId?{razorpayPaymentId:providerPaymentId}:{})}},{new:true});
  if(!paid)return Order.findById(order._id);
  for(const item of paid.items){
-  const result=await Product.updateOne({_id:item.product,"sizes.size":item.size,"sizes.stock":{$gte:item.quantity}},{$inc:{"sizes.$.stock":-item.quantity}});
+  const result=await Product.updateOne({_id:item.product,sizes:{$elemMatch:{size:item.size,stock:{$gte:item.quantity}}}},{$inc:{"sizes.$.stock":-item.quantity}});
   if(!result.modifiedCount)console.error("Paid order stock reconciliation required",String(paid._id),String(item.product),item.size);
  }
  await Cart.findOneAndUpdate({customer:paid.customer},{$set:{items:[]}});
