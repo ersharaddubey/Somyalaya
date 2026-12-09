@@ -128,9 +128,9 @@ const ImageUpload = ({
   return <div className={`space-y-2 ${className}`}>
       {label && <p className="text-xs font-semibold uppercase tracking-wider">{label}</p>}
 
-      {mode === 'single' && <input type="file" accept={accept} onChange={handleSingle} disabled={loading || disabled} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />}
+      {mode === 'single' && <input type="file" accept={accept} onChange={handleSingle} disabled={loading || disabled} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-surface cursor-pointer" />}
 
-      {mode === 'multiple' && <input type="file" accept={accept} multiple onChange={handleMultiple} disabled={loading || disabled} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />}
+      {mode === 'multiple' && <input type="file" accept={accept} multiple onChange={handleMultiple} disabled={loading || disabled} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-surface cursor-pointer" />}
 
       {mode === 'fields' && <div className="space-y-3">
           {fields.map(({
@@ -139,9 +139,9 @@ const ImageUpload = ({
         label: fieldLabel
       }) => <div key={name}>
               <label className="text-xs block mb-1">{fieldLabel || name}</label>
-              <input type="file" accept={accept} multiple={maxCount > 1} ref={el => inputRefs.current[name] = el} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-card cursor-pointer" />
+              <input type="file" accept={accept} multiple={maxCount > 1} ref={el => inputRefs.current[name] = el} className="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold bg-surface cursor-pointer" />
             </div>)}
-          <button onClick={handleFields} disabled={loading} className="px-5 py-2.5 rounded-xl text-sm font-medium bg-card transition disabled:opacity-50">
+          <button onClick={handleFields} disabled={loading} className="px-5 py-2.5 rounded-xl text-sm font-medium bg-surface transition disabled:opacity-50">
             {loading ? 'Uploading...' : 'Upload'}
           </button>
         </div>}
