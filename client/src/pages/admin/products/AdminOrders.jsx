@@ -67,7 +67,7 @@ export default function AdminOrders() {
               className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                 filter === s
                   ? 'bg-card  shadow-md'
-                  : 'bg-card/[0.04]  border  bg-card/[0.08] '
+                  : 'bg-surface-soft  border  bg-surface-soft '
               }`}
             >
               {s}
@@ -81,7 +81,7 @@ export default function AdminOrders() {
           <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2"></div>
         </div>
       ) : orders.length === 0 ? (
-        <div className="text-center py-24 border bg-card/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
+        <div className="text-center py-24 border bg-surface-soft rounded-3xl  shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛍️</p>
           <p className="font-bold uppercase tracking-wider text-xs">No order found.</p>
         </div>
@@ -90,7 +90,7 @@ export default function AdminOrders() {
           {orders.map(order => (
             <div
               key={order._id}
-              className="bg-card/[0.03] border rounded-2xl p-6 shadow-xl transition-all"
+              className="bg-surface-soft border rounded-2xl p-6 shadow-xl transition-all"
             >
               {/* HEADER ROW */}
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-5 pb-5 border-b">
@@ -138,7 +138,7 @@ export default function AdminOrders() {
               </div>
 
               {/* SHIPPING ADDRESS */}
-              <div className="bg-card/[0.02] rounded-xl p-4 mb-4 border">
+              <div className="bg-surface-soft rounded-xl p-4 mb-4 border">
                 <p className="text-[10px] font-black uppercase tracking-widest mb-1.5">Shipping Address</p>
                 <p className="text-xs leading-relaxed">
                   {order.shippingAddress?.fullName}, {order.shippingAddress?.addressLine}, {order.shippingAddress?.city}, {order.shippingAddress?.state} - {order.shippingAddress?.pincode}
@@ -146,7 +146,7 @@ export default function AdminOrders() {
               </div>
 
               {/* ITEMS */}
-              <div className="bg-card/[0.02] rounded-xl border overflow-hidden">
+              <div className="bg-surface-soft rounded-xl border overflow-hidden">
                 <p className="text-[10px] font-black uppercase tracking-widest px-4 pt-3.5 pb-1">
                   Items ({order.items?.length || 0})
                 </p>
@@ -160,7 +160,7 @@ export default function AdminOrders() {
                     </div>
                   ))}
                 </div>
-                <div className="border-t px-4 py-3.5 flex justify-between items-center bg-card/[0.015]">
+                <div className="border-t px-4 py-3.5 flex justify-between items-center bg-surface-soft">
                   <span className="text-[10px] font-black uppercase tracking-widest">Total</span>
                   <span className="text-base font-black">₹{order.totalAmount?.toLocaleString('en-IN')}</span>
                 </div>
