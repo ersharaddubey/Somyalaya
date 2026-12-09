@@ -177,9 +177,7 @@ const CategorySlider = () => {
 
         
         <div className="relative">
-          <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2" style={{
-          scrollSnapType: 'x mandatory'
-        }}>
+          <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2 sy-horizontal-scroll" >
             {designCategories[activeTab].items.map((cat, idx) => <Link key={idx} to={`/Blueprint/${cat.slug}`} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-card border rounded-2xl py-12 px-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1.5 group snap-start cursor-pointer">
                 <div className="h-16 w-16 rounded-2xl bg-card border flex items-center justify-center 0 shadow-inner transition-all duration-300 group-hover:rotate-3">
                   {cat.icon}
@@ -200,12 +198,7 @@ const CategorySlider = () => {
 
       </div>
 
-      <style dangerouslySetInnerHTML={{
-      __html: `
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `
-    }} />
+      
     </section>;
 };
 export default CategorySlider;

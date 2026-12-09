@@ -213,9 +213,9 @@ const Discover = () => {
             <div className="flex justify-start">
               <div className="bg-card/[0.04] border rounded-3xl px-6 py-4 rounded-tl-none flex items-center gap-2">
                 <div className="flex gap-1">
-                  <div className="w-2 h-2 bg-card rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                  <div className="w-2 h-2 bg-card rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                  <div className="w-2 h-2 bg-card rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                  <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-1"></div>
+                  <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-2"></div>
+                  <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-3"></div>
                 </div>
               </div>
             </div>
@@ -261,7 +261,7 @@ const Discover = () => {
 
         {/* Infinite Scroller Track Container (Reverse order setup layout for variation) */}
         <div className="flex-1 overflow-hidden relative w-full rounded-2xl">
-          <div className="absolute top-0 left-0 right-0 animate-infinite-vertical flex flex-col gap-4" style={{ animationDuration: '35s' }}>
+          <div className="absolute top-0 left-0 right-0 animate-infinite-vertical flex flex-col gap-4 sy-infinite-track">
             {/* First Set of Images */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
               <div key={`right-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">

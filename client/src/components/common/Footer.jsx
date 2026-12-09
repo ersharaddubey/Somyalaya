@@ -6,7 +6,7 @@ const Footer = () => {
     <footer className="pt-24 pb-12 px-6 md:px-12 border-t font-sans relative overflow-hidden">
       
       {/* Background Architectural Subtle Pattern Grid Line */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8C6E4203_1px,transparent_1px),linear-gradient(to_bottom,#8C6E4203_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+      <div className="absolute inset-0 sy-architectural-grid pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
