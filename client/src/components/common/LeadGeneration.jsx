@@ -422,7 +422,7 @@ export default function LeadGeneration({
       opacity: 1
     }} exit={{
       opacity: 0
-    }} className="fixed inset-0 z-[70] flex items-center justify-center p-4 backdrop-blur-md" onClick={handleClose}>
+    }} className="fixed inset-0 z-[70] flex items-center justify-center p-4 " onClick={handleClose}>
           <motion.div initial={{
         scale: 0.92,
         opacity: 0,
@@ -439,7 +439,7 @@ export default function LeadGeneration({
         type: 'spring',
         damping: 24,
         stiffness: 280
-      }} className="relative max-w-xl w-full rounded-2xl overflow-hidden backdrop-blur-2xl border" onClick={e => e.stopPropagation()}>
+      }} className="relative max-w-xl w-full rounded-2xl overflow-hidden  border" onClick={e => e.stopPropagation()}>
             <button onClick={handleClose} className="absolute top-4 right-4 z-10 p-2 bg-card rounded-full transition">
               <X size={20} className="" />
             </button>
