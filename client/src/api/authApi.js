@@ -6,6 +6,10 @@ const api = axios.create({
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (config.method && config.method.toLowerCase() !== 'get') {
+    config.headers['X-Request-Nonce'] = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+    config.headers['X-Request-Timestamp'] = Date.now().toString();
+  }
   return config;
 });
 export const registerApi = data => api.post('/register', data);
