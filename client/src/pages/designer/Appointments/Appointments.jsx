@@ -162,12 +162,12 @@ export default function Appointments() {
         </div>}
 
       
-      {msg.text && <div className={`p-4 rounded-xl text-xs font-bold tracking-wide border shadow-[var(--)] transition-all ${msg.type === 'error' ? '  ' : 'bg-card backdrop-blur-md  '}`}>
+      {msg.text && <div className={`p-4 rounded-xl text-xs font-bold tracking-wide border shadow-md transition-all ${msg.type === 'error' ? '  ' : 'bg-card   '}`}>
           {msg.text}
         </div>}
 
       
-      {appointments.length === 0 ? <div className="rounded-2xl p-16 text-center border shadow-[var(--)]">
+      {appointments.length === 0 ? <div className="rounded-2xl p-16 text-center border shadow-md">
           <div className="text-3xl mb-3 opacity-60">📅</div>
           <p className="text-xs uppercase tracking-widest font-black">Matrix Empty</p>
           <p className="text-xs mt-1 font-medium">No new schedules loaded into your panel at this timestamp.</p>
@@ -175,7 +175,7 @@ export default function Appointments() {
           {appointments.map(a => {
         const s = (a.status || '').toLowerCase().trim();
         const cardStyle = s === 'rescheduled' ? '  shadow-lg' : s === 'confirmed' ? ' ' : s === 'cancelled' || s === 'rejected_by_designer' ? '  opacity-50' : s === 'completed' ? 'bg-card  opacity-40' : ' ';
-        return <div key={a._id} className={`rounded-2xl p-5 border shadow-[var(--)] transition-all duration-200 hover:scale-[1.005] ${cardStyle}`}>
+        return <div key={a._id} className={`rounded-2xl p-5 border shadow-md transition-all duration-200 hover:scale-[1.005] ${cardStyle}`}>
                 <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
                   
                   
