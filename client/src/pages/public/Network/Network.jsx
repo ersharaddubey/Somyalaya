@@ -144,13 +144,13 @@ export default function CityInteriorServices() {
   return (
     <>
       {networkSEO}
-      <div className="min-h-screen antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12">
+      <div className="min-h-screen antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12 bg-paper text-ink">
         <h1 className="sr-only">City-Wise Interior Design Services | Somyalaya</h1>
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
           
           {/* FIXED SIDEBAR: Responsive layout that turns into a horizontal bar on mobile */}
-          <div className="md:col-span-1 border rounded-2xl p-4 md:p-5 md:bg-transparent md:sticky md:top-28 z-20 w-full">
+          <div className="md:col-span-1 border border-line bg-canvas rounded-2xl p-4 md:p-5 md:sticky md:top-28 z-20 w-full">
             <p className="text-[10px] font-bold uppercase tracking-widest mb-3 md:mb-4 px-2 text-left opacity-50">
               COLLECTIONS
             </p>
@@ -235,7 +235,7 @@ export default function CityInteriorServices() {
                               <div className="absolute inset-0 sy-image-overlay to-transparent" />
                             </div>
                           ) : (
-                            <div className="absolute inset-0 bg-surface-soft  to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-b from-canvas/30 to-transparent" />
                           )}
                         </div>
 
