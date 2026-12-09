@@ -146,7 +146,7 @@ const Discover = () => {
     <div className="fixed inset-x-0 top-20 bottom-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden z-40 mt-24">
       
       {/* LEFT SIDEBAR - AUTOMATIC INFINITE UP-SLIDER */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r backdrop-blur-xl p-4 overflow-hidden relative">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r border-line bg-surface p-4 overflow-hidden relative">
         <div className="flex items-center gap-2 px-1 mb-3 shrink-0 z-10 bg-transparent">
           <Sparkles className="w-4 h-4 animate-pulse" />
           <span className="text-[10px] font-bold tracking-widest uppercase">Featured Spaces</span>
@@ -157,13 +157,13 @@ const Discover = () => {
           <div className="absolute top-0 left-0 right-0 animate-infinite-vertical flex flex-col gap-4">
             {/* First Set of Images */}
             {TRENDS_IMAGES.map((src, i) => (
-              <div key={`left-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
+              <div key={`left-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
                 <img src={src} alt="Interior Concept" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
             {/* Duplicated Set for Smooth Endless Looping */}
             {TRENDS_IMAGES.map((src, i) => (
-              <div key={`left-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
+              <div key={`left-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
                 <img src={src} alt="Interior Concept Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
@@ -173,8 +173,8 @@ const Discover = () => {
       </aside>
 
       {/* CENTER CHAT MAIN INTERFACE */}
-      <div className="col-span-1 lg:col-span-8 flex flex-col h-full overflow-hidden bg-gradient-to-b from-transparent">
-        <div className="p-6 border-b shrink-0 backdrop-blur-xl flex items-center justify-between">
+      <div className="col-span-1 lg:col-span-8 flex flex-col h-full overflow-hidden bg-paper">
+        <div className="p-6 border-b border-line bg-surface shrink-0 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-semibold tracking-wide">Interior Design Assistant</h1>
             <p className="text-sm">Ask anything — concepts, materials, or structural processes</p>
@@ -188,7 +188,7 @@ const Discover = () => {
         <main className="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
           {messages.map(msg => (
             <div key={msg.id} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[85%] md:max-w-[70%] rounded-3xl px-6 py-4 text-[15px] leading-relaxed border ${msg.type === 'user' ? 'bg-gradient-to-br    rounded-tr-none  shadow-[0_4px_24px_rgba(99,102,241,0.15)]' : msg.isInfo ? 'bg-card/[0.08]   rounded-tl-none' : 'bg-card/[0.04]   rounded-tl-none'}`}>
+              <div className={`max-w-[85%] md:max-w-[70%] rounded-3xl px-6 py-4 text-[15px] leading-relaxed border ${msg.type === 'user' ? 'bg-brand text-surface border-brand rounded-tr-none shadow-sm' : msg.isError ? 'bg-accent-soft text-ink border-accent rounded-tl-none' : 'bg-surface-soft text-ink border-line rounded-tl-none'}`}>
                 <p className="whitespace-pre-line">{msg.text}</p>
                 {msg.isDesignerFaq && msg.designerName && (
                   <a href={`/designers/${msg.designerId}`} className="inline-block mt-4 text-xs font-medium underline transition-colors">
@@ -211,7 +211,7 @@ const Discover = () => {
 
           {loading && (
             <div className="flex justify-start">
-              <div className="bg-card/[0.04] border rounded-3xl px-6 py-4 rounded-tl-none flex items-center gap-2">
+              <div className="bg-surface-soft border rounded-3xl px-6 py-4 rounded-tl-none flex items-center gap-2">
                 <div className="flex gap-1">
                   <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-1"></div>
                   <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-2"></div>
@@ -223,11 +223,11 @@ const Discover = () => {
           <div ref={messagesEndRef} />
         </main>
 
-        <div className="p-6 border-t backdrop-blur-xl relative">
+        <div className="p-6 border-t border-line bg-surface relative">
           {suggestions.length > 0 && (
-            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-card border rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl z-50 max-h-60 overflow-y-auto">
+            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-surface border border-line rounded-2xl overflow-hidden shadow-lg z-50 max-h-60 overflow-y-auto">
               {suggestions.map((s, i) => (
-                <button key={i} onClick={() => sendMessage(s)} className="w-full text-left px-5 py-3.5 text-sm bg-card transition-colors border-b last:border-b-0">
+                <button key={i} onClick={() => sendMessage(s)} className="w-full text-left px-5 py-3.5 text-sm bg-surface text-ink hover:bg-surface-soft transition-colors border-b border-line last:border-b-0">
                   {s}
                 </button>
               ))}
@@ -240,10 +240,10 @@ const Discover = () => {
             </div>
           )}
 
-          <div className="bg-card/[0.03] border rounded-3xl p-2 transition-all bg-card/[0.05]">
+          <div className="bg-surface-soft border border-line rounded-3xl p-2 transition-all">
             <div className="flex items-center gap-3 px-4">
               <textarea ref={inputRef} value={input} onChange={handleInputChange} onKeyDown={handleKeyDown} placeholder="Ask anything about interior design..." rows={1} className="flex-1 bg-transparent outline-none resize-none py-4 text-[15px]" />
-              <button onClick={() => sendMessage()} disabled={!input.trim() || loading} className="bg-card px-8 py-3 rounded-2xl font-semibold shadow-none border-none tracking-normal normal-case bg-card active:scale-100 shrink-0">
+              <button onClick={() => sendMessage()} disabled={!input.trim() || loading} className="sy-button-primary px-8 py-3 rounded-2xl font-semibold shadow-none tracking-normal normal-case active:scale-100 shrink-0">
                 Send
               </button>
             </div>
@@ -253,7 +253,7 @@ const Discover = () => {
       </div>
 
       {/* RIGHT SIDEBAR - AUTOMATIC INFINITE UP-SLIDER */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-l backdrop-blur-xl p-4 overflow-hidden relative">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-l  p-4 overflow-hidden relative">
         <div className="flex items-center gap-2 px-1 mb-3 shrink-0 z-10 bg-transparent">
           <MessageSquare className="w-4 h-4" />
           <span className="text-[10px] font-bold tracking-widest uppercase">Hot Trends</span>
@@ -264,13 +264,13 @@ const Discover = () => {
           <div className="absolute top-0 left-0 right-0 animate-infinite-vertical flex flex-col gap-4 sy-infinite-track">
             {/* First Set of Images */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
-              <div key={`right-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
+              <div key={`right-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
                 <img src={src} alt="Trending Interior" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
             {/* Duplicated Set for Seamless Looping */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
-              <div key={`right-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-card/[0.02]">
+              <div key={`right-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
                 <img src={src} alt="Trending Interior Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
