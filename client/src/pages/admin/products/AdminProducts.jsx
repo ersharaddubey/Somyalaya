@@ -480,7 +480,7 @@ export default function AdminProducts() {
 
         <div className="mb-6 bg-surface-soft p-4 rounded-2xl border">
           <label className="text-[10px] font-black uppercase tracking-wider mb-2 block">Upload Assets</label>
-          <input type="file" accept="image/*" multiple onChange={handleImageChange} className="text-xs block w-full file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase bg-card file:cursor-pointer transition-all" />
+          <input type="file" accept="image/*" multiple onChange={handleImageChange} className="text-xs block w-full file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase bg-surface file:cursor-pointer transition-all" />
           {imagePreviews.length > 0 && (
             <div className="flex gap-2.5 flex-wrap mt-3 pt-3 border-t">
               {imagePreviews.map((src, i) => (
@@ -491,10 +491,10 @@ export default function AdminProducts() {
         </div>
 
         <div className="flex gap-3 pt-4 border-t">
-          <button role="button" type="button" onClick={() => setShowModal(false)} className="flex-1 bg-card border px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-colors">
+          <button role="button" type="button" onClick={() => setShowModal(false)} className="flex-1 bg-surface border px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest bg-surface transition-colors">
             Cancel
           </button>
-          <button role="button" type="button" disabled={saving} onClick={handleSubmit} className="flex-1 bg-card px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50 transition-opacity shadow-lg">
+          <button role="button" type="button" disabled={saving} onClick={handleSubmit} className="flex-1 bg-surface px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest disabled:opacity-50 transition-opacity shadow-lg">
             {saving ? 'Saving...' : isEditing ? 'Update Product' : 'Create Product'}
           </button>
         </div>
@@ -514,9 +514,9 @@ export default function AdminProducts() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search products..."
-            className="flex-1 sm:w-56 px-4 py-2.5 rounded-xl bg-card border text-sm outline-none shadow-sm transition-all"
+            className="flex-1 sm:w-56 px-4 py-2.5 rounded-xl bg-surface border text-sm outline-none shadow-sm transition-all"
           />
-          <button role="button" onClick={() => (showModal ? setShowModal(false) : handleAddNew())} className="bg-card bg-card px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest whitespace-nowrap transition-all shadow-md active:scale-95">
+          <button role="button" onClick={() => (showModal ? setShowModal(false) : handleAddNew())} className="bg-surface bg-surface px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest whitespace-nowrap transition-all shadow-md active:scale-95">
             {showModal ? '✕ Cancel' : '+ Add Product'}
           </button>
         </div>
@@ -530,7 +530,7 @@ export default function AdminProducts() {
         <div className="text-center py-24 border bg-surface-soft rounded-3xl  shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛋️</p>
           <p className="font-bold uppercase tracking-wider text-xs mb-4">There is no product.</p>
-          <button role="button" onClick={handleAddNew} className="bg-card px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-all">
+          <button role="button" onClick={handleAddNew} className="bg-surface px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest bg-surface transition-all">
             + Add First Product
           </button>
         </div>
@@ -551,7 +551,7 @@ export default function AdminProducts() {
               <>
                 <button
                   onClick={() => setShowBulkBar(v => !v)}
-                  className="bg-card px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest"
+                  className="bg-surface px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest"
                 >
                   Bulk Update ({selectedIds.length})
                 </button>
@@ -644,7 +644,7 @@ export default function AdminProducts() {
               <button
                 onClick={handleBulkApply}
                 disabled={bulkSaving}
-                className="bg-card px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest disabled:opacity-50"
+                className="bg-surface px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest disabled:opacity-50"
               >
                 {bulkSaving ? 'Applying...' : `Apply to ${selectedIds.length}`}
               </button>
@@ -686,7 +686,7 @@ export default function AdminProducts() {
                       </div>
                       <p className="text-[10px] font-bold uppercase mb-3">{item.sizes?.length || 0} size variant(s)</p>
                       <div className="flex gap-2">
-                        <button role="button" onClick={() => handleEdit(item)} className="flex-1 bg-card bg-card px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
+                        <button role="button" onClick={() => handleEdit(item)} className="flex-1 bg-surface bg-surface px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
                           Edit
                         </button>
                         <button role="button" onClick={() => handleDelete(item._id)} className="flex-1 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">
@@ -708,7 +708,7 @@ export default function AdminProducts() {
             <div className="flex justify-center mt-8">
               <button
                 onClick={() => setVisibleCount(v => v + PAGE_SIZE)}
-                className="bg-card bg-card border px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all"
+                className="bg-surface bg-surface border px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all"
               >
                 View More ({products.length - visibleCount} left)
               </button>
