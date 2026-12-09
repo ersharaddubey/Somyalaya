@@ -131,7 +131,7 @@ const Invoices = () => {
         </div>
 
         
-        <div className="backdrop-blur-md rounded-2xl overflow-hidden border shadow-[var(--)]">
+        <div className=" rounded-2xl overflow-hidden border shadow-md">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
@@ -166,7 +166,7 @@ const Invoices = () => {
       </div>
 
       
-      {showModal && <div className="fixed inset-0 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in">
+      {showModal && <div className="fixed inset-0  flex items-center justify-center p-4 z-50 animate-fade-in">
           <form onSubmit={handleSubmitInvoice} className="border  rounded-2xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="border-b pb-3">
               <h2 className="text-sm font-bold uppercase tracking-widest">New Milestone Invoice</h2>
