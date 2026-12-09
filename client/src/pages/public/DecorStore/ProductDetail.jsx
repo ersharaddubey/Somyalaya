@@ -395,7 +395,7 @@ const ProductDetail = () => {
             </div>
 
             {/* Talk to Our Expert */}
-            <div className="mb-6 border rounded-lg p-5 bg-card backdrop-blur-md">
+            <div className="mb-6 border rounded-lg p-5 bg-card ">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm font-bold tracking-wide uppercase">Talk To Our Expert</span>
                 <div className="flex items-center gap-2">
