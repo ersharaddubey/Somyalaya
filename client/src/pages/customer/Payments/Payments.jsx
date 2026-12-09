@@ -75,7 +75,7 @@ const Payments = () => {
           email: localStorage.getItem("userEmail") || ""
         },
         theme: {
-          color: "#8C6E42"
+          color: "#315B50"
         }
       };
       const rzp = new window.Razorpay(options);
