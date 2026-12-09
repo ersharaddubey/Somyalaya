@@ -213,9 +213,9 @@ const Discover = () => {
             <div className="flex justify-start">
               <div className="bg-surface-soft border rounded-3xl px-6 py-4 rounded-tl-none flex items-center gap-2">
                 <div className="flex gap-1">
-                  <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-1"></div>
-                  <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-2"></div>
-                  <div className="w-2 h-2 bg-card rounded-full animate-bounce sy-typing-dot-3"></div>
+                  <div className="w-2 h-2 bg-surface rounded-full animate-bounce sy-typing-dot-1"></div>
+                  <div className="w-2 h-2 bg-surface rounded-full animate-bounce sy-typing-dot-2"></div>
+                  <div className="w-2 h-2 bg-surface rounded-full animate-bounce sy-typing-dot-3"></div>
                 </div>
               </div>
             </div>
@@ -235,7 +235,7 @@ const Discover = () => {
           )}
 
           {suggestLoading && suggestions.length === 0 && (
-            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-card border rounded-2xl px-5 py-3 text-xs z-50">
+            <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-surface border rounded-2xl px-5 py-3 text-xs z-50">
               Searching...
             </div>
           )}
