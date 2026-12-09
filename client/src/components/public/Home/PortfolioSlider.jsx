@@ -126,7 +126,7 @@ const PortfolioSlider = ({
 
           {}
           <div className="absolute top-0 left-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
         </div>
 
       </div>
