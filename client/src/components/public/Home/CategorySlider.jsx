@@ -139,7 +139,7 @@ const CategorySlider = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += sliderRef.current.clientWidth;
   };
-  return <section className="py-20 select-none">
+  return <section className="py-20 select-none bg-paper text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         
@@ -154,7 +154,7 @@ const CategorySlider = () => {
           </div>
 
           
-          <div className="flex flex-wrap gap-2 bg-surface border p-1.5 rounded-2xl">
+          <div className="flex flex-wrap gap-2 bg-canvas border border-line p-1.5 rounded-2xl">
             {designCategories.map((tab, idx) => <button key={idx} onClick={() => {
             setActiveTab(idx);
             if (sliderRef.current) sliderRef.current.scrollLeft = 0;
@@ -166,7 +166,7 @@ const CategorySlider = () => {
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideLeft} className="h-12 w-12 rounded-xl border border-line bg-surface text-ink flex items-center justify-center font-black transition-all hover:border-brand hover:bg-brand-soft hover:text-brand active:scale-95 shadow-sm cursor-pointer">
               &#8592;
             </button>
             <button onClick={slideRight} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
@@ -193,7 +193,7 @@ const CategorySlider = () => {
 
           
           <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-paper to-transparent pointer-events-none" />
         </div>
 
       </div>
