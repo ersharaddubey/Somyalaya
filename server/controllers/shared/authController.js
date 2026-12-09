@@ -14,11 +14,14 @@ const generateAccessToken = id => jwt.sign({
 }, process.env.JWT_SECRET, {
   expiresIn: "15m"
 });
-const generateRefreshToken = id => jwt.sign({
+const generateRefreshToken = id => {
+  if (!process.env.JWT_REFRESH_SECRET) throw new Error("JWT_REFRESH_SECRET must be configured separately from JWT_SECRET");
+  return jwt.sign({
   id
-}, process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET, {
+}, process.env.JWT_REFRESH_SECRET, {
   expiresIn: "30d"
-});
+  });
+};
 const generateReferralCode = name => {
   const clean = name.replace(/\s+/g, '').toUpperCase().slice(0, 5);
   const random = crypto.randomBytes(3).toString('hex').toUpperCase();
@@ -121,8 +124,7 @@ const register = async (req, res) => {
     });
     if (referredBy) {
       try {
-        const fetch = require('node-fetch');
-        await fetch(`http://localhost:5001/api/customer/wallet/register-referral`, {
+        await fetch(`${process.env.WALLET_API_URL || process.env.SERVER_URL || 'http://localhost:5001'}/api/customer/wallet/register-referral`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -239,7 +241,7 @@ const refreshAccessToken = async (req, res) => {
     });
     let decoded;
     try {
-      decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET);
+      decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
     } catch (e) {
       return res.status(401).json({
         message: "Refresh token invalid ya expire ho gaya, dobara login karo"
