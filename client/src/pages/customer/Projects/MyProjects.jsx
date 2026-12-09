@@ -238,7 +238,7 @@ const MyProjects = () => {
       {selected && (
         <>
           <div className="fixed inset-0 backdrop-blur-md z-40" onClick={() => setSelected(null)} />
-          <div className="fixed top-0 right-0 h-full w-full max-w-md border-l z-50 overflow-y-auto shadow-2xl p-6 animate-slideIn">
+          <div className="fixed top-0 right-0 h-full w-full max-w-md border-l z-50 overflow-y-auto shadow-2xl p-6 sy-animate-slide-in">
             <div className="flex justify-between items-center mb-6 border-b pb-4">
               <div>
                 <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider ${statusColor[selected.status]}`}>
@@ -387,12 +387,7 @@ const MyProjects = () => {
         source="My Projects" 
       />
 
-      <style>{`
-        @keyframes slideIn {
-          from { transform: translateX(100%); }
-          to { transform: translateX(0); }
-        }
-      `}</style>
+      
     </div>
   );
 };

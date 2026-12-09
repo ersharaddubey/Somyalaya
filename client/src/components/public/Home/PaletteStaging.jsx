@@ -131,9 +131,7 @@ const PaletteStaging = () => {
                 }} /> : null}
 
                       
-                      <div className="w-full h-full flex items-center justify-center bg-card" style={{
-                  display: coverImage ? 'none' : 'flex'
-                }}>
+                      <div className={`w-full h-full items-center justify-center bg-card ${coverImage ? "hidden" : "flex"}`}>
                         <div className="flex flex-col items-center gap-2">
                           <ImageIcon size={36} className="" />
                           <span className="text-xs">No image yet</span>

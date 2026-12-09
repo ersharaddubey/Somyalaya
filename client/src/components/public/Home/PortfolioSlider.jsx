@@ -92,9 +92,7 @@ const PortfolioSlider = ({
 
         {}
         <div className="relative group/slider">
-          <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2" style={{
-          scrollSnapType: 'x mandatory'
-        }}>
+          <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2 sy-horizontal-scroll" >
             {slides.map((item, idx) => <Link key={item._id || idx} to="/designers" className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)] group rounded-2xl overflow-hidden bg-card border hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 {}
                 <div className="relative h-64 w-full overflow-hidden bg-card">
@@ -133,14 +131,7 @@ const PortfolioSlider = ({
 
       </div>
 
-      <style dangerouslySetInnerHTML={{
-      __html: `
-          .no-scrollbar::-webkit-scrollbar { display: none; }
-          .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-          .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-          .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        `
-    }} />
+      
     </section>;
 };
 export default PortfolioSlider;

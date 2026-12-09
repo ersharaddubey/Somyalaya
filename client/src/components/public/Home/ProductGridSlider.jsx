@@ -80,9 +80,7 @@ const ProductGridSlider = ({
               <ChevronLeft size={20} strokeWidth={2.5} />
             </button>
 
-            <div ref={scrollContainerRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-2" style={{
-          scrollSnapType: 'x mandatory'
-        }}>
+            <div ref={scrollContainerRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-2 sy-horizontal-scroll" >
               {localShowcases.slice(0, 8).map((space, idx) => <div key={space._id || space.id || idx} onClick={() => setSelectedItem(space)} className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] rounded-xl overflow-hidden cursor-pointer group">
                   <div className="h-52 w-full rounded-xl overflow-hidden border bg-card mb-3">
                     {getImageUrl(space) ? <img src={getImageUrl(space)} alt={space.title || 'Interior'} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onError={e => {
@@ -131,13 +129,7 @@ const ProductGridSlider = ({
             </div>
           </div>
         </div>}
-      <style dangerouslySetInnerHTML={{
-      __html: `
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-      `
-    }} />
+      
     </>;
 };
 export default ProductGridSlider;

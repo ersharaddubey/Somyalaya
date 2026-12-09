@@ -71,7 +71,7 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Dark Glassmorphic Navbar Container */}
+      {/* Interior-led brand navigation */}
       <nav className={`fixed top-0 left-0 w-full h-20 z-[100] bg-card transition-all duration-500 ${scrolled ? ' backdrop-blur-xl border-b shadow-xl' : ''}`}>
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex justify-between items-center">
 

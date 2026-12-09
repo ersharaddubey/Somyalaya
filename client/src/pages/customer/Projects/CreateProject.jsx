@@ -144,8 +144,7 @@ const CreateProject = () => {
               name="deadline" 
               value={form.deadline} 
               onChange={handleChange} 
-              className="w-full px-4 py-3 rounded-xl border text-xs font-bold focus:outline-none transition color-scheme-dark" 
-              style={{ colorScheme: 'dark' }} // कैलेंडर का डिफ़ॉल्ट पॉपअप डार्क मोड में रखने के लिए
+              className="w-full px-4 py-3 rounded-xl border text-xs font-bold focus:outline-none transition sy-date-input"
             />
           </div>
         </div>

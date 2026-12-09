@@ -162,11 +162,7 @@ const HeroSlider = () => {
                 <div className="h-[1px] w-full bg-card relative overflow-hidden">
                   {idx === activeSlide && (
                     <div 
-                      className="absolute top-0 left-0 h-full transition-all"
-                      style={{
-                        width: '100%',
-                        transition: 'width 6000ms linear'
-                      }}
+                      className="absolute top-0 left-0 h-full transition-all hero-slide-progress-fill"
                     />
                   )}
                 </div>
