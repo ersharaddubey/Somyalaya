@@ -116,7 +116,7 @@ export default function Ourdesigners() {
                   key={spec}
                   onClick={() => setActiveSpecialization(prev => prev === spec ? '' : spec)}
                   className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border ${
-                    activeSpecialization === spec ? 'bg-card   shadow-md' : 'bg-transparent   '
+                    activeSpecialization === spec ? 'bg-surface   shadow-md' : 'bg-transparent   '
                   }`}
                 >
                   <span className="text-center tracking-widest truncate">{spec}</span>
@@ -135,7 +135,7 @@ export default function Ourdesigners() {
                   key={style}
                   onClick={() => setActiveStyle(prev => prev === style ? '' : style)}
                   className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border ${
-                    activeStyle === style ? 'bg-card   shadow-md' : 'bg-transparent   '
+                    activeStyle === style ? 'bg-surface   shadow-md' : 'bg-transparent   '
                   }`}
                 >
                   <span className="text-center tracking-widest truncate">{style}</span>
@@ -155,7 +155,7 @@ export default function Ourdesigners() {
                   onClick={() => setActiveService(prev => prev === service ? '' : service)}
                   title={service}
                   className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider duration-200 border ${
-                    activeService === service ? 'bg-card   shadow-md' : 'bg-transparent   '
+                    activeService === service ? 'bg-surface   shadow-md' : 'bg-transparent   '
                   }`}
                 >
                   <span className="text-center tracking-widest truncate">{service}</span>
@@ -174,7 +174,7 @@ export default function Ourdesigners() {
                   key={loc}
                   onClick={() => setActiveLocation(prev => prev === loc ? '' : loc)}
                   className={`w-full flex items-center justify-center px-4 py-2.5 rounded-full text-[11px] uppercase tracking-wider duration-200 border ${
-                    activeLocation === loc ? 'bg-card   shadow-md' : 'bg-transparent   '
+                    activeLocation === loc ? 'bg-surface   shadow-md' : 'bg-transparent   '
                   }`}
                 >
                   <span className="text-center tracking-widest truncate">{loc}</span>
@@ -195,35 +195,35 @@ export default function Ourdesigners() {
                 {filteredDesigners.length} Items Available
               </p>
             </div>
-            <button onClick={() => setSidebarOpen(true)} className="flex md:hidden items-center justify-center gap-2 border bg-card bg-card transition-all rounded-xl px-5 py-3 text-xs font-semibold">
+            <button onClick={() => setSidebarOpen(true)} className="flex md:hidden items-center justify-center gap-2 border bg-surface bg-surface transition-all rounded-xl px-5 py-3 text-xs font-semibold">
               <SlidersHorizontal size={14} /> Refine Directory
             </button>
           </div>
 
           {/* Filter Tags */}
           {(activeSpecialization || activeStyle || activeService || activeLocation) && (
-            <div className="flex flex-wrap items-center gap-2 bg-card border rounded-xl p-2 px-3">
+            <div className="flex flex-wrap items-center gap-2 bg-surface border rounded-xl p-2 px-3">
               <span className="text-[10px] uppercase tracking-wider font-semibold">Refinements:</span>
               {activeSpecialization && (
-                <span className="flex items-center gap-1 bg-card border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 bg-surface border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
                   {activeSpecialization}
                   <button onClick={() => setActiveSpecialization('')} className="ml-1"><X size={10} /></button>
                 </span>
               )}
               {activeLocation && (
-                <span className="flex items-center gap-1 bg-card border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 bg-surface border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
                   {activeLocation}
                   <button onClick={() => setActiveLocation('')} className="ml-1"><X size={10} /></button>
                 </span>
               )}
               {activeStyle && (
-                <span className="flex items-center gap-1 bg-card border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 bg-surface border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
                   {activeStyle}
                   <button onClick={() => setActiveStyle('')} className="ml-1"><X size={10} /></button>
                 </span>
               )}
               {activeService && (
-                <span className="flex items-center gap-1 bg-card border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 bg-surface border text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
                   {activeService}
                   <button onClick={() => setActiveService('')} className="ml-1"><X size={10} /></button>
                 </span>
@@ -344,7 +344,7 @@ export default function Ourdesigners() {
                         <div className="w-full border-t mb-4" />
                         <button 
                           onClick={(e) => { e.stopPropagation(); navigate(`/designers/${d._id}`); }}
-                          className="w-full flex items-center justify-center gap-2 border bg-card bg-card transition-all rounded-full py-2.5 text-[10px] font-bold tracking-widest uppercase"
+                          className="w-full flex items-center justify-center gap-2 border bg-surface bg-surface transition-all rounded-full py-2.5 text-[10px] font-bold tracking-widest uppercase"
                         >
                           OPEN STUDIO PROFILE <ArrowUpRight size={12} className="opacity-70" />
                         </button>
@@ -383,7 +383,7 @@ export default function Ourdesigners() {
                 <p className="text-[10px] uppercase tracking-widest mb-3 pb-1 border-b">Specialization</p>
                 <div className="flex flex-col gap-1.5">
                   {SPECIALIZATIONS_LIST.map(spec => (
-                    <button key={spec} onClick={() => { setActiveSpecialization(prev => prev === spec ? '' : spec); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeSpecialization === spec ? 'bg-card  ' : 'bg-transparent  '}`}>{spec}</button>
+                    <button key={spec} onClick={() => { setActiveSpecialization(prev => prev === spec ? '' : spec); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeSpecialization === spec ? 'bg-surface  ' : 'bg-transparent  '}`}>{spec}</button>
                   ))}
                 </div>
               </div>
@@ -392,7 +392,7 @@ export default function Ourdesigners() {
                 <p className="text-[10px] uppercase tracking-widest mb-3 pb-1 border-b">Signature Style</p>
                 <div className="flex flex-col gap-1.5">
                   {STYLES_LIST.map(style => (
-                    <button key={style} onClick={() => { setActiveStyle(prev => prev === style ? '' : style); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeStyle === style ? 'bg-card  ' : 'bg-transparent  '}`}>{style}</button>
+                    <button key={style} onClick={() => { setActiveStyle(prev => prev === style ? '' : style); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeStyle === style ? 'bg-surface  ' : 'bg-transparent  '}`}>{style}</button>
                   ))}
                 </div>
               </div>
@@ -401,7 +401,7 @@ export default function Ourdesigners() {
                 <p className="text-[10px] uppercase tracking-widest mb-3 pb-1 border-b">Core Capabilities</p>
                 <div className="flex flex-col gap-1.5">
                   {SERVICES_LIST.map(service => (
-                    <button key={service} onClick={() => { setActiveService(prev => prev === service ? '' : service); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeService === service ? 'bg-card  ' : 'bg-transparent  '}`}>{service}</button>
+                    <button key={service} onClick={() => { setActiveService(prev => prev === service ? '' : service); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeService === service ? 'bg-surface  ' : 'bg-transparent  '}`}>{service}</button>
                   ))}
                 </div>
               </div>
@@ -410,7 +410,7 @@ export default function Ourdesigners() {
                 <p className="text-[10px] uppercase tracking-widest mb-3 pb-1 border-b">Location</p>
                 <div className="flex flex-col gap-1.5">
                   {dynamicLocations.map(loc => (
-                    <button key={loc} onClick={() => { setActiveLocation(prev => prev === loc ? '' : loc); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeLocation === loc ? 'bg-card  ' : 'bg-transparent  '}`}>{loc}</button>
+                    <button key={loc} onClick={() => { setActiveLocation(prev => prev === loc ? '' : loc); setSidebarOpen(false); }} className={`w-full text-center py-2 rounded-full text-[10px] uppercase border ${activeLocation === loc ? 'bg-surface  ' : 'bg-transparent  '}`}>{loc}</button>
                   ))}
                 </div>
               </div>
