@@ -76,7 +76,7 @@ const PortfolioSlider = ({
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
               <span className="font-light italic">Curated Portfolio Works</span>
             </h2>
-            <p className="text-[11px] 0 font-bold uppercase tracking-wider mt-2.5">
+            <p className="text-[11px] text-muted font-bold uppercase tracking-wider mt-2.5">
               Explore our finest interior design projects
             </p>
           </div>
@@ -114,7 +114,7 @@ const PortfolioSlider = ({
                   <h4 className="font-black text-sm uppercase tracking-wide transition-colors leading-snug line-clamp-1 mb-1">
                     {item.title}
                   </h4>
-                  {item.designer && <p className="text-[10px] 0 font-bold uppercase tracking-wider mb-2">
+                  {item.designer && <p className="text-[10px] text-muted font-bold uppercase tracking-wider mb-2">
                       By {item.designer}
                     </p>}
                   {item.description && <p className="text-[11px] leading-relaxed line-clamp-2">
