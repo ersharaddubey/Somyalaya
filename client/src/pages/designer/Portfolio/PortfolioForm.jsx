@@ -63,7 +63,7 @@ export default function PortfolioForm({
           ={SERVICES_LIST.map(service => {
           const isChecked = form.services.includes(service);
           return <label key={service} className={`flex items-start gap-2.5 p-2 rounded-lg border cursor-pointer select-none transition text-sm font-medium
-                  ${isChecked ? '  ' : '   bg-card'}`}>
+                  ${isChecked ? '  ' : '   bg-surface'}`}>
                 <input type="checkbox" checked={isChecked} onChange={() => handleServiceChange(service)} className="mt-0.5 w-4 h-4 rounded" />
                 <span>{service}</span>
               </label>;
@@ -122,7 +122,7 @@ export default function PortfolioForm({
       <div>
         <div className="flex items-center justify-between mb-3">
           <p className="text-xs uppercase tracking-wider font-semibold">💬 FAQs</p>
-          <button type="button" onClick={addFaq} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-card transition">+ Add FAQ</button>
+          <button type="button" onClick={addFaq} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface transition">+ Add FAQ</button>
         </div>
         {form.faqs.length === 0 ? <div className="border border-dashed rounded-xl p-6 text-center">
             <p className="text-sm">There is no FAQ</p>
@@ -140,10 +140,10 @@ export default function PortfolioForm({
 
       
       <div className="flex gap-3 pt-2">
-        <button onClick={handleSavePortfolio} disabled={saving} className="flex-[2] py-3 rounded-xl text-sm font-medium bg-card transition bg-card disabled:cursor-not-allowed">
+        <button onClick={handleSavePortfolio} disabled={saving} className="flex-[2] py-3 rounded-xl text-sm font-medium bg-surface transition bg-surface disabled:cursor-not-allowed">
           {saving ? 'Saving...' : isEditing ? 'Update Project' : 'Save Project'}
         </button>
-        <button type="button" onClick={handleCancel} className="flex-1 py-3 bg-card font-medium rounded-xl text-sm bg-card transition">Cancel</button>
+        <button type="button" onClick={handleCancel} className="flex-1 py-3 bg-surface font-medium rounded-xl text-sm bg-surface transition">Cancel</button>
       </div>
     </div>;
 }
