@@ -107,7 +107,7 @@ export default function PortfolioCategoryPage() {
   }));
   return <>
       {}
-      {lightbox.open && <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={closeLightbox}>
+      {lightbox.open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90" onClick={closeLightbox}>
           <button onClick={closeLightbox} className="absolute top-4 right-4 text-2xl bg-card bg-card rounded-full w-10 h-10 flex items-center justify-center">✕</button>
           {lightbox.images.length > 1 && <>
             <button onClick={e => {
@@ -183,7 +183,7 @@ export default function PortfolioCategoryPage() {
                       {coverImg ? <img src={imgSrc(coverImg)} alt={item.subCategory} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
 
                       {}
-                      <span className="absolute top-4 left-4   rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
+                      <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
 
