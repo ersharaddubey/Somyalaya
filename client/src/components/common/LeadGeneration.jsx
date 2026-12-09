@@ -440,7 +440,7 @@ export default function LeadGeneration({
         damping: 24,
         stiffness: 280
       }} className="relative max-w-xl w-full rounded-2xl overflow-hidden  border" onClick={e => e.stopPropagation()}>
-            <button onClick={handleClose} className="absolute top-4 right-4 z-10 p-2 bg-card rounded-full transition">
+            <button onClick={handleClose} className="absolute top-4 right-4 z-10 p-2 bg-surface rounded-full transition">
               <X size={20} className="" />
             </button>
 
@@ -460,7 +460,7 @@ export default function LeadGeneration({
                 <p className="text-sm mb-1">Package: <strong className="">{pkg}</strong></p>
                 <p className="text-sm mb-1">Budget: <strong className="">{form.budget}</strong></p>
                 <p className="text-sm">Our designer will call you within 24 hours.</p>
-                <button onClick={handleClose} className="mt-8 px-8 py-3 bg-card text-[11px] font-bold uppercase tracking-[0.2em] rounded-full bg-card border transition-all">
+                <button onClick={handleClose} className="mt-8 px-8 py-3 bg-surface text-[11px] font-bold uppercase tracking-[0.2em] rounded-full bg-surface border transition-all">
                   Close
                 </button>
               </div> : <>
@@ -476,14 +476,14 @@ export default function LeadGeneration({
                   <div className="flex items-center">
                     {STEPS.map((s, i) => <React.Fragment key={s.num}>
                         <div className="flex flex-col items-center">
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${step > s.num ? '  font-black' : step === s.num ? 'bg-card  ring-4  font-black' : 'bg-card  border '}`}>
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${step > s.num ? '  font-black' : step === s.num ? 'bg-surface  ring-4  font-black' : 'bg-surface  border '}`}>
                             {step > s.num ? '✓' : s.num}
                           </div>
                           <span className={`text-[9px] mt-1 font-bold hidden sm:block ${step === s.num ? '' : ''}`}>
                             {s.label}
                           </span>
                         </div>
-                        {i < STEPS.length - 1 && <div className={`flex-1 h-0.5 mb-3 transition-all ${step > s.num ? '' : 'bg-card'}`} />}
+                        {i < STEPS.length - 1 && <div className={`flex-1 h-0.5 mb-3 transition-all ${step > s.num ? '' : 'bg-surface'}`} />}
                       </React.Fragment>)}
                   </div>
                   <p className="text-[10px] font-extrabold text-right mt-1">{step} / {STEPS.length}</p>
@@ -508,10 +508,10 @@ export default function LeadGeneration({
               }}>
                         <p className="text-sm font-bold mb-3">Select your city</p>
                         <div className="grid grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1">
-                          {QUOTE_CITIES.map(c => <button key={c} onClick={() => set('city', c)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border transition-all flex items-center justify-between group ${form.city === c ? 'bg-card   shadow-md font-black' : 'bg-card   hover: bg-card'}`}>
+                          {QUOTE_CITIES.map(c => <button key={c} onClick={() => set('city', c)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border transition-all flex items-center justify-between group ${form.city === c ? 'bg-surface   shadow-md font-black' : 'bg-surface   hover: bg-surface'}`}>
                               <span className="truncate">{c}</span>
-                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.city === c ? ' bg-card' : ' group-hover:'}`}>
-                                {form.city === c && <span className="w-1.5 h-1.5 rounded-full bg-card" />}
+                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.city === c ? ' bg-surface' : ' group-hover:'}`}>
+                                {form.city === c && <span className="w-1.5 h-1.5 rounded-full bg-surface" />}
                               </span>
                             </button>)}
                         </div>
@@ -539,9 +539,9 @@ export default function LeadGeneration({
                   }, {
                     id: 'renovation',
                     label: 'Renovation of existing home'
-                  }].map(opt => <button key={opt.id} onClick={() => setScope(opt.id)} className={`w-full text-left px-5 py-4 rounded-xl border font-bold transition-all flex items-center gap-3 text-sm ${scope === opt.id ? ' bg-card  font-black' : ' bg-card  hover: bg-card'}`}>
-                              <span className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${scope === opt.id ? ' bg-card' : ''}`}>
-                                {scope === opt.id && <span className="w-2 h-2 rounded-full bg-card" />}
+                  }].map(opt => <button key={opt.id} onClick={() => setScope(opt.id)} className={`w-full text-left px-5 py-4 rounded-xl border font-bold transition-all flex items-center gap-3 text-sm ${scope === opt.id ? ' bg-surface  font-black' : ' bg-surface  hover: bg-surface'}`}>
+                              <span className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${scope === opt.id ? ' bg-surface' : ''}`}>
+                                {scope === opt.id && <span className="w-2 h-2 rounded-full bg-surface" />}
                               </span>
                               {opt.label}
                             </button>)}
@@ -571,10 +571,10 @@ export default function LeadGeneration({
                     return <button key={p.id} onClick={() => {
                       setPkg(p.id);
                       set('budget', '');
-                    }} className={`text-left p-3 rounded-xl border transition-all relative flex flex-col ${isSelected ? ' bg-card  shadow-lg ' : ' bg-card hover: opacity-80'}`}>
+                    }} className={`text-left p-3 rounded-xl border transition-all relative flex flex-col ${isSelected ? ' bg-surface  shadow-lg ' : ' bg-surface hover: opacity-80'}`}>
             <div className="flex items-start justify-between mb-2 mt-1">
-              <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? ' bg-card' : ''}`}>
-                {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-card" />}
+              <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? ' bg-surface' : ''}`}>
+                {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-surface" />}
               </div>
               <div className="flex gap-0.5">
                 {Array.from({
@@ -615,10 +615,10 @@ export default function LeadGeneration({
                           Showing ranges for <span className="underline font-black">{pkg}</span> package
                         </p>
                         <div className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
-                          {filteredBudgets.map(b => <button key={b.label} onClick={() => selectBudget(b.label, b.pkg)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.budget === b.label ? 'bg-card   font-black shadow-md' : 'bg-card   hover: bg-card'}`}>
+                          {filteredBudgets.map(b => <button key={b.label} onClick={() => selectBudget(b.label, b.pkg)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.budget === b.label ? 'bg-surface   font-black shadow-md' : 'bg-surface   hover: bg-surface'}`}>
                               <span>{b.label}</span>
-                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.budget === b.label ? ' bg-card' : ' group-hover:'}`}>
-                                {form.budget === b.label && <span className="w-1.5 h-1.5 rounded-full bg-card" />}
+                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.budget === b.label ? ' bg-surface' : ' group-hover:'}`}>
+                                {form.budget === b.label && <span className="w-1.5 h-1.5 rounded-full bg-surface" />}
                               </span>
                             </button>)}
                         </div>
@@ -639,9 +639,9 @@ export default function LeadGeneration({
               }}>
                         <p className="text-sm font-bold mb-3">Property type</p>
                         <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
-                          {PROPERTY_TYPES.map(pt => <button key={pt} onClick={() => handlePropertySelect(pt)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.propertyType === pt ? 'bg-card   font-black' : 'bg-card   hover: bg-card'}`}>
+                          {PROPERTY_TYPES.map(pt => <button key={pt} onClick={() => handlePropertySelect(pt)} className={`px-3 py-2.5 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.propertyType === pt ? 'bg-surface   font-black' : 'bg-surface   hover: bg-surface'}`}>
                               <span className="truncate pr-2">{pt}</span>
-                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.propertyType === pt ? ' bg-card' : ' group-hover:'}`}>
+                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.propertyType === pt ? ' bg-surface' : ' group-hover:'}`}>
                                 {form.propertyType === pt && <span className="w-1.5 h-1.5 rounded-full -900" />}
                               </span>
                             </button>)}
@@ -667,14 +667,14 @@ export default function LeadGeneration({
                           {form.propertyType && <span className="font-black"> · {form.propertyType}</span>}
                         </p>
                         <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
-                          {availableRooms.map(room => <div key={room} className="flex items-center justify-between px-4 py-3 rounded-xl border bg-card">
+                          {availableRooms.map(room => <div key={room} className="flex items-center justify-between px-4 py-3 rounded-xl border bg-surface">
                               <span className="text-sm font-bold">{room}</span>
                               <div className="flex items-center gap-3">
-                                <button onClick={() => adjustRoom(room, -1)} className="w-7 h-7 rounded-full bg-card flex items-center justify-center text-base font-black border bg-card transition">
+                                <button onClick={() => adjustRoom(room, -1)} className="w-7 h-7 rounded-full bg-surface flex items-center justify-center text-base font-black border bg-surface transition">
                                   −
                                 </button>
                                 <span className="text-sm font-black w-4 text-center">{rooms[room] || 0}</span>
-                                <button onClick={() => adjustRoom(room, +1)} className="w-7 h-7 rounded-full bg-card flex items-center justify-center text-base font-black border bg-card transition">
+                                <button onClick={() => adjustRoom(room, +1)} className="w-7 h-7 rounded-full bg-surface flex items-center justify-center text-base font-black border bg-surface transition">
                                   +
                                 </button>
                               </div>
@@ -697,10 +697,10 @@ export default function LeadGeneration({
               }}>
                         <p className="text-sm font-bold mb-3">When do you want to start?</p>
                         <div className="grid grid-cols-2 gap-2">
-                          {TIMELINES.map(t => <button key={t} onClick={() => set('timeline', t)} className={`px-3 py-3 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.timeline === t ? 'bg-card   font-black shadow-md' : 'bg-card   hover: bg-card'}`}>
+                          {TIMELINES.map(t => <button key={t} onClick={() => set('timeline', t)} className={`px-3 py-3 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.timeline === t ? 'bg-surface   font-black shadow-md' : 'bg-surface   hover: bg-surface'}`}>
                               <span>{t}</span>
-                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.timeline === t ? ' bg-card' : ' group-hover:'}`}>
-                                {form.timeline === t && <span className="w-1.5 h-1.5 rounded-full bg-card" />}
+                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.timeline === t ? ' bg-surface' : ' group-hover:'}`}>
+                                {form.timeline === t && <span className="w-1.5 h-1.5 rounded-full bg-surface" />}
                               </span>
                             </button>)}
                         </div>
@@ -734,14 +734,14 @@ export default function LeadGeneration({
                     setAuthMode('register');
                     setAccountFormError('');
                     dispatch(clearError());
-                  }} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${authMode === 'register' ? 'bg-card  shadow-sm' : ''}`}>
+                  }} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${authMode === 'register' ? 'bg-surface  shadow-sm' : ''}`}>
                             Register
                           </button>
                           <button type="button" onClick={() => {
                     setAuthMode('login');
                     setAccountFormError('');
                     dispatch(clearError());
-                  }} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${authMode === 'login' ? 'bg-card  shadow-sm' : ''}`}>
+                  }} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${authMode === 'login' ? 'bg-surface  shadow-sm' : ''}`}>
                             Sign In
                           </button>
                         </div>
@@ -753,7 +753,7 @@ export default function LeadGeneration({
                         <form onSubmit={handleAccountSubmit} className="space-y-3">
                           {authMode === 'register' && <>
                               <div className="grid grid-cols-2 gap-2.5 mb-1">
-                                {ROLES.map(r => <button key={r.value} type="button" onClick={() => setAccount('role', r.value)} className={`flex flex-col gap-0.5 p-2.5 border rounded-lg text-left transition-all ${accountForm.role === r.value ? ' bg-card  font-black' : ' bg-card '}`}>
+                                {ROLES.map(r => <button key={r.value} type="button" onClick={() => setAccount('role', r.value)} className={`flex flex-col gap-0.5 p-2.5 border rounded-lg text-left transition-all ${accountForm.role === r.value ? ' bg-surface  font-black' : ' bg-surface '}`}>
                                     <span className="text-xs font-bold">{r.label}</span>
                                     <span className={`text-[10px] font-medium ${accountForm.role === r.value ? '' : ''}`}>{r.desc}</span>
                                   </button>)}
@@ -764,7 +764,7 @@ export default function LeadGeneration({
                           <input type="email" placeholder="Email Address *" value={accountForm.email} onChange={e => setAccount('email', e.target.value)} className="w-full border rounded-lg px-4 py-3 text-sm font-bold outline-none focus: transition" />
 
                           {authMode === 'register' && <div className="flex items-center border rounded-lg overflow-hidden focus-within: transition">
-                              <div className="flex items-center gap-1.5 px-3 py-3 bg-card border-r text-sm font-bold shrink-0">
+                              <div className="flex items-center gap-1.5 px-3 py-3 bg-surface border-r text-sm font-bold shrink-0">
                                 <span className="text-base leading-none">🇮🇳</span><span>+91</span>
                               </div>
                               <input type="tel" placeholder="Phone Number" value={accountForm.phone} onChange={e => setAccount('phone', e.target.value)} className="flex-1 px-3 py-3 text-sm font-bold outline-none bg-transparent" />
@@ -779,7 +779,7 @@ export default function LeadGeneration({
 
                           {authMode === 'register' && <input type="password" placeholder="Confirm Password *" value={accountForm.confirmPassword} onChange={e => setAccount('confirmPassword', e.target.value)} className={`w-full border rounded-lg px-4 py-3 text-sm font-bold outline-none focus: transition    ${accountForm.confirmPassword && accountForm.password !== accountForm.confirmPassword ? '' : ''}`} />}
 
-                          <button type="submit" disabled={authLoading} className="w-full flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-black bg-card border border-transparent shadow-md transition-all disabled:opacity-50">
+                          <button type="submit" disabled={authLoading} className="w-full flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-black bg-surface border border-transparent shadow-md transition-all disabled:opacity-50">
                             {authLoading ? <><Loader2 size={15} className="animate-spin" /> {authMode === 'register' ? 'Creating account...' : 'Signing in...'}</> : <>{authMode === 'register' ? <UserPlus size={15} /> : <LogIn size={15} />} {authMode === 'register' ? 'Create Account & Get Quote' : 'Sign In & Get Quote'}</>}
                           </button>
                         </form>
@@ -792,15 +792,15 @@ export default function LeadGeneration({
 
                 
                 <div className="px-8 pb-7 flex items-center justify-between gap-3 border-t pt-4">
-                  {step > 1 && step !== 8 ? <button onClick={() => setStep(s => s - 1)} className="flex items-center gap-1.5 px-5 py-2.5 border bg-card rounded-full text-xs font-black uppercase tracking-widest bg-card transition-all">
+                  {step > 1 && step !== 8 ? <button onClick={() => setStep(s => s - 1)} className="flex items-center gap-1.5 px-5 py-2.5 border bg-surface rounded-full text-xs font-black uppercase tracking-widest bg-surface transition-all">
                       <ArrowLeft size={13} /> Back
-                    </button> : step === 8 ? <button onClick={() => setStep(7)} className="flex items-center gap-1.5 px-5 py-2.5 border bg-card rounded-full text-xs font-black uppercase tracking-widest bg-card transition-all">
+                    </button> : step === 8 ? <button onClick={() => setStep(7)} className="flex items-center gap-1.5 px-5 py-2.5 border bg-surface rounded-full text-xs font-black uppercase tracking-widest bg-surface transition-all">
                       <ArrowLeft size={13} /> Back
                     </button> : <div />}
 
-                  {step < 7 ? <button onClick={() => setStep(s => s + 1)} disabled={!canNext()} className="flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest bg-card border border-transparent shadow-md transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                  {step < 7 ? <button onClick={() => setStep(s => s + 1)} disabled={!canNext()} className="flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest bg-surface border border-transparent shadow-md transition-all disabled:opacity-30 disabled:cursor-not-allowed">
                       Next <ArrowRight size={13} />
-                    </button> : step === 7 ? <button onClick={handleAfterTimeline} disabled={!canNext() || loading || checkingAuth} className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest bg-card border border-transparent shadow-md transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                    </button> : step === 7 ? <button onClick={handleAfterTimeline} disabled={!canNext() || loading || checkingAuth} className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest bg-surface border border-transparent shadow-md transition-all disabled:opacity-30 disabled:cursor-not-allowed">
                       {loading ? <><Loader2 size={14} className="animate-spin" /> Submitting...</> : <>{user ? 'Submit' : 'Continue'} <ArrowRight size={13} /></>}
                     </button> : <div />}
                 </div>
