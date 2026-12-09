@@ -165,8 +165,8 @@ export default function CityInteriorServices() {
                     onClick={() => dispatch(setActiveCity(city))}
                     className={`flex items-center justify-center px-5 py-2.5 md:py-3 rounded-full text-[11px] uppercase tracking-wider transition-all duration-200 border shrink-0 snap-clamp ${
                       isSelected 
-                        ? 'bg-card   shadow-md' 
-                        : 'bg-transparent   '
+                        ? 'bg-brand-soft border-brand text-brand shadow-sm' 
+                        : 'bg-surface border-line text-muted hover:bg-surface-soft hover:text-ink'
                     }`}
                   >
                     <span className="text-center tracking-widest whitespace-nowrap">{city.name}</span>
@@ -197,7 +197,7 @@ export default function CityInteriorServices() {
                   placeholder="SEARCH SERVICES..." 
                   value={searchTerm} 
                   onChange={e => setSearchTerm(e.target.value)} 
-                  className="pl-9 pr-4 py-2 text-[11px] font-semibold tracking-wider uppercase bg-card border rounded-xl focus:outline-none w-full sm:w-60 transition-all" 
+                  className="pl-9 pr-4 py-2 text-[11px] font-semibold tracking-wider uppercase bg-surface text-ink placeholder:text-muted border border-line rounded-xl focus:outline-none focus:border-brand w-full sm:w-60 transition-all" 
                 />
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function CityInteriorServices() {
                     <div 
                       key={kw._id || Math.random().toString()} 
                       onClick={() => openQuote(finalQuestion)} 
-                      className=" border rounded-2xl transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative overflow-hidden"
+                      className="bg-surface border border-line text-ink rounded-2xl transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative overflow-hidden hover:border-brand hover:shadow-md"
                     >
                       <div className="relative w-full h-28 shrink-0">
                         <div className="absolute inset-0 w-full h-full border-b overflow-hidden">
@@ -276,7 +276,7 @@ export default function CityInteriorServices() {
                       {/* Pill Action Button Section */}
                       <div className="px-6 pb-6 pt-2 shrink-0">
                         <div className="w-full border-t mb-4" />
-                        <button className="w-full flex items-center justify-center gap-2 border bg-card bg-card transition-all rounded-full py-2.5 text-[10px] font-bold tracking-widest uppercase">
+                        <button className="w-full sy-button-secondary flex items-center gap-2 rounded-full py-2.5 text-[10px] tracking-widest uppercase">
                           GET FREE QUOTE <ArrowUpRight size={12} className="opacity-70" />
                         </button>
                       </div>
