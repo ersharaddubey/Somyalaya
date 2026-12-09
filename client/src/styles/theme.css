@@ -133,7 +133,15 @@ img {
 }
 
 .sy-image-overlay {
-  background: linear-gradient(to top, rgb(40 37 31 / 72%), transparent);
+  background: linear-gradient(90deg, rgb(40 37 31 / 48%) 0%, rgb(40 37 31 / 12%) 58%, transparent 100%);
+}
+
+.sy-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgb(49 91 80 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(49 91 80 / 5%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
 .sy-surface-soft {
