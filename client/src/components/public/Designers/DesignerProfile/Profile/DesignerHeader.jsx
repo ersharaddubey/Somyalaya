@@ -24,7 +24,7 @@ export default function DesignerHeader({
   return (
     <div className="w-full rounded-2xl border overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] relative group">
       
-      <div className="w-full h-56 sm:h-64 bg-card relative overflow-hidden">
+      <div className="w-full h-56 sm:h-64 bg-surface relative overflow-hidden">
         <DesignerBannerTiles specialty={designer?.headline || designer?.specialization} />
       </div>
 
