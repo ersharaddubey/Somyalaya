@@ -117,7 +117,7 @@ export default function DesignerWallet() {
         </div>
 
         
-        <div className="bg-card backdrop-blur border rounded-2xl p-5 md:p-6 shadow-2xl">
+        <div className="bg-card  border rounded-2xl p-5 md:p-6 shadow-2xl">
           <h3 className="text-lg font-bold mb-6 tracking-tight flex items-center gap-2">
             <Clock size={18} className="" />
             Wallet Statement & History
