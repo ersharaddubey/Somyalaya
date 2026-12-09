@@ -22,7 +22,7 @@ export default function DesignerBannerTiles({
     loadImage();
   }, [specialty]);
   if (loading || !bannerImg) {
-    return <div className="w-full h-full bg-gradient-to-r animate-pulse flex items-center justify-center">
+    return <div className="w-full h-full bg-surface-soft animate-pulse flex items-center justify-center">
         <span className="text-xs tracking-[0.2em] uppercase font-semibold">
           Loading Signature Space...
         </span>
@@ -34,10 +34,10 @@ export default function DesignerBannerTiles({
       <img src={bannerImg} className="w-full h-full object-cover filter brightness-[0.82] contrast-[1.03] saturate-[0.9] transition-transform duration-[4000ms] group-hover:scale-103" alt="Studio Blueprint" />
 
       
-      <div className="absolute inset-0 bg-gradient-to-t p-6 flex items-start justify-between">
+      <div className="absolute inset-0 sy-image-overlay p-6 flex items-start justify-between">
         
         
-        <div className="backdrop-blur-md border px-3 py-1 rounded-full shadow-lg z-10">
+        <div className=" border px-3 py-1 rounded-full shadow-lg z-10">
           <span className="text-[9px] font-bold tracking-widest uppercase flex items-center gap-1.5">
             <Sparkles size={10} className="animate-pulse" />
             Space Moodboard
