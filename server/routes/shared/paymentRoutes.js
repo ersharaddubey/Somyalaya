@@ -3,6 +3,8 @@ const router=express.Router();
 const Cashfree=require("../../config/cashfreeConfig");
 const Invoice=require("../../models/customer/invoiceModel");
 const Order=require("../../models/shared/orderModel");
+const Product=require("../../models/shared/productModel");
+const Cart=require("../../models/shared/cartModel");
 
 router.post("/webhook",async(req,res)=>{
  try{
@@ -21,10 +23,9 @@ router.post("/webhook",async(req,res)=>{
    const paid=await Order.findOneAndUpdate({_id:storeOrder._id,paymentStatus:"pending"},{$set:{paymentStatus:"paid",orderStatus:"confirmed",paidAt:new Date()}},{new:true});
    if(paid){
     for(const item of paid.items){
-     const result=await Order.db.model("Product").updateOne({_id:item.product,"sizes.size":item.size,"sizes.stock":{$gte:item.quantity}},{$inc:{"sizes.$.stock":-item.quantity}});
+     const result=await Product.updateOne({_id:item.product,"sizes.size":item.size,"sizes.stock":{$gte:item.quantity}},{$inc:{"sizes.$.stock":-item.quantity}});
      if(!result.modifiedCount)console.error("Paid Cashfree order stock reconciliation required",String(paid._id),item.size);
     }
-    const Cart=Order.db.model("Cart");
     await Cart.findOneAndUpdate({customer:paid.customer},{$set:{items:[]}});
    }
   }
