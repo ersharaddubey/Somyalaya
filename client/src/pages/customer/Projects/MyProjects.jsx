@@ -237,7 +237,7 @@ const MyProjects = () => {
       {/* Detail Sidebar Modal */}
       {selected && (
         <>
-          <div className="fixed inset-0  z-40" onClick={() => setSelected(null)} />
+          <div className="fixed inset-0 bg-ink/60  z-40" onClick={() => setSelected(null)} />
           <div className="fixed top-0 right-0 h-full w-full max-w-md border-l z-50 overflow-y-auto shadow-2xl p-6 sy-animate-slide-in">
             <div className="flex justify-between items-center mb-6 border-b pb-4">
               <div>
