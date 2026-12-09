@@ -122,7 +122,7 @@ export default function QuotationApprovals() {
         </div>
         
         
-        <div className="flex gap-1.5 flex-wrap p-1.5 rounded-xl border backdrop-blur-md">
+        <div className="flex gap-1.5 flex-wrap p-1.5 rounded-xl border ">
           {[{
           key: "pending_approval",
           label: "Pending"
