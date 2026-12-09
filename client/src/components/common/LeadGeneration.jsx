@@ -422,7 +422,7 @@ export default function LeadGeneration({
       opacity: 1
     }} exit={{
       opacity: 0
-    }} className="fixed inset-0 z-[70] flex items-center justify-center p-4 " onClick={handleClose}>
+    }} className="fixed inset-0 bg-ink/60 z-[70] flex items-center justify-center p-4 " onClick={handleClose}>
           <motion.div initial={{
         scale: 0.92,
         opacity: 0,
