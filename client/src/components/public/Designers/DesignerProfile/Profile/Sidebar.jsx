@@ -15,7 +15,7 @@ export default function Sidebar({
   return <div className="space-y-5 lg:col-span-1 lg:sticky lg:top-20 font-sans">
       
       
-      {designer.portfolio?.length > 0 && <div className="bg-card border shadow-sidebar-depth backdrop-blur-md rounded-xl p-4 space-y-3">
+      {designer.portfolio?.length > 0 && <div className="bg-card border shadow-sidebar-depth  rounded-xl p-4 space-y-3">
           <h3 className="text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5 border-b pb-2">
             <ListChecks size={14} className="" />
             <span>Project Blueprints Index</span>
@@ -39,7 +39,7 @@ export default function Sidebar({
         </div>}
 
       
-      {designer.featuredServices?.length > 0 && <div className="bg-card border shadow-sidebar-depth backdrop-blur-md rounded-xl p-5">
+      {designer.featuredServices?.length > 0 && <div className="bg-card border shadow-sidebar-depth  rounded-xl p-5">
           <h3 className="text-xs font-bold uppercase tracking-widest mb-3">Service Specializations</h3>
           <div className="flex flex-wrap gap-1.5">
             {designer.featuredServices.map((s, i) => <span key={i} className="text-xs font-medium bg-card border px-2.5 py-1 rounded-lg">
@@ -49,7 +49,7 @@ export default function Sidebar({
         </div>}
 
       
-      {socialsEntries.length > 0 && <div className="bg-card border shadow-sidebar-depth backdrop-blur-md rounded-xl p-5">
+      {socialsEntries.length > 0 && <div className="bg-card border shadow-sidebar-depth  rounded-xl p-5">
           <h3 className="text-xs font-bold uppercase tracking-widest mb-3">Verified Links</h3>
           <div className="space-y-1">
             {socialsEntries.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer" className="flex items-center justify-between bg-card border border-transparent rounded-xl p-2 transition group">
