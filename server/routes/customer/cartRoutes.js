@@ -5,8 +5,8 @@ const { getCart, addToCart, updateCartItem, removeCartItem, clearCart } = requir
 
 router.get("/", protect, isCustomer, getCart);
 router.post("/add", protect, isCustomer, addToCart);
-router.patch("/item/:productId", protect, isCustomer, updateCartItem);
-router.delete("/item/:productId", protect, isCustomer, removeCartItem);
+router.patch("/item/:itemId", protect, isCustomer, updateCartItem);
+router.delete("/item/:itemId", protect, isCustomer, removeCartItem);
 router.delete("/clear", protect, isCustomer, clearCart);
 
 module.exports = router;
