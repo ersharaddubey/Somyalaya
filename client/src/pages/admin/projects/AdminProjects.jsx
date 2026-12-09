@@ -133,7 +133,7 @@ const LeadCard = ({ lead: r, designers, onAssign, onUnassign, onStatus, onDelete
 
             {assignOpen && (
               <>
-                <div className="fixed inset-0 z-10" onClick={() => setAssignOpen(false)} />
+                <div className="fixed inset-0 bg-ink/60 z-10" onClick={() => setAssignOpen(false)} />
                 <div className="absolute left-0 top-full mt-2 w-64 border rounded-xl shadow-xl z-20 overflow-hidden max-h-80 overflow-y-auto">
                   <div className="p-1.5 space-y-0.5">
                     <p className="text-[9px] uppercase font-bold tracking-widest px-2.5 py-1.5">Select Designer</p>
