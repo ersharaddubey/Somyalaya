@@ -1,78 +1,78 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/shared/userModel");
+
+// Simple in-memory nonce store for basic replay protection (works on single instance)
 const usedNonces = new Set();
-const NONCE_TTL_MS = 5 * 60 * 1000;
-let nonceIndexesPromise;
-const ensureNonceIndexes = () => {
-  if (!nonceIndexesPromise) {
-    nonceIndexesPromise = RequestNonce.createIndexes().catch(err => {
-      nonceIndexesPromise = null;
-      throw err;
-    });
-  }
-  return nonceIndexesPromise;
-};
+const NONCE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+
 const protect = async (req, res, next) => {
   let token;
+
   if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
     try {
       token = req.headers.authorization.split(" ")[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+      // Optional basic replay protection for non-GET requests
       if (req.method !== "GET") {
         const nonce = req.headers["x-request-nonce"];
         const timestamp = req.headers["x-request-timestamp"];
+
         if (nonce && timestamp) {
           const reqTime = parseInt(timestamp, 10);
           const now = Date.now();
+
           if (Math.abs(now - reqTime) > NONCE_TTL_MS) {
             return res.status(401).json({
-              message: "Request expire ho gaya (replay attack detected)"
+              message: "Request expired (possible replay attack)"
             });
           }
+
           const nonceKey = `${decoded.id}:${nonce}`;
           if (usedNonces.has(nonceKey)) {
             return res.status(401).json({
               message: "Duplicate request detected (replay attack)"
             });
           }
+
           usedNonces.add(nonceKey);
           setTimeout(() => usedNonces.delete(nonceKey), NONCE_TTL_MS);
         }
       }
+
       req.user = await User.findById(decoded.id).select("-password");
-      if (!req.user) return res.status(401).json({
-        message: "User nahi mila"
-      });
+      if (!req.user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
       next();
     } catch (err) {
       return res.status(401).json({
-        message: "Token invalid ya expire ho gaya"
+        message: "Token invalid or expired"
       });
     }
   } else {
     return res.status(401).json({
-      message: "Token nahi mila, login karo"
+      message: "No token provided, please login"
     });
   }
 };
+
 const isCustomer = (req, res, next) => {
   if (req.user && req.user.role === "customer") return next();
-  res.status(403).json({
-    message: "Sirf customers access kar sakte hain"
-  });
+  res.status(403).json({ message: "Only customers can access this resource" });
 };
+
 const isDesigner = (req, res, next) => {
   if (req.user && req.user.role === "designer") return next();
-  res.status(403).json({
-    message: "Sirf designers access kar sakte hain"
-  });
+  res.status(403).json({ message: "Only designers can access this resource" });
 };
+
 const isAdmin = (req, res, next) => {
   if (req.user && req.user.role === "admin") return next();
-  res.status(403).json({
-    message: "Sirf admin access kar sakta hai"
-  });
+  res.status(403).json({ message: "Only admin can access this resource" });
 };
+
 module.exports = {
   protect,
   isCustomer,
