@@ -232,7 +232,7 @@ export default function CityInteriorServices() {
                                 decoding="async"
                                 className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
                               />
-                              <div className="absolute inset-0 sy-image-overlay to-transparent" />
+                              <div className="absolute inset-0 sy-image-overlay" />
                             </div>
                           ) : (
                             <div className="absolute inset-0 bg-gradient-to-b from-canvas/30 to-transparent" />
