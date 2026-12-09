@@ -10,11 +10,11 @@ const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
 const STATUS_CONFIG = {
   new: { label: 'New Lead', color: '  ', dot: ' ' },
-  contacted: { label: 'Contacted', color: 'bg-card  ', dot: 'bg-card ' },
+  contacted: { label: 'Contacted', color: 'bg-surface  ', dot: 'bg-surface ' },
   assigned: { label: 'Designer Assigned', color: '  ', dot: ' ' },
   quoted: { label: 'Quoted', color: '  ', dot: ' ' },
   converted: { label: 'Converted', color: '  ', dot: ' ' },
-  dropped: { label: 'Dropped', color: 'bg-card  ', dot: 'bg-card ' }
+  dropped: { label: 'Dropped', color: 'bg-surface  ', dot: 'bg-surface ' }
 };
 
 const formatDate = iso => {
@@ -87,8 +87,8 @@ const LeadCard = ({ lead: r, designers, onAssign, onUnassign, onStatus, onDelete
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
-          <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider border ${STATUS_CONFIG[r.status]?.color || 'bg-card '}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ring-4 ${STATUS_CONFIG[r.status]?.dot || 'bg-card'}`} />
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider border ${STATUS_CONFIG[r.status]?.color || 'bg-surface '}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ring-4 ${STATUS_CONFIG[r.status]?.dot || 'bg-surface'}`} />
             {STATUS_CONFIG[r.status]?.label || r.status}
           </span>
           <button onClick={() => onDelete(r._id)} className="p-2 rounded-xl transition-all border border-transparent">
@@ -107,7 +107,7 @@ const LeadCard = ({ lead: r, designers, onAssign, onUnassign, onStatus, onDelete
         </div>
 
         {r.scope && (
-          <div className="bg-card border rounded-xl p-4 flex gap-3">
+          <div className="bg-surface border rounded-xl p-4 flex gap-3">
             <MessageSquare size={14} className="mt-0.5 shrink-0" />
             <div>
               <p className="text-[10px] font-bold uppercase tracking-widest mb-0.5">Scope</p>
@@ -156,7 +156,7 @@ const LeadCard = ({ lead: r, designers, onAssign, onUnassign, onStatus, onDelete
                         <button 
                           key={d._id} 
                           onClick={() => { onAssign(r._id, d._id); setAssignOpen(false); }}
-                          className={`w-full text-left px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-2 ${designer?._id === d._id ? 'bg-card ' : ''}`}
+                          className={`w-full text-left px-2.5 py-2 text-xs font-semibold rounded-lg flex items-center gap-2 ${designer?._id === d._id ? 'bg-surface ' : ''}`}
                         >
                           <DesignerAvatar name={d.name} />
                           <div className="flex-1 min-w-0">
@@ -217,7 +217,7 @@ const LeadCard = ({ lead: r, designers, onAssign, onUnassign, onStatus, onDelete
 };
 
 const DESIGN_LINK_STATUS_LABEL = {
-  none: { label: 'Not Submitted', color: 'bg-card  ' },
+  none: { label: 'Not Submitted', color: 'bg-surface  ' },
   pending_admin: { label: 'Pending Approval', color: '  ' },
   approved: { label: 'Approved', color: '  ' },
   rejected: { label: 'Rejected', color: '  ' }
@@ -257,7 +257,7 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
             <h3 className="font-bold text-base">{customer.name || project.name || 'Project Details'}</h3>
             <p className="text-xs font-medium">{customer.email || project.email || '—'}</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-xl bg-card transition-all">
+          <button onClick={onClose} className="p-2 rounded-xl bg-surface transition-all">
             <X size={16} />
           </button>
         </div>
@@ -289,14 +289,14 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
                 <DetailChip icon={IndianRupee} label="Budget" value={project.budget} />
                 <DetailChip icon={Clock} label="Timeline" value={project.timeline} />
               </div>
-              <div className="bg-card border rounded-xl p-4">
+              <div className="bg-surface border rounded-xl p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest mb-1.5">Customer Message</p>
                 <p className="text-xs leading-relaxed font-medium whitespace-pre-wrap">
                   {project.message || project.description || project.requirements || 'The customer has not given any message.'}
                 </p>
               </div>
               {project.requirements && project.requirements !== project.message && (
-                <div className="bg-card border rounded-xl p-4">
+                <div className="bg-surface border rounded-xl p-4">
                   <p className="text-[10px] font-bold uppercase tracking-widest mb-1.5">Requirements</p>
                   <p className="text-xs leading-relaxed font-medium whitespace-pre-wrap">{project.requirements}</p>
                 </div>
@@ -316,7 +316,7 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
                 <ClipboardList size={20} className="" />
               </div>
 
-              <div className="bg-card border rounded-xl p-4">
+              <div className="bg-surface border rounded-xl p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest mb-1.5">Design Link{Array.isArray(project.designLinks) && project.designLinks.length > 1 ? 's' : ''} (Designer ne bheja)</p>
                 {Array.isArray(project.designLinks) && project.designLinks.length > 0 ? (
                   <div className="flex flex-col gap-1.5">
@@ -372,7 +372,7 @@ const ProjectDetailsModal = ({ project, appointments, onClose }) => {
               ) : (
                 <div className="space-y-3">
                   {relatedAppointments.map(a => (
-                    <div key={a._id} className="bg-card border rounded-xl p-4 space-y-2">
+                    <div key={a._id} className="bg-surface border rounded-xl p-4 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold">
                           {formatDate(a.date)} · {a.time}
@@ -649,14 +649,14 @@ export default function AdminProjects() {
                     : '    '
               }`}
             >
-              {tab.indicator && !isActive && counts.new > 0 && <span className="w-1.5 h-1.5 bg-card rounded-full animate-pulse" />}
+              {tab.indicator && !isActive && counts.new > 0 && <span className="w-1.5 h-1.5 bg-surface rounded-full animate-pulse" />}
               <span>{tab.label}</span>
               <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
                 isActive 
                   ? ' ' 
                   : tab.id === 'pending_links' 
                     ? ' ' 
-                    : 'bg-card '
+                    : 'bg-surface '
               }`}>
                 {counts[tab.countKey]}
               </span>
@@ -689,7 +689,7 @@ export default function AdminProjects() {
                   <div className="flex gap-2 shrink-0">
                     <button 
                       onClick={() => setDetailProject(p)} 
-                      className="px-4 py-2 rounded-xl bg-card border text-xs font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-xl bg-surface border text-xs font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5"
                     >
                       <Eye size={13} /> View Details
                     </button>
@@ -701,14 +701,14 @@ export default function AdminProjects() {
                     </button>
                     <button 
                       onClick={() => handleRejectDesignLink(p._id)} 
-                      className="px-4 py-2 rounded-xl bg-card border text-xs font-bold transition cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-surface border text-xs font-bold transition cursor-pointer"
                     >
                       Reject
                     </button>
                   </div>
                 </div>
 
-                <div className="bg-card border rounded-xl p-4 flex flex-col gap-2">
+                <div className="bg-surface border rounded-xl p-4 flex flex-col gap-2">
                   <p className="text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
                     <Link2 size={12} /> Submitted Design Link{Array.isArray(p.designLinks) && p.designLinks.length > 1 ? 's' : ''}
                   </p>
@@ -765,7 +765,7 @@ export default function AdminProjects() {
                   <div className="flex gap-2 shrink-0">
                     <button 
                       onClick={() => setDetailProject(p)} 
-                      className="px-4 py-2 rounded-xl bg-card border text-xs font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-xl bg-surface border text-xs font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5"
                     >
                       <Eye size={13} /> View Details
                     </button>
