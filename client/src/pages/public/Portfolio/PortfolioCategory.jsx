@@ -258,7 +258,7 @@ export default function PortfolioCategoryPage() {
                     
                     {item.galleryUrls?.length > 0 && <div className="px-6 pb-5 flex gap-2 overflow-x-auto">
                         {item.galleryUrls.slice(0, 4).map((url, i) => <img key={i} src={imgSrc(url)} alt="" onClick={() => openLightbox(allImages, i + 3)} className="h-12 w-12 object-cover rounded-lg border shrink-0 cursor-pointer hover:opacity-80 transition" />)}
-                        {item.galleryUrls.length > 4 && <div onClick={() => openLightbox(allImages, 3)} className="h-12 w-12 rounded-lg border flex items-center justify-center text-[10px] font-bold shrink-0 cursor-pointer bg-card transition">
+                        {item.galleryUrls.length > 4 && <div onClick={() => openLightbox(allImages, 3)} className="h-12 w-12 rounded-lg border flex items-center justify-center text-[10px] font-bold shrink-0 cursor-pointer bg-surface transition">
                             +{item.galleryUrls.length - 4}
                           </div>}
                       </div>}
