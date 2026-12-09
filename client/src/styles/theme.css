@@ -93,7 +93,7 @@ html {
 
 body {
   background: var(--sy-bg) !important;
-  color: var(--sy-ink);
+  color: var(--sy-ink) !important;
   margin: 0;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -383,6 +383,63 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid rgb(90 122 110 / 40%);
   outline-offset: 3px;
+}
+
+
+/* ============================================================
+   Text visibility fixes — no more invisible white/light text
+   ============================================================ */
+
+
+/* Hard guarantee: no invisible text on soft bg */
+body, #root, main, section, p, span, h1, h2, h3, h4, h5, h6, a, li, label, td, th, button, input, select, textarea {
+  color: inherit;
+}
+body {
+  color: var(--sy-ink) !important;
+}
+
+/* text-surface was nearly white in old theme; now force dark readable ink */
+.text-surface,
+.text-paper,
+.text-canvas {
+  color: var(--sy-ink) !important;
+}
+
+/* opacity variants used as text-surface/80 etc. */
+.text-surface\/80,
+.text-surface\/90,
+.text-surface\/70 {
+  color: rgb(44 42 39 / 0.85) !important;
+}
+
+/* Light text ONLY for dark image overlays / hero marks */
+.text-on-dark,
+.text-on-image {
+  color: #f4f1eb !important;
+}
+
+/* Buttons that were bg-brand + text-surface → readable brand text */
+.bg-brand.text-surface,
+button.bg-brand,
+.bg-brand {
+  color: var(--sy-brand) !important;
+  background-color: var(--sy-bg) !important;
+  box-shadow: var(--sy-shadow-sm);
+}
+
+/* Active / selected chips stay brand-colored text, soft bg */
+.bg-brand-soft {
+  background-color: var(--sy-brand-soft) !important;
+  color: var(--sy-brand) !important;
+}
+
+/* Badge / count pills (cart count etc.) — soft brand fill + dark text */
+.bg-brand.text-surface.text-\[9px\],
+span.bg-brand {
+  background: var(--sy-brand-soft) !important;
+  color: var(--sy-brand) !important;
+  box-shadow: var(--sy-shadow-sm);
 }
 
 /* Reduced motion */
