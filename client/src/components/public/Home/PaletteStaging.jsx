@@ -139,7 +139,7 @@ const PaletteStaging = () => {
                       </div>
 
                       
-                      {item.subCategory && <span className="absolute top-3 left-3 bg-card backdrop-blur-sm text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
+                      {item.subCategory && <span className="absolute top-3 left-3 bg-card  text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                           {item.subCategory.replace(/_/g, ' ')}
                         </span>}
 
