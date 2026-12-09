@@ -10,7 +10,7 @@ export const PaletteLeftContentForm = ({
   onClose
 }) => {
   if (!showLeftForm) return null;
-  return <div className="fixed inset-0 bg-card  z-50 flex items-center justify-center p-4">
+  return <div className="fixed inset-0 bg-ink/60  z-50 flex items-center justify-center p-4">
       <div className="rounded-2xl w-full max-w-md shadow-xl border overflow-hidden">
         <div className="px-6 py-4 border-b flex justify-between items-center">
           <h2 className="text-base font-bold">Modify Hero Context Block</h2>
