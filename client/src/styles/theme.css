@@ -118,7 +118,7 @@ img {
 }
 
 /* Neutral card surface: never force descendant text colors. */
-.bg-card {
+.bg-surface {
   background: var(--sy-surface);
   border: 1px solid var(--sy-line);
   border-radius: var(--sy-radius-lg);
