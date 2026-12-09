@@ -63,9 +63,9 @@ export default function ShareModal({
     color: 'bg-card  bg-card ',
     icon: <Mail size={18} />
   }];
-  return <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 backdrop-blur-md" onClick={onClose}>
+  return <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 " onClick={onClose}>
       
-      <div className="bg-card border backdrop-blur-xl rounded-2xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
+      <div className="bg-card border  rounded-2xl w-full max-w-md overflow-hidden" onClick={e => e.stopPropagation()}>
         
         <div className="flex items-center justify-between px-6 py-4 border-b">
           <h3 className="text-base font-semibold tracking-wide font-sans">
