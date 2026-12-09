@@ -94,10 +94,10 @@ const HeroSlider = () => {
   }, [heroSlides.length]);
 
   return (
-    <section className="relative w-full h-screen overflow-hidden flex flex-col md:flex-row font-sans">
+    <section className="relative w-full h-screen overflow-hidden flex flex-col md:flex-row font-sans bg-canvas text-ink">
       
       {/* LEFT SIDE: Dynamic Kinetic Canvas (Image Section) */}
-      <div className="relative w-full md:w-[55%] h-[50vh] md:h-full overflow-hidden border-b md:border-b-0 md:border-r">
+      <div className="relative w-full md:w-[55%] h-[50vh] md:h-full overflow-hidden border-b border-line md:border-b-0 md:border-r">
         {heroSlides.map((slide, idx) => (
           <div 
             key={slide.id} 
@@ -106,15 +106,14 @@ const HeroSlider = () => {
             }`}
           >
             {/* Warm architectural image treatment */}
-            <div className="absolute inset-0 sy-image-overlay via-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-ink/45 via-ink/10 to-transparent z-10" />
+            <div className="absolute inset-0 sy-image-overlay z-10" />
             <img 
               src={slide.image} 
               alt={slide.title} 
               fetchpriority={idx === activeSlide ? 'high' : 'low'}
               loading={idx === activeSlide ? 'eager' : 'lazy'}
               decoding="async"
-              className="w-full h-full object-cover contrast-[1.04] saturate-[0.88]" 
+              className="w-full h-full object-cover contrast-[1.02] saturate-100" 
             />
           </div>
         ))} 
