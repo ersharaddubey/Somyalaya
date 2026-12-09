@@ -179,7 +179,7 @@ const Backdrop = ({
   opacity: 1
 }} exit={{
   opacity: 0
-}} onClick={onClick} className={`fixed inset-0 ${zClass} flex items-center justify-center p-4  `}>
+}} onClick={onClick} className={`fixed inset-0 bg-ink/60 ${zClass} flex items-center justify-center p-4  `}>
     {children}
   </motion.div>;
 export default function GalleryWithDetails() {
