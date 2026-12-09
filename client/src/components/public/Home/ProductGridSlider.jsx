@@ -18,10 +18,13 @@ const ProductGridSlider = ({
     let isCurrent = true;
     if (showcases && showcases.length > 0) {
       setLocalShowcases(showcases);
+      setFallbackLoading(false);
       return;
     }
-    if (externalLoading) return;
-    if (!currentCategoryQuery) return;
+    if (externalLoading || !currentCategoryQuery) {
+      setFallbackLoading(false);
+      return;
+    }
     const loadFallback = async () => {
       setFallbackLoading(true);
       try {
