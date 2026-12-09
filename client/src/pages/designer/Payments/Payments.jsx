@@ -31,17 +31,17 @@ export default function Payments() {
       </div>
 
       
-      <div className="backdrop-blur-md rounded-2xl p-5 border shadow-[var(--)] inline-block min-w-[240px]">
+      <div className=" rounded-2xl p-5 border shadow-md inline-block min-w-[240px]">
         <p className="text-[10px] font-bold uppercase tracking-widest">Total Earnings Received</p>
         <p className="text-2xl font-black mt-1.5 tracking-wide">₹{total.toLocaleString('en-IN')}</p>
       </div>
 
       
-      {payments.length === 0 ? <div className="rounded-2xl p-16 text-center border shadow-[var(--)]">
+      {payments.length === 0 ? <div className="rounded-2xl p-16 text-center border shadow-md">
           <div className="text-3xl mb-3 opacity-60">💰</div>
           <p className="text-xs uppercase tracking-widest font-black">No Logs Available</p>
           <p className="text-xs mt-1 font-medium">No transactional data recorded inside this lifecycle matrix.</p>
-        </div> : <div className="backdrop-blur-md rounded-2xl overflow-hidden border shadow-[var(--)]">
+        </div> : <div className=" rounded-2xl overflow-hidden border shadow-md">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
