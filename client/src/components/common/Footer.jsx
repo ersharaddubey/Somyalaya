@@ -6,7 +6,7 @@ const Footer = () => {
     <footer className="pt-24 pb-12 px-6 md:px-12 border-t font-sans relative overflow-hidden">
       
       {/* Background Architectural Subtle Pattern Grid Line */}
-      <div className="absolute inset-0 sy-architectural-grid pointer-events-none" />
+      
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -19,19 +19,19 @@ const Footer = () => {
               <h4 className="text-3xl font-black tracking-tighter mb-4">
                 Somyalaya<span className="">.</span>
               </h4>
-              <p className="text-xs font-normal tracking-wide leading-relaxed opacity-50 max-w-xs uppercase">
+              <p className="text-xs font-normal tracking-wide leading-relaxed text-muted max-w-xs uppercase">
                 Transforming ordinary spaces into extraordinary experiences. Elevating aesthetics, functionality, and comfort for your dream home.
               </p>
             </div>
 
             {/* Response Protocol Badge */}
             <div className="w-fit">
-              <span className="inline-flex items-center gap-2.5 bg-card/[0.02] border px-3 py-1.5 text-[9px] font-mono tracking-[0.2em] uppercase">
+              <span className="inline-flex items-center gap-2.5 bg-surface-soft text-ink border border-line px-3 py-1.5 text-[9px] font-mono tracking-[0.2em] uppercase">
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" />
                 Response Protocol // Within 2 Hours
               </span>
             </div>
-             <a href="mailto:info@Somyalaya.com" className="text-xs opacity-80 transition-colors break-words font-mono">
+             <a href="mailto:info@Somyalaya.com" className="text-xs text-muted hover:text-brand transition-colors break-words font-mono">
                 © {new Date().getFullYear()} Somyalaya. Corp Reference.
               </a>
           </div>
@@ -42,7 +42,7 @@ const Footer = () => {
             {/* Column: Internal Architecture */}
             <div>
               <p className="text-[10px] font-mono tracking-[0.3em] uppercase mb-5">// Directory</p>
-              <div className="flex flex-col space-y-3 text-xs font-medium opacity-70">
+              <div className="flex flex-col space-y-3 text-xs font-medium text-muted">
                 <Link to="/BecomePartner" className="transition-colors w-fit">Become A Partner</Link>
                 <Link to="/WorkAsFreelancer" className="transition-colors w-fit">Work As Freelancer</Link>
                 <Link to="/CollaborateWithUs" className="transition-colors w-fit">Collaborate With Us</Link>
@@ -67,14 +67,14 @@ const Footer = () => {
           <div className="md:col-span-3 flex flex-col space-y-6 border-l-0 md:border-l md:pl-8">
             <div>
               <p className="text-[9px] font-mono tracking-[0.3em] uppercase mb-1">Studio Headquarters</p>
-              <p className="text-xs opacity-70 leading-relaxed font-light">
+              <p className="text-xs text-muted leading-relaxed font-light">
                 Kamani-Kurla West, <br />Mumbai, Maharashtra
               </p>
             </div>
 
             <div>
               <p className="text-[9px] font-mono tracking-[0.3em] uppercase mb-1">Direct Line</p>
-              <a href="tel:+918922096699" className="text-xs font-semibold opacity-90 transition-colors">
+              <a href="tel:+918922096699" className="text-xs text-ink font-semibold hover:text-brand transition-colors">
                 +91 8922096699
               </a>
             </div>
@@ -90,10 +90,10 @@ const Footer = () => {
         </div>
 
         {/* Lower Footer (Copyright & Structured Social Matrix) */}
-       <div className="pt-8 w-full border-t flex flex-col gap-6 text-[10px] tracking-wider uppercase font-mono opacity-40">
+       <div className="pt-8 w-full border-t border-line flex flex-col gap-6 text-[10px] tracking-wider uppercase font-mono text-muted">
   
   {/* Row 1: Portfolio Decks (Full Width) */}
-  <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-4 border-b /[0.03] pb-4">
+  <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line pb-4">
     <span className="text-[9px] min-w-max">// Portfolio Decks:</span>
     <div className="flex flex-wrap items-center justify-between md:justify-end flex-1 gap-x-8 gap-y-2">
       <a href="https://in.pinterest.com/somyalaya/" target="_blank" rel="noreferrer" className="transition-colors flex items-center gap-0.5 group">
