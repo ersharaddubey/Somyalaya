@@ -39,7 +39,7 @@ const SLUG_CONFIG = {
 };
 const Shimmer = ({
   className
-}) => <div className={`bg-gradient-to-r    bg-[length:200%_100%] animate-[shimmer_1.4s_infinite] ${className}`} />;
+}) => <div className={`bg-surface-soft    bg-[length:200%_100%] animate-[shimmer_1.4s_infinite] ${className}`} />;
 export default function CuratedDesigns() {
   const {
     slug
@@ -106,7 +106,7 @@ export default function CuratedDesigns() {
       <div className="min-h-screen mt-5">
         
         {}
-        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0 backdrop-blur-md z-40">
+        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0  z-40">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] mb-2">
@@ -140,7 +140,7 @@ export default function CuratedDesigns() {
             </div>) : items.map((item, idx) => <div key={item.id || idx} onClick={() => setSelected(item)} className="rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(26,23,20,0.12)] group">
               <div className="relative overflow-hidden h-[260px] bg-card">
                 {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
-                <span className="absolute top-4 left-4 backdrop-blur-md rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase">
+                <span className="absolute top-4 left-4  rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 {item.isDesignerData && <span className="absolute top-4 right-4 rounded-full px-2.5 py-1 text-[8px] font-bold tracking-[0.15em] uppercase">
@@ -171,7 +171,7 @@ export default function CuratedDesigns() {
           opacity: 1
         }} exit={{
           opacity: 0
-        }} className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setSelected(null)}>
+        }} className="fixed inset-0 z-50 flex items-center justify-center p-4 " onClick={() => setSelected(null)}>
               <motion.div initial={{
             scale: 0.95,
             opacity: 0
