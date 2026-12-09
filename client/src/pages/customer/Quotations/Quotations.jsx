@@ -142,7 +142,7 @@ export default function Quotations() {
   return <div className="max-w-6xl mx-auto space-y-6">
       
       
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border ">
         <div>
           <div className="text-[10px] font-black uppercase tracking-[0.3em] mb-0.5">Commercial Dispatch</div>
           <h2 className="text-2xl font-black uppercase tracking-wide">Quotations</h2>
@@ -197,7 +197,7 @@ export default function Quotations() {
                 ...EMPTY_FORM,
                 source: key
               });
-            }} className={`p-4 rounded-xl text-left border transition-all cursor-pointer outline-none ${form.source === key ? ' bg-card/[0.04] shadow-inner' : ' bg-card/[0.02]'}`}>
+            }} className={`p-4 rounded-xl text-left border transition-all cursor-pointer outline-none ${form.source === key ? ' bg-surface-soft shadow-inner' : ' bg-surface-soft'}`}>
                     <p className="text-xs font-black uppercase tracking-wide">{label}</p>
                     <p className="text-[11px] mt-1.5 leading-relaxed font-medium">{desc}</p>
                   </div>)}
@@ -294,7 +294,7 @@ export default function Quotations() {
 
       
       <div className="space-y-4">
-        <div className="flex gap-1.5 p-1 rounded-xl w-max border backdrop-blur-md select-none">
+        <div className="flex gap-1.5 p-1 rounded-xl w-max border  select-none">
           {[{
           key: 'all',
           label: 'All Files'
