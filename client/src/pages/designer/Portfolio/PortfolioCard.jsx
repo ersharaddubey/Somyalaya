@@ -21,12 +21,12 @@ export default function PortfolioCard({
             <span className="text-[10px] tracking-wider font-bold px-2.5 py-0.5 rounded-md uppercase">
               {item.category || 'No Category'}
             </span>
-            {item.subCategory && <span className="bg-card text-xs px-2 py-0.5 rounded-md font-medium">{item.subCategory}</span>}
+            {item.subCategory && <span className="bg-surface text-xs px-2 py-0.5 rounded-md font-medium">{item.subCategory}</span>}
             {item.isFeatured && <span className="border text-xs px-2 py-0.5 rounded-full font-medium">⭐ Featured</span>}
           </div>
 
           {servicesList.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">
-              {servicesList.map((s, i) => <span key={i} className="bg-card text-[10px] px-2 py-0.5 rounded-md font-medium border">🛠️ {s}</span>)}
+              {servicesList.map((s, i) => <span key={i} className="bg-surface text-[10px] px-2 py-0.5 rounded-md font-medium border">🛠️ {s}</span>)}
             </div>}
 
           {item.description && <div className="mt-3">
