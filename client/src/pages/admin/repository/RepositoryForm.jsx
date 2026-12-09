@@ -5,7 +5,7 @@ const RepositoryForm = ({
   setCategory
 }) => <div className="border-b pb-6">
     <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-2 rounded-2xl border">
-      {BLOG_CATEGORIES.map(cat => <button key={cat} onClick={() => setCategory(cat)} className={`px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all duration-200 whitespace-nowrap ${category === cat ? 'bg-card  border ' : '    border '}`}>
+      {BLOG_CATEGORIES.map(cat => <button key={cat} onClick={() => setCategory(cat)} className={`px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all duration-200 whitespace-nowrap ${category === cat ? 'bg-surface  border ' : '    border '}`}>
           {cat === 'PaletteStaging' ? '🎨 Palette Staging' : cat.replace(/-/g, ' ')}
         </button>)}
     </div>
