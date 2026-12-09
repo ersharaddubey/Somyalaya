@@ -197,7 +197,6 @@ export default axiosInstance;
 
 ---
 
-<<<<<<< HEAD
 ## 🛍️ Decor Store (Custom E-commerce Section)
 
 A full e-commerce module added on top of the platform — product catalog, cart, checkout with Razorpay payment, order tracking, and an admin panel to manage products & orders.
@@ -230,9 +229,6 @@ A full e-commerce module added on top of the platform — product catalog, cart,
 "Decor Store" link is added to the main navbar (`client/src/components/common/Navbar.jsx`) along with a live cart-count icon.
 
 Cart is stored per logged-in customer in MongoDB. Guests are redirected to `/login` when trying to add a product. Checkout reuses the platform's existing Razorpay integration (same pattern as invoice payments) — set `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` in `server/.env` and `VITE_RAZORPAY_KEY_ID` in `client/.env` (already present as placeholders).
-
-=======
->>>>>>> 18e800abad944e043686af0d7e67cef228a154b6
 ## 📝 Notes
 
 - Root `README.md` is the monorepo entry point — for deeper docs, refer to `client/README.md` and individual server files.
