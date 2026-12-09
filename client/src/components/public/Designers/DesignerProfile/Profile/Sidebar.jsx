@@ -15,14 +15,14 @@ export default function Sidebar({
   return <div className="space-y-5 lg:col-span-1 lg:sticky lg:top-20 font-sans">
       
       
-      {designer.portfolio?.length > 0 && <div className="bg-card border shadow-sidebar-depth  rounded-xl p-4 space-y-3">
+      {designer.portfolio?.length > 0 && <div className="bg-surface border shadow-sidebar-depth  rounded-xl p-4 space-y-3">
           <h3 className="text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5 border-b pb-2">
             <ListChecks size={14} className="" />
             <span>Project Blueprints Index</span>
           </h3>
           <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1 scrollbar-thin">
-            {designer.portfolio.map((item, idx) => <button key={idx} onClick={() => scrollToProject(idx)} className="w-full text-left flex items-start gap-2.5 p-2 rounded-lg bg-card border border-transparent transition group">
-                <span className="text-[10px] bg-card bg-card px-1.5 py-0.5 rounded shrink-0 mt-0.5 transition-colors">
+            {designer.portfolio.map((item, idx) => <button key={idx} onClick={() => scrollToProject(idx)} className="w-full text-left flex items-start gap-2.5 p-2 rounded-lg bg-surface border border-transparent transition group">
+                <span className="text-[10px] bg-surface bg-surface px-1.5 py-0.5 rounded shrink-0 mt-0.5 transition-colors">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="space-y-0.5 flex-1 min-w-0">
@@ -39,20 +39,20 @@ export default function Sidebar({
         </div>}
 
       
-      {designer.featuredServices?.length > 0 && <div className="bg-card border shadow-sidebar-depth  rounded-xl p-5">
+      {designer.featuredServices?.length > 0 && <div className="bg-surface border shadow-sidebar-depth  rounded-xl p-5">
           <h3 className="text-xs font-bold uppercase tracking-widest mb-3">Service Specializations</h3>
           <div className="flex flex-wrap gap-1.5">
-            {designer.featuredServices.map((s, i) => <span key={i} className="text-xs font-medium bg-card border px-2.5 py-1 rounded-lg">
+            {designer.featuredServices.map((s, i) => <span key={i} className="text-xs font-medium bg-surface border px-2.5 py-1 rounded-lg">
                 {s}
               </span>)}
           </div>
         </div>}
 
       
-      {socialsEntries.length > 0 && <div className="bg-card border shadow-sidebar-depth  rounded-xl p-5">
+      {socialsEntries.length > 0 && <div className="bg-surface border shadow-sidebar-depth  rounded-xl p-5">
           <h3 className="text-xs font-bold uppercase tracking-widest mb-3">Verified Links</h3>
           <div className="space-y-1">
-            {socialsEntries.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer" className="flex items-center justify-between bg-card border border-transparent rounded-xl p-2 transition group">
+            {socialsEntries.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer" className="flex items-center justify-between bg-surface border border-transparent rounded-xl p-2 transition group">
                 <span className="text-xs font-semibold capitalize flex items-center gap-2">
                   <span className="brightness-120">{SOCIAL_ICONS[k.toLowerCase()] || '🔗'}</span> {k}
                 </span>
