@@ -39,13 +39,13 @@ const PaletteBody = ({
                 <button onClick={e => {
             e.stopPropagation();
             onEdit(e, mat);
-          }} className="backdrop-blur p-2 rounded-xl shadow-sm transition-colors">
+          }} className=" p-2 rounded-xl shadow-sm transition-colors">
                   <Edit2 size={13} />
                 </button>
                 <button onClick={e => {
             e.stopPropagation();
             onDelete(e, mat._id);
-          }} className="backdrop-blur p-2 rounded-xl shadow-sm transition-colors">
+          }} className=" p-2 rounded-xl shadow-sm transition-colors">
                   <Trash2 size={13} />
                 </button>
               </div>
