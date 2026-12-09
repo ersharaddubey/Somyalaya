@@ -20,10 +20,10 @@ const PaletteHeader = ({
       </p>
     </div>
     <div className="flex gap-2 shrink-0">
-      <button onClick={onEditLeftContent} className="flex items-center gap-1.5 bg-card bg-card font-bold text-xs uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all">
+      <button onClick={onEditLeftContent} className="flex items-center gap-1.5 bg-surface bg-surface font-bold text-xs uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all">
         <Settings size={13} /> Edit Block
       </button>
-      <button onClick={onAddNew} className="flex items-center gap-2 bg-card font-bold text-xs uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all">
+      <button onClick={onAddNew} className="flex items-center gap-2 bg-surface font-bold text-xs uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all">
         <Plus size={14} /> Add Material
       </button>
     </div>

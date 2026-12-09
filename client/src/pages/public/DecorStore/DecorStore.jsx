@@ -179,7 +179,7 @@ const DecorStore = () => {
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Dynamic Sidebar Navigation Filters */}
-          <div className="w-full lg:w-64 shrink-0 bg-card p-6 rounded-3xl h-fit border shadow-sm max-h-[80vh] overflow-y-auto sticky top-28">
+          <div className="w-full lg:w-64 shrink-0 bg-surface p-6 rounded-3xl h-fit border shadow-sm max-h-[80vh] overflow-y-auto sticky top-28">
             <div className="flex justify-between items-center mb-6 border-b pb-3">
               <h3 className="text-xs font-black uppercase tracking-widest">Filters</h3>
               <button 
@@ -237,7 +237,7 @@ const DecorStore = () => {
                 <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2"></div>
               </div>
             ) : products.length === 0 ? (
-              <div className="text-center py-24 border bg-card rounded-3xl">
+              <div className="text-center py-24 border bg-surface rounded-3xl">
                 <p className="text-5xl mb-4 opacity-70">🛋️</p>
                 <p className="font-bold uppercase tracking-wider text-xs">No product found.</p>
               </div>
@@ -247,7 +247,7 @@ const DecorStore = () => {
                   <Link
                     to={`/decor-store/${product.slug}`}
                     key={product._id}
-                    className="group bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+                    className="group bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
                   >
                     <div className="aspect-square w-full overflow-hidden">
                       {product.images?.[0] ? (

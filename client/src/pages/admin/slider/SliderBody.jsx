@@ -43,7 +43,7 @@ const SliderBody = ({
               <h3 className="font-black text-sm tracking-wider uppercase">
                 {meta.emoji} {meta.label}
               </h3>
-              <span className={`text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full ${catItems.length > 0 ? '  border ' : 'bg-card '}`}>
+              <span className={`text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full ${catItems.length > 0 ? '  border ' : 'bg-surface '}`}>
                 {catItems.length} item{catItems.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -53,7 +53,7 @@ const SliderBody = ({
               </div> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {catItems.map(item => <div key={item._id} className="border rounded-2xl p-3 flex flex-col justify-between group hover:shadow-md transition-all">
                     <div>
-                      <div className="h-32 bg-card rounded-xl overflow-hidden mb-3">
+                      <div className="h-32 bg-surface rounded-xl overflow-hidden mb-3">
                         <img src={item.image ? `${BASE_URL}${item.image.startsWith('/') ? item.image : `/${item.image}`}` : 'https://via.placeholder.com/300x200?text=No+Image'} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onError={e => {
                   e.target.src = 'https://via.placeholder.com/300x200?text=No+Image';
                 }} />
@@ -62,7 +62,7 @@ const SliderBody = ({
                       {(item.type || item.look) && <p className="text-[11px] mt-1 line-clamp-1">{item.type || item.look}</p>}
                     </div>
                     <div className="flex gap-2 mt-4 pt-3 border-t">
-                      <button onClick={() => onEdit(item)} className="flex-1 text-[10px] font-bold border py-2 rounded-lg bg-card transition-all uppercase tracking-wider">
+                      <button onClick={() => onEdit(item)} className="flex-1 text-[10px] font-bold border py-2 rounded-lg bg-surface transition-all uppercase tracking-wider">
                         ✏️ Edit
                       </button>
                       <button onClick={async () => {

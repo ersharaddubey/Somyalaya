@@ -126,15 +126,15 @@ const CustomerProfile = () => {
       <div className="max-w-4xl mx-auto px-4 space-y-6">
 
         
-        {message && <div className="fixed top-6 right-6 z-50 p-4 rounded-xl bg-card backdrop-blur-xl border text-xs font-bold tracking-wider shadow-[var(--)] animate-slide-in">
+        {message && <div className="fixed top-6 right-6 z-50 p-4 rounded-xl bg-surface  border text-xs font-bold tracking-wider shadow-md animate-slide-in">
             {message}
           </div>}
 
         
-        <div className="backdrop-blur-md rounded-2xl overflow-hidden border shadow-[var(--)] relative">
+        <div className=" rounded-2xl overflow-hidden border shadow-md relative">
           
           
-          <div className="h-44 bg-gradient-to-r relative border-b overflow-hidden">
+          <div className="h-44 bg-surface-soft relative border-b overflow-hidden">
             {profile.coverImage ? <img src={profile.coverImage} alt="cover" className="w-full h-full object-cover opacity-90 transition-opacity duration-300" /> : <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#8C6E42_1px,transparent_1px)] [background-size:16px_16px]"></div>}
           </div>
 
@@ -149,7 +149,7 @@ const CustomerProfile = () => {
               
               
               <div className="absolute -top-16 left-6 sm:static sm:transform-none">
-                <div className="w-28 h-28 rounded-full bg-card backdrop-blur-xl border-4 overflow-hidden flex items-center justify-center text-4xl font-extrabold shadow-[var(--)] uppercase select-none transition-transform hover:scale-105">
+                <div className="w-28 h-28 rounded-full bg-surface  border-4 overflow-hidden flex items-center justify-center text-4xl font-extrabold shadow-md uppercase select-none transition-transform hover:scale-105">
                   {profile.profileImage ? <img src={profile.profileImage} alt="profile" className="w-full h-full object-cover" /> : profile.name ? profile.name[0] : "C"}
                 </div>
               </div>
@@ -158,7 +158,7 @@ const CustomerProfile = () => {
               <div className="mt-4 sm:mt-2 space-y-1">
                 <h1 className="text-xl font-bold tracking-wide flex items-center gap-3">
                   {profile.name || "Customer Name"}
-                  <span className="text-[10px] font-black uppercase tracking-widest bg-card px-2 py-0.5 rounded-md border">
+                  <span className="text-[10px] font-black uppercase tracking-widest bg-surface px-2 py-0.5 rounded-md border">
                     Premium
                   </span>
                 </h1>
@@ -181,10 +181,10 @@ const CustomerProfile = () => {
         </div>
 
         
-        <div className="backdrop-blur-md rounded-2xl p-6 border shadow-[var(--)] space-y-6">
+        <div className=" rounded-2xl p-6 border shadow-md space-y-6">
           <div className="flex justify-between items-center border-b pb-4">
             <h3 className="text-xs font-bold uppercase tracking-widest">Personal Specifications</h3>
-            {editing && <span className="text-[9px] font-black uppercase tracking-widest animate-pulse bg-card px-2.5 py-1 rounded-md border">
+            {editing && <span className="text-[9px] font-black uppercase tracking-widest animate-pulse bg-surface px-2.5 py-1 rounded-md border">
                 Editing Mode Active
               </span>}
           </div>
@@ -227,10 +227,10 @@ const CustomerProfile = () => {
 
           
           {editing && <div className="flex gap-3 pt-4 border-t justify-end select-none">
-              <button type="button" onClick={handleCancel} className="px-5 py-2.5 bg-transparent border bg-card">
+              <button type="button" onClick={handleCancel} className="px-5 py-2.5 bg-transparent border bg-surface">
                 Cancel
               </button>
-              <button type="button" disabled={saving} onClick={handleSave} className="px-6 py-2.5 bg-card font-black bg-card">
+              <button type="button" disabled={saving} onClick={handleSave} className="px-6 py-2.5 bg-surface font-black bg-surface">
                 {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>}

@@ -236,7 +236,7 @@ export default function Portfolio() {
           <h2 className="text-2xl font-medium">My Portfolio & Studio Gallery</h2>
           <p className="text-sm mt-1">{portfolio.length} projects uploaded</p>
         </div>
-        <button onClick={() => showForm ? handleCancel() : setShowForm(true)} className="px-5 py-2.5 rounded-xl text-sm bg-card transition">
+        <button onClick={() => showForm ? handleCancel() : setShowForm(true)} className="px-5 py-2.5 rounded-xl text-sm bg-surface transition">
           {showForm ? '✕ Close Form' : '+ Add Project'}
         </button>
       </div>

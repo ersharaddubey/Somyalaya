@@ -85,7 +85,7 @@ const Checkout = () => {
         },
         modal: { ondismiss: () => setPlacing(false) },
         prefill: { name: address.fullName, contact: address.phone, email: user?.email || '' },
-        theme: { color: '#315B50' }
+        theme: { color: getComputedStyle(document.documentElement).getPropertyValue('--sy-brand').trim() }
       };
 
       const rzp = new window.Razorpay(options);
@@ -105,7 +105,7 @@ const Checkout = () => {
         {error && <div className="mb-6 border text-xs font-bold px-5 py-3 rounded-xl">{error}</div>}
         
         <div className="grid md:grid-cols-[1.5fr_1fr] gap-8">
-          <div className="bg-card border backdrop-blur-md rounded-2xl p-6">
+          <div className="bg-surface border  rounded-2xl p-6">
             <h2 className="text-sm font-black uppercase tracking-widest mb-5">Shipping Address</h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <input name="fullName" value={address.fullName} onChange={handleChange} placeholder="Full Name" className={`${inputStyle} sm:col-span-2`} />
@@ -117,7 +117,7 @@ const Checkout = () => {
             </div>
           </div>
 
-          <div className="bg-card border backdrop-blur-md rounded-2xl p-6 h-fit">
+          <div className="bg-surface border  rounded-2xl p-6 h-fit">
             <h2 className="text-sm font-black uppercase tracking-widest mb-5">Order Summary</h2>
             <div className="space-y-2 mb-4 max-h-64 overflow-y-auto">
               {items.map(item => (
@@ -136,7 +136,7 @@ const Checkout = () => {
               <span className="text-xs uppercase font-bold tracking-widest">Total</span>
               <span className="text-xl font-black">₹{total.toLocaleString('en-IN')}</span>
             </div>
-            <button disabled={placing || items.length === 0} onClick={handlePlaceOrder} className="w-full bg-card px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-all shadow-md">
+            <button disabled={placing || items.length === 0} onClick={handlePlaceOrder} className="w-full bg-surface px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest bg-surface transition-all shadow-md">
               {placing ? 'Processing...' : '💳 Pay & Place Order'}
             </button>
           </div>

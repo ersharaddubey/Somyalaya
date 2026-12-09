@@ -88,8 +88,8 @@ const PaletteStaging = () => {
         </div>
 
         
-        {!loading && materials.length > 0 && <div className="flex flex-wrap gap-2 mb-8 bg-card border p-1.5 rounded-2xl w-fit">
-            {availableCategories.map(cat => <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeCategory === cat ? '  shadow-md' : '  bg-card'}`}>
+        {!loading && materials.length > 0 && <div className="flex flex-wrap gap-2 mb-8 bg-surface border p-1.5 rounded-2xl w-fit">
+            {availableCategories.map(cat => <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeCategory === cat ? '  shadow-md' : '  bg-surface'}`}>
                 {cat === 'ALL' ? 'All' : cat}
               </button>)}
           </div>}
@@ -122,16 +122,16 @@ const PaletteStaging = () => {
         }}>
               {filtered.map((item, idx) => {
             const coverImage = getImageUrl(item);
-            return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-card border rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 snap-start cursor-pointer flex-shrink-0">
+            return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-surface border rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 snap-start cursor-pointer flex-shrink-0">
                     
-                    <div className="relative h-52 bg-card overflow-hidden border-b">
+                    <div className="relative h-52 bg-surface overflow-hidden border-b">
                       {coverImage ? <img src={coverImage} alt={item.title || 'Material'} className="w-full h-full object-cover group-hover:scale-102 transition-all duration-500" onError={e => {
                   e.target.style.display = 'none';
                   if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
                 }} /> : null}
 
                       
-                      <div className={`w-full h-full items-center justify-center bg-card ${coverImage ? "hidden" : "flex"}`}>
+                      <div className={`w-full h-full items-center justify-center bg-surface ${coverImage ? "hidden" : "flex"}`}>
                         <div className="flex flex-col items-center gap-2">
                           <ImageIcon size={36} className="" />
                           <span className="text-xs">No image yet</span>
@@ -139,7 +139,7 @@ const PaletteStaging = () => {
                       </div>
 
                       
-                      {item.subCategory && <span className="absolute top-3 left-3 bg-card backdrop-blur-sm text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
+                      {item.subCategory && <span className="absolute top-3 left-3 bg-surface  text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                           {item.subCategory.replace(/_/g, ' ')}
                         </span>}
 
@@ -149,7 +149,7 @@ const PaletteStaging = () => {
                     </div>
 
                     
-                    <div className="p-5 bg-card">
+                    <div className="p-5 bg-surface">
                       <h4 className="text-[13px] font-bold uppercase tracking-wide transition-colors duration-300 leading-snug line-clamp-1 mb-1">
                         {item.title || 'Untitled Finish'}
                       </h4>

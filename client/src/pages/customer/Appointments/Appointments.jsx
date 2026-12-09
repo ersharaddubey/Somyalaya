@@ -147,7 +147,7 @@ const Appointments = () => {
   const statusConfig = {
     pending: {
       label: "Pending — Admin Review",
-      class: "bg-card  border "
+      class: "bg-surface  border "
     },
     assigned: {
       label: "Designer Assigned",
@@ -159,7 +159,7 @@ const Appointments = () => {
     },
     cancelled: {
       label: "Cancelled",
-      class: "bg-card  border "
+      class: "bg-surface  border "
     },
     completed: {
       label: "Completed",
@@ -181,7 +181,7 @@ const Appointments = () => {
         
         <span role="button" tabIndex={0} onClick={() => setShowForm(!showForm)} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') setShowForm(!showForm);
-      }} className={`px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition cursor-pointer select-none outline-none ${showForm ? "bg-card  bg-card border " : "  "}`}>
+      }} className={`px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition cursor-pointer select-none outline-none ${showForm ? "bg-surface  bg-surface border " : "  "}`}>
           {showForm ? "✕ Close Form" : "+ Book Appointment"}
         </span>
       </div>
@@ -240,7 +240,7 @@ const Appointments = () => {
                   {appt.note && <p className="text-xs italic mt-1.5 px-3 py-1.5 border rounded-lg inline-block">Note: {appt.note}</p>}
                 </div>
                 <div className="flex flex-col items-start sm:items-end gap-2.5">
-                  <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${statusConfig[appt.status]?.class || "bg-card "}`}>
+                  <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${statusConfig[appt.status]?.class || "bg-surface "}`}>
                     {statusConfig[appt.status]?.label || appt.status}
                   </span>
                   <div className="flex gap-2 select-none">
@@ -259,7 +259,7 @@ const Appointments = () => {
                     time: ""
                   });
                 }
-              }} className="text-xs font-bold px-3 py-1.5 rounded-xl bg-card bg-card border transition cursor-pointer">
+              }} className="text-xs font-bold px-3 py-1.5 rounded-xl bg-surface bg-surface border transition cursor-pointer">
                         🔄 Reschedule
                       </span>}
                     
@@ -299,7 +299,7 @@ const Appointments = () => {
                     </span>
                     <span role="button" tabIndex={0} onClick={() => setRescheduleId(null)} onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') setRescheduleId(null);
-            }} className="bg-card bg-card text-xs font-bold px-4 py-2 rounded-xl border transition cursor-pointer">
+            }} className="bg-surface bg-surface text-xs font-bold px-4 py-2 rounded-xl border transition cursor-pointer">
                       Cancel
                     </span>
                   </div>

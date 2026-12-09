@@ -41,7 +41,7 @@ const SliderForm = ({
             Select Category *
           </label>
           <div className="flex flex-wrap gap-2 p-3 rounded-xl border">
-            {DESIGN_CATEGORIES.map(cat => <button type="button" key={cat} onClick={() => setFormCategory(cat)} className={`px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${formCategory === cat ? 'bg-card  border ' : '  border  bg-card'}`}>
+            {DESIGN_CATEGORIES.map(cat => <button type="button" key={cat} onClick={() => setFormCategory(cat)} className={`px-3 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${formCategory === cat ? 'bg-surface  border ' : '  border  bg-surface'}`}>
                 {CATEGORY_META[cat]?.emoji || '🏷️'} {cat}
               </button>)}
           </div>
@@ -69,7 +69,7 @@ const SliderForm = ({
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-widest mb-2">Image Upload</label>
           <div className="flex items-start gap-4">
-            <label className="cursor-pointer bg-card bg-card border rounded-xl px-5 py-3 text-[11px] font-bold uppercase tracking-widest transition-all">
+            <label className="cursor-pointer bg-surface bg-surface border rounded-xl px-5 py-3 text-[11px] font-bold uppercase tracking-widest transition-all">
               📁 Choose File
               <input type="file" accept="image/*" onChange={onFileChange} className="hidden" />
             </label>
@@ -84,7 +84,7 @@ const SliderForm = ({
           <button type="submit" disabled={isSubmitting} className="font-black text-xs uppercase tracking-widest px-8 py-3.5 rounded-xl transition-all">
             {isSubmitting ? 'Saving...' : '🚀 Add to Design Repository'}
           </button>
-          <button type="button" onClick={onReset} className="bg-card bg-card font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all">
+          <button type="button" onClick={onReset} className="bg-surface bg-surface font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all">
             Reset
           </button>
         </div>

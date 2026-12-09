@@ -4,70 +4,70 @@ const SECTIONS = [{
   icon: '📁',
   label: 'Projects',
   desc: 'View and manage all client projects',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'slider',
   icon: '🖼️',
   label: 'Slider Manager',
   desc: 'Update homepage hero slides',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'palette',
   icon: '🎨',
   label: 'Home Staging',
   desc: 'Manage palette & staging layouts',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'leads',
   icon: '📩',
   label: 'Client Leads',
   desc: 'View and manage CRM pipeline',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'blueprint',
   icon: '🗺️',
   label: 'Blueprint',
   desc: 'Manage design pricing & blueprints',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'network',
   icon: '🔗',
   label: 'Network Feed',
   desc: 'Manage designer network posts',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'invoices',
   icon: '🧾',
   label: 'Financial Invoices',
   desc: 'Track payments and invoices',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'appointments',
   icon: '📅',
   label: 'Appointments',
   desc: 'View and schedule client meetings',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'quotation-approvals',
   icon: '💼',
   label: 'Quotation Approvals',
   desc: 'Review and approve client quotes',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }, {
   section: 'discover',
   icon: '🧠',
   label: 'Discover Q&A',
   desc: 'Manage discovery questions & answers',
-  cardCls: 'bg-card ',
+  cardCls: 'bg-surface ',
   iconCls: ''
 }];
 const DashboardHome = ({
@@ -100,7 +100,7 @@ const DashboardHome = ({
       }, {
         label: 'Admin Role',
         value: 'Owner'
-      }].map(stat => <div key={stat.label} className="bg-card border rounded-2xl px-5 py-4">
+      }].map(stat => <div key={stat.label} className="bg-surface border rounded-2xl px-5 py-4">
             <p className="text-[10px] font-black uppercase tracking-widest mb-1">
               {stat.label}
             </p>

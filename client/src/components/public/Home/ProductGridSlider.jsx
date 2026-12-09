@@ -69,20 +69,20 @@ const ProductGridSlider = ({
         
         {showSkeleton && <div className="flex gap-6 overflow-hidden py-2">
             {[...Array(4)].map((_, i) => <div key={i} className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]">
-                <div className="h-52 rounded-xl bg-card animate-pulse mb-3" />
-                <div className="h-4 w-3/4 bg-card animate-pulse rounded mb-2" />
-                <div className="h-3 w-1/2 bg-card animate-pulse rounded" />
+                <div className="h-52 rounded-xl bg-surface animate-pulse mb-3" />
+                <div className="h-4 w-3/4 bg-surface animate-pulse rounded mb-2" />
+                <div className="h-3 w-1/2 bg-surface animate-pulse rounded" />
               </div>)}
           </div>}
 
         {!showSkeleton && localShowcases.length > 0 && <div className="relative px-2">
-            <button type="button" onClick={() => scrollOneStep('prev')} className="absolute left-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border flex items-center justify-center bg-card transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
+            <button type="button" onClick={() => scrollOneStep('prev')} className="absolute left-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border flex items-center justify-center bg-surface transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
               <ChevronLeft size={20} strokeWidth={2.5} />
             </button>
 
             <div ref={scrollContainerRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-2 sy-horizontal-scroll" >
               {localShowcases.slice(0, 8).map((space, idx) => <div key={space._id || space.id || idx} onClick={() => setSelectedItem(space)} className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] rounded-xl overflow-hidden cursor-pointer group">
-                  <div className="h-52 w-full rounded-xl overflow-hidden border bg-card mb-3">
+                  <div className="h-52 w-full rounded-xl overflow-hidden border bg-surface mb-3">
                     {getImageUrl(space) ? <img src={getImageUrl(space)} alt={space.title || 'Interior'} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onError={e => {
                 e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center  text-sm">No image</div>';
               }} /> : <div className="w-full h-full flex items-center justify-center text-sm">No image</div>}
@@ -98,16 +98,16 @@ const ProductGridSlider = ({
                 </div>)}
             </div>
 
-            <button type="button" onClick={() => scrollOneStep('next')} className="absolute right-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border flex items-center justify-center bg-card transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
+            <button type="button" onClick={() => scrollOneStep('next')} className="absolute right-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border flex items-center justify-center bg-surface transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
               <ChevronRight size={20} strokeWidth={2.5} />
             </button>
           </div>}
       </section>
 
       
-      {selectedItem && <div className="fixed inset-0 z-[999] flex items-center justify-center backdrop-blur-sm p-4" onClick={() => setSelectedItem(null)}>
+      {selectedItem && <div className="fixed inset-0 bg-ink/60 z-[999] flex items-center justify-center  p-4" onClick={() => setSelectedItem(null)}>
           <div className="border w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
-            <div className="relative h-64 w-full bg-card">
+            <div className="relative h-64 w-full bg-surface">
               {getImageUrl(selectedItem) && <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover" />}
               <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 h-9 w-9 rounded-full border flex items-center justify-center shadow-md">
                 <X size={18} />

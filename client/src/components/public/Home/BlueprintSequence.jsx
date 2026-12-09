@@ -128,10 +128,10 @@ const BlueprintSequence = () => {
       </div>
 
       
-      {selectedPhase && <div className="fixed inset-0 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
-          <div className="bg-card border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+      {selectedPhase && <div className="fixed inset-0 bg-ink/60  z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
+          <div className="bg-surface border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
             
-            <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 bg-card border p-2.5 rounded-xl transition-all">
+            <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 bg-surface border p-2.5 rounded-xl transition-all">
               <X size={14} />
             </button>
 
@@ -149,7 +149,7 @@ const BlueprintSequence = () => {
             </div>
 
             
-            <div className="p-8 overflow-y-auto space-y-4 no-scrollbar bg-card">
+            <div className="p-8 overflow-y-auto space-y-4 no-scrollbar bg-surface">
               {selectedPhase.subTasks.map((task, sIdx) => <div key={sIdx} className="flex gap-4 p-4 rounded-xl border transition-all">
                   <div className="flex-shrink-0 pt-0.5">
                     <CheckCircle2 size={14} className="" />

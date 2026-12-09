@@ -89,7 +89,7 @@ export default function ProjectFeed({
               <div className="flex gap-4 items-center">
                 
                 {/* 🛠️ फिक्स: यहाँ अब गोल अवतार इमेज सही resolvedImgSrc पाथ से आएगी */}
-                <div className="w-11 h-11 rounded-full overflow-hidden bg-card border shadow-inner flex items-center justify-center">
+                <div className="w-11 h-11 rounded-full overflow-hidden bg-surface border shadow-inner flex items-center justify-center">
                   {resolvedImgSrc ? (
                     <img 
                       src={resolvedImgSrc} 
@@ -112,7 +112,7 @@ export default function ProjectFeed({
                 </div>
               </div>
               {item.isFeatured && (
-                <span className="bg-card border font-bold px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider shadow-sm">
+                <span className="bg-surface border font-bold px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider shadow-sm">
                   ★ Featured
                 </span>
               )}
@@ -126,7 +126,7 @@ export default function ProjectFeed({
             {servicesList.length > 0 && (
               <div className="px-6 pb-4 flex flex-wrap gap-2">
                 {servicesList.map((s, idx) => (
-                  <span key={idx} className="text-[11px] px-3 py-1 rounded-full font-medium border bg-card transition cursor-default">
+                  <span key={idx} className="text-[11px] px-3 py-1 rounded-full font-medium border bg-surface transition cursor-default">
                     {s}
                   </span>
                 ))}
@@ -148,7 +148,7 @@ export default function ProjectFeed({
                     >
                       <img src={imgSrc(img)} alt={`Gallery ${index + 1}`} className="w-full h-full object-cover transition duration-500 group-hover:scale-102" />
                       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
-                        <span className="backdrop-blur-sm text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
+                        <span className=" text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
                           View Image
                         </span>
                       </div>
@@ -198,15 +198,15 @@ export default function ProjectFeed({
             </div>
 
             <div className="grid grid-cols-3 text-xs font-semibold border-b">
-              <button onClick={() => handleLikeToggle(i)} className={`py-3.5 bg-card flex justify-center items-center gap-2 border-r  transition ${likes[i]?.liked ? ' font-bold ' : ''}`}>
+              <button onClick={() => handleLikeToggle(i)} className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${likes[i]?.liked ? ' font-bold ' : ''}`}>
                 <ThumbsUp size={14} className={likes[i]?.liked ? ' ' : ''} />
                 Like
               </button>
-              <button onClick={() => setActiveTestimonialBox(isOpen ? null : i)} className={`py-3.5 bg-card flex justify-center items-center gap-2 border-r  transition ${isOpen ? 'bg-card  font-bold' : ''}`}>
+              <button onClick={() => setActiveTestimonialBox(isOpen ? null : i)} className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${isOpen ? 'bg-surface  font-bold' : ''}`}>
                 <MessageSquare size={14} className={isOpen ? '' : ''} />
                 Testimonial
               </button>
-              <button onClick={() => handleShareProject(i)} className="py-3.5 bg-card flex justify-center items-center gap-2 transition">
+              <button onClick={() => handleShareProject(i)} className="py-3.5 bg-surface flex justify-center items-center gap-2 transition">
                 <Send size={14} className="" />
                 Share
               </button>
@@ -225,7 +225,7 @@ export default function ProjectFeed({
                   </div>
                 )}
                 {customTestimonials[i]?.map((t, idx) => (
-                  <div key={idx} className="bg-card p-4 rounded-xl flex gap-3 border shadow-2xs">
+                  <div key={idx} className="bg-surface p-4 rounded-xl flex gap-3 border shadow-2xs">
                     <Quote size={16} className="shrink-0 mt-0.5" />
                     <div>
                       <p className="text-xs italic font-medium leading-relaxed">"{t.text}"</p>
@@ -243,7 +243,7 @@ export default function ProjectFeed({
 {/* Lightbox Slider Component */}
 {lightboxData.isOpen && (
   <div 
-    className="fixed inset-0 backdrop-blur-md z-50 flex flex-col items-center justify-center p-4 sm:p-8 select-none" 
+    className="fixed inset-0 bg-ink/80 z-50 flex flex-col items-center justify-center p-4 sm:p-8 select-none" 
     onClick={() => setLightboxData({ isOpen: false, images: [], currentIndex: 0 })}
   >
     
@@ -252,7 +252,7 @@ export default function ProjectFeed({
       
       {/* ❌ Fixed Cross Button - अब ये फ्रेम के ठीक ऊपर राइट साइड में सेट रहेगा */}
       <button 
-        className="absolute -top-3 right-4 sm:right-16 bg-card bg-card p-2 rounded-full transition-all duration-200 z-[60] cursor-pointer shadow-lg border"
+        className="absolute -top-3 right-4 sm:right-16 bg-surface bg-surface p-2 rounded-full transition-all duration-200 z-[60] cursor-pointer shadow-lg border"
         onClick={(e) => {
           e.stopPropagation();
           setLightboxData({ isOpen: false, images: [], currentIndex: 0 });
@@ -264,7 +264,7 @@ export default function ProjectFeed({
       {/* Left Arrow */}
       {lightboxData.images.length > 1 && (
         <button 
-          className="absolute left-0 bg-card bg-card active:scale-95 p-3 rounded-full transition-all focus:outline-none z-55 cursor-pointer"
+          className="absolute left-0 bg-surface bg-surface active:scale-95 p-3 rounded-full transition-all focus:outline-none z-55 cursor-pointer"
           onClick={handlePrevImage}
         >
           <ChevronLeft size={28} />
@@ -272,7 +272,7 @@ export default function ProjectFeed({
       )}
 
       {/* Fixed Image Frame Container */}
-      <div className="w-full h-full flex items-center justify-center p-2 bg-card rounded-2xl border shadow-2xl overflow-hidden">
+      <div className="w-full h-full flex items-center justify-center p-2 bg-surface rounded-2xl border shadow-2xl overflow-hidden">
         <img 
           src={imgSrc(lightboxData.images[lightboxData.currentIndex])} 
           className="max-w-full max-h-full rounded-xl object-contain transition-all duration-300" 
@@ -284,7 +284,7 @@ export default function ProjectFeed({
       {/* Right Arrow */}
       {lightboxData.images.length > 1 && (
         <button 
-          className="absolute right-0 bg-card bg-card active:scale-95 p-3 rounded-full transition-all focus:outline-none z-55 cursor-pointer"
+          className="absolute right-0 bg-surface bg-surface active:scale-95 p-3 rounded-full transition-all focus:outline-none z-55 cursor-pointer"
           onClick={handleNextImage}
         >
           <ChevronRight size={28} />

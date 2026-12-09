@@ -32,7 +32,7 @@ const ConceptForm = ({
     </div>
 
     
-    <button type="submit" className="w-full py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all duration-300 bg-card active:scale-[0.99] shadow-sm">
+    <button type="submit" className="w-full py-4 rounded-xl font-bold text-sm tracking-widest uppercase transition-all duration-300 bg-surface active:scale-[0.99] shadow-sm">
       {isEditing ? 'Confirm & Deploy Upgrades' : 'Authorize & Publish Design Layout'}
     </button>
   </form>;

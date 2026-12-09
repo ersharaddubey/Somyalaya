@@ -153,7 +153,7 @@ const PaletteStagingView = () => {
             </div> : <div className="space-y-10">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {displayedMaterials.map((mat, idx) => <div key={mat._id || `item-${idx}`} onClick={() => setSelectedItem(mat)} className="group rounded-2xl overflow-hidden border hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-                    <div className="aspect-square bg-card overflow-hidden border-b">
+                    <div className="aspect-square bg-surface overflow-hidden border-b">
                       <img src={getImageUrl(mat)} alt={mat.title} className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" onError={e => {
                   e.target.src = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800';
                 }} />
@@ -199,9 +199,9 @@ const PaletteStagingView = () => {
       </main>
 
       
-      {selectedItem && <div className="fixed inset-0 bg-card backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
+      {selectedItem && <div className="fixed inset-0 bg-ink/60 bg-surface  z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
           <div className="border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
-            <div className="md:w-1/2 aspect-square bg-card">
+            <div className="md:w-1/2 aspect-square bg-surface">
               <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover opacity-90" />
             </div>
             <div className="p-6 md:w-1/2 flex flex-col relative">

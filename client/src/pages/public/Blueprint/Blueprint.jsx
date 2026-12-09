@@ -168,7 +168,7 @@ const CATEGORY_CONFIG = {
 const CITIES = ['Ahmedabad', 'Bengaluru', 'Chennai', 'Delhi', 'Hyderabad', 'Kolkata', 'Lucknow', 'Mumbai', 'Prayagraj', 'Pune'];
 const Shimmer = ({
   className
-}) => <div className={`bg-card animate-pulse rounded-2xl ${className}`} />;
+}) => <div className={`bg-surface animate-pulse rounded-2xl ${className}`} />;
 const Backdrop = ({
   onClick,
   children,
@@ -179,7 +179,7 @@ const Backdrop = ({
   opacity: 1
 }} exit={{
   opacity: 0
-}} onClick={onClick} className={`fixed inset-0 ${zClass} flex items-center justify-center p-4  backdrop-blur-xl`}>
+}} onClick={onClick} className={`fixed inset-0 bg-ink/60 ${zClass} flex items-center justify-center p-4  `}>
     {children}
   </motion.div>;
 export default function GalleryWithDetails() {
@@ -299,7 +299,7 @@ export default function GalleryWithDetails() {
       <div className="min-h-screen mt-5">
 
         
-        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0 z-50 bg-card backdrop-blur-xl">
+        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0 z-50 bg-surface text-ink border-line">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] mb-2">
@@ -311,10 +311,10 @@ export default function GalleryWithDetails() {
               </h1>
             </div>
             <div className="flex items-center gap-3">
-              <button onClick={() => setShowConsultModal(true)} className="flex items-center gap-2 px-6 py-3 bg-card text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
+              <button onClick={() => setShowConsultModal(true)} className="flex items-center gap-2 px-6 py-3 bg-surface text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-surface transition-all ">
                 <Calendar size={12} /> Book Consultation
               </button>
-              <button onClick={() => setShowQuoteModal(true)} className="flex items-center gap-2 px-6 py-3 bg-card text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
+              <button onClick={() => setShowQuoteModal(true)} className="flex items-center gap-2 px-6 py-3 bg-surface text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-surface transition-all ">
                 <Receipt size={12} /> Get Quote
               </button>
             </div>
@@ -325,7 +325,7 @@ export default function GalleryWithDetails() {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(380px,1fr))] gap-6 px-16 py-10 pb-20 max-md:grid-cols-1 max-md:px-6 max-md:gap-4">
           {loading ? Array.from({
           length: 8
-        }).map((_, i) => <div key={i} className="bg-card rounded-3xl border overflow-hidden backdrop-blur-md">
+        }).map((_, i) => <div key={i} className="bg-surface rounded-3xl border border-line overflow-hidden ">
                   <Shimmer className="h-[280px] w-full" />
                   <div className="p-7 flex flex-col gap-2.5">
                     <Shimmer className="h-3 w-2/5" />
@@ -333,13 +333,13 @@ export default function GalleryWithDetails() {
                     <Shimmer className="h-3 w-[90%]" />
                     <Shimmer className="h-3 w-3/5" />
                   </div>
-                </div>) : images.map((item, idx) => <div key={item.id || idx} onClick={() => setSelectedDesign(item)} className="bg-card rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 group backdrop-blur-md">
+                </div>) : images.map((item, idx) => <div key={item.id || idx} onClick={() => setSelectedDesign(item)} className="bg-surface text-ink rounded-3xl overflow-hidden border border-line cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md group ">
                   <div className="relative overflow-hidden h-[280px]">
                     {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
-                    <span className="absolute top-4 left-4 bg-card backdrop-blur-md rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
+                    <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    {item.isAdminData && <span className="absolute top-4 right-4 bg-card rounded-full px-2.5 py-1 text-[8px] font-bold tracking-[0.15em] uppercase border">Featured</span>}
+                    {item.isAdminData && <span className="absolute top-4 right-4 bg-surface rounded-full px-2.5 py-1 text-[8px] font-bold tracking-[0.15em] uppercase border">Featured</span>}
                   </div>
                   <div className="px-7 pt-6 pb-7">
                     <p className="text-[9px] font-bold tracking-[0.25em] uppercase mb-2">{item.subCategory || 'Interior Design'}</p>
@@ -378,10 +378,10 @@ export default function GalleryWithDetails() {
             </div>
 
             <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
-              {images.slice(0, 6).map((item, idx) => <div key={`similar-${item.id || idx}`} onClick={() => setSelectedDesign(item)} className="flex-shrink-0 w-[320px] md:w-[380px] bg-card rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 group snap-start backdrop-blur-md">
+              {images.slice(0, 6).map((item, idx) => <div key={`similar-${item.id || idx}`} onClick={() => setSelectedDesign(item)} className="flex-shrink-0 w-[320px] md:w-[380px] bg-surface rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 group snap-start ">
                   <div className="relative overflow-hidden h-[240px]">
                     {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
-                    <span className="absolute top-4 left-4 bg-card backdrop-blur-md rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
+                    <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -425,8 +425,8 @@ export default function GalleryWithDetails() {
             type: 'spring',
             damping: 22,
             stiffness: 300
-          }} className="max-w-6xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] border bg-card backdrop-blur-2xl" onClick={e => e.stopPropagation()}>
-                <button onClick={() => setSelectedDesign(null)} className="absolute top-4 right-4 z-10 p-2 bg-card bg-card rounded-full transition-all border">
+          }} className="max-w-6xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] border bg-surface " onClick={e => e.stopPropagation()}>
+                <button onClick={() => setSelectedDesign(null)} className="absolute top-4 right-4 z-10 p-2 bg-surface-soft text-ink rounded-full transition-all border border-line hover:bg-brand-soft">
                   <X size={20} className="" />
                 </button>
 
@@ -461,7 +461,7 @@ export default function GalleryWithDetails() {
                 }, {
                   icon: Star,
                   label: '4.8 Rating'
-                }].map((feat, i) => <div key={i} className="flex items-center gap-2 p-3 border rounded-xl text-[10px] font-bold uppercase bg-card">
+                }].map((feat, i) => <div key={i} className="flex items-center gap-2 p-3 border rounded-xl text-[10px] font-bold uppercase bg-surface">
                         <feat.icon size={16} className="" /> {feat.label}
                       </div>)}
                   </div>
@@ -487,7 +487,7 @@ export default function GalleryWithDetails() {
                   <button onClick={() => {
                 setSelectedDesign(null);
                 setShowQuoteModal(true);
-              }} className="w-full py-4 bg-card uppercase font-bold tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
+              }} className="w-full py-4 sy-button-primary uppercase font-bold tracking-[0.2em] rounded-full transition-all ">
                     Get Free Quote
                   </button>
                 </div>
@@ -514,8 +514,8 @@ export default function GalleryWithDetails() {
             type: 'spring',
             damping: 22,
             stiffness: 300
-          }} className="max-w-md w-full rounded-2xl relative overflow-hidden border bg-card backdrop-blur-2xl" onClick={e => e.stopPropagation()}>
-                <button onClick={handleConsultClose} className="absolute top-4 right-4 z-10 p-1.5 bg-card bg-card rounded-full transition-all border">
+          }} className="max-w-md w-full rounded-2xl relative overflow-hidden border bg-surface " onClick={e => e.stopPropagation()}>
+                <button onClick={handleConsultClose} className="absolute top-4 right-4 z-10 p-1.5 bg-surface bg-surface rounded-full transition-all border">
                   <X size={20} className="" />
                 </button>
 
@@ -533,7 +533,7 @@ export default function GalleryWithDetails() {
                     </motion.div>
                     <h3 className="text-3xl font-semibold mb-2">Thank You!</h3>
                     <p className="text-sm leading-relaxed">Our designer will call you within 24 hours.</p>
-                    <button onClick={handleConsultClose} className="mt-8 px-8 py-3 bg-card text-[11px] font-bold uppercase tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
+                    <button onClick={handleConsultClose} className="mt-8 px-8 py-3 bg-surface text-[11px] font-bold uppercase tracking-[0.2em] rounded-full border bg-surface transition-all ">
                       Close
                     </button>
                   </div> : <div className="p-8">
@@ -544,12 +544,12 @@ export default function GalleryWithDetails() {
                       <input type="text" placeholder="Name *" value={consultForm.name} onChange={e => setConsultForm(p => ({
                   ...p,
                   name: e.target.value
-                }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-card backdrop-blur-md" />
+                }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-surface " />
                       <input type="email" placeholder="Email" value={consultForm.email} onChange={e => setConsultForm(p => ({
                   ...p,
                   email: e.target.value
-                }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-card backdrop-blur-md" />
-                      <div className="flex items-center border rounded-lg overflow-hidden focus-within: transition bg-card backdrop-blur-md">
+                }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-surface " />
+                      <div className="flex items-center border border-line rounded-lg overflow-hidden focus-within:border-brand transition bg-surface ">
                         <div className="flex items-center gap-1.5 px-3 py-3 border-r text-sm shrink-0 select-none">
                           <span className="text-base leading-none">🇮🇳</span>
                           <span>+91</span>
@@ -569,14 +569,14 @@ export default function GalleryWithDetails() {
                       <select value={consultForm.city} onChange={e => setConsultForm(p => ({
                   ...p,
                   city: e.target.value
-                }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-card backdrop-blur-md">
+                }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-surface ">
                         <option value="">Select City</option>
                         {CITIES.map(city => <option key={city} value={city} className="">{city}</option>)}
                       </select>
 
                       {consultError && <p className="text-xs text-center">{consultError}</p>}
 
-                      <button onClick={handleConsultSubmit} disabled={!consultForm.name.trim() || !consultForm.phone.trim() || consultLoading} className="w-full py-4 bg-card font-bold uppercase tracking-[0.15em] rounded-lg border bg-card transition-all text-sm mt-1 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 backdrop-blur-md">
+                      <button onClick={handleConsultSubmit} disabled={!consultForm.name.trim() || !consultForm.phone.trim() || consultLoading} className="w-full py-4 bg-surface font-bold uppercase tracking-[0.15em] rounded-lg border bg-surface transition-all text-sm mt-1 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 ">
                         {consultLoading ? <><Loader2 size={16} className="animate-spin" /> Submitting...</> : 'Book Consultation'}
                       </button>
                     </div>

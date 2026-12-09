@@ -17,10 +17,10 @@ export default function Leads() {
   return <div>
       <h2 className="text-2xl font-bold mb-6">Leads</h2>
 
-      {leads.length === 0 ? <div className="bg-card rounded-2xl p-8 text-center border shadow-sm">
+      {leads.length === 0 ? <div className="bg-surface rounded-2xl p-8 text-center border shadow-sm">
           <p className="">No lead is available right now.</p>
         </div> : <div className="space-y-3">
-          {leads.map(p => <div key={p._id} className="bg-card rounded-2xl p-5 border shadow-sm">
+          {leads.map(p => <div key={p._id} className="bg-surface rounded-2xl p-5 border shadow-sm">
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-semibold">{p.name}</h3>

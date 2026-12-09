@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const statusColor = {
   pending_approval: '  border ',
-  approved: 'bg-card  border ',
+  approved: 'bg-surface  border ',
   rejected: '  border ',
   accepted: '  border ',
-  declined: 'bg-card  border '
+  declined: 'bg-surface  border '
 };
 const statusLabel = {
   pending_approval: 'Pending Approval',
@@ -142,7 +142,7 @@ export default function Quotations() {
   return <div className="max-w-6xl mx-auto space-y-6">
       
       
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border ">
         <div>
           <div className="text-[10px] font-black uppercase tracking-[0.3em] mb-0.5">Commercial Dispatch</div>
           <h2 className="text-2xl font-black uppercase tracking-wide">Quotations</h2>
@@ -155,18 +155,18 @@ export default function Quotations() {
         <button type="button" role="button" onClick={() => {
         setShowForm(!showForm);
         if (!showForm) setForm(EMPTY_FORM);
-      }} className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md ${showForm ? 'bg-card border   bg-card' : 'bg-card  bg-card'}`}>
+      }} className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md ${showForm ? 'bg-surface border   bg-surface' : 'bg-surface  bg-surface'}`}>
           {showForm ? '✕ Close Form' : '+ Build Quotation'}
         </button>
       </div>
 
       
-      {msg.text && <div className={`p-4 rounded-xl text-xs font-black uppercase tracking-widest border transition-all animate-fadeIn ${msg.type === 'success' ? 'bg-card  ' : '  '}`}>
+      {msg.text && <div className={`p-4 rounded-xl text-xs font-black uppercase tracking-widest border transition-all animate-fadeIn ${msg.type === 'success' ? 'bg-surface  ' : '  '}`}>
           {msg.text}
         </div>}
 
       
-      {showForm && <form onSubmit={handleSend} className="bg-card rounded-2xl border overflow-hidden animate-slideDown">
+      {showForm && <form onSubmit={handleSend} className="bg-surface rounded-2xl border overflow-hidden animate-slideDown">
           <div className="p-5 border-b">
             <h3 className="text-sm font-black uppercase tracking-wide">Quotation Blueprint Engine</h3>
             <p className="text-[10px] font-bold uppercase tracking-wider mt-0.5">Configure transaction value metrics for administrative audit approval pipelines.</p>
@@ -197,7 +197,7 @@ export default function Quotations() {
                 ...EMPTY_FORM,
                 source: key
               });
-            }} className={`p-4 rounded-xl text-left border transition-all cursor-pointer outline-none ${form.source === key ? ' bg-card/[0.04] shadow-inner' : ' bg-card/[0.02]'}`}>
+            }} className={`p-4 rounded-xl text-left border transition-all cursor-pointer outline-none ${form.source === key ? ' bg-surface-soft shadow-inner' : ' bg-surface-soft'}`}>
                     <p className="text-xs font-black uppercase tracking-wide">{label}</p>
                     <p className="text-[11px] mt-1.5 leading-relaxed font-medium">{desc}</p>
                   </div>)}
@@ -286,7 +286,7 @@ export default function Quotations() {
                   Target Destination Node: <span className="tracking-wide font-black lowercase">{form.projectName}</span>
                 </p> : <p className="text-[10px] font-black uppercase tracking-widest italic">No workspace object linked to current compilation dispatch framework.</p>}
             </div>
-            <button type="submit" role="button" disabled={submitting} className="w-full sm:w-auto px-6 py-2.5 bg-card rounded-xl text-xs font-black uppercase tracking-widest bg-card transition shadow-md disabled:opacity-40">
+            <button type="submit" role="button" disabled={submitting} className="w-full sm:w-auto px-6 py-2.5 bg-surface rounded-xl text-xs font-black uppercase tracking-widest bg-surface transition shadow-md disabled:opacity-40">
               {submitting ? 'Transmitting Data Matrix...' : 'Dispatch for System Validation'}
             </button>
           </div>
@@ -294,7 +294,7 @@ export default function Quotations() {
 
       
       <div className="space-y-4">
-        <div className="flex gap-1.5 p-1 rounded-xl w-max border backdrop-blur-md select-none">
+        <div className="flex gap-1.5 p-1 rounded-xl w-max border  select-none">
           {[{
           key: 'all',
           label: 'All Files'
@@ -315,16 +315,16 @@ export default function Quotations() {
           label
         }) => <span key={key} role="button" tabIndex={0} onClick={() => setFilter(key)} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') setFilter(key);
-        }} className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer outline-none ${filter === key ? 'bg-card  shadow-md' : '  bg-card'}`}>
+        }} className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer outline-none ${filter === key ? 'bg-surface  shadow-md' : '  bg-surface'}`}>
               {label}
             </span>)}
         </div>
 
         
-        {filtered.length === 0 ? <div className="bg-card border border-dashed rounded-2xl p-12 text-center">
+        {filtered.length === 0 ? <div className="bg-surface border border-dashed rounded-2xl p-12 text-center">
             <p className="text-xs uppercase font-black tracking-widest">No transaction structures match active navigation filter tokens.</p>
           </div> : <div className="space-y-3">
-            {filtered.map(q => <div key={q._id} className="bg-card rounded-xl border transition-all p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            {filtered.map(q => <div key={q._id} className="bg-surface rounded-xl border transition-all p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 
                 <div className="space-y-1.5 md:max-w-xs w-full">
                   <h4 className="font-black uppercase tracking-wide text-sm leading-tight">{q.projectName}</h4>
@@ -360,7 +360,7 @@ export default function Quotations() {
                     <p className="text-lg font-mono font-black">₹{q.amount?.toLocaleString('en-IN')}</p>
                     {q.timeline && <p className="text-[9px] font-black uppercase tracking-widest mt-0.5">{q.timeline}</p>}
                   </div>
-                  <span className={`text-[9px] px-2.5 py-0.5 rounded-md font-black tracking-widest uppercase border ${statusColor[q.status] || 'bg-card  '}`}>
+                  <span className={`text-[9px] px-2.5 py-0.5 rounded-md font-black tracking-widest uppercase border ${statusColor[q.status] || 'bg-surface  '}`}>
                     {statusLabel[q.status] || q.status}
                   </span>
                 </div>

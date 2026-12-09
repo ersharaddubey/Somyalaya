@@ -19,7 +19,7 @@ const BlueprintHeader = ({
     
     <div role="button" tabIndex={0} onClick={onAddNew} onKeyDown={e => {
     if (e.key === 'Enter' || e.key === ' ') onAddNew();
-  }} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-widest bg-card border bg-card transition-all duration-200 cursor-pointer select-none">
+  }} className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-widest bg-surface border bg-surface transition-all duration-200 cursor-pointer select-none">
       <Plus size={15} className="stroke-[3]" /> Add New Design
     </div>
   </div>;

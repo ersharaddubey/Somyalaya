@@ -38,14 +38,14 @@ const MyOrders = () => {
       </div>
 
       {orders.length === 0 ? (
-        <div className="text-center py-24 border bg-card backdrop-blur-md shadow-[var(--)] rounded-3xl">
+        <div className="text-center py-24 border bg-surface  shadow-md rounded-3xl">
           <p className="text-5xl mb-4 opacity-70">🛍️</p>
           <p className="font-bold uppercase tracking-wider text-xs">No order found.</p>
         </div>
       ) : (
         <div className="space-y-4 max-w-5xl">
           {orders.map(order => (
-            <div key={order._id} className="bg-card backdrop-blur-md border rounded-2xl p-6 shadow-[var(--)]">
+            <div key={order._id} className="bg-surface  border rounded-2xl p-6 shadow-md">
               <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
                 <div>
                   <p className="font-black tracking-tight text-lg">#{order.orderNumber}</p>
@@ -54,7 +54,7 @@ const MyOrders = () => {
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${statusColor[order.orderStatus] || 'bg-card  border '}`}>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${statusColor[order.orderStatus] || 'bg-surface  border '}`}>
                     {order.orderStatus}
                   </span>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${order.paymentStatus === 'paid' ? '  border ' : '  border '}`}>

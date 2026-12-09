@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const statusColor = {
-  pending_approval: 'bg-card ',
+  pending_approval: 'bg-surface ',
   approved: ' ',
   rejected: ' ',
   accepted: ' ',
-  declined: 'bg-card '
+  declined: 'bg-surface '
 };
 const statusLabel = {
   pending_approval: 'Pending Approval',
@@ -167,7 +167,7 @@ export default function Quotations() {
         }) => <button key={key} onClick={() => setForm({
           ...EMPTY_FORM,
           source: key
-        })} className={`px-4 py-2 rounded-xl text-sm font-medium transition ${form.source === key ? ' ' : 'bg-card  bg-card'}`}>
+        })} className={`px-4 py-2 rounded-xl text-sm font-medium transition ${form.source === key ? ' ' : 'bg-surface  bg-surface'}`}>
                 {label}
               </button>)}
           </div>
@@ -273,7 +273,7 @@ export default function Quotations() {
       }].map(({
         key,
         label
-      }) => <button key={key} onClick={() => setFilter(key)} className={`px-3 py-1 rounded-full text-xs font-medium transition ${filter === key ? ' ' : 'bg-card  bg-card'}`}>
+      }) => <button key={key} onClick={() => setFilter(key)} className={`px-3 py-1 rounded-full text-xs font-medium transition ${filter === key ? ' ' : 'bg-surface  bg-surface'}`}>
             {label}
           </button>)}
       </div>
@@ -303,7 +303,7 @@ export default function Quotations() {
             })}
                 </p>
               </div>
-              <span className={`text-xs px-3 py-1 rounded-full font-medium ${statusColor[q.status] || 'bg-card '}`}>
+              <span className={`text-xs px-3 py-1 rounded-full font-medium ${statusColor[q.status] || 'bg-surface '}`}>
                 {statusLabel[q.status] || q.status}
               </span>
             </div>)}

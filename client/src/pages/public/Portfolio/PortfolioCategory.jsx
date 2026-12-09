@@ -53,7 +53,7 @@ const imgSrc = url => {
 };
 const Shimmer = ({
   className
-}) => <div className={`bg-gradient-to-r    animate-pulse ${className}`} />;
+}) => <div className={`bg-surface-soft animate-pulse ${className}`} />;
 export default function PortfolioCategoryPage() {
   const {
     category,
@@ -135,17 +135,17 @@ export default function PortfolioCategoryPage() {
         }}
       />
 
-      {lightbox.open && <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={closeLightbox}>
-          <button onClick={closeLightbox} className="absolute top-4 right-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center">✕</button>
+      {lightbox.open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80" onClick={closeLightbox}>
+          <button onClick={closeLightbox} className="absolute top-4 right-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center bg-surface text-ink">✕</button>
           {lightbox.images.length > 1 && <>
             <button onClick={e => {
           e.stopPropagation();
           prevImg();
-        }} className="absolute left-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center">‹</button>
+        }} className="absolute left-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center bg-surface text-ink">‹</button>
             <button onClick={e => {
           e.stopPropagation();
           nextImg();
-        }} className="absolute right-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center">›</button>
+        }} className="absolute right-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center bg-surface text-ink">›</button>
           </>}
           <img src={imgSrc(lightbox.images[lightbox.index])} alt="" className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl" onClick={e => e.stopPropagation()} />
           {lightbox.images.length > 1 && <div className="absolute bottom-4 text-sm">{lightbox.index + 1} / {lightbox.images.length}</div>}
@@ -205,13 +205,13 @@ export default function PortfolioCategoryPage() {
               {items.map((item, idx) => {
             const allImages = [item.imageUrl, item.afterImageUrl, item.renderImageUrl, ...(item.galleryUrls || [])].filter(Boolean);
             const coverImg = item.afterImageUrl || item.imageUrl || item.renderImageUrl || item.galleryUrls?.[0];
-            return <div key={item._id || idx} className="rounded-3xl overflow-hidden border group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(26,23,20,0.12)]">
+            return <div key={item._id || idx} className="bg-surface text-ink rounded-3xl overflow-hidden border border-line group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-md">
                     
-                    <div className="relative h-[260px] bg-card overflow-hidden" onClick={() => allImages.length && openLightbox(allImages, 0)}>
+                    <div className="relative h-[260px] bg-surface-soft overflow-hidden" onClick={() => allImages.length && openLightbox(allImages, 0)}>
                       {coverImg ? <img src={imgSrc(coverImg)} alt={item.subCategory} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
 
                       
-                      <span className="absolute top-4 left-4 backdrop-blur-md rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
+                      <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
 
@@ -241,10 +241,10 @@ export default function PortfolioCategoryPage() {
                       
                       <div className="flex items-center justify-between pt-4 border-t">
                         <Link to={`/designers/${item.designerId}`} className="flex items-center gap-2 group/des" onClick={e => e.stopPropagation()}>
-                          {item.designerAvatar ? <img src={imgSrc(item.designerAvatar)} alt={item.designerName} className="w-7 h-7 rounded-full object-cover border" /> : <div className="w-7 h-7 rounded-full bg-card flex items-center justify-center text-[10px] font-bold">
+                          {item.designerAvatar ? <img src={imgSrc(item.designerAvatar)} alt={item.designerName} className="w-7 h-7 rounded-full object-cover border" /> : <div className="w-7 h-7 rounded-full bg-brand-soft text-brand flex items-center justify-center text-[10px] font-bold">
                               {item.designerName?.charAt(0) || 'D'}
                             </div>}
-                          <span className="text-[11px] font-medium group-hover/ transition">
+                          <span className="text-[11px] font-medium group-hover/des:text-brand transition">
                             {item.designerName || 'Designer'}
                           </span>
                         </Link>
@@ -258,7 +258,7 @@ export default function PortfolioCategoryPage() {
                     
                     {item.galleryUrls?.length > 0 && <div className="px-6 pb-5 flex gap-2 overflow-x-auto">
                         {item.galleryUrls.slice(0, 4).map((url, i) => <img key={i} src={imgSrc(url)} alt="" onClick={() => openLightbox(allImages, i + 3)} className="h-12 w-12 object-cover rounded-lg border shrink-0 cursor-pointer hover:opacity-80 transition" />)}
-                        {item.galleryUrls.length > 4 && <div onClick={() => openLightbox(allImages, 3)} className="h-12 w-12 rounded-lg border flex items-center justify-center text-[10px] font-bold shrink-0 cursor-pointer bg-card transition">
+                        {item.galleryUrls.length > 4 && <div onClick={() => openLightbox(allImages, 3)} className="h-12 w-12 rounded-lg border flex items-center justify-center text-[10px] font-bold shrink-0 cursor-pointer bg-surface transition">
                             +{item.galleryUrls.length - 4}
                           </div>}
                       </div>}

@@ -151,7 +151,7 @@ const ProjectDetail = () => {
               </div>
             </div>
             {project?.isFeatured && (
-              <span className="bg-card border font-bold px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider shadow-sm">
+              <span className="bg-surface border font-bold px-2.5 py-1 rounded-md text-[10px] uppercase tracking-wider shadow-sm">
                 ★ Featured
               </span>
             )}
@@ -173,7 +173,7 @@ const ProjectDetail = () => {
               {servicesList.map((s, idx) => (
                 <span
                   key={idx}
-                  className="text-[11px] px-3 py-1 rounded-full font-medium border bg-card transition cursor-default"
+                  className="text-[11px] px-3 py-1 rounded-full font-medium border bg-surface transition cursor-default"
                 >
                   {s}
                 </span>
@@ -210,7 +210,7 @@ const ProjectDetail = () => {
                       className="w-full h-full object-cover transition duration-500 group-hover:scale-102"
                     />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
-                      <span className="backdrop-blur-sm text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
+                      <span className=" text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
                         View Image
                       </span>
                     </div>
@@ -276,7 +276,7 @@ const ProjectDetail = () => {
           <div className="grid grid-cols-3 text-xs font-semibold border-b">
             <button
               onClick={handleLikeToggle}
-              className={`py-3.5 bg-card flex justify-center items-center gap-2 border-r  transition ${
+              className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${
                 liked ? ' font-bold ' : ''
               }`}
             >
@@ -285,8 +285,8 @@ const ProjectDetail = () => {
             </button>
             <button
               onClick={() => setTestimonialOpen(prev => !prev)}
-              className={`py-3.5 bg-card flex justify-center items-center gap-2 border-r  transition ${
-                testimonialOpen ? 'bg-card  font-bold' : ''
+              className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${
+                testimonialOpen ? 'bg-surface  font-bold' : ''
               }`}
             >
               <MessageSquare size={14} className={testimonialOpen ? '' : ''} />
@@ -294,7 +294,7 @@ const ProjectDetail = () => {
             </button>
             <button
               onClick={handleShareProject}
-              className="py-3.5 bg-card flex justify-center items-center gap-2 transition"
+              className="py-3.5 bg-surface flex justify-center items-center gap-2 transition"
             >
               <Send size={14} className="" />
               Share
@@ -318,7 +318,7 @@ const ProjectDetail = () => {
                 </div>
               )}
               {customTestimonials.map((t, idx) => (
-                <div key={idx} className="bg-card p-4 rounded-xl flex gap-3 border shadow-2xs">
+                <div key={idx} className="bg-surface p-4 rounded-xl flex gap-3 border shadow-2xs">
                   <Quote size={16} className="shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs italic font-medium leading-relaxed">"{t.text}"</p>
@@ -334,7 +334,7 @@ const ProjectDetail = () => {
       
       {activeLightboxImg && (
         <div
-          className="fixed inset-0 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-ink/60  z-50 flex items-center justify-center p-4"
           onClick={() => setActiveLightboxImg(null)}
         >
           <button className="absolute top-6 right-6 p-2 rounded-full">

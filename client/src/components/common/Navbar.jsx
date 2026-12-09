@@ -72,7 +72,7 @@ const Navbar = () => {
   return (
     <>
       {/* Interior-led brand navigation */}
-      <nav className={`fixed top-0 left-0 w-full h-20 z-[100] bg-card transition-all duration-500 ${scrolled ? ' backdrop-blur-xl border-b shadow-xl' : ''}`}>
+      <nav className={`fixed top-0 left-0 w-full h-20 z-[100] bg-surface text-ink border-b border-line transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}>
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex justify-between items-center">
 
           {/* Somyalaya Logo */}
@@ -93,20 +93,20 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className={`text-[11px] font-black uppercase tracking-[0.2em] transition-all relative group ${isActive(link.path) ? '' : ' '}`}
+                className={`text-[11px] font-bold uppercase tracking-[0.12em] transition-colors relative group ${isActive(link.path) ? 'text-brand' : 'text-muted hover:text-brand'}`}
               >
                 {link.name}
-                <span className={`absolute -bottom-1 left-0 h-0.5  transition-all duration-300 ${isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                <span className={`absolute -bottom-1 left-0 h-0.5 bg-brand transition-all duration-300 ${isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'}`} />
               </Link>
             ))}
           </div>
 
           {/* Desktop User Panel & Cart Trigger actions */}
           <div className="hidden md:flex items-center gap-4">
-            <Link to="/decor-store/cart" role="button" className="relative transition-colors p-2 mr-1" aria-label="Cart">
+            <Link to="/decor-store/cart" role="button" className="relative transition-colors p-2 mr-1 text-brand hover:text-accent" aria-label="Cart">
               <ShoppingBag size={20} />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-card text-[9px] font-black rounded-full h-4 w-4 flex items-center justify-center shadow-md">
+                <span className="absolute -top-0.5 -right-0.5 bg-brand text-surface text-[9px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm">
                   {cartCount}
                 </span>
               )}
@@ -116,7 +116,7 @@ const Navbar = () => {
               <div className="flex items-center gap-2">
                 {/* User Dashboard Profile Button */}
                 <Link to={getDashboardPath()}>
-                  <button role="button" className="flex items-center gap-2 bg-card border px-5 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] bg-card transition-all shadow-md active:scale-95">
+                  <button role="button" className="sy-button-primary flex items-center gap-2 px-5 py-2.5 text-[10px] uppercase tracking-[0.12em] active:scale-95">
                     <User size={13} /> {user.name?.split(' ')[0] || 'Account'}
                   </button>
                 </Link>
@@ -132,7 +132,7 @@ const Navbar = () => {
               </div>
             ) : (
               <Link to="/login" state={{ from: location.pathname }}>
-                <button role="button" className="bg-card px-6 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] bg-card transition-all shadow-md active:scale-95">
+                <button role="button" className="sy-button-primary px-6 py-2.5 text-[10px] uppercase tracking-[0.12em] active:scale-95">
                   Login
                 </button>
               </Link>
@@ -140,14 +140,14 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Hamburg Drawer Button */}
-          <button role="button" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden transition-colors p-2 z-50" aria-label="Toggle Menu">
+          <button role="button" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden transition-colors p-2 z-50 text-brand hover:text-accent" aria-label="Toggle Menu">
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
       {/* Mobile Drawer Slide Navigation Overlay */}
-      <div className={`md:hidden fixed inset-0 z-[90] pt-24 px-6 pb-8 overflow-y-auto transition-transform duration-500 ease-in-out backdrop-blur-2xl bg-card border-l shadow-2xl ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div className={`md:hidden fixed inset-0 z-[90] pt-24 px-6 pb-8 overflow-y-auto transition-transform duration-500 ease-in-out bg-surface text-ink border-l border-line shadow-xl ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="flex flex-col h-full justify-between">
 
           {/* Menu Drawer Link Stack */}
@@ -157,7 +157,7 @@ const Navbar = () => {
                 key={link.name}
                 to={link.path}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block py-3.5 border-b  text-xs font-black uppercase tracking-widest transition-colors ${isActive(link.path) ? '' : ' '}`}
+                className={`block py-3.5 border-b border-line text-xs font-bold uppercase tracking-widest transition-colors ${isActive(link.path) ? 'text-brand' : 'text-muted hover:text-brand'}`}
               >
                 {link.name}
               </Link>
@@ -166,11 +166,11 @@ const Navbar = () => {
 
           {/* Bottom Callouts & Mobile Auth */}
           <div className="space-y-4 pt-6 border-t">
-            <div className="bg-card border backdrop-blur-md p-4 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2">
+            <div className="bg-surface-soft border border-line text-ink p-4 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2">
               <p className="text-[9px] font-black uppercase tracking-widest">
                 Get a free 3D design session
               </p>
-              <button role="button" className="font-black text-[10px] uppercase tracking-widest hover:underline">
+              <button role="button" className="font-bold text-[10px] uppercase tracking-widest text-brand hover:text-accent hover:underline">
                 Book Now →
               </button>
             </div>
@@ -178,7 +178,7 @@ const Navbar = () => {
             {token && user ? (
               <div className="grid grid-cols-[3fr_1fr] gap-3">
                 <Link to={getDashboardPath()} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full bg-card text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
+                  <button role="button" className="w-full sy-button-primary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
                     👤 {user.name || 'Dashboard'}
                   </button>
                 </Link>
@@ -193,12 +193,12 @@ const Navbar = () => {
             ) : (
               <div className="grid grid-cols-2 gap-4">
                 <Link to="/login" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full bg-card text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
+                  <button role="button" className="w-full bg-surface text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
                     Login
                   </button>
                 </Link>
                 <Link to="/register" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full bg-card border text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
+                  <button role="button" className="w-full sy-button-secondary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
                     Register
                   </button>
                 </Link>

@@ -3,11 +3,11 @@ const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const statusMeta = {
   pending_approval: {
     label: "Pending Approval",
-    cls: "bg-card  "
+    cls: "bg-surface  "
   },
   approved: {
     label: "Approved",
-    cls: "bg-card  "
+    cls: "bg-surface  "
   },
   rejected: {
     label: "Rejected",
@@ -122,7 +122,7 @@ export default function QuotationApprovals() {
         </div>
         
         
-        <div className="flex gap-1.5 flex-wrap p-1.5 rounded-xl border backdrop-blur-md">
+        <div className="flex gap-1.5 flex-wrap p-1.5 rounded-xl border ">
           {[{
           key: "pending_approval",
           label: "Pending"
@@ -140,7 +140,7 @@ export default function QuotationApprovals() {
           label
         }) => <div key={key} role="button" tabIndex={0} onClick={() => setFilter(key)} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') setFilter(key);
-        }} className={`px-3.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${filter === key ? "bg-card  font-black shadow-md" : "  bg-card"}`}>
+        }} className={`px-3.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${filter === key ? "bg-surface  font-black shadow-md" : "  bg-surface"}`}>
               {label}
             </div>)}
         </div>
@@ -152,12 +152,12 @@ export default function QuotationApprovals() {
         </div>}
 
       
-      {filtered.length === 0 ? <div className="bg-card rounded-2xl p-16 text-center border">
+      {filtered.length === 0 ? <div className="bg-surface rounded-2xl p-16 text-center border">
           <p className="text-xs uppercase font-black tracking-widest">No quotation found in this category.</p>
         </div> : <div className="space-y-4">
           {filtered.map(q => {
         const s = statusMeta[q.status] || statusMeta.pending_approval;
-        return <div key={q._id} className="bg-card rounded-2xl border p-6 hover:-translate-y-0.5 transition-all duration-200">
+        return <div key={q._id} className="bg-surface rounded-2xl border p-6 hover:-translate-y-0.5 transition-all duration-200">
                 <div className="flex flex-col sm:flex-row justify-between gap-6">
 
                   
@@ -214,7 +214,7 @@ export default function QuotationApprovals() {
                 if (acting !== q._id) handleApprove(q._id);
               }} onKeyDown={e => {
                 if (acting !== q._id && (e.key === 'Enter' || e.key === ' ')) handleApprove(q._id);
-              }} className={`w-full sm:w-auto text-center px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all duration-150 cursor-pointer select-none ${acting === q._id ? "opacity-40 cursor-not-allowed bg-card  " : "    shadow-md"}`}>
+              }} className={`w-full sm:w-auto text-center px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all duration-150 cursor-pointer select-none ${acting === q._id ? "opacity-40 cursor-not-allowed bg-surface  " : "    shadow-md"}`}>
                         {acting === q._id ? "Processing..." : "✓ Approve"}
                       </div>
 
@@ -226,7 +226,7 @@ export default function QuotationApprovals() {
                   ...p,
                   [q._id]: !p[q._id]
                 }));
-              }} className="w-full sm:w-auto text-center px-4 py-2.5 bg-card border rounded-xl text-xs font-black uppercase tracking-widest transition cursor-pointer select-none">
+              }} className="w-full sm:w-auto text-center px-4 py-2.5 bg-surface border rounded-xl text-xs font-black uppercase tracking-widest transition cursor-pointer select-none">
                         ✕ Reject
                       </div>
 

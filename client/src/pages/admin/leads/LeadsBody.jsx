@@ -15,7 +15,7 @@ const Skeleton = ({
 }) => <div className="space-y-3">
     {Array.from({
     length: count
-  }).map((_, i) => <div key={i} className="h-32 rounded-2xl bg-card animate-pulse" />)}
+  }).map((_, i) => <div key={i} className="h-32 rounded-2xl bg-surface animate-pulse" />)}
   </div>;
 const Empty = ({
   message
@@ -42,7 +42,7 @@ const ConsultTab = ({
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 justify-end">
-                {c.city && <span className="px-3 py-1 bg-card text-[9px] font-bold uppercase tracking-wider rounded-lg border">📍 {c.city}</span>}
+                {c.city && <span className="px-3 py-1 bg-surface text-[9px] font-bold uppercase tracking-wider rounded-lg border">📍 {c.city}</span>}
                 {c.whatsapp && <span className="px-3 py-1 text-[9px] font-bold uppercase tracking-wider rounded-lg border">WhatsApp ✓</span>}
               </div>
             </div>

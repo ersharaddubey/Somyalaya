@@ -51,7 +51,7 @@ export default function Dashboard() {
       
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {navigationPages.map(page => <Link key={page.path} to={page.path} className="group block backdrop-blur-md rounded-2xl p-5 border shadow-[var(--)] bg-card  hover:scale-[1.02] transition-all duration-200">
+        {navigationPages.map(page => <Link key={page.path} to={page.path} className="group block  rounded-2xl p-5 border shadow-md bg-surface  hover:scale-[1.02] transition-all duration-200">
             
             <div className="text-2xl mb-3 group-hover:scale-110 transition-transform duration-200 inline-block">
               {page.icon}

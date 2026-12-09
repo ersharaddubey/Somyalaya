@@ -10,7 +10,7 @@ export const PaletteLeftContentForm = ({
   onClose
 }) => {
   if (!showLeftForm) return null;
-  return <div className="fixed inset-0 bg-card backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  return <div className="fixed inset-0 bg-ink/60  z-50 flex items-center justify-center p-4">
       <div className="rounded-2xl w-full max-w-md shadow-xl border overflow-hidden">
         <div className="px-6 py-4 border-b flex justify-between items-center">
           <h2 className="text-base font-bold">Modify Hero Context Block</h2>
@@ -51,7 +51,7 @@ export const PaletteLeftContentForm = ({
             <button type="button" onClick={onClose} className="flex-1 py-2.5 border rounded-xl text-sm font-medium">
               Cancel
             </button>
-            <button type="submit" disabled={isLeftSubmitting} className="flex-1 py-2.5 bg-card rounded-xl text-sm font-medium flex items-center justify-center">
+            <button type="submit" disabled={isLeftSubmitting} className="flex-1 py-2.5 bg-surface rounded-xl text-sm font-medium flex items-center justify-center">
               {isLeftSubmitting ? <Loader2 size={16} className="animate-spin" /> : 'Save Changes'}
             </button>
           </div>
@@ -115,7 +115,7 @@ const PaletteForm = ({
               <ImageIcon className="mb-1" size={24} />
               <span className="text-xs font-medium">Click to upload image asset</span>
             </div>
-            {form.preview && <div className="mt-3 relative rounded-xl overflow-hidden border aspect-[16/9] bg-card">
+            {form.preview && <div className="mt-3 relative rounded-xl overflow-hidden border aspect-[16/9] bg-surface">
                 <img src={form.preview} alt="preview asset" className="w-full h-full object-cover" />
               </div>}
           </div>

@@ -108,7 +108,7 @@ const MyProjects = () => {
     "in-progress": "  border ",
     completed: "  border ",
     cancelled: "  border ",
-    all: "bg-card "
+    all: "bg-surface "
   };
 
   const filteredProjects = filter === "all" 
@@ -126,7 +126,7 @@ const MyProjects = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border ">
         <div>
           <div className="text-[10px] font-black uppercase tracking-[0.3em] mb-0.5">Customer Workspace</div>
           <h1 className="text-2xl font-black uppercase tracking-wide">My Projects</h1>
@@ -134,7 +134,7 @@ const MyProjects = () => {
         </div>
         <button
           onClick={() => setShowLeadForm(true)}
-          className="bg-card bg-card px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md cursor-pointer select-none"
+          className="bg-surface bg-surface px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md cursor-pointer select-none"
         >
           + New Project
         </button>
@@ -149,7 +149,7 @@ const MyProjects = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {leads.map(lead => (
-              <div key={lead._id} className="bg-card border rounded-2xl p-5 shadow-lg backdrop-blur-sm">
+              <div key={lead._id} className="bg-surface border rounded-2xl p-5 shadow-lg ">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="font-bold text-sm tracking-wide uppercase">
                     {lead.serviceType || lead.projectType || "Requirement Inquiry"}
@@ -169,14 +169,14 @@ const MyProjects = () => {
       )}
 
       {/* Project Status Filters */}
-      <div className="flex gap-1.5 p-1 rounded-xl w-max border backdrop-blur-md">
+      <div className="flex gap-1.5 p-1 rounded-xl w-max border ">
         {["all", "pending", "in-progress", "completed", "cancelled"].map(s => (
           <button
             key={s}
             onClick={() => setFilter(s)}
             className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition cursor-pointer select-none ${
               filter === s 
-                ? "bg-card  shadow-md" 
+                ? "bg-surface  shadow-md" 
                 : " "
             }`}
           >
@@ -187,12 +187,12 @@ const MyProjects = () => {
 
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="text-center py-16 bg-card border rounded-2xl shadow-lg">
+        <div className="text-center py-16 bg-surface border rounded-2xl shadow-lg">
           <p className="text-4xl mb-2">📂</p>
           <p className="text-xs uppercase font-black tracking-widest">No active projects yet</p>
           <button
             onClick={() => setShowLeadForm(true)}
-            className="bg-card bg-card text-xs font-black uppercase tracking-widest border px-4 py-2 rounded-xl mt-4 inline-block transition-all cursor-pointer select-none"
+            className="bg-surface bg-surface text-xs font-black uppercase tracking-widest border px-4 py-2 rounded-xl mt-4 inline-block transition-all cursor-pointer select-none"
           >
             Create your first project →
           </button>
@@ -208,7 +208,7 @@ const MyProjects = () => {
                 setRejectReason("");
                 setDecisionError("");
               }}
-              className="bg-card border rounded-2xl p-5 transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer backdrop-blur-sm"
+              className="bg-surface border rounded-2xl p-5 transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer "
             >
               <div className="flex justify-between items-start mb-3">
                 <h3 className="font-bold text-sm tracking-wide uppercase">
@@ -237,7 +237,7 @@ const MyProjects = () => {
       {/* Detail Sidebar Modal */}
       {selected && (
         <>
-          <div className="fixed inset-0 backdrop-blur-md z-40" onClick={() => setSelected(null)} />
+          <div className="fixed inset-0 bg-ink/60  z-40" onClick={() => setSelected(null)} />
           <div className="fixed top-0 right-0 h-full w-full max-w-md border-l z-50 overflow-y-auto shadow-2xl p-6 sy-animate-slide-in">
             <div className="flex justify-between items-center mb-6 border-b pb-4">
               <div>
@@ -314,7 +314,7 @@ const MyProjects = () => {
                           setShowRejectBox(true);
                           setDecisionError("");
                         }}
-                        className="flex-1 bg-card border font-black uppercase tracking-widest py-2.5 rounded-lg text-[10px] transition disabled:opacity-50"
+                        className="flex-1 bg-surface border font-black uppercase tracking-widest py-2.5 rounded-lg text-[10px] transition disabled:opacity-50"
                       >
                         ✕ Reject
                       </button>
@@ -343,7 +343,7 @@ const MyProjects = () => {
                             setRejectReason("");
                             setDecisionError("");
                           }}
-                          className="px-4 bg-card border font-black uppercase tracking-widest py-2.5 rounded-lg text-[10px] transition"
+                          className="px-4 bg-surface border font-black uppercase tracking-widest py-2.5 rounded-lg text-[10px] transition"
                         >
                           Cancel
                         </button>
@@ -362,7 +362,7 @@ const MyProjects = () => {
                 <p className="leading-relaxed">{selected.description || "No detailed description available."}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 bg-card p-4 rounded-xl border">
+              <div className="grid grid-cols-2 gap-4 bg-surface p-4 rounded-xl border">
                 <div>
                   <h4 className="uppercase font-bold tracking-wider mb-0.5">Budget</h4>
                   <p className="font-bold text-sm">{selected.budget ? `₹${selected.budget}` : "N/A"}</p>

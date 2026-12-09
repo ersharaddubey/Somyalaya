@@ -273,7 +273,7 @@ const AdminDiscover = () => {
     label: `Archived FAQs (${archivedTotal})`
   }];
   return <div className="max-w-4xl mx-auto space-y-6">
-      {toast && <div className="fixed top-6 right-6 border px-5 py-3 rounded-xl shadow-2xl z-50 text-xs font-black uppercase tracking-widest backdrop-blur-md">
+      {toast && <div className="fixed top-6 right-6 border px-5 py-3 rounded-xl shadow-2xl z-50 text-xs font-black uppercase tracking-widest ">
           {toast}
         </div>}
 
@@ -285,19 +285,19 @@ const AdminDiscover = () => {
         </p>
       </div>
 
-      <div className="flex gap-1.5 mb-6 flex-wrap p-1.5 rounded-xl border backdrop-blur-md">
+      <div className="flex gap-1.5 mb-6 flex-wrap p-1.5 rounded-xl border ">
         {tabs.map(t => <div key={t.key} role="button" tabIndex={0} onClick={() => setTab(t.key)} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') setTab(t.key);
-      }} className={`px-4 py-2.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${tab === t.key ? t.key === 'designer' ? '  font-black shadow-md border ' : t.key === 'archived' ? '  font-black shadow-md border ' : 'bg-card  font-black shadow-md' : '  bg-card'}`}>
+      }} className={`px-4 py-2.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${tab === t.key ? t.key === 'designer' ? '  font-black shadow-md border ' : t.key === 'archived' ? '  font-black shadow-md border ' : 'bg-surface  font-black shadow-md' : '  bg-surface'}`}>
             {t.label}
           </div>)}
       </div>
 
       {tab === 'unanswered' && <div className="space-y-4">
-          {unanswered.length === 0 && <div className="bg-card rounded-2xl p-16 text-center border">
+          {unanswered.length === 0 && <div className="bg-surface rounded-2xl p-16 text-center border">
               <p className="text-xs uppercase font-black tracking-widest">There is no unanswered question 🎉</p>
             </div>}
-          {unanswered.map(q => <div key={q._id} className="bg-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all duration-200">
+          {unanswered.map(q => <div key={q._id} className="bg-surface border rounded-2xl p-6 hover:-translate-y-0.5 transition-all duration-200">
               {editingId === q._id ? <div className="space-y-4">
                   <div className="space-y-1">
                     <label className="text-[9px] font-black uppercase tracking-widest block">Question Title</label>
@@ -334,12 +334,12 @@ const AdminDiscover = () => {
                   <div className="flex gap-2 pt-1">
                     <div role="button" tabIndex={0} onClick={() => saveAnswer(q._id)} onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') saveAnswer(q._id);
-            }} className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${loading ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card   bg-card shadow-md'}`}>
+            }} className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${loading ? 'opacity-40 cursor-not-allowed bg-surface  ' : 'bg-surface   bg-surface shadow-md'}`}>
                       {loading ? '...' : 'Save Response'}
                     </div>
                     <div role="button" tabIndex={0} onClick={() => setEditingId(null)} onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') setEditingId(null);
-            }} className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-card border bg-card transition cursor-pointer select-none">
+            }} className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-surface border bg-surface transition cursor-pointer select-none">
                       Cancel
                     </div>
                   </div>
@@ -351,12 +351,12 @@ const AdminDiscover = () => {
                   <div className="flex gap-2 shrink-0 w-full sm:w-auto">
                     <div role="button" tabIndex={0} onClick={() => startEdit(q)} onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') startEdit(q);
-            }} className="px-4 py-2 bg-card border bg-card rounded-xl text-xs font-black uppercase tracking-widest transition cursor-pointer select-none text-center flex-1 sm:flex-initial">
+            }} className="px-4 py-2 bg-surface border bg-surface rounded-xl text-xs font-black uppercase tracking-widest transition cursor-pointer select-none text-center flex-1 sm:flex-initial">
                       Answer
                     </div>
                     <div role="button" tabIndex={0} onClick={() => deleteQuestion(q._id)} onKeyDown={e => {
               if (e.key === 'Enter' || e.key === ' ') deleteQuestion(q._id);
-            }} className="px-4 py-2 bg-card border rounded-xl text-xs font-black uppercase tracking-widest transition cursor-pointer select-none text-center flex-1 sm:flex-initial">
+            }} className="px-4 py-2 bg-surface border rounded-xl text-xs font-black uppercase tracking-widest transition cursor-pointer select-none text-center flex-1 sm:flex-initial">
                       Delete
                     </div>
                   </div>
@@ -365,13 +365,13 @@ const AdminDiscover = () => {
         </div>}
 
       {tab === 'all' && <div className="space-y-3">
-          {allQuestions.map(q => <div key={q._id} className={`border rounded-2xl p-5 flex justify-between items-start gap-4  transition-all duration-200 ${q.answer === 'PENDING' ? ' ' : ' bg-card'}`}>
+          {allQuestions.map(q => <div key={q._id} className={`border rounded-2xl p-5 flex justify-between items-start gap-4  transition-all duration-200 ${q.answer === 'PENDING' ? ' ' : ' bg-surface'}`}>
               <div className="flex-1 space-y-3">
                 <p className="text-sm font-black uppercase tracking-wide">{q.questionText}</p>
                 <div className="text-xs px-4 py-3 rounded-xl border leading-relaxed font-medium">
                   {q.answer === 'PENDING' ? '⏳ Unanswered request within repository' : q.answer}
                 </div>
-                <span className="text-[9px] font-black px-2.5 py-1 rounded-md bg-card border uppercase tracking-widest inline-block">{q.category}</span>
+                <span className="text-[9px] font-black px-2.5 py-1 rounded-md bg-surface border uppercase tracking-widest inline-block">{q.category}</span>
               </div>
               <div className="flex gap-2 shrink-0">
                 <div role="button" tabIndex={0} onClick={() => {
@@ -382,19 +382,19 @@ const AdminDiscover = () => {
               setTab('unanswered');
               startEdit(q);
             }
-          }} className="px-3 py-2 bg-card border bg-card rounded-lg text-xs font-black uppercase tracking-widest transition cursor-pointer select-none">
+          }} className="px-3 py-2 bg-surface border bg-surface rounded-lg text-xs font-black uppercase tracking-widest transition cursor-pointer select-none">
                   Edit
                 </div>
                 <div role="button" tabIndex={0} onClick={() => deleteQuestion(q._id)} onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') deleteQuestion(q._id);
-          }} className="px-3 py-2 bg-card border rounded-lg text-xs font-black uppercase tracking-widest transition cursor-pointer select-none">
+          }} className="px-3 py-2 bg-surface border rounded-lg text-xs font-black uppercase tracking-widest transition cursor-pointer select-none">
                   Delete
                 </div>
               </div>
             </div>)}
         </div>}
 
-      {tab === 'add' && <div className="bg-card border rounded-2xl p-6 space-y-4">
+      {tab === 'add' && <div className="bg-surface border rounded-2xl p-6 space-y-4">
           <h2 className="font-black text-base uppercase tracking-wider">Add a New Question</h2>
 
           <div className="space-y-1">
@@ -431,7 +431,7 @@ const AdminDiscover = () => {
 
           <div role="button" tabIndex={0} onClick={addQuestion} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') addQuestion();
-      }} className={`w-full text-center py-3.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${loading ? 'opacity-40 cursor-not-allowed bg-card ' : 'bg-card   bg-card shadow-md'}`}>
+      }} className={`w-full text-center py-3.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${loading ? 'opacity-40 cursor-not-allowed bg-surface ' : 'bg-surface   bg-surface shadow-md'}`}>
             {loading ? 'Adding Parameters...' : 'Add Parameter Question'}
           </div>
         </div>}
@@ -441,7 +441,7 @@ const AdminDiscover = () => {
             {[{
           label: 'Total FAQs',
           value: faqCounts.all,
-          color: 'bg-card  '
+          color: 'bg-surface  '
         }, {
           label: 'Pending',
           value: faqCounts.pending,
@@ -449,7 +449,7 @@ const AdminDiscover = () => {
         }, {
           label: 'Approved',
           value: faqCounts.approved,
-          color: 'bg-card  '
+          color: 'bg-surface  '
         }].map(s => <div key={s.label} className={`${s.color.split(' ')[0]} border ${s.color.split(' ')[1]} rounded-xl p-4 text-center `}>
                 <p className={`text-2xl font-black ${s.color.split(' ')[2]} font-mono`}>{s.value}</p>
                 <p className="text-[10px] font-bold uppercase tracking-wider mt-1">{s.label}</p>
@@ -475,18 +475,18 @@ const AdminDiscover = () => {
 
           {faqsLoading ? <div className="flex items-center justify-center py-16">
               <div className="animate-spin rounded-full h-8 w-8 border-t" />
-            </div> : designerFaqs.length === 0 ? <div className="bg-card border rounded-2xl p-16 text-center">
+            </div> : designerFaqs.length === 0 ? <div className="bg-surface border rounded-2xl p-16 text-center">
               <p className="text-xs uppercase font-black tracking-widest">
                 {faqFilter === 'pending' ? 'There is no pending FAQ 🎉' : 'No FAQ found'}
               </p>
             </div> : <>
               <div className="space-y-4">
-                {designerFaqs.map(faq => <div key={faq.faqId || `${faq.portfolioId}-${faq.faqIdx}`} className={`bg-card border rounded-2xl p-5 transition-all  ${faq.isApproved ? '' : ' '}`}>
+                {designerFaqs.map(faq => <div key={faq.faqId || `${faq.portfolioId}-${faq.faqIdx}`} className={`bg-surface border rounded-2xl p-5 transition-all  ${faq.isApproved ? '' : ' '}`}>
                     <div className="flex items-center gap-2 mb-3 flex-wrap">
                       <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md border ${faq.isApproved ? '  ' : '  '}`}>
                         {faq.isApproved ? 'Approved' : 'Pending'}
                       </span>
-                      <span className="text-[9px] font-bold bg-card border px-2.5 py-1 rounded-md uppercase tracking-wider">
+                      <span className="text-[9px] font-bold bg-surface border px-2.5 py-1 rounded-md uppercase tracking-wider">
                         👤 {faq.designerName || 'Unknown Designer'}
                       </span>
                       {faq.category && <span className="text-[9px] font-bold border px-2.5 py-1 rounded-md uppercase tracking-wider">
@@ -506,12 +506,12 @@ const AdminDiscover = () => {
                           ✓ Approve & Publish
                         </div> : <div role="button" tabIndex={0} onClick={() => rejectFaq(faq.portfolioId, faq.faqIdx)} onKeyDown={e => {
                 if (e.key === 'Enter' || e.key === ' ') rejectFaq(faq.portfolioId, faq.faqIdx);
-              }} className="bg-card border px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer select-none">
+              }} className="bg-surface border px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer select-none">
                           🚫 Unpublish
                         </div>}
                       <div role="button" tabIndex={0} onClick={() => deleteFaq(faq.portfolioId, faq.faqIdx)} onKeyDown={e => {
                 if (e.key === 'Enter' || e.key === ' ') deleteFaq(faq.portfolioId, faq.faqIdx);
-              }} className="bg-card border px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer select-none">
+              }} className="bg-surface border px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer select-none">
                         Delete
                       </div>
                     </div>
@@ -525,7 +525,7 @@ const AdminDiscover = () => {
                 </p>
                 {faqHasMore && <div role="button" tabIndex={0} onClick={loadMoreFaqs} onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') loadMoreFaqs();
-          }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${faqsLoadingMore ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card  border  bg-card'}`}>
+          }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${faqsLoadingMore ? 'opacity-40 cursor-not-allowed bg-surface  ' : 'bg-surface  border  bg-surface'}`}>
                     {faqsLoadingMore ? 'Loading...' : 'Load More'}
                   </div>}
               </div>
@@ -541,16 +541,16 @@ const AdminDiscover = () => {
 
           {archivedLoading ? <div className="flex items-center justify-center py-16">
               <div className="animate-spin rounded-full h-8 w-8 border-t" />
-            </div> : archivedFaqs.length === 0 ? <div className="bg-card border rounded-2xl p-16 text-center">
+            </div> : archivedFaqs.length === 0 ? <div className="bg-surface border rounded-2xl p-16 text-center">
               <p className="text-xs uppercase font-black tracking-widest">There is no archived FAQ</p>
             </div> : <>
               <div className="space-y-4">
-                {archivedFaqs.map(faq => <div key={faq._id} className="bg-card border rounded-2xl p-5">
+                {archivedFaqs.map(faq => <div key={faq._id} className="bg-surface border rounded-2xl p-5">
                     <div className="flex items-center gap-2 mb-3 flex-wrap">
                       <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md border">
                         Archived
                       </span>
-                      {faq.archivedAt && <span className="text-[9px] font-bold bg-card border px-2.5 py-1 rounded-md uppercase tracking-wider">
+                      {faq.archivedAt && <span className="text-[9px] font-bold bg-surface border px-2.5 py-1 rounded-md uppercase tracking-wider">
                           {new Date(faq.archivedAt).toLocaleDateString('en-IN')}
                         </span>}
                     </div>
@@ -569,7 +569,7 @@ const AdminDiscover = () => {
                 </p>
                 {archivedHasMore && <div role="button" tabIndex={0} onClick={loadMoreArchivedFaqs} onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') loadMoreArchivedFaqs();
-          }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${archivedLoadingMore ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card  border  bg-card'}`}>
+          }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest border transition-all cursor-pointer select-none ${archivedLoadingMore ? 'opacity-40 cursor-not-allowed bg-surface  ' : 'bg-surface  border  bg-surface'}`}>
                     {archivedLoadingMore ? 'Loading...' : 'Load More'}
                   </div>}
               </div>

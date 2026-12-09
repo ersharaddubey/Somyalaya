@@ -6,7 +6,7 @@ const statusColor = {
   confirmed: '  border ',
   cancelled: '  border ',
   rejected_by_designer: '  border ',
-  completed: 'bg-card  border ',
+  completed: 'bg-surface  border ',
   rescheduled: '  border '
 };
 const statusLabel = {
@@ -98,13 +98,13 @@ export default function Appointments() {
   const renderActionButtons = appointment => {
     const s = (appointment.status || '').toLowerCase().trim();
     const isUpdating = updatingId === appointment._id;
-    const BtnConfirm = <button key="confirm" onClick={() => handleStatus(appointment._id, 'confirmed')} disabled={isUpdating} className="text-[11px] px-3 py-1.5 bg-card rounded-xl font-bold border bg-card shadow-md transition-all duration-200 disabled:opacity-40">
+    const BtnConfirm = <button key="confirm" onClick={() => handleStatus(appointment._id, 'confirmed')} disabled={isUpdating} className="text-[11px] px-3 py-1.5 bg-surface rounded-xl font-bold border bg-surface shadow-md transition-all duration-200 disabled:opacity-40">
         {isUpdating ? '...' : '✓ Confirm'}
       </button>;
-    const BtnCancel = <button key="cancel" onClick={() => handleStatus(appointment._id, 'rejected_by_designer')} disabled={isUpdating} className="text-[11px] px-3 py-1.5 bg-card rounded-xl font-bold border shadow-sm transition-all duration-200 disabled:opacity-40">
+    const BtnCancel = <button key="cancel" onClick={() => handleStatus(appointment._id, 'rejected_by_designer')} disabled={isUpdating} className="text-[11px] px-3 py-1.5 bg-surface rounded-xl font-bold border shadow-sm transition-all duration-200 disabled:opacity-40">
         {isUpdating ? '...' : '✕ Reject'}
       </button>;
-    const BtnDone = <button key="done" onClick={() => handleStatus(appointment._id, 'completed')} disabled={isUpdating} className="text-[11px] px-4 py-1.5 bg-card rounded-xl font-bold border bg-card shadow-md transition-all duration-200 disabled:opacity-40">
+    const BtnDone = <button key="done" onClick={() => handleStatus(appointment._id, 'completed')} disabled={isUpdating} className="text-[11px] px-4 py-1.5 bg-surface rounded-xl font-bold border bg-surface shadow-md transition-all duration-200 disabled:opacity-40">
         {isUpdating ? '...' : '🏁 Mark Done'}
       </button>;
     if (s === 'pending' || s === 'assigned') {
@@ -149,39 +149,39 @@ export default function Appointments() {
             {appointments.length} active logs assigned
           </p>
         </div>
-        <button onClick={fetchAppointments} className="text-[11px] px-3 py-1.5 bg-card border rounded-xl font-bold tracking-wide bg-card transition duration-200">
+        <button onClick={fetchAppointments} className="text-[11px] px-3 py-1.5 bg-surface border rounded-xl font-bold tracking-wide bg-surface transition duration-200">
           ↻ Refresh
         </button>
       </div>
 
       
       {appointments.length > 0 && <div className="flex flex-wrap gap-2">
-          {Object.entries(counts).map(([s, count]) => <span key={s} className={`text-[10px] px-3 py-1 rounded-lg font-bold uppercase tracking-wider ${statusColor[s] || 'bg-card '}`}>
+          {Object.entries(counts).map(([s, count]) => <span key={s} className={`text-[10px] px-3 py-1 rounded-lg font-bold uppercase tracking-wider ${statusColor[s] || 'bg-surface '}`}>
               {statusIcon[s] || '•'} {statusLabel[s] || s} ({count})
             </span>)}
         </div>}
 
       
-      {msg.text && <div className={`p-4 rounded-xl text-xs font-bold tracking-wide border shadow-[var(--)] transition-all ${msg.type === 'error' ? '  ' : 'bg-card backdrop-blur-md  '}`}>
+      {msg.text && <div className={`p-4 rounded-xl text-xs font-bold tracking-wide border shadow-md transition-all ${msg.type === 'error' ? '  ' : 'bg-surface   '}`}>
           {msg.text}
         </div>}
 
       
-      {appointments.length === 0 ? <div className="rounded-2xl p-16 text-center border shadow-[var(--)]">
+      {appointments.length === 0 ? <div className="rounded-2xl p-16 text-center border shadow-md">
           <div className="text-3xl mb-3 opacity-60">📅</div>
           <p className="text-xs uppercase tracking-widest font-black">Matrix Empty</p>
           <p className="text-xs mt-1 font-medium">No new schedules loaded into your panel at this timestamp.</p>
         </div> : <div className="space-y-4">
           {appointments.map(a => {
         const s = (a.status || '').toLowerCase().trim();
-        const cardStyle = s === 'rescheduled' ? '  shadow-lg' : s === 'confirmed' ? ' ' : s === 'cancelled' || s === 'rejected_by_designer' ? '  opacity-50' : s === 'completed' ? 'bg-card  opacity-40' : ' ';
-        return <div key={a._id} className={`rounded-2xl p-5 border shadow-[var(--)] transition-all duration-200 hover:scale-[1.005] ${cardStyle}`}>
+        const cardStyle = s === 'rescheduled' ? '  shadow-lg' : s === 'confirmed' ? ' ' : s === 'cancelled' || s === 'rejected_by_designer' ? '  opacity-50' : s === 'completed' ? 'bg-surface  opacity-40' : ' ';
+        return <div key={a._id} className={`rounded-2xl p-5 border shadow-md transition-all duration-200 hover:scale-[1.005] ${cardStyle}`}>
                 <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
                   
                   
                   <div className="flex-1 min-w-0 space-y-3">
                     <div className="flex items-center gap-3">
-                      {a.customer?.avatar ? <img src={a.customer.avatar} alt="" className="w-10 h-10 rounded-full object-cover border" /> : <div className="w-10 h-10 rounded-full bg-card border flex items-center justify-center text-sm font-extrabold uppercase shadow-inner">
+                      {a.customer?.avatar ? <img src={a.customer.avatar} alt="" className="w-10 h-10 rounded-full object-cover border" /> : <div className="w-10 h-10 rounded-full bg-surface border flex items-center justify-center text-sm font-extrabold uppercase shadow-inner">
                           {(a.customer?.name || '?')[0].toUpperCase()}
                         </div>}
                       <div className="min-w-0">
@@ -213,7 +213,7 @@ export default function Appointments() {
 
                   
                   <div className="flex flex-col sm:items-end gap-2 w-full sm:w-auto flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0">
-                    <span className={`text-[10px] px-3 py-1 rounded-lg font-bold uppercase tracking-wider align-middle self-start sm:self-auto ${statusColor[s] || 'bg-card '}`}>
+                    <span className={`text-[10px] px-3 py-1 rounded-lg font-bold uppercase tracking-wider align-middle self-start sm:self-auto ${statusColor[s] || 'bg-surface '}`}>
                       {statusIcon[s] || '•'} {statusLabel[s] || a.status}
                     </span>
                     <div className="w-full sm:w-auto flex justify-end">

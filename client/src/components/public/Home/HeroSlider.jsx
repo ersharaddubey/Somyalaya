@@ -106,8 +106,8 @@ const HeroSlider = () => {
             }`}
           >
             {/* Minimal Cyberpunk-ish Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t via-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent hidden md:block z-10" />
+            <div className="absolute inset-0 sy-image-overlay via-transparent z-10" />
+            <div className="absolute inset-0 bg-surface-soft from-transparent hidden md:block z-10" />
             <img 
               src={slide.image} 
               alt={slide.title} 
@@ -121,7 +121,7 @@ const HeroSlider = () => {
       </div>
 
       {/* RIGHT SIDE: Interactive Information Deck */}
-      <div className="relative w-full md:w-[45%] h-[50vh] md:h-full flex flex-col justify-between p-6 md:p-12 lg:p-16 z-20 bg-gradient-to-b">
+      <div className="relative w-full md:w-[45%] h-[50vh] md:h-full flex flex-col justify-between p-6 md:p-12 lg:p-16 z-20 bg-surface-soft">
         
         {/* Center Typography & Blueprint Text */}
         <div key={activeSlide} className="my-auto py-4 animate-fade-in">
@@ -142,7 +142,7 @@ const HeroSlider = () => {
 
           <Link 
             to={`/inspiration/${heroSlides[activeSlide].slug}`} 
-            className="inline-flex items-center gap-6 border px-6 py-3.5 uppercase font-mono text-[10px] tracking-widest bg-card transition-all duration-500 group"
+            className="inline-flex items-center gap-6 border px-6 py-3.5 uppercase font-mono text-[10px] tracking-widest bg-surface transition-all duration-500 group"
           >
             Examine Blueprint 
             <span className="transform group-hover:translate-x-3 transition-transform duration-300">&rarr;</span>
@@ -159,7 +159,7 @@ const HeroSlider = () => {
                 className="text-left group outline-none flex flex-col focus:outline-none relative pb-2"
               >
                 {/* Active Loading Progress Line */}
-                <div className="h-[1px] w-full bg-card relative overflow-hidden">
+                <div className="h-[1px] w-full bg-surface relative overflow-hidden">
                   {idx === activeSlide && (
                     <div 
                       className="absolute top-0 left-0 h-full transition-all hero-slide-progress-fill"

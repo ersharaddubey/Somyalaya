@@ -54,7 +54,7 @@ const CreateProject = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-8 p-1">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border ">
         <div>
           <button 
             onClick={() => navigate(-1)} 
@@ -76,7 +76,7 @@ const CreateProject = () => {
       )}
 
       {/* Dark Glassmorphic Form Card */}
-      <div className="bg-card rounded-2xl p-6 border shadow-xl backdrop-blur-sm space-y-5">
+      <div className="bg-surface rounded-2xl p-6 border shadow-xl  space-y-5">
         {/* Project Name */}
         <div>
           <label className="block text-[10px] font-black uppercase tracking-widest mb-2">Project Name *</label>
@@ -166,7 +166,7 @@ const CreateProject = () => {
         <button 
           onClick={handleSubmit} 
           disabled={loading} 
-          className="w-full bg-card bg-card disabled:opacity-50 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md cursor-pointer select-none"
+          className="w-full bg-surface bg-surface disabled:opacity-50 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md cursor-pointer select-none"
         >
           {loading ? "Creating..." : "🚀 Launch Project"}
         </button>

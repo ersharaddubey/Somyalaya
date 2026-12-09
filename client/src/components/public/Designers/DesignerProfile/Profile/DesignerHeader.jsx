@@ -24,14 +24,14 @@ export default function DesignerHeader({
   return (
     <div className="w-full rounded-2xl border overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] relative group">
       
-      <div className="w-full h-56 sm:h-64 bg-card relative overflow-hidden">
+      <div className="w-full h-56 sm:h-64 bg-surface relative overflow-hidden">
         <DesignerBannerTiles specialty={designer?.headline || designer?.specialization} />
       </div>
 
       <div className="p-6 pt-16 sm:pt-6 relative flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5">
         
         {/* Profile Image Container */}
-        <div className="absolute -top-12 left-6 w-24 h-24 bg-gradient-to-tr rounded-2xl shadow-md border-4 flex items-center justify-center overflow-hidden z-20">
+        <div className="absolute -top-12 left-6 w-24 h-24 bg-brand-soft rounded-2xl shadow-md border-4 flex items-center justify-center overflow-hidden z-20">
           {resolvedImgSrc && !imgFailed ? (
             <img 
               src={resolvedImgSrc} 

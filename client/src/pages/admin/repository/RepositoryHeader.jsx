@@ -12,7 +12,7 @@ const RepositoryHeader = ({
         {isPaletteStaging ? 'Curated collection of premium materials, marbles, metals & finishes' : 'Manage all architectural design assets'}
       </p>
     </div>
-    <button onClick={onAddNew} className="bg-card font-bold uppercase tracking-widest text-xs px-6 py-3.5 rounded-2xl transition-all flex items-center gap-2 shadow-lg active:scale-95">
+    <button onClick={onAddNew} className="bg-surface font-bold uppercase tracking-widest text-xs px-6 py-3.5 rounded-2xl transition-all flex items-center gap-2 shadow-lg active:scale-95">
       + Add New {isPaletteStaging ? 'Material' : 'Asset'}
     </button>
   </div>;

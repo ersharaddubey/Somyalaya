@@ -270,7 +270,7 @@ export default function Profile() {
 
             <div className="flex flex-wrap justify-center gap-2 mt-4">
               {profile.signatureStyle && (
-                <span className="text-xs bg-card px-3 py-1 rounded-full font-medium">
+                <span className="text-xs bg-surface px-3 py-1 rounded-full font-medium">
                   {profile.signatureStyle}
                 </span>
               )}
@@ -307,7 +307,7 @@ export default function Profile() {
                 </Field>
 
                 <Field label="Country">
-                  <input type="text" value="India" disabled className="w-full px-5 py-3 rounded-2xl border text-sm bg-card cursor-not-allowed" />
+                  <input type="text" value="India" disabled className="w-full px-5 py-3 rounded-2xl border text-sm bg-surface cursor-not-allowed" />
                 </Field>
 
                 <Field label="State">
@@ -415,7 +415,7 @@ export default function Profile() {
                 <button onClick={handleSave} disabled={saving} className="flex-1 py-4 rounded-2xl font-semibold transition-colors disabled:opacity-60">
                   {saving ? 'Saving…' : 'Save Profile'}
                 </button>
-                <button onClick={cancelEditing} className="flex-1 bg-card py-4 rounded-2xl font-medium bg-card transition-colors">
+                <button onClick={cancelEditing} className="flex-1 bg-surface py-4 rounded-2xl font-medium bg-surface transition-colors">
                   Cancel
                 </button>
               </div>

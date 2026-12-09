@@ -86,14 +86,14 @@ export default function Register() {
 
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
 
-  const inputClass = "w-full box-border py-3 px-4 bg-card border    rounded-xl text-[14px] outline-none backdrop-blur-md  bg-card transition-all duration-200 [-webkit-text-fill-color:white] [transition:background-color_5000s_ease-in-out_0s]";
+  const inputClass = "w-full box-border py-3 px-4 bg-surface text-ink placeholder:text-muted border border-line rounded-xl text-[14px] outline-none transition-all duration-200 focus:border-brand";
 
   return (
     <div className="min-h-screen flex items-center justify-center p-5 mt-16">
-      <div className="border backdrop-blur-xl rounded-[24px] py-9 px-10 w-full max-w-[520px] shadow-[var(--)]">
+      <div className="sy-surface py-8 px-5 sm:px-10 w-full max-w-[520px]">
         
         <div className="text-center mb-6">
-          <div className="w-[54px] h-[54px] rounded-xl bg-card border text-[26px] font-bold flex items-center justify-center mx-auto mb-2.5 shadow-sm">
+          <div className="w-[54px] h-[54px] rounded-xl bg-brand-soft border border-line text-brand text-[26px] font-bold flex items-center justify-center mx-auto mb-2.5 shadow-sm">
             G
           </div>
           <h1 className="text-[26px] font-bold tracking-wide m-0">Somyalaya</h1>
@@ -111,7 +111,7 @@ export default function Register() {
                 key={r.value} 
                 type="button" 
                 role="button" 
-                className={`flex flex-col gap-1 p-3.5 border rounded-xl cursor-pointer text-left backdrop-blur-md transition-all duration-300 ${isActive ? ' bg-card  shadow-[var(--)] font-bold' : ' bg-card  opacity-70 hover:opacity-100'}`} 
+                className={`flex flex-col gap-1 p-3.5 border rounded-xl cursor-pointer text-left transition-all duration-200 ${isActive ? 'bg-brand-soft border-brand text-brand shadow-sm font-bold' : 'bg-surface border-line text-muted hover:bg-surface-soft hover:text-ink'}`} 
                 onClick={() => set('role', r.value)}
               >
                 <span className={`text-[14px] font-bold ${isActive ? '' : ''}`}>{r.label}</span>
@@ -122,7 +122,7 @@ export default function Register() {
         </div>
 
         {(error || formError) && (
-          <div className="border py-2.5 px-3.5 rounded-xl text-[13px] mb-4 backdrop-blur-sm">
+          <div className="bg-accent-soft text-ink border border-accent py-2.5 px-3.5 rounded-xl text-[13px] mb-4">
             ⚠️ {formError || error}
           </div>
         )}
@@ -160,7 +160,7 @@ export default function Register() {
             </div>
           </div>
 
-          <button type="submit" role="button" className="w-full py-3.5 mt-2 text-[15px] font-bold rounded-xl border bg-card bg-card transition-all duration-200 shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50" disabled={loading}>
+          <button type="submit" role="button" className="sy-button-primary w-full py-3.5 mt-2 text-[15px] rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50" disabled={loading}>
             {loading ? <span>Creating account...</span> : <><UserPlus size={16} /> Create Account</>}
           </button>
         </form>
@@ -168,7 +168,7 @@ export default function Register() {
         <p className="text-center text-[14px] mt-5">
           Already have an account?{' '}
           {/* Ensure the state parameter passes down along through intermediate page-swaps if necessary */}
-          <Link to="/login" state={{ from: fromPath }} className="font-bold no-underline hover:underline transition-all ml-1 border-b pb-0.5">
+          <Link to="/login" state={{ from: fromPath }} className="text-brand font-bold no-underline hover:text-accent hover:underline transition-all ml-1 border-b border-brand pb-0.5">
             Sign in
           </Link>
         </p>
