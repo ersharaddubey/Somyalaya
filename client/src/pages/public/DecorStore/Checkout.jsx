@@ -121,7 +121,7 @@ const Checkout = () => {
             <h2 className="text-sm font-black uppercase tracking-widest mb-5">Order Summary</h2>
             <div className="space-y-2 mb-4 max-h-64 overflow-y-auto">
               {items.map(item => (
-                <div key={item.product} className="flex justify-between text-xs">
+                <div key={item._id} className="flex justify-between text-xs">
                   <span className="truncate pr-2">
                     {item.name}{item.size ? ` (${item.size})` : ''} × {item.quantity}
                     {item.additionalOptions?.length > 0 && (
