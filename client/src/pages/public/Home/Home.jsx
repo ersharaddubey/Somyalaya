@@ -83,7 +83,7 @@ const Home = () => {
     fetchAll();
   }, []);
   const isLoading = showcases === null;
-  return <div className="overflow-x-hidden">
+  return <div className="overflow-x-hidden bg-paper text-ink">
       <SEO
         schemaOnly
         faq={HOME_FAQ}

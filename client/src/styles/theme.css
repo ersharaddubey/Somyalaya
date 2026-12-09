@@ -133,7 +133,42 @@ img {
 }
 
 .sy-image-overlay {
-  background: linear-gradient(to top, rgb(40 37 31 / 72%), transparent);
+  background: linear-gradient(0deg, rgb(40 37 31 / 48%) 0%, rgb(40 37 31 / 12%) 58%, transparent 100%);
+}
+
+/* Slider arrows share one visible, accessible treatment on every section. */
+.sy-slider-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border: 1px solid var(--sy-line);
+  border-radius: 12px;
+  background: var(--sy-surface);
+  color: var(--sy-ink);
+  box-shadow: var(--sy-shadow-sm);
+  cursor: pointer;
+}
+
+.sy-slider-control:hover:not(:disabled) {
+  border-color: var(--sy-brand);
+  background: var(--sy-brand-soft);
+  color: var(--sy-brand);
+}
+
+.sy-slider-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sy-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgb(49 91 80 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(49 91 80 / 5%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
 }
 
 .sy-surface-soft {
@@ -177,6 +212,32 @@ img {
 .sy-button-secondary:hover {
   border-color: var(--sy-brand);
   background: var(--sy-brand-soft);
+}
+
+/* Consistent neutral controls across public, customer, designer and admin screens. */
+button.bg-surface,
+button.bg-surface-soft {
+  color: var(--sy-ink);
+  border-color: var(--sy-line);
+}
+
+button.bg-surface:hover:not(:disabled),
+button.bg-surface-soft:hover:not(:disabled) {
+  color: var(--sy-brand);
+  border-color: var(--sy-brand);
+  background: var(--sy-brand-soft);
+}
+
+input.bg-surface,
+select.bg-surface,
+textarea.bg-surface {
+  color: var(--sy-ink);
+  border-color: var(--sy-line);
+}
+
+input.bg-surface::placeholder,
+textarea.bg-surface::placeholder {
+  color: var(--sy-muted);
 }
 
 

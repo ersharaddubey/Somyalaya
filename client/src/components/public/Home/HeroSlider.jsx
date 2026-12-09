@@ -94,10 +94,10 @@ const HeroSlider = () => {
   }, [heroSlides.length]);
 
   return (
-    <section className="relative w-full h-screen overflow-hidden flex flex-col md:flex-row font-sans">
+    <section className="relative w-full h-screen overflow-hidden flex flex-col md:flex-row font-sans bg-canvas text-ink">
       
       {/* LEFT SIDE: Dynamic Kinetic Canvas (Image Section) */}
-      <div className="relative w-full md:w-[55%] h-[50vh] md:h-full overflow-hidden border-b md:border-b-0 md:border-r">
+      <div className="relative w-full md:w-[55%] h-[50vh] md:h-full overflow-hidden border-b border-line md:border-b-0 md:border-r">
         {heroSlides.map((slide, idx) => (
           <div 
             key={slide.id} 
@@ -105,27 +105,26 @@ const HeroSlider = () => {
               idx === activeSlide ? 'opacity-80 scale-100 z-10' : 'opacity-0 scale-110 z-0 pointer-events-none'
             }`}
           >
-            {/* Minimal Cyberpunk-ish Overlay */}
-            <div className="absolute inset-0 sy-image-overlay via-transparent z-10" />
-            <div className="absolute inset-0 bg-surface-soft from-transparent hidden md:block z-10" />
+            {/* Warm architectural image treatment */}
+            <div className="absolute inset-0 sy-image-overlay z-10" />
             <img 
               src={slide.image} 
               alt={slide.title} 
               fetchpriority={idx === activeSlide ? 'high' : 'low'}
               loading={idx === activeSlide ? 'eager' : 'lazy'}
               decoding="async"
-              className="w-full h-full object-cover mix-blend-luminosity contrast-[1.1] saturate-[0.5]" 
+              className="w-full h-full object-cover contrast-[1.02] saturate-100" 
             />
           </div>
         ))} 
       </div>
 
       {/* RIGHT SIDE: Interactive Information Deck */}
-      <div className="relative w-full md:w-[45%] h-[50vh] md:h-full flex flex-col justify-between p-6 md:p-12 lg:p-16 z-20 bg-surface-soft">
+      <div className="relative w-full md:w-[45%] h-[50vh] md:h-full flex flex-col justify-between p-6 md:p-12 lg:p-16 z-20 bg-paper text-ink">
         
         {/* Center Typography & Blueprint Text */}
         <div key={activeSlide} className="my-auto py-4 animate-fade-in">
-          <p className="text-[10px] font-mono uppercase tracking-[0.4em] mb-3">
+          <p className="text-[10px] font-mono uppercase tracking-[0.4em] mb-3 text-brand">
             // COMPONENT: {heroSlides[activeSlide].accent}
           </p>
 
@@ -136,13 +135,13 @@ const HeroSlider = () => {
             </span>
           </h1>
 
-          <p className="text-sm md:text-base font-light leading-relaxed max-w-md border-l pl-4 mb-8">
+          <p className="text-sm md:text-base font-light leading-relaxed max-w-md border-l border-line-strong text-ink-soft pl-4 mb-8">
             {heroSlides[activeSlide].desc}
           </p>
 
           <Link 
             to={`/inspiration/${heroSlides[activeSlide].slug}`} 
-            className="inline-flex items-center gap-6 border px-6 py-3.5 uppercase font-mono text-[10px] tracking-widest bg-surface transition-all duration-500 group"
+            className="sy-button-primary inline-flex items-center gap-6 px-6 py-3.5 uppercase font-mono text-[10px] tracking-widest transition-all duration-500 group"
           >
             Examine Blueprint 
             <span className="transform group-hover:translate-x-3 transition-transform duration-300">&rarr;</span>
@@ -150,7 +149,7 @@ const HeroSlider = () => {
         </div>
 
         {/* Lower Dynamic Interactive Controls */}
-        <div className="border-t pt-6">
+        <div className="border-t border-line-strong pt-6">
           <div className="grid grid-cols-3 gap-4">
             {heroSlides.map((slide, idx) => (
               <button 
@@ -159,7 +158,7 @@ const HeroSlider = () => {
                 className="text-left group outline-none flex flex-col focus:outline-none relative pb-2"
               >
                 {/* Active Loading Progress Line */}
-                <div className="h-[1px] w-full bg-surface relative overflow-hidden">
+                <div className="h-[1px] w-full bg-line-strong relative overflow-hidden">
                   {idx === activeSlide && (
                     <div 
                       className="absolute top-0 left-0 h-full transition-all hero-slide-progress-fill"
@@ -168,13 +167,13 @@ const HeroSlider = () => {
                 </div>
 
                 <span className={`font-mono text-[9px] mt-3 tracking-wider transition-colors ${
-                  idx === activeSlide ? '' : ''
+                  idx === activeSlide ? 'text-brand' : 'text-muted'
                 }`}>
                   IDX_{slide.id}
                 </span>
 
                 <span className={`text-[11px] uppercase tracking-wide truncate mt-0.5 transition-colors duration-300 ${
-                  idx === activeSlide ? ' font-medium' : ' '
+                  idx === activeSlide ? 'text-brand font-semibold' : 'text-ink-soft hover:text-brand'
                 }`}>
                   {slide.title.split(' ')[0]}
                 </span>

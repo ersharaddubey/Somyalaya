@@ -54,7 +54,7 @@ export default function FullPageContact() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col antialiased">
+    <div className="min-h-screen flex flex-col antialiased bg-paper text-ink">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24 lg:py-28 flex-grow">
         
         {/* Responsive Grid System */}
@@ -76,8 +76,8 @@ export default function FullPageContact() {
 
             {/* Info Cards Grid - Stacked on Mobile, Clean Grid/Flex on Desktop */}
             <div className="space-y-3">
-              <div className="group flex items-start gap-4 p-4 sm:p-5 rounded-3xl bg-surface border transition-all bg-surface">
-                <div className="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 mt-0.5">
+              <div className="group flex items-start gap-4 p-4 sm:p-5 rounded-3xl bg-surface text-ink border border-line shadow-sm transition-all hover:border-brand hover:shadow-md">
+                <div className="w-9 h-9 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0 mt-0.5">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">

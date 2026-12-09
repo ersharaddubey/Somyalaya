@@ -139,7 +139,7 @@ const CategorySlider = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += sliderRef.current.clientWidth;
   };
-  return <section className="py-20 select-none">
+  return <section className="py-20 select-none bg-paper text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         
@@ -154,11 +154,11 @@ const CategorySlider = () => {
           </div>
 
           
-          <div className="flex flex-wrap gap-2 bg-surface border p-1.5 rounded-2xl">
+          <div className="flex flex-wrap gap-2 bg-canvas border border-line p-1.5 rounded-2xl">
             {designCategories.map((tab, idx) => <button key={idx} onClick={() => {
             setActiveTab(idx);
             if (sliderRef.current) sliderRef.current.scrollLeft = 0;
-          }} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === idx ? '  shadow-md' : '0  bg-surface'}`}>
+          }} className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === idx ? 'bg-brand text-surface shadow-sm' : 'bg-surface text-ink border border-line hover:bg-brand-soft hover:text-brand'}`}>
                 {tab.icon}
                 {tab.name}
               </button>)}
@@ -166,10 +166,10 @@ const CategorySlider = () => {
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideLeft} className="sy-slider-control active:scale-95 transition-all">
               &#8592;
             </button>
-            <button onClick={slideRight} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideRight} className="sy-slider-control active:scale-95 transition-all">
               &#8594;
             </button>
           </div>
@@ -178,8 +178,8 @@ const CategorySlider = () => {
         
         <div className="relative">
           <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2 sy-horizontal-scroll" >
-            {designCategories[activeTab].items.map((cat, idx) => <Link key={idx} to={`/Blueprint/${cat.slug}`} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-surface border rounded-2xl py-12 px-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1.5 group snap-start cursor-pointer">
-                <div className="h-16 w-16 rounded-2xl bg-surface border flex items-center justify-center 0 shadow-inner transition-all duration-300 group-hover:rotate-3">
+            {designCategories[activeTab].items.map((cat, idx) => <Link key={idx} to={`/Blueprint/${cat.slug}`} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-surface text-ink border border-line rounded-2xl py-12 px-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1.5 group snap-start cursor-pointer">
+                <div className="h-16 w-16 rounded-2xl bg-brand-soft text-brand border border-line flex items-center justify-center shadow-inner transition-all duration-300 group-hover:rotate-3">
                   {cat.icon}
                 </div>
                 <h4 className="mt-6 text-[11px] font-black uppercase tracking-wider transition-colors leading-snug">
@@ -192,8 +192,8 @@ const CategorySlider = () => {
           </div>
 
           
-          <div className="absolute top-0 left-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-paper to-transparent pointer-events-none" />
         </div>
 
       </div>

@@ -88,13 +88,13 @@ const BlueprintSequence = () => {
       desc: "Final contextual placement of premium artifacts, gallery art wraps, task table illuminations, and custom organic setups."
     }]
   }];
-  return <section className="py-32 px-6 md:px-16 max-w-[1440px] mx-auto select-none relative overflow-hidden antialiased">
+  return <section className="w-full py-24 md:py-32 px-6 md:px-16 bg-canvas text-ink select-none relative overflow-hidden antialiased">
 
       
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none" />
 
       
-      <div className="max-w-4xl border-b pb-10 mb-20">
+      <div className="max-w-[1440px] mx-auto"><div className="max-w-4xl border-b border-line-strong pb-10 mb-16">
         <span className="font-bold text-[10px] uppercase tracking-[0.3em]">
           Execution Framework
         </span>
@@ -105,7 +105,7 @@ const BlueprintSequence = () => {
 
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
-        {stepsData.map((seq, idx) => <div key={idx} onClick={() => setSelectedPhase(seq)} className="p-6 rounded-2xl border hover:shadow-[0_15px_30px_-10px_rgba(120,113,108,0.15)] transition-all duration-300 group flex flex-col justify-between cursor-pointer h-64 min-h-[250px]">
+        {stepsData.map((seq, idx) => <div key={idx} onClick={() => setSelectedPhase(seq)} className="p-6 rounded-2xl border border-line bg-surface text-ink shadow-sm hover:shadow-md hover:border-brand transition-all duration-300 group flex flex-col justify-between cursor-pointer h-64 min-h-[250px]">
             <div>
               
               <div className="text-4xl font-extralight mb-8 transition-colors duration-300">
@@ -128,10 +128,11 @@ const BlueprintSequence = () => {
       </div>
 
       
-      {selectedPhase && <div className="fixed inset-0 bg-ink/60  z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
-          <div className="bg-surface border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+      </div>
+      {selectedPhase && <div className="fixed inset-0 bg-ink/60 z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
+          <div className="bg-surface text-ink border border-line rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
             
-            <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 bg-surface border p-2.5 rounded-xl transition-all">
+            <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 bg-surface-soft text-ink border border-line p-2.5 rounded-xl transition-all hover:bg-brand-soft">
               <X size={14} />
             </button>
 
@@ -143,13 +144,13 @@ const BlueprintSequence = () => {
               <h2 className="text-lg font-bold mt-1.5 uppercase tracking-wide">
                 {selectedPhase.name}
               </h2>
-              <p className="text-xs 0 font-bold mt-1 uppercase tracking-wider">
+              <p className="text-xs text-muted font-bold mt-1 uppercase tracking-wider">
                 {selectedPhase.headline}
               </p>
             </div>
 
             
-            <div className="p-8 overflow-y-auto space-y-4 no-scrollbar bg-surface">
+            <div className="p-8 overflow-y-auto space-y-4 no-scrollbar bg-paper text-ink">
               {selectedPhase.subTasks.map((task, sIdx) => <div key={sIdx} className="flex gap-4 p-4 rounded-xl border transition-all">
                   <div className="flex-shrink-0 pt-0.5">
                     <CheckCircle2 size={14} className="" />
@@ -158,7 +159,7 @@ const BlueprintSequence = () => {
                     <h5 className="text-xs font-bold uppercase tracking-wide">
                       {task.title}
                     </h5>
-                    <p className="text-[11px] 0 font-medium leading-relaxed">
+                    <p className="text-[11px] text-ink-soft font-medium leading-relaxed">
                       {task.desc}
                     </p>
                   </div>

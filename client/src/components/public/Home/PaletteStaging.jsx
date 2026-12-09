@@ -59,7 +59,7 @@ const PaletteStaging = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += 320;
   };
-  return <section className="py-20 select-none">
+  return <section className="py-20 select-none bg-paper text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         
@@ -71,17 +71,17 @@ const PaletteStaging = () => {
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
               <span className="font-light italic">Home Staging,  Real Finishes</span>
             </h2>
-            <p className="text-[11px] 0 font-bold uppercase tracking-wider mt-2.5">
+            <p className="text-[11px] text-muted font-bold uppercase tracking-wider mt-2.5">
               Explore premium structures and interior finishes
             </p>
           </div>
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} aria-label="Scroll left" className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideLeft} aria-label="Scroll left" className="sy-slider-control active:scale-95 transition-all"
               <ChevronLeft size={20} />
             </button>
-            <button onClick={slideRight} aria-label="Scroll right" className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideRight} aria-label="Scroll right" className="sy-slider-control active:scale-95 transition-all"
               <ChevronRight size={20} />
             </button>
           </div>
@@ -89,7 +89,7 @@ const PaletteStaging = () => {
 
         
         {!loading && materials.length > 0 && <div className="flex flex-wrap gap-2 mb-8 bg-surface border p-1.5 rounded-2xl w-fit">
-            {availableCategories.map(cat => <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeCategory === cat ? '  shadow-md' : '  bg-surface'}`}>
+            {availableCategories.map(cat => <button key={cat} onClick={() => setActiveCategory(cat)} className={`px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${activeCategory === cat ? 'bg-brand text-surface border-brand shadow-sm' : 'bg-surface text-ink border-line hover:bg-brand-soft hover:text-brand'}`}>
                 {cat === 'ALL' ? 'All' : cat}
               </button>)}
           </div>}
@@ -97,14 +97,14 @@ const PaletteStaging = () => {
         
         {loading && <div className="flex flex-col items-center justify-center py-24 gap-4">
             <Loader2 className="animate-spin" size={36} />
-            <p className="0 text-xs font-bold uppercase tracking-wider">Loading Staging Items...</p>
+            <p className="text-xs text-muted font-bold uppercase tracking-wider">Loading Staging Items...</p>
           </div>}
 
         
         {error && !loading && <div className="flex flex-col items-center justify-center py-24 gap-3">
             <ImageIcon size={40} className="" />
             <p className="text-sm">Data could not be loaded.</p>
-            <button onClick={fetchMaterials} className="mt-2 px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer">
+            <button onClick={fetchMaterials} className="sy-button-secondary mt-2 px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
               Retry
             </button>
           </div>}
@@ -122,7 +122,7 @@ const PaletteStaging = () => {
         }}>
               {filtered.map((item, idx) => {
             const coverImage = getImageUrl(item);
-            return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-surface border rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 snap-start cursor-pointer flex-shrink-0">
+            return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-surface text-ink border border-line rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 snap-start cursor-pointer flex-shrink-0">
                     
                     <div className="relative h-52 bg-surface overflow-hidden border-b">
                       {coverImage ? <img src={coverImage} alt={item.title || 'Material'} className="w-full h-full object-cover group-hover:scale-102 transition-all duration-500" onError={e => {
@@ -139,7 +139,7 @@ const PaletteStaging = () => {
                       </div>
 
                       
-                      {item.subCategory && <span className="absolute top-3 left-3 bg-surface  text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
+                      {item.subCategory && <span className="absolute top-3 left-3 bg-brand-soft text-brand text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                           {item.subCategory.replace(/_/g, ' ')}
                         </span>}
 
@@ -154,7 +154,7 @@ const PaletteStaging = () => {
                         {item.title || 'Untitled Finish'}
                       </h4>
 
-                      {item.look && <p className="text-[10px] 0 font-bold uppercase tracking-wider mb-3">
+                      {item.look && <p className="text-[10px] text-muted font-bold uppercase tracking-wider mb-3">
                           {item.look}
                         </p>}
 
@@ -164,10 +164,10 @@ const PaletteStaging = () => {
 
                       
                       <div className="flex items-center justify-between pt-4 border-t">
-                        <span className="text-[9px] font-bold 0 uppercase tracking-widest">
+                        <span className="text-[9px] font-bold text-muted uppercase tracking-widest">
                           Interior Finish
                         </span>
-                        <span className="text-[9px] font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex items-center gap-1">
+                        <span className="text-[9px] font-bold text-brand tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex items-center gap-1">
                           VIEW <ArrowRight size={9} />
                         </span>
                       </div>
@@ -177,8 +177,8 @@ const PaletteStaging = () => {
             </div>
 
             
-            <div className="absolute top-0 left-0 h-full w-12" />
-            <div className="absolute top-0 right-0 h-full w-12" />
+            <div aria-hidden="true" className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
+            <div aria-hidden="true" className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-paper to-transparent pointer-events-none" />
           </div>}
 
         

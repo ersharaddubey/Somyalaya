@@ -3,15 +3,16 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="pt-24 pb-12 px-6 md:px-12 border-t font-sans relative overflow-hidden">
+    <footer className="pt-24 pb-12 px-6 md:px-12 border-t border-line bg-canvas text-ink font-sans relative overflow-hidden">
       
-      {/* Background Architectural Subtle Pattern Grid Line */}
+      {/* Subtle architectural grid texture */}
+      <div aria-hidden="true" className="absolute inset-0 sy-architectural-grid pointer-events-none" />
       
 
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Main Layout Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-line">
           
           {/* Brand & Statement (Takes 4 Columns) */}
           <div className="md:col-span-4 flex flex-col justify-between h-full space-y-8">
@@ -53,7 +54,7 @@ const Footer = () => {
             {/* Column: Compliance & Trust */}
             <div>
               <p className="text-[10px] font-mono tracking-[0.3em] uppercase mb-5">// Compliance</p>
-              <div className="flex flex-col space-y-3 text-xs font-medium opacity-70">
+              <div className="flex flex-col space-y-3 text-xs font-medium text-muted">
                 <Link to="/privacy-policy" className="transition-colors w-fit">Privacy Policy</Link>
                 <Link to="/terms" className="transition-colors w-fit">Terms & Conditions</Link>
                 <Link to="/refund-policy" className="transition-colors w-fit">Refund Policy</Link>
@@ -64,7 +65,7 @@ const Footer = () => {
           </div>
 
           {/* Studio Contact Deck (Takes 3 Columns) */}
-          <div className="md:col-span-3 flex flex-col space-y-6 border-l-0 md:border-l md:pl-8">
+          <div className="md:col-span-3 flex flex-col space-y-6 border-l-0 md:border-l md:border-line md:pl-8">
             <div>
               <p className="text-[9px] font-mono tracking-[0.3em] uppercase mb-1">Studio Headquarters</p>
               <p className="text-xs text-muted leading-relaxed font-light">
@@ -81,7 +82,7 @@ const Footer = () => {
 
             <div>
               <p className="text-[9px] font-mono tracking-[0.3em] uppercase mb-1">Design Board</p>
-              <a href="mailto:info@Somyalaya.com" className="text-xs opacity-80 transition-colors break-words font-mono">
+              <a href="mailto:info@Somyalaya.com" className="text-xs text-muted hover:text-brand transition-colors break-words font-mono">
                 info@Somyalaya.com
               </a>
             </div>

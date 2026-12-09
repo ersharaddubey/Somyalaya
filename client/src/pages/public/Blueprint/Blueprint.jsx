@@ -296,10 +296,10 @@ export default function GalleryWithDetails() {
         }}
         faq={BLUEPRINT_FAQ}
       />
-      <div className="min-h-screen mt-5">
+      <div className="min-h-screen mt-5 bg-paper text-ink">
 
         
-        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0 z-50 bg-surface text-ink border-line">
+        <header className="px-6 md:px-20 pt-20 pb-10 border-b border-line sticky top-20 z-50 bg-canvas/95 text-ink backdrop-blur-md">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] mb-2">
@@ -311,7 +311,7 @@ export default function GalleryWithDetails() {
               </h1>
             </div>
             <div className="flex items-center gap-3">
-              <button onClick={() => setShowConsultModal(true)} className="flex items-center gap-2 px-6 py-3 bg-surface text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-surface transition-all ">
+              <button onClick={() => setShowConsultModal(true)} className="sy-button-secondary flex items-center gap-2 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
                 <Calendar size={12} /> Book Consultation
               </button>
               <button onClick={() => setShowQuoteModal(true)} className="flex items-center gap-2 px-6 py-3 bg-surface text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-surface transition-all ">
@@ -425,7 +425,7 @@ export default function GalleryWithDetails() {
             type: 'spring',
             damping: 22,
             stiffness: 300
-          }} className="max-w-6xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] border bg-surface " onClick={e => e.stopPropagation()}>
+          }} className="max-w-6xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] border border-line bg-surface text-ink shadow-2xl" onClick={e => e.stopPropagation()}>
                 <button onClick={() => setSelectedDesign(null)} className="absolute top-4 right-4 z-10 p-2 bg-surface-soft text-ink rounded-full transition-all border border-line hover:bg-brand-soft">
                   <X size={20} className="" />
                 </button>
@@ -436,7 +436,7 @@ export default function GalleryWithDetails() {
                 </div>
 
                 
-                <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto flex flex-col justify-center">
+                <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto flex flex-col justify-center bg-surface text-ink">
                   <p className="text-[9px] font-bold tracking-[0.25em] uppercase mb-2">
                     {selectedDesign.subCategory || 'Interior Design'}
                   </p>

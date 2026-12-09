@@ -140,7 +140,7 @@ export default function QuotationApprovals() {
           label
         }) => <div key={key} role="button" tabIndex={0} onClick={() => setFilter(key)} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') setFilter(key);
-        }} className={`px-3.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${filter === key ? "bg-surface  font-black shadow-md" : "  bg-surface"}`}>
+        }} className={`px-3.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${filter === key ? "bg-brand-soft text-brand border border-brand font-black shadow-sm" : "bg-surface text-ink border border-line hover:bg-surface-soft"}`}>
               {label}
             </div>)}
         </div>
@@ -157,7 +157,7 @@ export default function QuotationApprovals() {
         </div> : <div className="space-y-4">
           {filtered.map(q => {
         const s = statusMeta[q.status] || statusMeta.pending_approval;
-        return <div key={q._id} className="bg-surface rounded-2xl border p-6 hover:-translate-y-0.5 transition-all duration-200">
+        return <div key={q._id} className="bg-surface text-ink rounded-2xl border border-line shadow-sm p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
                 <div className="flex flex-col sm:flex-row justify-between gap-6">
 
                   

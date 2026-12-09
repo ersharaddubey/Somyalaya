@@ -156,7 +156,7 @@ const DecorStore = () => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-20 px-6 md:px-12">
+    <div className="min-h-screen pt-28 pb-20 px-6 md:px-12 bg-paper text-ink">
       <SEO
         title="Decor Store | Buy Premium Home Decor Online | Somyalaya"
         description="Shop premium home decor and rugs online at Somyalaya. Filter by style, material, construction, and room to find the perfect piece for your space."
@@ -247,7 +247,7 @@ const DecorStore = () => {
                   <Link
                     to={`/decor-store/${product.slug}`}
                     key={product._id}
-                    className="group bg-surface rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+                    className="group bg-surface text-ink border border-line rounded-2xl overflow-hidden shadow-sm hover:border-brand hover:shadow-xl transition-all duration-300"
                   >
                     <div className="aspect-square w-full overflow-hidden">
                       {product.images?.[0] ? (

@@ -169,7 +169,7 @@ const Appointments = () => {
   if (loading) return <div className="flex items-center justify-center min-h-screen">
       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2" />
     </div>;
-  return <div className="min-h-screen p-6">
+  return <div className="min-h-screen p-6 bg-paper text-ink">
 
       
       <div className="mb-8">
@@ -181,7 +181,7 @@ const Appointments = () => {
         
         <span role="button" tabIndex={0} onClick={() => setShowForm(!showForm)} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') setShowForm(!showForm);
-      }} className={`px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition cursor-pointer select-none outline-none ${showForm ? "bg-surface  bg-surface border " : "  "}`}>
+      }} className={`px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition cursor-pointer select-none outline-none ${showForm ? "bg-brand text-surface border border-brand" : "bg-surface text-ink border border-line hover:bg-brand-soft hover:text-brand"}`}>
           {showForm ? "✕ Close Form" : "+ Book Appointment"}
         </span>
       </div>
@@ -189,7 +189,7 @@ const Appointments = () => {
       {message && <div className="mb-4 p-4 rounded-xl text-sm font-semibold border shadow-sm">{message}</div>}
 
       
-      {showForm && <div className="border shadow-md rounded-2xl p-6 mb-6 space-y-4">
+      {showForm && <div className="bg-surface text-ink border border-line shadow-md rounded-2xl p-6 mb-6 space-y-4">
           <h2 className="text-lg font-black">New Appointment Request</h2>
           <p className="text-xs">Admin will assign the best designer for you.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -198,7 +198,7 @@ const Appointments = () => {
               <input type="date" value={form.date} onChange={e => setForm({
             ...form,
             date: e.target.value
-          })} className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition" />
+          })} className="w-full bg-surface text-ink placeholder:text-muted px-4 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-brand transition" />
             </div>
             <div>
               <label className="font-semibold text-xs block mb-1">Time</label>
@@ -212,12 +212,12 @@ const Appointments = () => {
               <input type="text" value={form.note} placeholder="Koi bhi requirement..." onChange={e => setForm({
             ...form,
             note: e.target.value
-          })} className="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none transition" />
+          })} className="w-full bg-surface text-ink placeholder:text-muted px-4 py-3 rounded-xl border border-line text-sm focus:outline-none focus:border-brand transition" />
             </div>
           </div>
           <span role="button" tabIndex={0} onClick={!submitting ? handleBook : undefined} onKeyDown={e => {
         if ((e.key === 'Enter' || e.key === ' ') && !submitting) handleBook();
-      }} className={`   px-6 py-2.5 rounded-xl font-bold text-sm transition shadow-sm inline-block cursor-pointer select-none ${submitting ? "opacity-50 pointer-events-none" : ""}`}>
+      }} className={`sy-button-primary px-6 py-2.5 rounded-xl font-bold text-sm transition shadow-sm inline-block cursor-pointer select-none ${submitting ? "opacity-50 pointer-events-none" : ""}`}>
             {submitting ? "Booking..." : "Submit Request"}
           </span>
         </div>}
@@ -227,7 +227,7 @@ const Appointments = () => {
           <p className="text-5xl mb-3 opacity-60">📅</p>
           <p className="font-medium">There is no appointment right now.</p>
         </div> : <div className="space-y-4">
-          {appointments.map(appt => <div key={appt._id} className="border rounded-2xl p-5 space-y-4 shadow-sm transition hover:shadow-md">
+          {appointments.map(appt => <div key={appt._id} className="bg-surface text-ink border border-line rounded-2xl p-5 space-y-4 shadow-sm transition hover:shadow-md">
               <div className="flex flex-col sm:flex-row justify-between gap-4">
                 <div>
                   <p className="font-bold text-base">

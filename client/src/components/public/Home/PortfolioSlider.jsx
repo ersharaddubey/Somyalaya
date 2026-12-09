@@ -51,7 +51,7 @@ const PortfolioSlider = ({
     });
   };
   if (loading) {
-    return <section className="py-16">
+    return <section className="py-16 bg-paper text-ink">
         <div className="max-w-[1440px] mx-auto px-6 md:px-16">
           <div className="flex gap-6 overflow-hidden">
             {[...Array(4)].map((_, i) => <div key={i} className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)]">
@@ -64,7 +64,7 @@ const PortfolioSlider = ({
       </section>;
   }
   if (!slides.length) return null;
-  return <section className="py-16 select-none">
+  return <section className="py-16 select-none bg-paper text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         {}
@@ -76,15 +76,15 @@ const PortfolioSlider = ({
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
               <span className="font-light italic">Curated Portfolio Works</span>
             </h2>
-            <p className="text-[11px] 0 font-bold uppercase tracking-wider mt-2.5">
+            <p className="text-[11px] text-muted font-bold uppercase tracking-wider mt-2.5">
               Explore our finest interior design projects
             </p>
           </div>
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={() => scroll('prev')} className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={() => scroll('prev')} className="sy-slider-control active:scale-95 transition-all">
               <ChevronLeft size={20} />
             </button>
-            <button onClick={() => scroll('next')} className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={() => scroll('next')} className="sy-slider-control active:scale-95 transition-all">
               <ChevronRight size={20} />
             </button>
           </div>
@@ -93,18 +93,18 @@ const PortfolioSlider = ({
         {}
         <div className="relative group/slider">
           <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2 sy-horizontal-scroll" >
-            {slides.map((item, idx) => <Link key={item._id || idx} to="/designers" className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)] group rounded-2xl overflow-hidden bg-surface border hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+            {slides.map((item, idx) => <Link key={item._id || idx} to="/designers" className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)] group rounded-2xl overflow-hidden bg-surface text-ink border border-line shadow-sm hover:border-brand hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 {}
                 <div className="relative h-64 w-full overflow-hidden bg-surface">
                   {getImageUrl(item) ? <img src={getImageUrl(item)} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={e => {
                 e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center  text-sm">No image</div>';
               }} /> : <div className="w-full h-full flex items-center justify-center text-sm">No image</div>}
                   {}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-ink/15 text-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <ExternalLink size={28} className="" />
                   </div>
                   {}
-                  {item.look && <span className="absolute top-3 left-3 bg-surface  text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
+                  {item.look && <span className="absolute top-3 left-3 bg-brand-soft text-brand text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                       {item.look}
                     </span>}
                 </div>
@@ -114,7 +114,7 @@ const PortfolioSlider = ({
                   <h4 className="font-black text-sm uppercase tracking-wide transition-colors leading-snug line-clamp-1 mb-1">
                     {item.title}
                   </h4>
-                  {item.designer && <p className="text-[10px] 0 font-bold uppercase tracking-wider mb-2">
+                  {item.designer && <p className="text-[10px] text-muted font-bold uppercase tracking-wider mb-2">
                       By {item.designer}
                     </p>}
                   {item.description && <p className="text-[11px] leading-relaxed line-clamp-2">
@@ -125,8 +125,8 @@ const PortfolioSlider = ({
           </div>
 
           {}
-          <div className="absolute top-0 left-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-paper to-transparent pointer-events-none" />
         </div>
 
       </div>

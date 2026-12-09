@@ -211,7 +211,7 @@ export default function DesignerProfile() {
   }
 
   return (
-    <div className="min-h-screen relative pb-24 pt-16">
+    <div className="min-h-screen relative pb-24 pt-16 bg-paper text-ink">
       <ToastNotification message={shareToast} />
 
       <ShareModal 
@@ -222,9 +222,9 @@ export default function DesignerProfile() {
         onCopyLink={handleCopyLink} 
       />
 
-      <div className="sticky top-16  border-b  z-40 h-14 flex items-center shadow-sm">
+      <div className="sticky top-16 border-b border-line bg-canvas/95 backdrop-blur-md z-40 h-14 flex items-center shadow-sm">
         <div className="max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
-          <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold border rounded-lg px-3 py-1.5 bg-surface transition-all">
+          <button onClick={() => navigate('/designers')} className="flex items-center gap-2 text-xs font-semibold border border-line rounded-lg px-3 py-1.5 bg-surface text-ink hover:bg-brand-soft transition-all">
             <ArrowLeft size={13} /> Back
           </button>
         </div>
@@ -235,7 +235,7 @@ export default function DesignerProfile() {
           <DesignerHeader designer={designer} imgSrc={imgSrc} onShare={handleShareProfile} />
 
           {designer.bio && (
-            <div className="bg-surface p-6 rounded-xl border ">
+            <div className="bg-surface text-ink p-6 rounded-xl border border-line shadow-sm">
               <h3 className="text-[10px] font-bold uppercase tracking-widest mb-3 border-b pb-1">Creative Bio</h3>
               <p className="text-xs leading-relaxed whitespace-pre-line font-light">
                 {designer.bio}
