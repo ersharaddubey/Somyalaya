@@ -66,7 +66,7 @@ const CartPage = () => {
                       <p className="text-[10px] font-bold uppercase tracking-wider mt-0.5">Size: {item.size}</p>
                     )}
                     {item.additionalOptions?.length > 0 && (
-                      <p className="text-[10px] font-bold uppercase tracking-wider">+ {item.additionalOptions.join(', ')}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider">+ {item.additionalOptions.map(option => option.name).join(', ')}</p>
                     )}
                     <p className="font-black text-sm mt-1">₹{item.price?.toLocaleString('en-IN')}</p>
                   </div>
