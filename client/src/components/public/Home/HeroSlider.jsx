@@ -142,7 +142,7 @@ const HeroSlider = () => {
 
           <Link 
             to={`/inspiration/${heroSlides[activeSlide].slug}`} 
-            className="inline-flex items-center gap-6 border px-6 py-3.5 uppercase font-mono text-[10px] tracking-widest bg-card transition-all duration-500 group"
+            className="inline-flex items-center gap-6 border px-6 py-3.5 uppercase font-mono text-[10px] tracking-widest bg-surface transition-all duration-500 group"
           >
             Examine Blueprint 
             <span className="transform group-hover:translate-x-3 transition-transform duration-300">&rarr;</span>
@@ -159,7 +159,7 @@ const HeroSlider = () => {
                 className="text-left group outline-none flex flex-col focus:outline-none relative pb-2"
               >
                 {/* Active Loading Progress Line */}
-                <div className="h-[1px] w-full bg-card relative overflow-hidden">
+                <div className="h-[1px] w-full bg-surface relative overflow-hidden">
                   {idx === activeSlide && (
                     <div 
                       className="absolute top-0 left-0 h-full transition-all hero-slide-progress-fill"
