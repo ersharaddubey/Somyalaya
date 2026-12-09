@@ -20,7 +20,7 @@ const CollaborateWithUs = () => {
         </Section>
 
         <Section title="2. Types of Collaboration">
-          <div className="bg-card rounded-lg p-4 mt-2 space-y-3">
+          <div className="bg-surface rounded-lg p-4 mt-2 space-y-3">
             <div className="flex justify-between items-center border-b pb-3">
               <span>Design Studios</span>
               <span className="font-bold">Project Co-execution</span>
