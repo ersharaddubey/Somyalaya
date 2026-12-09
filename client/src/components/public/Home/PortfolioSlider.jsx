@@ -51,7 +51,7 @@ const PortfolioSlider = ({
     });
   };
   if (loading) {
-    return <section className="py-16">
+    return <section className="py-16 bg-paper text-ink">
         <div className="max-w-[1440px] mx-auto px-6 md:px-16">
           <div className="flex gap-6 overflow-hidden">
             {[...Array(4)].map((_, i) => <div key={i} className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)]">
@@ -81,7 +81,7 @@ const PortfolioSlider = ({
             </p>
           </div>
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={() => scroll('prev')} className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={() => scroll('prev')} className="h-12 w-12 rounded-xl border border-line bg-surface text-ink flex items-center justify-center transition-all hover:border-brand hover:bg-brand-soft hover:text-brand active:scale-95 shadow-sm cursor-pointer">
               <ChevronLeft size={20} />
             </button>
             <button onClick={() => scroll('next')} className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
@@ -100,7 +100,7 @@ const PortfolioSlider = ({
                 e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center  text-sm">No image</div>';
               }} /> : <div className="w-full h-full flex items-center justify-center text-sm">No image</div>}
                   {}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-ink/15 text-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <ExternalLink size={28} className="" />
                   </div>
                   {}
@@ -126,7 +126,7 @@ const PortfolioSlider = ({
 
           {}
           <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-paper to-transparent pointer-events-none" />
         </div>
 
       </div>
