@@ -2,6 +2,16 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/shared/userModel");
 const usedNonces = new Set();
 const NONCE_TTL_MS = 5 * 60 * 1000;
+let nonceIndexesPromise;
+const ensureNonceIndexes = () => {
+  if (!nonceIndexesPromise) {
+    nonceIndexesPromise = RequestNonce.createIndexes().catch(err => {
+      nonceIndexesPromise = null;
+      throw err;
+    });
+  }
+  return nonceIndexesPromise;
+};
 const protect = async (req, res, next) => {
   let token;
   if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {

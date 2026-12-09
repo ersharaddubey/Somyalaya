@@ -113,26 +113,6 @@ export default function Login() {
           </Link>
         </p>
 
-        <div className="mt-5 p-3.5 rounded-lg border">
-          <p className="text-[11px] uppercase tracking-wider text-center mb-2.5">
-            Demo Credentials
-          </p>
-          <div className="flex gap-2 justify-center">
-            {[
-              { role: 'Customer', email: 'customer@demo.com', pass: 'demo123' },
-              { role: 'Designer', email: 'designer@demo.com', pass: 'demo123' },
-              { role: 'Admin', email: 'admin@demo.com', pass: 'demo123' }
-            ].map(d => (
-              <button 
-                key={d.role} 
-                className="flex-1 p-1.5 border rounded-md bg-card text-[12px] cursor-pointer bg-card transition-all" 
-                onClick={() => setForm({ email: d.email, password: d.pass })}
-              >
-                {d.role}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );

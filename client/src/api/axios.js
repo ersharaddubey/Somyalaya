@@ -60,6 +60,7 @@ API.interceptors.response.use(response => response, async error => {
       });
       const newAccessToken = data.token;
       userData.token = newAccessToken;
+      userData.refreshToken = data.refreshToken;
       localStorage.setItem('user', JSON.stringify(userData));
       localStorage.setItem('token', newAccessToken);
       processQueue(null, newAccessToken);
