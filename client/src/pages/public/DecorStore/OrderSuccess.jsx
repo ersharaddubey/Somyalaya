@@ -29,7 +29,7 @@ const OrderSuccess = () => {
 
   return (
     <div className="min-h-screen pt-28 pb-20 px-6 md:px-12 flex items-center justify-center">
-      <div className="max-w-md w-full text-center bg-card rounded-3xl p-10">
+      <div className="max-w-md w-full text-center bg-surface rounded-3xl p-10">
         <p className="text-6xl mb-4">🎉</p>
         <h1 className="text-xl font-black uppercase tracking-tight mb-2">Order Placed!</h1>
         {order ? (
