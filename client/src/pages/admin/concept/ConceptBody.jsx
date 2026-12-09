@@ -27,7 +27,7 @@ const ConceptBody = ({
       </label>
 
       {isEditing && currentImagePreview && !file && <div className="mb-2 px-1 flex items-center gap-4 p-3 rounded-xl border">
-          <div className="h-14 w-20 bg-card rounded-lg overflow-hidden border">
+          <div className="h-14 w-20 bg-surface rounded-lg overflow-hidden border">
             <img src={currentImagePreview} className="h-full w-full object-cover" alt="Current asset" />
           </div>
           <p className="text-[11px] font-bold">Currently deployed live asset image.</p>
