@@ -146,10 +146,10 @@ const Discover = () => {
     <div className="fixed inset-x-0 top-20 bottom-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden z-40 mt-24">
       
       {/* LEFT SIDEBAR - AUTOMATIC INFINITE UP-SLIDER */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r border-line bg-surface p-4 overflow-hidden relative">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-r border-line bg-canvas text-ink p-4 overflow-hidden relative">
         <div className="flex items-center gap-2 px-1 mb-3 shrink-0 z-10 bg-transparent">
           <Sparkles className="w-4 h-4 animate-pulse" />
-          <span className="text-[10px] font-bold tracking-widest uppercase">Featured Spaces</span>
+          <span className="text-[10px] font-bold tracking-widest text-ink uppercase">Featured Spaces</span>
         </div>
         
         {/* Infinite Scroller Track Container */}
@@ -169,17 +169,17 @@ const Discover = () => {
             ))}
           </div>
         </div>
-        <div className="text-[9px] font-bold tracking-widest text-center border-t pt-2 mt-3 shrink-0 uppercase z-10">Premium Network</div>
+        <div className="text-[9px] font-bold tracking-widest text-muted text-center border-t border-line pt-2 mt-3 shrink-0 uppercase z-10">Premium Network</div>
       </aside>
 
       {/* CENTER CHAT MAIN INTERFACE */}
-      <div className="col-span-1 lg:col-span-8 flex flex-col h-full overflow-hidden bg-paper">
-        <div className="p-6 border-b border-line bg-surface shrink-0 flex items-center justify-between">
+      <div className="col-span-1 lg:col-span-8 flex flex-col h-full overflow-hidden bg-paper text-ink">
+        <div className="p-6 border-b border-line bg-canvas text-ink shrink-0 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-semibold tracking-wide">Interior Design Assistant</h1>
-            <p className="text-sm">Ask anything — concepts, materials, or structural processes</p>
+            <h1 className="text-xl font-semibold tracking-wide text-ink">Interior Design Assistant</h1>
+            <p className="text-sm text-muted">Ask anything — concepts, materials, or structural processes</p>
           </div>
-          <div className="hidden sm:flex items-center gap-2 border px-3 py-1.5 rounded-full">
+          <div className="hidden sm:flex items-center gap-2 border border-line-strong bg-surface-soft text-brand px-3 py-1.5 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full animate-pulse"></span>
             <span className="text-[11px] font-medium tracking-wide">AI Expert Active</span>
           </div>
@@ -223,7 +223,7 @@ const Discover = () => {
           <div ref={messagesEndRef} />
         </main>
 
-        <div className="p-6 border-t border-line bg-surface relative">
+        <div className="p-6 border-t border-line bg-canvas relative">
           {suggestions.length > 0 && (
             <div className="absolute left-6 right-6 bottom-[calc(100%-8px)] bg-surface border border-line rounded-2xl overflow-hidden shadow-lg z-50 max-h-60 overflow-y-auto">
               {suggestions.map((s, i) => (
@@ -248,15 +248,15 @@ const Discover = () => {
               </button>
             </div>
           </div>
-          <p className="text-center text-[10px] mt-3 tracking-wide">Enter to send • Shift + Enter for new line</p>
+          <p className="text-center text-[10px] text-muted mt-3 tracking-wide">Enter to send • Shift + Enter for new line</p>
         </div>
       </div>
 
       {/* RIGHT SIDEBAR - AUTOMATIC INFINITE UP-SLIDER */}
-      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-l  p-4 overflow-hidden relative">
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-2 h-full border-l border-line bg-canvas text-ink p-4 overflow-hidden relative">
         <div className="flex items-center gap-2 px-1 mb-3 shrink-0 z-10 bg-transparent">
           <MessageSquare className="w-4 h-4" />
-          <span className="text-[10px] font-bold tracking-widest uppercase">Hot Trends</span>
+          <span className="text-[10px] font-bold tracking-widest text-ink uppercase">Hot Trends</span>
         </div>
 
         {/* Infinite Scroller Track Container (Reverse order setup layout for variation) */}
@@ -276,7 +276,7 @@ const Discover = () => {
             ))}
           </div>
         </div>
-        <div className="text-[9px] font-bold tracking-widest text-center border-t pt-2 mt-3 shrink-0 uppercase z-10">Studio Architecture</div>
+        <div className="text-[9px] font-bold tracking-widest text-muted text-center border-t border-line pt-2 mt-3 shrink-0 uppercase z-10">Studio Architecture</div>
       </aside>
 
       {/* GLOBAL CSS INJECT FOR NO SCROLLBAR AND SEAMLESS LOOPING KEYFRAMES */}
