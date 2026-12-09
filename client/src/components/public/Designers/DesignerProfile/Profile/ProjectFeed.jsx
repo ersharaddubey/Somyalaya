@@ -243,7 +243,7 @@ export default function ProjectFeed({
 {/* Lightbox Slider Component */}
 {lightboxData.isOpen && (
   <div 
-    className="fixed inset-0  z-50 flex flex-col items-center justify-center p-4 sm:p-8 select-none" 
+    className="fixed inset-0 bg-ink/80 z-50 flex flex-col items-center justify-center p-4 sm:p-8 select-none" 
     onClick={() => setLightboxData({ isOpen: false, images: [], currentIndex: 0 })}
   >
     
