@@ -85,7 +85,7 @@ const Checkout = () => {
         },
         modal: { ondismiss: () => setPlacing(false) },
         prefill: { name: address.fullName, contact: address.phone, email: user?.email || '' },
-        theme: { color: '#152530' }
+        theme: { color: '#315B50' }
       };
 
       const rzp = new window.Razorpay(options);

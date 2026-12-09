@@ -30,16 +30,19 @@ function PaymentStatus() {
       </p>
 
       {status === "PAID" && <p style={{
-      color: "green"
+      color: "var(--sy-success)"
     }}>Payment successful!</p>}
       {status === "EXPIRED" && <p style={{
-      color: "red"
+      color: "var(--sy-danger)"
     }}>Payment session expired.</p>}
       {status === "ACTIVE" && <p>Payment is still pending / processing.</p>}
 
       {details && <pre style={{
       textAlign: "left",
-      background: "#8C6E42",
+      background: "var(--sy-surface-soft)",
+      color: "var(--sy-ink)",
+      border: "1px solid var(--sy-line)",
+      borderRadius: 12,
       padding: 10
     }}>
           {JSON.stringify(details, null, 2)}

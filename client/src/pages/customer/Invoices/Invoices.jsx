@@ -116,7 +116,7 @@ const Invoices = () => {
           email: localStorage.getItem("userEmail") || ""
         },
         theme: {
-          color: "#152530"
+          color: "#315B50"
         }
       };
       const rzp = new window.Razorpay(options);
