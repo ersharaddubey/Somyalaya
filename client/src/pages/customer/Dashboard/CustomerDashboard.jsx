@@ -104,7 +104,7 @@ const CustomerDashboard = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-4 p-4 rounded-2xl border backdrop-blur-md">
+      <div className="flex items-center gap-4 p-4 rounded-2xl border ">
         {profile?.avatar ? (
           <img src={profile.avatar} alt={profile.name} className="w-14 h-14 rounded-full object-cover border-2" />
         ) : (
@@ -181,7 +181,7 @@ const CustomerDashboard = () => {
                                      (hasDesignLinks && project.status === "pending" && project.designLinkStatus !== "none");
 
                   return (
-                    <tr key={i} className="bg-card/[0.02] transition-colors">
+                    <tr key={i} className="bg-surface-soft transition-colors">
                       <td className="py-3.5 px-4 font-black uppercase tracking-wide">
                         {project.title || project.name || "Untitled Project"}
                       </td>
@@ -207,7 +207,7 @@ const CustomerDashboard = () => {
                             href={project.designLink} 
                             target="_blank" 
                             rel="noopener noreferrer" 
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r font-black text-[9px] uppercase tracking-widest rounded-md transition shadow-lg active:scale-95 transform duration-150"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-soft font-black text-[9px] uppercase tracking-widest rounded-md transition shadow-lg active:scale-95 transform duration-150"
                           >
                             ✨ View Design 🔗
                           </a>
