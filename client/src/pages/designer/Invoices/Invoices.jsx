@@ -125,7 +125,7 @@ const Invoices = () => {
             <h1 className="text-xl font-bold tracking-wide uppercase">Invoices Statement</h1>
             <p className="text-xs font-medium mt-1">Create and track milestone invoices for your projects.</p>
           </div>
-          <button type="button" onClick={() => setShowModal(true)} className="px-5 py-2.5 bg-card font-black tracking-wide text-xs border bg-card self-start sm:self-auto">
+          <button type="button" onClick={() => setShowModal(true)} className="px-5 py-2.5 bg-surface font-black tracking-wide text-xs border bg-surface self-start sm:self-auto">
             ➕ Create Invoice
           </button>
         </div>
@@ -148,7 +148,7 @@ const Invoices = () => {
                     <td colSpan="5" className="p-8 text-center font-medium tracking-wide">
                       No invoices issued inside this layout instance.
                     </td>
-                  </tr> : invoices.map(inv => <tr key={inv._id} className="bg-card transition-colors duration-150">
+                  </tr> : invoices.map(inv => <tr key={inv._id} className="bg-surface transition-colors duration-150">
                     <td className="p-4 font-bold tracking-wider">#{inv.invoiceNumber || "INV-LOG"}</td>
                     <td className="p-4 font-medium">{inv.project?.name || inv.projectName || "—"}</td>
                     <td className="p-4 font-medium">{inv.customer?.name || "Unassigned"}</td>
@@ -216,7 +216,7 @@ const Invoices = () => {
               ...currentItem,
               warrantyDuration: e.target.value
             })} className="flex-1 border rounded-xl p-2.5 text-xs outline-none" />
-                <button type="button" onClick={handleAddItem} className="bg-card bg-card border text-xs px-4 rounded-xl font-bold transition duration-150">Add</button>
+                <button type="button" onClick={handleAddItem} className="bg-surface bg-surface border text-xs px-4 rounded-xl font-bold transition duration-150">Add</button>
               </div>
 
               
@@ -235,8 +235,8 @@ const Invoices = () => {
             <div className="pt-4 flex justify-between items-center border-t">
               <span className="text-sm font-black tracking-wide">Total Manifest: ₹{(formData.amount || 0).toLocaleString("en-IN")}</span>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border bg-card text-xs font-bold rounded-xl transition">Cancel</button>
-                <button type="submit" className="px-5 py-2 bg-card bg-card text-xs font-black uppercase tracking-wider rounded-xl transition">Issue Bill</button>
+                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border bg-surface text-xs font-bold rounded-xl transition">Cancel</button>
+                <button type="submit" className="px-5 py-2 bg-surface bg-surface text-xs font-black uppercase tracking-wider rounded-xl transition">Issue Bill</button>
               </div>
             </div>
           </form>
