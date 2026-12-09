@@ -193,7 +193,7 @@ const Navbar = () => {
             ) : (
               <div className="grid grid-cols-2 gap-4">
                 <Link to="/login" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full bg-card text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
+                  <button role="button" className="w-full bg-surface text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
                     Login
                   </button>
                 </Link>
