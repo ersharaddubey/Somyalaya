@@ -88,13 +88,13 @@ const BlueprintSequence = () => {
       desc: "Final contextual placement of premium artifacts, gallery art wraps, task table illuminations, and custom organic setups."
     }]
   }];
-  return <section className="py-32 px-6 md:px-16 max-w-[1440px] mx-auto select-none relative overflow-hidden antialiased">
+  return <section className="w-full py-24 md:py-32 px-6 md:px-16 bg-canvas text-ink select-none relative overflow-hidden antialiased">
 
       
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none" />
 
       
-      <div className="max-w-4xl border-b pb-10 mb-20">
+      <div className="max-w-[1440px] mx-auto"><div className="max-w-4xl border-b border-line-strong pb-10 mb-16">
         <span className="font-bold text-[10px] uppercase tracking-[0.3em]">
           Execution Framework
         </span>
@@ -128,7 +128,8 @@ const BlueprintSequence = () => {
       </div>
 
       
-      {selectedPhase && <div className="fixed inset-0 bg-ink/60  z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
+      </div>
+      {selectedPhase && <div className="fixed inset-0 bg-ink/60 z-50 flex items-center justify-center p-4 transition-all" onClick={() => setSelectedPhase(null)}>
           <div className="bg-surface text-ink border border-line rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative max-h-[85vh] animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
             
             <button onClick={() => setSelectedPhase(null)} className="absolute top-6 right-6 bg-surface-soft text-ink border border-line p-2.5 rounded-xl transition-all hover:bg-brand-soft">
