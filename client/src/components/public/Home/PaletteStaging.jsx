@@ -78,10 +78,10 @@ const PaletteStaging = () => {
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} aria-label="Scroll left" className="sy-slider-control active:scale-95 transition-all"
+            <button onClick={slideLeft} aria-label="Scroll left" className="sy-slider-control active:scale-95 transition-all">
               <ChevronLeft size={20} />
             </button>
-            <button onClick={slideRight} aria-label="Scroll right" className="sy-slider-control active:scale-95 transition-all"
+            <button onClick={slideRight} aria-label="Scroll right" className="sy-slider-control active:scale-95 transition-all">
               <ChevronRight size={20} />
             </button>
           </div>
