@@ -104,7 +104,7 @@ const PortfolioSlider = ({
                     <ExternalLink size={28} className="" />
                   </div>
                   {}
-                  {item.look && <span className="absolute top-3 left-3 bg-card backdrop-blur-sm text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
+                  {item.look && <span className="absolute top-3 left-3 bg-card  text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                       {item.look}
                     </span>}
                 </div>
@@ -125,7 +125,7 @@ const PortfolioSlider = ({
           </div>
 
           {}
-          <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
           <div className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l to-transparent pointer-events-none" />
         </div>
 
