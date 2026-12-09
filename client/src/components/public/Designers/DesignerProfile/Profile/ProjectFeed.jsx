@@ -83,7 +83,7 @@ export default function ProjectFeed({
         const imageCount = item.galleryUrls?.length || 0;
 
         return (
-          <div key={i} id={`project-case-${i}`} className="rounded-2xl border overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex flex-col scroll-mt-24 transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08)]">
+          <div key={i} id={`project-case-${i}`} className="bg-surface text-ink rounded-2xl border border-line overflow-hidden shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] flex flex-col scroll-mt-24 transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08)]">
             
             <div className="p-6 pb-4 flex justify-between items-center">
               <div className="flex gap-4 items-center">
@@ -198,15 +198,15 @@ export default function ProjectFeed({
             </div>
 
             <div className="grid grid-cols-3 text-xs font-semibold border-b">
-              <button onClick={() => handleLikeToggle(i)} className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${likes[i]?.liked ? ' font-bold ' : ''}`}>
+              <button onClick={() => handleLikeToggle(i)} className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${likes[i]?.liked ? 'text-brand font-bold' : 'text-muted hover:text-brand'}`}>
                 <ThumbsUp size={14} className={likes[i]?.liked ? ' ' : ''} />
                 Like
               </button>
-              <button onClick={() => setActiveTestimonialBox(isOpen ? null : i)} className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${isOpen ? 'bg-surface  font-bold' : ''}`}>
+              <button onClick={() => setActiveTestimonialBox(isOpen ? null : i)} className={`py-3.5 bg-surface flex justify-center items-center gap-2 border-r  transition ${isOpen ? 'bg-brand-soft text-brand font-bold' : 'text-muted hover:text-brand'}`}>
                 <MessageSquare size={14} className={isOpen ? '' : ''} />
                 Testimonial
               </button>
-              <button onClick={() => handleShareProject(i)} className="py-3.5 bg-surface flex justify-center items-center gap-2 transition">
+              <button onClick={() => handleShareProject(i)} className="py-3.5 bg-surface text-ink flex justify-center items-center gap-2 transition hover:text-brand">
                 <Send size={14} className="" />
                 Share
               </button>
