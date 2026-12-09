@@ -80,7 +80,7 @@ export default function DesignerWallet() {
           </div>
 
           
-          <div className="bg-card border rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between h-48 shadow-lg transition-transform hover:scale-105">
+          <div className="bg-surface border rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between h-48 shadow-lg transition-transform hover:scale-105">
             <div className="absolute -left-12 -top-12 w-40 h-40 rounded-full blur-2xl"></div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider">Milestone Reward</p>
@@ -96,7 +96,7 @@ export default function DesignerWallet() {
 
           
           <div className="border rounded-2xl p-6 flex flex-col justify-between h-48 shadow-xl relative overflow-hidden transition-transform hover:scale-105">
-             <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-card rounded-full blur-lg"></div>
+             <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-surface rounded-full blur-lg"></div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
                 <Gift size={14} className="" />
@@ -108,7 +108,7 @@ export default function DesignerWallet() {
             </div>
             <div className="flex items-center gap-2 border rounded-xl p-1.5 pl-3">
               <span className="text-sm font-mono font-bold select-all">{walletData?.referralCode || '—'}</span>
-              <button onClick={copyToClipboard} className="ml-auto bg-card p-2 rounded-lg transition-colors shadow">
+              <button onClick={copyToClipboard} className="ml-auto bg-surface p-2 rounded-lg transition-colors shadow">
                 {copied ? <Check size={16} /> : <Copy size={16} />}
               </button>
             </div>
@@ -117,7 +117,7 @@ export default function DesignerWallet() {
         </div>
 
         
-        <div className="bg-card  border rounded-2xl p-5 md:p-6 shadow-2xl">
+        <div className="bg-surface  border rounded-2xl p-5 md:p-6 shadow-2xl">
           <h3 className="text-lg font-bold mb-6 tracking-tight flex items-center gap-2">
             <Clock size={18} className="" />
             Wallet Statement & History
