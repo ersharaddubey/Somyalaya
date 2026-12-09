@@ -310,7 +310,7 @@ export default function AdminProducts() {
     }
   };
 
-  const inputCls = "w-full px-4 py-3 rounded-xl bg-card/[0.04] border    text-sm outline-none bg-card/[0.07] transition-all";
+  const inputCls = "w-full px-4 py-3 rounded-xl bg-surface-soft border    text-sm outline-none bg-surface-soft transition-all";
   const labelCls = "text-[10px] font-black uppercase tracking-wider  mb-1.5 block";
 
   // 🆕 Only show products up to visibleCount, the rest will appear via "View More"
@@ -353,7 +353,7 @@ export default function AdminProducts() {
         </div>
 
         {/* SIZES & PRICING */}
-        <div className="mb-6 bg-card/[0.02] p-4 rounded-2xl border">
+        <div className="mb-6 bg-surface-soft p-4 rounded-2xl border">
           <div className="flex justify-between items-center mb-3">
             <label className={labelCls}>Sizes & Pricing *</label>
             <button type="button" onClick={addSizeRow} className="text-[10px] font-black uppercase">+ Add Size</button>
@@ -372,7 +372,7 @@ export default function AdminProducts() {
         </div>
 
         {/* ADDITIONAL OPTIONS */}
-        <div className="mb-6 bg-card/[0.02] p-4 rounded-2xl border">
+        <div className="mb-6 bg-surface-soft p-4 rounded-2xl border">
           <div className="flex justify-between items-center mb-3">
             <label className={labelCls}>Additional Options (add-ons)</label>
             <button type="button" onClick={addOptionRow} className="text-[10px] font-black uppercase">+ Add Option</button>
@@ -441,7 +441,7 @@ export default function AdminProducts() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-6 mb-6 bg-card/[0.02] p-3 rounded-xl border">
+        <div className="flex flex-wrap gap-6 mb-6 bg-surface-soft p-3 rounded-xl border">
           <label className="flex items-center gap-2.5 text-xs font-black uppercase tracking-wider cursor-pointer select-none">
             <input type="checkbox" name="isActive" checked={formData.isActive} onChange={handleChange} className="w-4 h-4 rounded cursor-pointer" />
             Active on Store
@@ -465,7 +465,7 @@ export default function AdminProducts() {
         </div>
 
         {existingImages.length > 0 && (
-          <div className="mb-4 bg-card/[0.02] p-4 rounded-2xl border">
+          <div className="mb-4 bg-surface-soft p-4 rounded-2xl border">
             <p className="text-[10px] font-black uppercase tracking-wider mb-2">Current Assets (Click to delete)</p>
             <div className="flex gap-2.5 flex-wrap">
               {existingImages.map(img => (
@@ -478,7 +478,7 @@ export default function AdminProducts() {
           </div>
         )}
 
-        <div className="mb-6 bg-card/[0.02] p-4 rounded-2xl border">
+        <div className="mb-6 bg-surface-soft p-4 rounded-2xl border">
           <label className="text-[10px] font-black uppercase tracking-wider mb-2 block">Upload Assets</label>
           <input type="file" accept="image/*" multiple onChange={handleImageChange} className="text-xs block w-full file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase bg-card file:cursor-pointer transition-all" />
           {imagePreviews.length > 0 && (
@@ -527,7 +527,7 @@ export default function AdminProducts() {
           <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2"></div>
         </div>
       ) : products.length === 0 ? (
-        <div className="text-center py-24 border bg-card/[0.02] rounded-3xl backdrop-blur-md shadow-inner">
+        <div className="text-center py-24 border bg-surface-soft rounded-3xl  shadow-inner">
           <p className="text-5xl mb-4 opacity-70">🛋️</p>
           <p className="font-bold uppercase tracking-wider text-xs mb-4">There is no product.</p>
           <button role="button" onClick={handleAddNew} className="bg-card px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-widest bg-card transition-all">
@@ -567,11 +567,11 @@ export default function AdminProducts() {
 
           {/* 🆕 Bulk update panel */}
           {showBulkBar && (
-            <div className="bg-card/[0.03] border rounded-2xl p-4 mb-6 flex flex-wrap items-center gap-3">
+            <div className="bg-surface-soft border rounded-2xl p-4 mb-6 flex flex-wrap items-center gap-3">
               <select
                 value={bulkMode}
                 onChange={e => setBulkMode(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none"
+                className="px-3 py-2 rounded-lg bg-surface-soft border text-xs outline-none"
               >
                 <option value="field">Field Update</option>
                 <option value="discount">Discount %</option>
@@ -586,7 +586,7 @@ export default function AdminProducts() {
                       setBulkField(f);
                       setBulkValue(BULK_TOGGLE_FIELDS.includes(f) ? 'true' : '');
                     }}
-                    className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none"
+                    className="px-3 py-2 rounded-lg bg-surface-soft border text-xs outline-none"
                   >
                     <optgroup label="Toggle (true/false)">
                       <option value="isActive">Active on Store</option>
@@ -615,7 +615,7 @@ export default function AdminProducts() {
                     <select
                       value={bulkValue}
                       onChange={e => setBulkValue(e.target.value)}
-                      className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none"
+                      className="px-3 py-2 rounded-lg bg-surface-soft border text-xs outline-none"
                     >
                       <option value="true">True</option>
                       <option value="false">False</option>
@@ -625,7 +625,7 @@ export default function AdminProducts() {
                       value={bulkValue}
                       onChange={e => setBulkValue(e.target.value)}
                       placeholder="New value"
-                      className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none w-48"
+                      className="px-3 py-2 rounded-lg bg-surface-soft border text-xs outline-none w-48"
                     />
                   )}
                 </>
@@ -637,7 +637,7 @@ export default function AdminProducts() {
                   placeholder="Discount % e.g. 10"
                   min="0"
                   max="100"
-                  className="px-3 py-2 rounded-lg bg-card/[0.05] border text-xs outline-none w-40"
+                  className="px-3 py-2 rounded-lg bg-surface-soft border text-xs outline-none w-40"
                 />
               )}
 
@@ -659,8 +659,8 @@ export default function AdminProducts() {
               const cheapest = item.startingPrice ?? item.sizes?.[0]?.price ?? 0;
               return (
                 <React.Fragment key={item._id}>
-                  <div className="bg-card/[0.03] rounded-2xl overflow-hidden border shadow-xl transition-all group">
-                    <div className="aspect-square w-full bg-card/[0.02] overflow-hidden relative">
+                  <div className="bg-surface-soft rounded-2xl overflow-hidden border shadow-xl transition-all group">
+                    <div className="aspect-square w-full bg-surface-soft overflow-hidden relative">
                       {/* 🆕 Bulk select checkbox on card */}
                       <input
                         type="checkbox"
