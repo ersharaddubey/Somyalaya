@@ -78,7 +78,7 @@ const PaletteStaging = () => {
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} aria-label="Scroll left" className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideLeft} aria-label="Scroll left" className="h-12 w-12 rounded-xl border border-line bg-surface text-ink flex items-center justify-center transition-all hover:border-brand hover:bg-brand-soft hover:text-brand active:scale-95 shadow-sm cursor-pointer">
               <ChevronLeft size={20} />
             </button>
             <button onClick={slideRight} aria-label="Scroll right" className="h-12 w-12 rounded-xl border flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer">
@@ -97,7 +97,7 @@ const PaletteStaging = () => {
         
         {loading && <div className="flex flex-col items-center justify-center py-24 gap-4">
             <Loader2 className="animate-spin" size={36} />
-            <p className="0 text-xs font-bold uppercase tracking-wider">Loading Staging Items...</p>
+            <p className="text-xs text-muted font-bold uppercase tracking-wider">Loading Staging Items...</p>
           </div>}
 
         
@@ -167,7 +167,7 @@ const PaletteStaging = () => {
                         <span className="text-[9px] font-bold text-muted uppercase tracking-widest">
                           Interior Finish
                         </span>
-                        <span className="text-[9px] font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex items-center gap-1">
+                        <span className="text-[9px] font-bold text-brand tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap flex items-center gap-1">
                           VIEW <ArrowRight size={9} />
                         </span>
                       </div>
@@ -177,8 +177,8 @@ const PaletteStaging = () => {
             </div>
 
             
-            <div className="absolute top-0 left-0 h-full w-12" />
-            <div className="absolute top-0 right-0 h-full w-12" />
+            <div aria-hidden="true" className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
+            <div aria-hidden="true" className="absolute top-0 right-0 h-full w-12 bg-gradient-to-l from-paper to-transparent pointer-events-none" />
           </div>}
 
         
