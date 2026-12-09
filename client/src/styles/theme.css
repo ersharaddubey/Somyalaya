@@ -149,7 +149,7 @@ img {
 .sy-button-primary {
   border: 1px solid var(--sy-brand);
   background: var(--sy-brand);
-  color: #fff;
+  color: var(--sy-surface);
 }
 
 .sy-button-primary:hover {
