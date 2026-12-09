@@ -62,7 +62,7 @@ export default function DesignerLayout() {
       />
       
       {}
-      <div className="lg:hidden flex items-center justify-between h-16 px-4 bg-card border-b shrink-0 z-30">
+      <div className="lg:hidden flex items-center justify-between h-16 px-4 bg-surface border-b shrink-0 z-30">
         <h1 className="text-base font-bold">Somyalaya <span className="text-xs font-normal">Designer</span></h1>
         <button type="button" aria-label="Toggle menu" onClick={() => setIsSidebarOpen(o => !o)} className="p-2 rounded-lg transition-colors">
           {isSidebarOpen ? <X size={22} /> : <Menu size={22} />}
@@ -73,7 +73,7 @@ export default function DesignerLayout() {
       {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40" onClick={() => setIsSidebarOpen(false)} />}
 
       {}
-      <div className={`w-64 max-w-[85vw] bg-card  fixed lg:static inset-y-0 left-0 h-full flex flex-col justify-between z-50 p-5 rounded-none transition-transform lg:transition-all duration-300 transform border-r  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+      <div className={`w-64 max-w-[85vw] bg-surface  fixed lg:static inset-y-0 left-0 h-full flex flex-col justify-between z-50 p-5 rounded-none transition-transform lg:transition-all duration-300 transform border-r  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
   <div>
     <div className="mb-8">
       <h1 className="text-xl font-bold text-center">Somyalaya</h1>
