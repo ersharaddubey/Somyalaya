@@ -210,7 +210,7 @@ const ProjectDetail = () => {
                       className="w-full h-full object-cover transition duration-500 group-hover:scale-102"
                     />
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
-                      <span className="backdrop-blur-sm text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
+                      <span className=" text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
                         View Image
                       </span>
                     </div>
@@ -334,7 +334,7 @@ const ProjectDetail = () => {
       
       {activeLightboxImg && (
         <div
-          className="fixed inset-0 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0  z-50 flex items-center justify-center p-4"
           onClick={() => setActiveLightboxImg(null)}
         >
           <button className="absolute top-6 right-6 p-2 rounded-full">
