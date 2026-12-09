@@ -52,7 +52,7 @@ const imgSrc = url => {
 };
 const Shimmer = ({
   className
-}) => <div className={`bg-gradient-to-r    animate-pulse ${className}`} />;
+}) => <div className={`bg-surface-soft    animate-pulse ${className}`} />;
 export default function PortfolioCategoryPage() {
   const {
     category,
@@ -183,7 +183,7 @@ export default function PortfolioCategoryPage() {
                       {coverImg ? <img src={imgSrc(coverImg)} alt={item.subCategory} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
 
                       {}
-                      <span className="absolute top-4 left-4  backdrop-blur-md rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
+                      <span className="absolute top-4 left-4   rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
 
