@@ -12,7 +12,7 @@ const SliderHeader = ({
         Manage your design repository showcases — {totalItems} items
       </p>
     </div>
-    <button onClick={onToggleForm} className={`font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-xl transition-all ${showForm ? 'bg-card  bg-card' : 'bg-card  '}`}>
+    <button onClick={onToggleForm} className={`font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-xl transition-all ${showForm ? 'bg-surface  bg-surface' : 'bg-surface  '}`}>
       {showForm ? '✕ Cancel' : '+ Add New Item'}
     </button>
   </div>;
