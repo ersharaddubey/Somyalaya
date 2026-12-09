@@ -134,8 +134,8 @@ export default function FullPageContact() {
 
           {/* Right Column - Form Container */}
           <div className="lg:col-span-7 w-full">
-            <div className="bg-card border backdrop-blur-xl rounded-3xl p-5 sm:p-8 md:p-10 shadow-xl relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br to-transparent pointer-events-none" />
+            <div className="sy-surface p-5 sm:p-8 md:p-10 relative overflow-hidden">
+              
 
               {submitted && (
                 <div className="mb-6 p-4 border rounded-2xl flex gap-3 sm:gap-4 items-start">
@@ -156,7 +156,7 @@ export default function FullPageContact() {
                     <input type="text" required placeholder="e.g. Sharad Dubey" value={formData.name} onChange={e => setFormData({
                       ...formData,
                       name: e.target.value
-                    })} className="w-full bg-card border rounded-2xl px-4 py-3 text-sm focus:outline-none transition" />
+                    })} className="w-full bg-surface text-ink placeholder:text-muted border border-line rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-brand transition" />
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold uppercase tracking-[0.08em] mb-2">EMAIL IDENTITY</label>
@@ -179,9 +179,9 @@ export default function FullPageContact() {
                         <button type="button" key={scope} onClick={() => setFormData({
                           ...formData,
                           projectScope: scope
-                        })} className={`py-3 px-2.5 sm:px-3 rounded-2xl text-[11px] sm:text-xs font-semibold border transition-all flex items-center justify-between gap-2 text-left ${isSelected ? 'bg-card   shadow-md' : 'bg-card    '}`}>
+                        })} className={`py-3 px-2.5 sm:px-3 rounded-2xl text-[11px] sm:text-xs font-semibold border transition-all flex items-center justify-between gap-2 text-left ${isSelected ? 'bg-brand-soft border-brand text-brand shadow-sm' : 'bg-surface border-line text-muted hover:bg-surface-soft hover:text-ink'}`}>
                           <span className="truncate">{scope}</span>
-                          <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 text-[8px] ${isSelected ? ' bg-card' : ''}`}>
+                          <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 text-[8px] ${isSelected ? 'border-brand bg-brand text-surface' : 'border-line text-muted'}`}>
                             {isSelected && '✓'}
                           </span>
                         </button>
@@ -265,11 +265,11 @@ export default function FullPageContact() {
                   <textarea rows="4" required placeholder="Elaborate on site dimensions, key design hurdles, specific color preferences, or structural layouts..." value={formData.message} onChange={e => setFormData({
                     ...formData,
                     message: e.target.value
-                  })} className="w-full bg-card border rounded-3xl px-4 py-3.5 text-sm focus:outline-none resize-none" />
+                  })} className="w-full bg-surface text-ink placeholder:text-muted border border-line rounded-3xl px-4 py-3.5 text-sm focus:outline-none focus:border-brand resize-none" />
                 </div>
 
                 {/* CTA Button */}
-                <button type="submit" className="w-full py-4 rounded-2xl font-bold text-xs sm:text-sm uppercase tracking-widest transition-all active:scale-[0.985] flex items-center justify-center gap-2 shadow-lg">
+                <button type="submit" className="sy-button-primary w-full py-4 rounded-2xl text-xs sm:text-sm uppercase tracking-widest active:scale-[0.985] flex items-center justify-center gap-2">
                   INITIALIZE BRIEF CONSULTATION
                   <Send className="w-4 h-4 shrink-0" />
                 </button>
