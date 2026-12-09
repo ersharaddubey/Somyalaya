@@ -31,7 +31,7 @@ export default function DesignerHeader({
       <div className="p-6 pt-16 sm:pt-6 relative flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5">
         
         {/* Profile Image Container */}
-        <div className="absolute -top-12 left-6 w-24 h-24 bg-gradient-to-tr rounded-2xl shadow-md border-4 flex items-center justify-center overflow-hidden z-20">
+        <div className="absolute -top-12 left-6 w-24 h-24 bg-brand-soft rounded-2xl shadow-md border-4 flex items-center justify-center overflow-hidden z-20">
           {resolvedImgSrc && !imgFailed ? (
             <img 
               src={resolvedImgSrc} 
