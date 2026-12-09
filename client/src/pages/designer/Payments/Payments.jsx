@@ -53,7 +53,7 @@ export default function Payments() {
                 </tr>
               </thead>
               <tbody className="divide-y">
-                {payments.map(p => <tr key={p._id} className="bg-card transition-colors duration-150">
+                {payments.map(p => <tr key={p._id} className="bg-surface transition-colors duration-150">
                     <td className="px-5 py-4 font-bold tracking-wide">{p.customer?.name || 'Identity Not Set'}</td>
                     <td className="px-5 py-4 font-bold">₹{p.amount?.toLocaleString('en-IN')}</td>
                     <td className="px-5 py-4">
