@@ -273,7 +273,7 @@ const AdminDiscover = () => {
     label: `Archived FAQs (${archivedTotal})`
   }];
   return <div className="max-w-4xl mx-auto space-y-6">
-      {toast && <div className="fixed top-6 right-6 border px-5 py-3 rounded-xl shadow-2xl z-50 text-xs font-black uppercase tracking-widest backdrop-blur-md">
+      {toast && <div className="fixed top-6 right-6 border px-5 py-3 rounded-xl shadow-2xl z-50 text-xs font-black uppercase tracking-widest ">
           {toast}
         </div>}
 
@@ -285,7 +285,7 @@ const AdminDiscover = () => {
         </p>
       </div>
 
-      <div className="flex gap-1.5 mb-6 flex-wrap p-1.5 rounded-xl border backdrop-blur-md">
+      <div className="flex gap-1.5 mb-6 flex-wrap p-1.5 rounded-xl border ">
         {tabs.map(t => <div key={t.key} role="button" tabIndex={0} onClick={() => setTab(t.key)} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') setTab(t.key);
       }} className={`px-4 py-2.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${tab === t.key ? t.key === 'designer' ? '  font-black shadow-md border ' : t.key === 'archived' ? '  font-black shadow-md border ' : 'bg-card  font-black shadow-md' : '  bg-card'}`}>
