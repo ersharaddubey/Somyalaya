@@ -697,9 +697,9 @@ export default function LeadGeneration({
               }}>
                         <p className="text-sm font-bold mb-3">When do you want to start?</p>
                         <div className="grid grid-cols-2 gap-2">
-                          {TIMELINES.map(t => <button key={t} onClick={() => set('timeline', t)} className={`px-3 py-3 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.timeline === t ? 'bg-surface   font-black shadow-md' : 'bg-surface   hover: bg-surface'}`}>
+                          {TIMELINES.map(t => <button key={t} onClick={() => set('timeline', t)} className={`px-3 py-3 rounded-lg text-xs font-bold border text-left transition-all flex items-center justify-between group ${form.timeline === t ? 'bg-brand-soft border-brand text-brand font-black shadow-sm' : 'bg-surface text-ink border-line hover:bg-surface-soft'}`}>
                               <span>{t}</span>
-                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.timeline === t ? ' bg-surface' : ' group-hover:'}`}>
+                              <span className={`w-4 h-4 rounded-full border flex items-center justify-center ml-2 shrink-0 transition-all ${form.timeline === t ? 'border-brand bg-brand' : 'border-line group-hover:border-brand'}`}>
                                 {form.timeline === t && <span className="w-1.5 h-1.5 rounded-full bg-surface" />}
                               </span>
                             </button>)}
@@ -753,7 +753,7 @@ export default function LeadGeneration({
                         <form onSubmit={handleAccountSubmit} className="space-y-3">
                           {authMode === 'register' && <>
                               <div className="grid grid-cols-2 gap-2.5 mb-1">
-                                {ROLES.map(r => <button key={r.value} type="button" onClick={() => setAccount('role', r.value)} className={`flex flex-col gap-0.5 p-2.5 border rounded-lg text-left transition-all ${accountForm.role === r.value ? ' bg-surface  font-black' : ' bg-surface '}`}>
+                                {ROLES.map(r => <button key={r.value} type="button" onClick={() => setAccount('role', r.value)} className={`flex flex-col gap-0.5 p-2.5 border rounded-lg text-left transition-all ${accountForm.role === r.value ? 'bg-brand-soft border-brand text-brand font-black' : 'bg-surface text-ink border-line hover:bg-surface-soft'}`}>
                                     <span className="text-xs font-bold">{r.label}</span>
                                     <span className={`text-[10px] font-medium ${accountForm.role === r.value ? '' : ''}`}>{r.desc}</span>
                                   </button>)}
