@@ -280,7 +280,7 @@ export default function Ourdesigners() {
                               decoding="async"
                               className="w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-500" 
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t  to-transparent" />
+                            <div className="absolute inset-0 sy-image-overlay  to-transparent" />
                           </div>
                         </div>
 
@@ -369,7 +369,7 @@ export default function Ourdesigners() {
       {/* RESPONSIVE MOBILE OVERLAY SIDEBAR */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
-          <div className="absolute inset-0 backdrop-blur-md" onClick={() => setSidebarOpen(false)} />
+          <div className="absolute inset-0 " onClick={() => setSidebarOpen(false)} />
           <div className="relative ml-auto w-80 h-full border-l p-6 flex flex-col shadow-2xl">
             <div className="flex items-center justify-between mb-6 border-b pb-4">
               <p className="text-xs uppercase tracking-widest">Filter Dashboard</p>
