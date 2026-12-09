@@ -52,7 +52,7 @@ const CartPage = () => {
           <>
             <div className="space-y-4 mb-8">
               {items.map(item => (
-                <div key={item.product} className="flex items-center gap-4 bg-card border backdrop-blur-md rounded-2xl p-4">
+                <div key={item._id} className="flex items-center gap-4 bg-card border backdrop-blur-md rounded-2xl p-4">
                   <div className="w-20 h-20 rounded-xl overflow-hidden bg-card shrink-0 border">
                     {item.image ? (
                       <img src={getImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
@@ -73,7 +73,7 @@ const CartPage = () => {
                   <div className="flex items-center border rounded-xl overflow-hidden shrink-0">
                     <button
                       role="button"
-                      onClick={() => dispatch(updateCartItemQty({ productId: item.product, quantity: item.quantity - 1 }))}
+                      onClick={() => dispatch(updateCartItemQty({ itemId: item._id, quantity: item.quantity - 1 }))}
                       className="px-3 py-1.5 font-bold bg-card"
                     >
                       -
@@ -81,7 +81,7 @@ const CartPage = () => {
                     <span className="px-3 font-bold text-sm">{item.quantity}</span>
                     <button
                       role="button"
-                      onClick={() => dispatch(updateCartItemQty({ productId: item.product, quantity: item.quantity + 1 }))}
+                      onClick={() => dispatch(updateCartItemQty({ itemId: item._id, quantity: item.quantity + 1 }))}
                       className="px-3 py-1.5 font-bold bg-card"
                     >
                       +
@@ -89,7 +89,7 @@ const CartPage = () => {
                   </div>
                   <button
                     role="button"
-                    onClick={() => dispatch(removeItemFromCart(item.product))}
+                    onClick={() => dispatch(removeItemFromCart(item._id))}
                     className="text-xs font-black uppercase tracking-widest shrink-0 transition-colors"
                   >
                     Remove
