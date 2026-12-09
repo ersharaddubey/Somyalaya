@@ -122,12 +122,14 @@ const register = async (req, res) => {
       myReferralCode,
       referredBy
     });
+    const { accessToken, refreshToken } = await issueTokens(user);
     if (referredBy) {
       try {
         await fetch(`${process.env.WALLET_API_URL || process.env.SERVER_URL || 'http://localhost:5001'}/api/customer/wallet/register-referral`, {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${accessToken}`
           },
           body: JSON.stringify({
             referralCode,
@@ -139,10 +141,6 @@ const register = async (req, res) => {
         console.log('Referral trigger failed:', e.message);
       }
     }
-    const {
-      accessToken,
-      refreshToken
-    } = await issueTokens(user);
     res.status(201).json({
       _id: user._id,
       name: user.name,
