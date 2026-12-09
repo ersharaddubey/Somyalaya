@@ -56,7 +56,7 @@ const ProductGridSlider = ({
   if (!externalLoading && !fallbackLoading && (!localShowcases || localShowcases.length === 0)) return null;
   const showSkeleton = externalLoading || fallbackLoading;
   return <>
-      <section className="py-8 select-none relative group/section max-w-[1440px] mx-auto px-6 md:px-16">
+      <section className="py-8 select-none relative group/section max-w-[1440px] mx-auto px-6 md:px-16 bg-paper text-ink">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl md:text-2xl font-bold tracking-tight uppercase">
             {sectionTitle}
@@ -106,10 +106,10 @@ const ProductGridSlider = ({
 
       
       {selectedItem && <div className="fixed inset-0 bg-ink/60 z-[999] flex items-center justify-center  p-4" onClick={() => setSelectedItem(null)}>
-          <div className="border w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-surface text-ink border border-line w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="relative h-64 w-full bg-surface">
               {getImageUrl(selectedItem) && <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover" />}
-              <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 h-9 w-9 rounded-full border flex items-center justify-center shadow-md">
+              <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 h-9 w-9 rounded-full border border-line bg-surface text-ink flex items-center justify-center shadow-md hover:bg-brand-soft">
                 <X size={18} />
               </button>
             </div>
@@ -122,7 +122,7 @@ const ProductGridSlider = ({
                 {selectedItem.description || 'No description provided.'}
               </p>
               <div className="mt-8">
-                <Link to={`/all-materials?category=${encodeURIComponent(selectedItem.category || currentCategoryQuery)}`} className="block text-center font-bold text-xs uppercase py-4 rounded-xl" onClick={() => setSelectedItem(null)}>
+                <Link to={`/all-materials?category=${encodeURIComponent(selectedItem.category || currentCategoryQuery)}`} className="sy-button-primary block text-center font-bold text-xs uppercase py-4" onClick={() => setSelectedItem(null)}>
                   Explore Category
                 </Link>
               </div>
