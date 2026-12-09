@@ -64,7 +64,7 @@ const PortfolioSlider = ({
       </section>;
   }
   if (!slides.length) return null;
-  return <section className="py-16 select-none">
+  return <section className="py-16 select-none bg-paper text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         {}
@@ -93,7 +93,7 @@ const PortfolioSlider = ({
         {}
         <div className="relative group/slider">
           <div ref={sliderRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-4 px-2 sy-horizontal-scroll" >
-            {slides.map((item, idx) => <Link key={item._id || idx} to="/designers" className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)] group rounded-2xl overflow-hidden bg-surface border hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+            {slides.map((item, idx) => <Link key={item._id || idx} to="/designers" className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)] group rounded-2xl overflow-hidden bg-surface text-ink border border-line shadow-sm hover:border-brand hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 {}
                 <div className="relative h-64 w-full overflow-hidden bg-surface">
                   {getImageUrl(item) ? <img src={getImageUrl(item)} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={e => {
@@ -104,7 +104,7 @@ const PortfolioSlider = ({
                     <ExternalLink size={28} className="" />
                   </div>
                   {}
-                  {item.look && <span className="absolute top-3 left-3 bg-surface  text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
+                  {item.look && <span className="absolute top-3 left-3 bg-brand-soft text-brand text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-md border shadow-sm">
                       {item.look}
                     </span>}
                 </div>
@@ -125,7 +125,7 @@ const PortfolioSlider = ({
           </div>
 
           {}
-          <div className="absolute top-0 left-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 h-full w-12 bg-gradient-to-r from-paper to-transparent pointer-events-none" />
           <div className="absolute top-0 right-0 h-full w-12 bg-surface-soft to-transparent pointer-events-none" />
         </div>
 
