@@ -66,7 +66,7 @@ export default function AdminOrders() {
               onClick={() => setFilter(s)}
               className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                 filter === s
-                  ? 'bg-card  shadow-md'
+                  ? 'bg-surface  shadow-md'
                   : 'bg-surface-soft  border  bg-surface-soft '
               }`}
             >
