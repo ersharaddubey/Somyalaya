@@ -61,7 +61,7 @@ const ProductGridSlider = ({
           <h2 className="text-xl md:text-2xl font-bold tracking-tight uppercase">
             {sectionTitle}
           </h2>
-          <Link to={`/all-materials?category=${encodeURIComponent(currentCategoryQuery)}`} className="text-sm font-semibold transition-colors">
+          <Link to={`/all-materials?category=${encodeURIComponent(currentCategoryQuery)}`} className="text-sm font-semibold text-brand hover:text-brand-hover transition-colors">
             See All
           </Link>
         </div>
@@ -76,29 +76,29 @@ const ProductGridSlider = ({
           </div>}
 
         {!showSkeleton && localShowcases.length > 0 && <div className="relative px-2">
-            <button type="button" onClick={() => scrollOneStep('prev')} className="absolute left-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border flex items-center justify-center bg-surface transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
+            <button type="button" onClick={() => scrollOneStep('prev')} className="absolute left-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border border-line flex items-center justify-center bg-surface text-ink transition-all hover:bg-brand-soft hover:text-brand shadow-md z-10 opacity-0 group-hover/section:opacity-100">
               <ChevronLeft size={20} strokeWidth={2.5} />
             </button>
 
             <div ref={scrollContainerRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-2 sy-horizontal-scroll" >
-              {localShowcases.slice(0, 8).map((space, idx) => <div key={space._id || space.id || idx} onClick={() => setSelectedItem(space)} className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] rounded-xl overflow-hidden cursor-pointer group">
-                  <div className="h-52 w-full rounded-xl overflow-hidden border bg-surface mb-3">
+              {localShowcases.slice(0, 8).map((space, idx) => <div key={space._id || space.id || idx} onClick={() => setSelectedItem(space)} className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] rounded-xl overflow-hidden cursor-pointer group bg-surface text-ink border border-line shadow-sm hover:border-brand hover:shadow-md transition-all">
+                  <div className="h-52 w-full rounded-xl overflow-hidden border border-line bg-surface-soft mb-3">
                     {getImageUrl(space) ? <img src={getImageUrl(space)} alt={space.title || 'Interior'} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onError={e => {
                 e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center  text-sm">No image</div>';
               }} /> : <div className="w-full h-full flex items-center justify-center text-sm">No image</div>}
                   </div>
-                  <div className="px-1">
+                  <div className="px-3 pb-4 pt-1">
                     <h4 className="font-semibold text-base tracking-tight transition-colors line-clamp-1 uppercase">
                       {space.title || 'Untitled'}
                     </h4>
-                    {(space.type || space.look) && <p className="text-xs 0 mt-0.5 uppercase tracking-wide">
+                    {(space.type || space.look) && <p className="text-xs text-muted mt-0.5 uppercase tracking-wide">
                         {space.type || space.look}
                       </p>}
                   </div>
                 </div>)}
             </div>
 
-            <button type="button" onClick={() => scrollOneStep('next')} className="absolute right-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border flex items-center justify-center bg-surface transition-all shadow-md z-10 opacity-0 group-hover/section:opacity-100">
+            <button type="button" onClick={() => scrollOneStep('next')} className="absolute right-[-15px] top-1/2 -translate-y-1/2 h-10 w-10 rounded-full border border-line flex items-center justify-center bg-surface text-ink transition-all hover:bg-brand-soft hover:text-brand shadow-md z-10 opacity-0 group-hover/section:opacity-100">
               <ChevronRight size={20} strokeWidth={2.5} />
             </button>
           </div>}
@@ -115,10 +115,10 @@ const ProductGridSlider = ({
             </div>
             <div className="p-8">
               <h3 className="text-2xl font-black uppercase tracking-tight">{selectedItem.title}</h3>
-              <p className="text-sm font-semibold mt-1 uppercase">
+              <p className="text-sm text-brand font-semibold mt-1 uppercase">
                 {selectedItem.type || selectedItem.look}
               </p>
-              <p className="text-sm mt-4 leading-relaxed">
+              <p className="text-sm text-ink-soft mt-4 leading-relaxed">
                 {selectedItem.description || 'No description provided.'}
               </p>
               <div className="mt-8">
