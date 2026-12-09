@@ -28,7 +28,7 @@ export default function Revenue() {
       <div className="rounded-2xl border shadow-sm overflow-hidden">
         <div className="p-5 border-b"><h3 className="font-semibold">Accepted Quotations</h3></div>
         {data.quotations?.length === 0 ? <p className="p-8 text-center">There is no accepted quotation.</p> : <table className="w-full text-sm">
-            <thead><tr className="bg-card text-xs">
+            <thead><tr className="bg-surface text-xs">
               <th className="text-left px-5 py-3">Project</th>
               <th className="text-left px-5 py-3">Amount</th>
               <th className="text-left px-5 py-3">Date</th>
