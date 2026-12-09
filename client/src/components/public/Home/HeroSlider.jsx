@@ -106,8 +106,8 @@ const HeroSlider = () => {
             }`}
           >
             {/* Minimal Cyberpunk-ish Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t via-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent hidden md:block z-10" />
+            <div className="absolute inset-0 sy-image-overlay via-transparent z-10" />
+            <div className="absolute inset-0 bg-surface-soft from-transparent hidden md:block z-10" />
             <img 
               src={slide.image} 
               alt={slide.title} 
