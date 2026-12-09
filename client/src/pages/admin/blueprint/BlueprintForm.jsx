@@ -34,7 +34,7 @@ const BlueprintForm = ({
           </div>
           <div role="button" tabIndex={0} onClick={onClose} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') onClose();
-        }} className="p-2 bg-card border border-transparent hover: rounded-xl transition cursor-pointer select-none">
+        }} className="p-2 bg-surface border border-transparent hover: rounded-xl transition cursor-pointer select-none">
             <X size={18} />
           </div>
         </div>
@@ -45,7 +45,7 @@ const BlueprintForm = ({
             <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">
               Title <span className="">*</span>
             </label>
-            <input name="title" value={formData.title} onChange={onChange} placeholder="e.g. Luxury Minimal Closet" className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium" />
+            <input name="title" value={formData.title} onChange={onChange} placeholder="e.g. Luxury Minimal Closet" className="w-full bg-surface border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium" />
           </div>
 
           
@@ -53,7 +53,7 @@ const BlueprintForm = ({
             <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">
               Category <span className="">*</span>
             </label>
-            <select name="category" value={formData.category} onChange={onChange} className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium [&>optgroup]: [&>optgroup]: [&>option]: [&>option]:">
+            <select name="category" value={formData.category} onChange={onChange} className="w-full bg-surface border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium [&>optgroup]: [&>optgroup]: [&>option]: [&>option]:">
               <option value="" className="">-- Select Category --</option>
               {Object.entries(CATEGORIES).map(([group, options]) => <optgroup key={group} label={group}>
                   {options.map(c => <option key={c} value={c}>{c}</option>)}
@@ -64,13 +64,13 @@ const BlueprintForm = ({
           
           <div>
             <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Price (₹)</label>
-            <input name="price" type="number" value={formData.price} onChange={onChange} placeholder="e.g. 250000" className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium" />
+            <input name="price" type="number" value={formData.price} onChange={onChange} placeholder="e.g. 250000" className="w-full bg-surface border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium" />
           </div>
 
           
           <div>
             <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Style</label>
-            <select name="style" value={formData.style} onChange={onChange} className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium [&>option]:">
+            <select name="style" value={formData.style} onChange={onChange} className="w-full bg-surface border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition font-medium [&>option]:">
               <option value="" className="">-- Select Style --</option>
               {STYLES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -79,7 +79,7 @@ const BlueprintForm = ({
           
           <div>
             <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Image</label>
-            <label className="flex items-center gap-3 border-2 border-dashed bg-card rounded-xl px-4 py-4 cursor-pointer hover: bg-card transition group">
+            <label className="flex items-center gap-3 border-2 border-dashed bg-surface rounded-xl px-4 py-4 cursor-pointer hover: bg-surface transition group">
               <Upload size={18} className="transition" />
               <span className="text-sm transition font-medium">
                 {imageFile ? imageFile.name : 'Click to upload image'}
@@ -95,7 +95,7 @@ const BlueprintForm = ({
           
           <div>
             <label className="block text-[10px] font-black uppercase tracking-widest mb-1.5">Description</label>
-            <textarea name="description" value={formData.description} onChange={onChange} rows={3} placeholder="Short description..." className="w-full bg-card border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition resize-none font-medium" />
+            <textarea name="description" value={formData.description} onChange={onChange} rows={3} placeholder="Short description..." className="w-full bg-surface border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus: transition resize-none font-medium" />
           </div>
         </div>
 
@@ -103,7 +103,7 @@ const BlueprintForm = ({
         <div className="flex justify-end gap-3 mt-8">
           <div role="button" tabIndex={0} onClick={onClose} onKeyDown={e => {
           if (e.key === 'Enter' || e.key === ' ') onClose();
-        }} className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-card border bg-card cursor-pointer select-none transition">
+        }} className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-surface border bg-surface cursor-pointer select-none transition">
             Cancel
           </div>
           
@@ -111,7 +111,7 @@ const BlueprintForm = ({
           if (!saving) onSubmit();
         }} onKeyDown={e => {
           if (!saving && (e.key === 'Enter' || e.key === ' ')) onSubmit();
-        }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 border cursor-pointer select-none transition-all duration-200 ${saving ? 'opacity-40 cursor-not-allowed bg-card  ' : 'bg-card   bg-card '}`}>
+        }} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 border cursor-pointer select-none transition-all duration-200 ${saving ? 'opacity-40 cursor-not-allowed bg-surface  ' : 'bg-surface   bg-surface '}`}>
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
             {isEditing ? 'Update' : 'Save'}
           </div>
