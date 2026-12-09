@@ -43,11 +43,21 @@
   --color-bg: var(--sy-paper);
   --color-card: var(--sy-surface);
   --color-surface: var(--sy-surface);
+  --color-paper: var(--sy-paper);
+  --color-canvas: var(--sy-canvas);
+  --color-ink-soft: var(--sy-ink-soft);
   --color-surface-soft: var(--sy-surface-soft);
   --color-line: var(--sy-line);
   --color-line-strong: var(--sy-line-strong);
   --color-brand: var(--sy-brand);
   --color-accent: var(--sy-accent);
+  --color-accent-soft: var(--sy-accent-soft);
+  --color-brand-soft: var(--sy-brand-soft);
+  --color-brand-hover: var(--sy-brand-hover);
+  --color-success: var(--sy-success);
+  --color-danger: var(--sy-danger);
+  --color-warning: var(--sy-warning);
+  --color-gold: var(--sy-gold);
   --color-ink: var(--sy-ink);
   --color-muted: var(--sy-muted);
 }
