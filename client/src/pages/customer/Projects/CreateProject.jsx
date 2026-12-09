@@ -76,7 +76,7 @@ const CreateProject = () => {
       )}
 
       {/* Dark Glassmorphic Form Card */}
-      <div className="bg-card rounded-2xl p-6 border shadow-xl  space-y-5">
+      <div className="bg-surface rounded-2xl p-6 border shadow-xl  space-y-5">
         {/* Project Name */}
         <div>
           <label className="block text-[10px] font-black uppercase tracking-widest mb-2">Project Name *</label>
@@ -166,7 +166,7 @@ const CreateProject = () => {
         <button 
           onClick={handleSubmit} 
           disabled={loading} 
-          className="w-full bg-card bg-card disabled:opacity-50 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md cursor-pointer select-none"
+          className="w-full bg-surface bg-surface disabled:opacity-50 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition shadow-md cursor-pointer select-none"
         >
           {loading ? "Creating..." : "🚀 Launch Project"}
         </button>
