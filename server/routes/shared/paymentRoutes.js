@@ -34,7 +34,17 @@ router.post("/webhook",async(req,res)=>{
    }
   }
   const invoice=await Invoice.findOne({cashfreeOrderId:orderId});
-  if(invoice){invoice.status=paymentStatus==="SUCCESS"?"paid":"unpaid";if(paymentStatus==="SUCCESS")invoice.paidAt=new Date();await invoice.save();}
+  if(invoice&&paymentStatus==="SUCCESS"){
+   const eventAmount=payload?.data?.order?.order_amount;
+   const eventCurrency=payload?.data?.order?.order_currency;
+   if(eventCurrency!=="INR"||Math.round(Number(eventAmount)*100)!==Math.round(invoice.amount*100))return res.status(400).send("Invoice payment amount/currency mismatch");
+   if(invoice.status!=="paid"){
+    invoice.status="paid";
+    invoice.paidAt=new Date();
+    invoice.cashfreePaymentId=payload?.data?.payment?.cf_payment_id||invoice.cashfreePaymentId;
+    await invoice.save();
+   }
+  }
   console.log(`Cashfree webhook processed: ${orderId} -> ${paymentStatus}`);
   return res.status(200).send("OK");
  }catch(err){console.error("Cashfree webhook verification/processing failed:",err.message);return res.status(400).send("Invalid webhook");}

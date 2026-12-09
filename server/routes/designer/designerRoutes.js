@@ -37,7 +37,8 @@ const {
 // =========================================================
 // 🔒 मिडलवेयर इम्पोर्ट
 // =========================================================
-const { protect } = require("../../middleware/authMiddleware");
+const { protect, isDesigner } = require("../../middleware/authMiddleware");
+router.use(protect, isDesigner);
 // यदि आपके पास मल्टीपार्ट डेटा (इमेज अपलोड) के लिए मिडलवेयर है, तो उसे यहाँ इम्पोर्ट कर सकते हैं
 // const upload = require("../../middleware/uploadMiddleware"); 
 

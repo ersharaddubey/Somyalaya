@@ -68,8 +68,8 @@ export default function Register() {
     if (!form.name || !form.email || !form.password) {
       return setFormError('Please fill in all the required fields');
     }
-    if (form.password.length < 6) {
-      return setFormError('Password must be at least 6 characters long');
+    if (form.password.length < 8 || !/[A-Z]/.test(form.password) || !/[a-z]/.test(form.password) || !/[0-9]/.test(form.password)) {
+      return setFormError('Password must be at least 8 characters and include uppercase, lowercase, and a number');
     }
     if (form.password !== form.confirmPassword) {
       return setFormError('Passwords do not match');

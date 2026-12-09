@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
+const { uploadLimiter } = require('../middleware/rateLimiterMiddleware');
 const {
   upload,
   cloudinary
@@ -29,7 +30,7 @@ const handleMulterError = (err, req, res, next) => {
   }
   next();
 };
-router.post('/single', protect, (req, res, next) => {
+router.post('/single', protect, uploadLimiter, (req, res, next) => {
   upload.single('image')(req, res, err => {
     if (err) return handleMulterError(err, req, res, next);
     if (!req.file) return res.status(400).json({
@@ -43,7 +44,7 @@ router.post('/single', protect, (req, res, next) => {
     });
   });
 });
-router.post('/multiple', protect, (req, res, next) => {
+router.post('/multiple', protect, uploadLimiter, (req, res, next) => {
   upload.array('images', 5)(req, res, err => {
     if (err) return handleMulterError(err, req, res, next);
     if (!req.files || req.files.length === 0) {
@@ -62,7 +63,7 @@ router.post('/multiple', protect, (req, res, next) => {
     });
   });
 });
-router.delete('/delete/:public_id', protect, async (req, res) => {
+router.delete('/delete/:public_id', protect, uploadLimiter, async (req, res) => {
   try {
     if (typeof req.params.public_id !== 'string' || req.params.public_id.length > 200) {
       return res.status(400).json({
@@ -100,9 +101,11 @@ const ALLOWED_FIELD_CONFIGS = {
     maxCount: 1
   }]
 };
-router.post('/fields', protect, (req, res, next) => {
+router.post('/fields', protect, uploadLimiter, (req, res, next) => {
   const preset = typeof req.query.preset === 'string' ? req.query.preset : 'default';
-  const fieldNames = ALLOWED_FIELD_CONFIGS[preset] || ALLOWED_FIELD_CONFIGS.default;
+  if (!ALLOWED_FIELD_CONFIGS[preset]) return res.status(400).json({ success: false, message: 'Invalid upload preset' });
+  if (preset === 'portfolio' && !['admin', 'designer'].includes(req.user.role)) return res.status(403).json({ success: false, message: 'Portfolio uploads are restricted to designers and admins' });
+  const fieldNames = ALLOWED_FIELD_CONFIGS[preset];
   upload.fields(fieldNames)(req, res, err => {
     if (err) return handleMulterError(err, req, res, next);
     try {
