@@ -12,7 +12,8 @@ router.post("/webhook",async(req,res)=>{
   if(!rawBody.length)return res.status(400).send("Missing raw webhook body");
   const signature=req.headers["x-webhook-signature"],timestamp=req.headers["x-webhook-timestamp"];
   if(!signature||!timestamp)return res.status(400).send("Missing webhook signature");
-  Cashfree.PGVerifyWebhookSignature(signature,rawBody.toString("utf8"),timestamp);
+  const verified=await Cashfree.PGVerifyWebhookSignature(signature,rawBody.toString("utf8"),timestamp);
+  if(verified===false)return res.status(400).send("Invalid signature");
   const payload=JSON.parse(rawBody.toString("utf8"));
   const orderId=payload?.data?.order?.order_id;
   const paymentStatus=payload?.data?.payment?.payment_status;
@@ -26,7 +27,7 @@ router.post("/webhook",async(req,res)=>{
    const paid=await Order.findOneAndUpdate({_id:storeOrder._id,paymentStatus:"pending"},{$set:{paymentStatus:"paid",orderStatus:"confirmed",paidAt:new Date()}},{new:true});
    if(paid){
     for(const item of paid.items){
-     const result=await Product.updateOne({_id:item.product,"sizes.size":item.size,"sizes.stock":{$gte:item.quantity}},{$inc:{"sizes.$.stock":-item.quantity}});
+     const result=await Product.updateOne({_id:item.product,sizes:{$elemMatch:{size:item.size,stock:{$gte:item.quantity}}}},{$inc:{"sizes.$.stock":-item.quantity}});
      if(!result.modifiedCount)console.error("Paid Cashfree order stock reconciliation required",String(paid._id),item.size);
     }
     await Cart.findOneAndUpdate({customer:paid.customer},{$set:{items:[]}});
