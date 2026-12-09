@@ -126,7 +126,7 @@ const MyProjects = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border backdrop-blur-md">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 rounded-2xl border ">
         <div>
           <div className="text-[10px] font-black uppercase tracking-[0.3em] mb-0.5">Customer Workspace</div>
           <h1 className="text-2xl font-black uppercase tracking-wide">My Projects</h1>
@@ -149,7 +149,7 @@ const MyProjects = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {leads.map(lead => (
-              <div key={lead._id} className="bg-card border rounded-2xl p-5 shadow-lg backdrop-blur-sm">
+              <div key={lead._id} className="bg-card border rounded-2xl p-5 shadow-lg ">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="font-bold text-sm tracking-wide uppercase">
                     {lead.serviceType || lead.projectType || "Requirement Inquiry"}
@@ -169,7 +169,7 @@ const MyProjects = () => {
       )}
 
       {/* Project Status Filters */}
-      <div className="flex gap-1.5 p-1 rounded-xl w-max border backdrop-blur-md">
+      <div className="flex gap-1.5 p-1 rounded-xl w-max border ">
         {["all", "pending", "in-progress", "completed", "cancelled"].map(s => (
           <button
             key={s}
@@ -208,7 +208,7 @@ const MyProjects = () => {
                 setRejectReason("");
                 setDecisionError("");
               }}
-              className="bg-card border rounded-2xl p-5 transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer backdrop-blur-sm"
+              className="bg-card border rounded-2xl p-5 transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer "
             >
               <div className="flex justify-between items-start mb-3">
                 <h3 className="font-bold text-sm tracking-wide uppercase">
@@ -237,7 +237,7 @@ const MyProjects = () => {
       {/* Detail Sidebar Modal */}
       {selected && (
         <>
-          <div className="fixed inset-0 backdrop-blur-md z-40" onClick={() => setSelected(null)} />
+          <div className="fixed inset-0  z-40" onClick={() => setSelected(null)} />
           <div className="fixed top-0 right-0 h-full w-full max-w-md border-l z-50 overflow-y-auto shadow-2xl p-6 sy-animate-slide-in">
             <div className="flex justify-between items-center mb-6 border-b pb-4">
               <div>
