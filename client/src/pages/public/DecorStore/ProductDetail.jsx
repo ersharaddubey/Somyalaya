@@ -55,7 +55,7 @@ const ImageSlider = ({ images, productName }) => {
 
   if (!images || images.length === 0) {
     return (
-      <div className="w-full aspect-[4/3] flex items-center justify-center border rounded-lg bg-card">
+      <div className="w-full aspect-[4/3] flex items-center justify-center border rounded-lg bg-surface">
         No Image Available
       </div>
     );
@@ -67,7 +67,7 @@ const ImageSlider = ({ images, productName }) => {
   return (
     <div className="w-full">
       {/* Main full-width slide */}
-      <div className="relative w-full aspect-[4/3] overflow-hidden rounded-lg border bg-card group">
+      <div className="relative w-full aspect-[4/3] overflow-hidden rounded-lg border bg-surface group">
         <img
           key={activeIndex}
           alt={`${productName} - image ${activeIndex + 1}`}
@@ -108,7 +108,7 @@ const ImageSlider = ({ images, productName }) => {
                   aria-label={`Go to image ${i + 1}`}
                   onClick={() => setActiveIndex(i)}
                   className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer border-0 ${
-                    i === activeIndex ? 'bg-card w-4' : 'bg-card'
+                    i === activeIndex ? 'bg-surface w-4' : 'bg-surface'
                   }`}
                 />
               ))}
@@ -126,7 +126,7 @@ const ImageSlider = ({ images, productName }) => {
               type="button"
               onClick={() => setActiveIndex(i)}
               aria-label={`View image ${i + 1}`}
-              className={`aspect-square overflow-hidden rounded-md border bg-card transition-all cursor-pointer ${
+              className={`aspect-square overflow-hidden rounded-md border bg-surface transition-all cursor-pointer ${
                 i === activeIndex ? '' : ' opacity-60 hover:opacity-100'
               }`}
             >
@@ -322,7 +322,7 @@ const ProductDetail = () => {
                       onClick={() => setSelectedSizeIdx(i)}
                       className={`border px-5 py-2.5 text-sm transition-all cursor-pointer ${
                         selectedSizeIdx === i
-                          ? 'bg-card  '
+                          ? 'bg-surface  '
                           : 'bg-transparent   '
                       } disabled:opacity-30 disabled:cursor-not-allowed`}
                     >
@@ -340,7 +340,7 @@ const ProductDetail = () => {
                 <button
                   type="button"
                   onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                  className="px-4 py-2 bg-card transition-colors font-light border-r cursor-pointer"
+                  className="px-4 py-2 bg-surface transition-colors font-light border-r cursor-pointer"
                 >
                   −
                 </button>
@@ -348,7 +348,7 @@ const ProductDetail = () => {
                 <button
                   type="button"
                   onClick={() => setQuantity(q => Math.min(selectedSize?.stock || 1, q + 1))}
-                  className="px-4 py-2 bg-card transition-colors font-light border-l cursor-pointer"
+                  className="px-4 py-2 bg-surface transition-colors font-light border-l cursor-pointer"
                 >
                   +
                 </button>
@@ -395,17 +395,17 @@ const ProductDetail = () => {
             </div>
 
             {/* Talk to Our Expert */}
-            <div className="mb-6 border rounded-lg p-5 bg-card ">
+            <div className="mb-6 border rounded-lg p-5 bg-surface ">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm font-bold tracking-wide uppercase">Talk To Our Expert</span>
                 <div className="flex items-center gap-2">
-                  <a href="tel:+918922096699" className="w-9 h-9 flex items-center justify-center border rounded-full bg-card transition-colors">
+                  <a href="tel:+918922096699" className="w-9 h-9 flex items-center justify-center border rounded-full bg-surface transition-colors">
                     📞
                   </a>
-                  <a href="https://wa.me/918922096699" target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center border rounded-full bg-card transition-colors">
+                  <a href="https://wa.me/918922096699" target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center border rounded-full bg-surface transition-colors">
                     💬
                   </a>
-                  <button type="button" className="text-xs font-semibold tracking-wide uppercase bg-card px-4 py-2 rounded-full border-0 bg-card transition-colors cursor-pointer">
+                  <button type="button" className="text-xs font-semibold tracking-wide uppercase bg-surface px-4 py-2 rounded-full border-0 bg-surface transition-colors cursor-pointer">
                     Book An Appointment
                   </button>
                 </div>
