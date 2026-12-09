@@ -171,7 +171,7 @@ export default function CuratedDesigns() {
           opacity: 1
         }} exit={{
           opacity: 0
-        }} className="fixed inset-0 z-50 flex items-center justify-center p-4 " onClick={() => setSelected(null)}>
+        }} className="fixed inset-0 bg-ink/60 z-50 flex items-center justify-center p-4 " onClick={() => setSelected(null)}>
               <motion.div initial={{
             scale: 0.95,
             opacity: 0
