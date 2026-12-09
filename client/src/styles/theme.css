@@ -1,66 +1,75 @@
-/* Somyalaya: single interior-led design system */
+/* ============================================================
+   Somyalaya Design System — refreshed 2026
+   Warm, architectural, interior-led palette
+   ============================================================ */
+
 :root {
   color-scheme: light;
 
-  /* Core palette */
-  --sy-ink: #28251f;
-  --sy-ink-soft: #514b42;
-  --sy-muted: #82796d;
-  --sy-paper: #f7f5f0;
-  --sy-canvas: #eeeae1;
-  --sy-surface: #fffefa;
-  --sy-surface-soft: #f2eee6;
-  --sy-line: #ded7ca;
-  --sy-line-strong: #c9bead;
-  --sy-brand: #315b50;
-  --sy-brand-hover: #24483f;
-  --sy-brand-soft: #e2ebe5;
-  --sy-accent: #b66e4d;
-  --sy-accent-soft: #f3e5dc;
-  --sy-gold: #b08a4a;
+  /* ---------- Core neutrals ---------- */
+  --sy-ink:          #1f1c18;
+  --sy-ink-soft:     #4a443c;
+  --sy-muted:        #7a7268;
+  --sy-paper:        #f8f6f1;
+  --sy-canvas:       #efebe3;
+  --sy-surface:      #fffcf7;
+  --sy-surface-soft: #f3efe7;
+  --sy-line:         #e2dbd0;
+  --sy-line-strong:  #cfc5b6;
 
-  /* Functional status colors */
-  --sy-success: #39745a;
-  --sy-danger: #b64d42;
-  --sy-warning: #a8752d;
+  /* ---------- Brand & accent ---------- */
+  --sy-brand:        #2f5a4e;   /* deep forest / architectural green */
+  --sy-brand-hover:  #244840;
+  --sy-brand-soft:   #e4ede8;
+  --sy-accent:       #b86a48;   /* warm terracotta */
+  --sy-accent-soft:  #f5e8df;
+  --sy-gold:         #b08a4a;
 
-  /* Shared shape, elevation and layout */
-  --sy-radius-sm: 8px;
-  --sy-radius-md: 14px;
-  --sy-radius-lg: 22px;
-  --sy-radius-xl: 30px;
-  --sy-shadow-sm: 0 2px 8px rgb(40 37 31 / 6%);
-  --sy-shadow-md: 0 12px 32px rgb(40 37 31 / 9%);
-  --sy-shadow-lg: 0 24px 60px rgb(40 37 31 / 13%);
+  /* ---------- Status ---------- */
+  --sy-success:      #3a6f57;
+  --sy-danger:       #b34a40;
+  --sy-warning:      #a8752d;
+
+  /* ---------- Shape & elevation ---------- */
+  --sy-radius-sm:    8px;
+  --sy-radius-md:    14px;
+  --sy-radius-lg:    22px;
+  --sy-radius-xl:    30px;
+  --sy-shadow-sm:    0 2px 8px rgb(31 28 24 / 6%);
+  --sy-shadow-md:    0 12px 32px rgb(31 28 24 / 9%);
+  --sy-shadow-lg:    0 24px 60px rgb(31 28 24 / 13%);
   --sy-content-width: 1440px;
-  --sy-transition: 180ms ease;
+  --sy-transition:   200ms cubic-bezier(0.16, 1, 0.3, 1);
 
   font-family: "DM Sans", "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+/* Tailwind v4 theme tokens → utility classes (bg-paper, text-brand, …) */
 @theme {
   --font-sans: "DM Sans", "Poppins", sans-serif;
-  --color-bg: var(--sy-paper);
-  --color-surface: var(--sy-surface);
-  --color-paper: var(--sy-paper);
-  --color-canvas: var(--sy-canvas);
-  --color-ink-soft: var(--sy-ink-soft);
-  --color-surface-soft: var(--sy-surface-soft);
-  --color-line: var(--sy-line);
-  --color-line-strong: var(--sy-line-strong);
-  --color-brand: var(--sy-brand);
-  --color-accent: var(--sy-accent);
-  --color-accent-soft: var(--sy-accent-soft);
-  --color-brand-soft: var(--sy-brand-soft);
-  --color-brand-hover: var(--sy-brand-hover);
-  --color-success: var(--sy-success);
-  --color-danger: var(--sy-danger);
-  --color-warning: var(--sy-warning);
-  --color-gold: var(--sy-gold);
-  --color-ink: var(--sy-ink);
-  --color-muted: var(--sy-muted);
+
+  --color-bg:            var(--sy-paper);
+  --color-paper:         var(--sy-paper);
+  --color-canvas:        var(--sy-canvas);
+  --color-surface:       var(--sy-surface);
+  --color-surface-soft:  var(--sy-surface-soft);
+  --color-ink:           var(--sy-ink);
+  --color-ink-soft:      var(--sy-ink-soft);
+  --color-muted:         var(--sy-muted);
+  --color-line:          var(--sy-line);
+  --color-line-strong:   var(--sy-line-strong);
+  --color-brand:         var(--sy-brand);
+  --color-brand-hover:   var(--sy-brand-hover);
+  --color-brand-soft:    var(--sy-brand-soft);
+  --color-accent:        var(--sy-accent);
+  --color-accent-soft:   var(--sy-accent-soft);
+  --color-gold:          var(--sy-gold);
+  --color-success:       var(--sy-success);
+  --color-danger:        var(--sy-danger);
+  --color-warning:       var(--sy-warning);
 }
 
+/* ---------- Base ---------- */
 html {
   scroll-behavior: smooth;
   background: var(--sy-paper);
@@ -86,7 +95,6 @@ a {
   text-decoration-color: transparent;
   transition: color var(--sy-transition), text-decoration-color var(--sy-transition);
 }
-
 a:hover {
   text-decoration-color: currentColor;
 }
@@ -100,7 +108,12 @@ textarea {
 
 button {
   color: inherit;
-  transition: background-color var(--sy-transition), border-color var(--sy-transition), color var(--sy-transition), box-shadow var(--sy-transition), transform var(--sy-transition);
+  transition:
+    background-color var(--sy-transition),
+    border-color var(--sy-transition),
+    color var(--sy-transition),
+    box-shadow var(--sy-transition),
+    transform var(--sy-transition);
 }
 
 button:focus-visible,
@@ -108,19 +121,20 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgb(182 110 77 / 45%);
+  outline: 3px solid rgb(184 106 72 / 45%);
   outline-offset: 2px;
 }
 
 img {
   max-width: 100%;
+  display: block;
 }
 
+/* ---------- Utilities ---------- */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -132,51 +146,30 @@ img {
   box-shadow: var(--sy-shadow-sm);
 }
 
-.sy-image-overlay {
-  background: linear-gradient(0deg, rgb(40 37 31 / 48%) 0%, rgb(40 37 31 / 12%) 58%, transparent 100%);
-}
-
-/* Slider arrows share one visible, accessible treatment on every section. */
-.sy-slider-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border: 1px solid var(--sy-line);
-  border-radius: 12px;
-  background: var(--sy-surface);
-  color: var(--sy-ink);
-  box-shadow: var(--sy-shadow-sm);
-  cursor: pointer;
-}
-
-.sy-slider-control:hover:not(:disabled) {
-  border-color: var(--sy-brand);
-  background: var(--sy-brand-soft);
-  color: var(--sy-brand);
-}
-
-.sy-slider-control:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.sy-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgb(49 91 80 / 5%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(49 91 80 / 5%) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-}
-
 .sy-surface-soft {
   background: var(--sy-surface-soft);
   border: 1px solid var(--sy-line);
   border-radius: var(--sy-radius-lg);
 }
 
+.sy-image-overlay {
+  background: linear-gradient(
+    0deg,
+    rgb(31 28 24 / 52%) 0%,
+    rgb(31 28 24 / 14%) 55%,
+    transparent 100%
+  );
+}
+
+.sy-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgb(47 90 78 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(47 90 78 / 5%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+/* ---------- Buttons ---------- */
 .sy-button-primary,
 .sy-button-secondary {
   display: inline-flex;
@@ -195,7 +188,6 @@ img {
   background: var(--sy-brand);
   color: var(--sy-surface);
 }
-
 .sy-button-primary:hover {
   border-color: var(--sy-brand-hover);
   background: var(--sy-brand-hover);
@@ -208,19 +200,17 @@ img {
   background: var(--sy-surface);
   color: var(--sy-ink);
 }
-
 .sy-button-secondary:hover {
   border-color: var(--sy-brand);
   background: var(--sy-brand-soft);
 }
 
-/* Consistent neutral controls across public, customer, designer and admin screens. */
+/* Shared control states */
 button.bg-surface,
 button.bg-surface-soft {
   color: var(--sy-ink);
   border-color: var(--sy-line);
 }
-
 button.bg-surface:hover:not(:disabled),
 button.bg-surface-soft:hover:not(:disabled) {
   color: var(--sy-brand);
@@ -234,31 +224,74 @@ textarea.bg-surface {
   color: var(--sy-ink);
   border-color: var(--sy-line);
 }
-
 input.bg-surface::placeholder,
 textarea.bg-surface::placeholder {
   color: var(--sy-muted);
 }
 
-
-@keyframes sy-fade-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* ---------- Slider controls ---------- */
+.sy-slider-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border: 1px solid var(--sy-line);
+  border-radius: 12px;
+  background: var(--sy-surface);
+  color: var(--sy-ink);
+  box-shadow: var(--sy-shadow-sm);
+  cursor: pointer;
+}
+.sy-slider-control:hover:not(:disabled) {
+  border-color: var(--sy-brand);
+  background: var(--sy-brand-soft);
+  color: var(--sy-brand);
+}
+.sy-slider-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
+/* ---------- Hero progress bar ---------- */
+.hero-slide-progress-fill {
+  background: var(--sy-brand);
+  width: 0%;
+  animation: hero-progress 6s linear forwards;
+}
+
+@keyframes hero-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ---------- Animations ---------- */
+@keyframes sy-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .animate-fade-in {
-  animation: sy-fade-in 500ms cubic-bezier(.16, 1, .3, 1) both;
+  animation: sy-fade-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes sy-slide-in {
   from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+  to   { transform: translateX(0); }
 }
-
 .sy-animate-slide-in {
   animation: sy-slide-in 240ms ease-out both;
 }
 
+@keyframes sy-crossfade {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.sy-hero-image-enter {
+  animation: sy-crossfade 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
