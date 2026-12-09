@@ -166,10 +166,10 @@ const CategorySlider = () => {
 
           
           <div className="flex gap-2 self-end lg:self-auto">
-            <button onClick={slideLeft} className="h-12 w-12 rounded-xl border border-line bg-surface text-ink flex items-center justify-center font-black transition-all hover:border-brand hover:bg-brand-soft hover:text-brand active:scale-95 shadow-sm cursor-pointer">
+            <button onClick={slideLeft} className="sy-slider-control active:scale-95 transition-all">
               &#8592;
             </button>
-            <button onClick={slideRight} className="h-12 w-12 rounded-xl border flex items-center justify-center font-black transition-all active:scale-95 shadow-md cursor-pointer">
+            <button onClick={slideRight} className="sy-slider-control active:scale-95 transition-all">
               &#8594;
             </button>
           </div>
