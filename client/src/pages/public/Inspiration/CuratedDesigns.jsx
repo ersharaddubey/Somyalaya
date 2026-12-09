@@ -138,7 +138,7 @@ export default function CuratedDesigns() {
                 <Shimmer className="h-3 rounded-full w-[90%]" />
               </div>
             </div>) : items.map((item, idx) => <div key={item.id || idx} onClick={() => setSelected(item)} className="rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(26,23,20,0.12)] group">
-              <div className="relative overflow-hidden h-[260px] bg-card">
+              <div className="relative overflow-hidden h-[260px] bg-surface">
                 {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
                 <span className="absolute top-4 left-4  rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase">
                   {String(idx + 1).padStart(2, '0')}
@@ -182,11 +182,11 @@ export default function CuratedDesigns() {
             scale: 0.95,
             opacity: 0
           }} className=" border max-w-5xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] shadow-[0_32px_64px_rgba(0,0,0,0.5)]" onClick={e => e.stopPropagation()}>
-                <button onClick={() => setSelected(null)} className="absolute top-4 right-4 z-10 p-2.5 bg-card rounded-full transition-all">
+                <button onClick={() => setSelected(null)} className="absolute top-4 right-4 z-10 p-2.5 bg-surface rounded-full transition-all">
                   <X size={18} />
                 </button>
 
-                <div className="w-full md:w-1/2 h-[280px] md:h-auto bg-card relative">
+                <div className="w-full md:w-1/2 h-[280px] md:h-auto bg-surface relative">
                   {selected.image ? <img src={selected.image} alt={selected.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image Available</div>}
                 </div>
 
@@ -210,7 +210,7 @@ export default function CuratedDesigns() {
                 const itemTitle = selected.title;
                 setSelected(null);
                 openQuote(itemTitle);
-              }} className="w-full text-center py-4 bg-card uppercase font-mono font-bold text-xs tracking-[0.2em] transition-all duration-300 rounded-full">
+              }} className="w-full text-center py-4 bg-surface uppercase font-mono font-bold text-xs tracking-[0.2em] transition-all duration-300 rounded-full">
                     Get Free Quote
                   </button>
                 </div>
