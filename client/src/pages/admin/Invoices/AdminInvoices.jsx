@@ -134,7 +134,7 @@ const AdminInvoices = () => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-[10px] font-bold uppercase block mb-1">Project Name</label>
-                <input type="text" value={formData.projectName} readOnly className="w-full bg-card border rounded-xl p-2.5 text-xs outline-none cursor-not-allowed" />
+                <input type="text" value={formData.projectName} readOnly className="w-full bg-surface border rounded-xl p-2.5 text-xs outline-none cursor-not-allowed" />
               </div>
               <div>
                 <label className="text-[10px] font-bold uppercase block mb-1">Due Date</label>
@@ -163,7 +163,7 @@ const AdminInvoices = () => {
               ...currentItem,
               warrantyDuration: e.target.value
             })} className="flex-1 border rounded-xl p-2 text-xs outline-none" />
-                <button type="button" onClick={handleAddItem} className="bg-card bg-card text-xs px-4 rounded-xl font-medium transition">Add</button>
+                <button type="button" onClick={handleAddItem} className="bg-surface bg-surface text-xs px-4 rounded-xl font-medium transition">Add</button>
               </div>
               <div className="rounded-xl p-2 max-h-24 overflow-y-auto space-y-1 border">
                 {formData.items.map((it, idx) => <div key={idx} className="flex justify-between items-center text-[11px] border px-2 py-1.5 rounded-lg shadow-sm">
@@ -179,7 +179,7 @@ const AdminInvoices = () => {
             <div className="pt-2 flex justify-between items-center border-t">
               <span className="text-sm font-black">Total: ₹{formData.amount || 0}</span>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setShowModal(false)} className="bg-card bg-card text-xs px-4 py-2 rounded-xl font-medium transition">Cancel</button>
+                <button type="button" onClick={() => setShowModal(false)} className="bg-surface bg-surface text-xs px-4 py-2 rounded-xl font-medium transition">Cancel</button>
                 <button type="submit" className="text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition">Issue Bill</button>
               </div>
             </div>
@@ -188,7 +188,7 @@ const AdminInvoices = () => {
       <div className="border rounded-2xl overflow-hidden shadow-sm">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-card text-[10px] font-black uppercase tracking-wider border-b">
+            <tr className="bg-surface text-[10px] font-black uppercase tracking-wider border-b">
               <th className="p-4">Invoice No</th>
               <th className="p-4">Project</th>
               <th className="p-4">Client</th>
