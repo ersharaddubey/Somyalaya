@@ -88,7 +88,7 @@ export default function AdminNetworkFeed() {
         </div>}
 
       
-      {selected && <div className="fixed inset-0 z-50 flex items-center justify-center p-4  animate-fade-in" onClick={() => setSelected(null)}>
+      {selected && <div className="fixed inset-0 bg-ink/60 z-50 flex items-center justify-center p-4  animate-fade-in" onClick={() => setSelected(null)}>
           <div className="border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8 custom-scrollbar animate-scale-up" onClick={e => e.stopPropagation()}>
             
             <div className="flex justify-between items-start mb-6 border-b pb-6">
