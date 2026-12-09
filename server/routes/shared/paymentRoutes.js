@@ -20,6 +20,9 @@ router.post("/webhook",async(req,res)=>{
 
   const storeOrder=await Order.findOne({cashfreeOrderId:orderId});
   if(storeOrder&&paymentStatus==="SUCCESS"&&storeOrder.paymentStatus==="pending"){
+   const eventAmount=payload?.data?.order?.order_amount;
+   const eventCurrency=payload?.data?.order?.order_currency;
+   if(eventCurrency!=="INR"||Math.round(Number(eventAmount)*100)!==Math.round(storeOrder.totalAmount*100))return res.status(400).send("Payment amount/currency mismatch");
    const paid=await Order.findOneAndUpdate({_id:storeOrder._id,paymentStatus:"pending"},{$set:{paymentStatus:"paid",orderStatus:"confirmed",paidAt:new Date()}},{new:true});
    if(paid){
     for(const item of paid.items){
