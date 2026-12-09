@@ -299,7 +299,7 @@ export default function GalleryWithDetails() {
       <div className="min-h-screen mt-5">
 
         
-        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0 z-50 bg-card backdrop-blur-xl">
+        <header className="px-6 md:px-20 pt-20 pb-10 border-b sticky top-0 z-50 bg-surface text-ink border-line">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] mb-2">
@@ -311,7 +311,7 @@ export default function GalleryWithDetails() {
               </h1>
             </div>
             <div className="flex items-center gap-3">
-              <button onClick={() => setShowConsultModal(true)} className="flex items-center gap-2 px-6 py-3 bg-card text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
+              <button onClick={() => setShowConsultModal(true)} className="flex items-center gap-2 px-6 py-3 bg-card text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-card transition-all ">
                 <Calendar size={12} /> Book Consultation
               </button>
               <button onClick={() => setShowQuoteModal(true)} className="flex items-center gap-2 px-6 py-3 bg-card text-[10px] font-bold uppercase tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
@@ -325,7 +325,7 @@ export default function GalleryWithDetails() {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(380px,1fr))] gap-6 px-16 py-10 pb-20 max-md:grid-cols-1 max-md:px-6 max-md:gap-4">
           {loading ? Array.from({
           length: 8
-        }).map((_, i) => <div key={i} className="bg-card rounded-3xl border overflow-hidden backdrop-blur-md">
+        }).map((_, i) => <div key={i} className="bg-surface rounded-3xl border border-line overflow-hidden backdrop-blur-md">
                   <Shimmer className="h-[280px] w-full" />
                   <div className="p-7 flex flex-col gap-2.5">
                     <Shimmer className="h-3 w-2/5" />
@@ -333,10 +333,10 @@ export default function GalleryWithDetails() {
                     <Shimmer className="h-3 w-[90%]" />
                     <Shimmer className="h-3 w-3/5" />
                   </div>
-                </div>) : images.map((item, idx) => <div key={item.id || idx} onClick={() => setSelectedDesign(item)} className="bg-card rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 group backdrop-blur-md">
+                </div>) : images.map((item, idx) => <div key={item.id || idx} onClick={() => setSelectedDesign(item)} className="bg-surface text-ink rounded-3xl overflow-hidden border border-line cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md group backdrop-blur-md">
                   <div className="relative overflow-hidden h-[280px]">
                     {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
-                    <span className="absolute top-4 left-4 bg-card backdrop-blur-md rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
+                    <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     {item.isAdminData && <span className="absolute top-4 right-4 bg-card rounded-full px-2.5 py-1 text-[8px] font-bold tracking-[0.15em] uppercase border">Featured</span>}
@@ -381,7 +381,7 @@ export default function GalleryWithDetails() {
               {images.slice(0, 6).map((item, idx) => <div key={`similar-${item.id || idx}`} onClick={() => setSelectedDesign(item)} className="flex-shrink-0 w-[320px] md:w-[380px] bg-card rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 group snap-start backdrop-blur-md">
                   <div className="relative overflow-hidden h-[240px]">
                     {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
-                    <span className="absolute top-4 left-4 bg-card backdrop-blur-md rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
+                    <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -425,8 +425,8 @@ export default function GalleryWithDetails() {
             type: 'spring',
             damping: 22,
             stiffness: 300
-          }} className="max-w-6xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] border bg-card backdrop-blur-2xl" onClick={e => e.stopPropagation()}>
-                <button onClick={() => setSelectedDesign(null)} className="absolute top-4 right-4 z-10 p-2 bg-card bg-card rounded-full transition-all border">
+          }} className="max-w-6xl w-full rounded-3xl relative flex flex-col md:flex-row overflow-hidden max-h-[85vh] border bg-card " onClick={e => e.stopPropagation()}>
+                <button onClick={() => setSelectedDesign(null)} className="absolute top-4 right-4 z-10 p-2 bg-surface-soft text-ink rounded-full transition-all border border-line hover:bg-brand-soft">
                   <X size={20} className="" />
                 </button>
 
@@ -487,7 +487,7 @@ export default function GalleryWithDetails() {
                   <button onClick={() => {
                 setSelectedDesign(null);
                 setShowQuoteModal(true);
-              }} className="w-full py-4 bg-card uppercase font-bold tracking-[0.2em] rounded-full border bg-card transition-all backdrop-blur-md">
+              }} className="w-full py-4 sy-button-primary uppercase font-bold tracking-[0.2em] rounded-full transition-all backdrop-blur-md">
                     Get Free Quote
                   </button>
                 </div>
@@ -549,7 +549,7 @@ export default function GalleryWithDetails() {
                   ...p,
                   email: e.target.value
                 }))} className="w-full border rounded-lg px-4 py-3 text-sm outline-none focus: transition bg-card backdrop-blur-md" />
-                      <div className="flex items-center border rounded-lg overflow-hidden focus-within: transition bg-card backdrop-blur-md">
+                      <div className="flex items-center border border-line rounded-lg overflow-hidden focus-within:border-brand transition bg-surface backdrop-blur-md">
                         <div className="flex items-center gap-1.5 px-3 py-3 border-r text-sm shrink-0 select-none">
                           <span className="text-base leading-none">🇮🇳</span>
                           <span>+91</span>
