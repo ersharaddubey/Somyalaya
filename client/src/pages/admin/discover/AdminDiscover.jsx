@@ -288,7 +288,7 @@ const AdminDiscover = () => {
       <div className="flex gap-1.5 mb-6 flex-wrap p-1.5 rounded-xl border ">
         {tabs.map(t => <div key={t.key} role="button" tabIndex={0} onClick={() => setTab(t.key)} onKeyDown={e => {
         if (e.key === 'Enter' || e.key === ' ') setTab(t.key);
-      }} className={`px-4 py-2.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${tab === t.key ? t.key === 'designer' ? '  font-black shadow-md border ' : t.key === 'archived' ? '  font-black shadow-md border ' : 'bg-surface  font-black shadow-md' : '  bg-surface'}`}>
+      }} className={`px-4 py-2.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all duration-150 cursor-pointer select-none ${tab === t.key ? 'bg-brand-soft text-brand border border-brand font-black shadow-sm' : 'bg-surface text-ink border border-line hover:bg-surface-soft'}`}>
             {t.label}
           </div>)}
       </div>
@@ -297,14 +297,14 @@ const AdminDiscover = () => {
           {unanswered.length === 0 && <div className="bg-surface rounded-2xl p-16 text-center border">
               <p className="text-xs uppercase font-black tracking-widest">There is no unanswered question 🎉</p>
             </div>}
-          {unanswered.map(q => <div key={q._id} className="bg-surface border rounded-2xl p-6 hover:-translate-y-0.5 transition-all duration-200">
+          {unanswered.map(q => <div key={q._id} className="bg-surface text-ink border border-line rounded-2xl p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
               {editingId === q._id ? <div className="space-y-4">
                   <div className="space-y-1">
                     <label className="text-[9px] font-black uppercase tracking-widest block">Question Title</label>
                     <input value={form.questionText} onChange={e => setForm({
               ...form,
               questionText: e.target.value
-            })} className="w-full border rounded-xl px-4 py-2.5 text-xs font-medium outline-none" placeholder="Question" />
+            })} className="w-full bg-surface text-ink placeholder:text-muted border border-line rounded-xl px-4 py-2.5 text-xs font-medium outline-none focus:border-brand" placeholder="Question" />
                   </div>
 
                   <div className="space-y-1">
@@ -312,7 +312,7 @@ const AdminDiscover = () => {
                     <textarea value={form.answer} onChange={e => setForm({
               ...form,
               answer: e.target.value
-            })} rows={3} className="w-full border rounded-xl px-4 py-2.5 text-xs font-medium outline-none" placeholder="Answer likhо..." />
+            })} rows={3} className="w-full bg-surface text-ink placeholder:text-muted border border-line rounded-xl px-4 py-2.5 text-xs font-medium outline-none focus:border-brand" placeholder="Answer likhо..." />
                   </div>
 
                   <div className="space-y-1">
