@@ -105,7 +105,7 @@ const ProductGridSlider = ({
       </section>
 
       
-      {selectedItem && <div className="fixed inset-0 z-[999] flex items-center justify-center backdrop-blur-sm p-4" onClick={() => setSelectedItem(null)}>
+      {selectedItem && <div className="fixed inset-0 z-[999] flex items-center justify-center  p-4" onClick={() => setSelectedItem(null)}>
           <div className="border w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="relative h-64 w-full bg-card">
               {getImageUrl(selectedItem) && <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover" />}
