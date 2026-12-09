@@ -15,6 +15,7 @@ const ProductGridSlider = ({
   const [fallbackLoading, setFallbackLoading] = useState(false);
   const currentCategoryQuery = categorySlug || sectionTitle || '';
   useEffect(() => {
+    let isCurrent = true;
     if (showcases && showcases.length > 0) {
       setLocalShowcases(showcases);
       return;
@@ -25,15 +26,16 @@ const ProductGridSlider = ({
       setFallbackLoading(true);
       try {
         const images = await fetchUnsplashImages(currentCategoryQuery, 8);
-        if (images && images.length > 0) setLocalShowcases(images);
+        if (isCurrent && images && images.length > 0) setLocalShowcases(images);
       } catch (err) {
         console.warn('Fallback imagery failed:', err);
       } finally {
-        setFallbackLoading(false);
+        if (isCurrent) setFallbackLoading(false);
       }
     };
     loadFallback();
-  }, [showcases, currentCategoryQuery]);
+    return () => { isCurrent = false; };
+  }, [showcases, currentCategoryQuery, externalLoading]);
   const scrollOneStep = direction => {
     const container = scrollContainerRef.current;
     if (!container) return;
