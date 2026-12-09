@@ -125,7 +125,7 @@ const Checkout = () => {
                   <span className="truncate pr-2">
                     {item.name}{item.size ? ` (${item.size})` : ''} × {item.quantity}
                     {item.additionalOptions?.length > 0 && (
-                      <span className="block text-[10px]">+ {item.additionalOptions.join(', ')}</span>
+                      <span className="block text-[10px]">+ {item.additionalOptions.map(option => option.name).join(', ')}</span>
                     )}
                   </span>
                   <span className="font-bold shrink-0">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
