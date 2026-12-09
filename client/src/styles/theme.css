@@ -42,6 +42,10 @@
   --font-sans: "DM Sans", "Poppins", sans-serif;
   --color-bg: var(--sy-paper);
   --color-card: var(--sy-surface);
+  --color-surface: var(--sy-surface);
+  --color-surface-soft: var(--sy-surface-soft);
+  --color-line: var(--sy-line);
+  --color-line-strong: var(--sy-line-strong);
   --color-brand: var(--sy-brand);
   --color-accent: var(--sy-accent);
   --color-ink: var(--sy-ink);
@@ -86,6 +90,7 @@ textarea {
 }
 
 button {
+  color: inherit;
   transition: background-color var(--sy-transition), border-color var(--sy-transition), color var(--sy-transition), box-shadow var(--sy-transition), transform var(--sy-transition);
 }
 
