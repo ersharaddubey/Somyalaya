@@ -1,54 +1,68 @@
 /* ============================================================
-   Somyalaya Design System — refreshed 2026
-   Warm, architectural, interior-led palette
+   Somyalaya Design System — 100% Neumorphism
+   Soft UI · Same-color surfaces · Dual soft shadows
+   All old colorful backgrounds removed
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* ---------- Core neutrals ---------- */
-  --sy-ink:          #1f1c18;
-  --sy-ink-soft:     #4a443c;
-  --sy-muted:        #7a7268;
-  --sy-paper:        #f8f6f1;
-  --sy-canvas:       #efebe3;
-  --sy-surface:      #fffcf7;
-  --sy-surface-soft: #f3efe7;
-  --sy-line:         #e2dbd0;
-  --sy-line-strong:  #cfc5b6;
+  /* ---------- Neumorphic base (soft warm gray) ---------- */
+  --sy-bg:           #e8e4df;   /* main page background */
+  --sy-ink:          #2c2a27;
+  --sy-ink-soft:     #5a564f;
+  --sy-muted:        #8a847a;
+  --sy-paper:        #e8e4df;   /* same as bg — no colored paper */
+  --sy-canvas:       #e8e4df;   /* no different canvas color */
+  --sy-surface:      #e8e4df;   /* elements same as background */
+  --sy-surface-soft: #e0dbd4;
+  --sy-line:         transparent; /* neumorphism avoids hard borders */
+  --sy-line-strong:  transparent;
 
-  /* ---------- Brand & accent ---------- */
-  --sy-brand:        #2f5a4e;   /* deep forest / architectural green */
-  --sy-brand-hover:  #244840;
-  --sy-brand-soft:   #e4ede8;
-  --sy-accent:       #b86a48;   /* warm terracotta */
-  --sy-accent-soft:  #f5e8df;
-  --sy-gold:         #b08a4a;
+  /* ---------- Brand & accent (very soft, used sparingly) ---------- */
+  --sy-brand:        #5a7a6e;   /* muted forest */
+  --sy-brand-hover:  #4a6a5e;
+  --sy-brand-soft:   #dce6e1;
+  --sy-accent:       #a67c5c;   /* muted terracotta */
+  --sy-accent-soft:  #ebe0d6;
+  --sy-gold:         #9a7b4f;
 
-  /* ---------- Status ---------- */
-  --sy-success:      #3a6f57;
-  --sy-danger:       #b34a40;
-  --sy-warning:      #a8752d;
+  /* ---------- Status (soft) ---------- */
+  --sy-success:      #4a7a62;
+  --sy-danger:       #a85a52;
+  --sy-warning:      #9a7540;
 
-  /* ---------- Shape & elevation ---------- */
-  --sy-radius-sm:    8px;
-  --sy-radius-md:    14px;
+  /* ---------- Shape & elevation (neumorphic dual shadows) ---------- */
+  --sy-radius-sm:    12px;
+  --sy-radius-md:    16px;
   --sy-radius-lg:    22px;
-  --sy-radius-xl:    30px;
-  --sy-shadow-sm:    0 2px 8px rgb(31 28 24 / 6%);
-  --sy-shadow-md:    0 12px 32px rgb(31 28 24 / 9%);
-  --sy-shadow-lg:    0 24px 60px rgb(31 28 24 / 13%);
+  --sy-radius-xl:    28px;
+
+  /* Classic neumorphism dual shadow */
+  --sy-shadow-sm:    4px 4px 8px #c5c0b8,
+                     -4px -4px 8px #ffffff;
+  --sy-shadow-md:    8px 8px 16px #c5c0b8,
+                     -8px -8px 16px #ffffff;
+  --sy-shadow-lg:    12px 12px 24px #c5c0b8,
+                     -12px -12px 24px #ffffff;
+
+  /* Inset (pressed) shadow */
+  --sy-shadow-inset: inset 4px 4px 8px #c5c0b8,
+                     inset -4px -4px 8px #ffffff;
+  --sy-shadow-inset-sm: inset 2px 2px 5px #c5c0b8,
+                        inset -2px -2px 5px #ffffff;
+
   --sy-content-width: 1440px;
-  --sy-transition:   200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --sy-transition:   220ms cubic-bezier(0.16, 1, 0.3, 1);
 
   font-family: "DM Sans", "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Tailwind v4 theme tokens → utility classes (bg-paper, text-brand, …) */
+/* Tailwind v4 theme tokens */
 @theme {
   --font-sans: "DM Sans", "Poppins", sans-serif;
 
-  --color-bg:            var(--sy-paper);
+  --color-bg:            var(--sy-bg);
   --color-paper:         var(--sy-paper);
   --color-canvas:        var(--sy-canvas);
   --color-surface:       var(--sy-surface);
@@ -69,167 +83,161 @@
   --color-warning:       var(--sy-warning);
 }
 
-/* ---------- Base ---------- */
+/* ============================================================
+   Global base — remove all old colored backgrounds
+   ============================================================ */
 html {
-  scroll-behavior: smooth;
-  background: var(--sy-paper);
+  background: var(--sy-bg);
+  color: var(--sy-ink);
 }
 
 body {
-  min-width: 320px;
+  background: var(--sy-bg) !important;
+  color: var(--sy-ink);
   margin: 0;
-  background: var(--sy-paper);
-  color: var(--sy-ink);
-  font-family: var(--font-sans);
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-::selection {
-  color: var(--sy-surface);
-  background: var(--sy-brand);
+#root {
+  background: var(--sy-bg);
+  min-height: 100vh;
 }
 
-a {
-  color: inherit;
-  text-decoration-color: transparent;
-  transition: color var(--sy-transition), text-decoration-color var(--sy-transition);
-}
-a:hover {
-  text-decoration-color: currentColor;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
+/* Force every major layout container to the same soft background */
+.bg-paper,
+.bg-canvas,
+.bg-surface,
+.bg-surface-soft,
+.min-h-screen,
+main,
+.page-wrapper {
+  background-color: var(--sy-bg) !important;
 }
 
-button {
-  color: inherit;
-  transition:
-    background-color var(--sy-transition),
-    border-color var(--sy-transition),
-    color var(--sy-transition),
-    box-shadow var(--sy-transition),
-    transform var(--sy-transition);
+/* Remove hard borders that break neumorphism */
+.border-line,
+.border-line-strong {
+  border-color: transparent !important;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid rgb(184 106 72 / 45%);
-  outline-offset: 2px;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* ---------- Utilities ---------- */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.sy-surface {
-  background: var(--sy-surface);
-  border: 1px solid var(--sy-line);
+/* ============================================================
+   Neumorphic surfaces & cards
+   ============================================================ */
+.sy-surface,
+.sy-card,
+.neumorph,
+.neumorph-raised {
+  background: var(--sy-bg) !important;
+  border: none !important;
   border-radius: var(--sy-radius-lg);
-  box-shadow: var(--sy-shadow-sm);
-}
-
-.sy-surface-soft {
-  background: var(--sy-surface-soft);
-  border: 1px solid var(--sy-line);
-  border-radius: var(--sy-radius-lg);
-}
-
-.sy-image-overlay {
-  background: linear-gradient(
-    0deg,
-    rgb(31 28 24 / 52%) 0%,
-    rgb(31 28 24 / 14%) 55%,
-    transparent 100%
-  );
-}
-
-.sy-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgb(47 90 78 / 5%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(47 90 78 / 5%) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-}
-
-/* ---------- Buttons ---------- */
-.sy-button-primary,
-.sy-button-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.7rem 1.25rem;
-  border-radius: 999px;
-  font-weight: 650;
-  transition: var(--sy-transition);
-}
-
-.sy-button-primary {
-  border: 1px solid var(--sy-brand);
-  background: var(--sy-brand);
-  color: var(--sy-surface);
-}
-.sy-button-primary:hover {
-  border-color: var(--sy-brand-hover);
-  background: var(--sy-brand-hover);
-  box-shadow: var(--sy-shadow-sm);
-  transform: translateY(-1px);
-}
-
-.sy-button-secondary {
-  border: 1px solid var(--sy-line-strong);
-  background: var(--sy-surface);
+  box-shadow: var(--sy-shadow-md);
   color: var(--sy-ink);
 }
-.sy-button-secondary:hover {
-  border-color: var(--sy-brand);
-  background: var(--sy-brand-soft);
+
+.sy-surface-soft,
+.neumorph-soft {
+  background: var(--sy-bg) !important;
+  border: none !important;
+  border-radius: var(--sy-radius-md);
+  box-shadow: var(--sy-shadow-sm);
 }
 
-/* Shared control states */
+/* Pressed / inset style */
+.neumorph-inset,
+.sy-inset {
+  background: var(--sy-bg) !important;
+  border: none !important;
+  border-radius: var(--sy-radius-md);
+  box-shadow: var(--sy-shadow-inset);
+}
+
+/* ============================================================
+   Buttons — neumorphic
+   ============================================================ */
+.sy-button-primary,
+.sy-button-secondary,
+button.bg-brand,
 button.bg-surface,
 button.bg-surface-soft {
-  color: var(--sy-ink);
-  border-color: var(--sy-line);
-}
-button.bg-surface:hover:not(:disabled),
-button.bg-surface-soft:hover:not(:disabled) {
-  color: var(--sy-brand);
-  border-color: var(--sy-brand);
-  background: var(--sy-brand-soft);
+  background: var(--sy-bg) !important;
+  color: var(--sy-ink) !important;
+  border: none !important;
+  border-radius: 999px;
+  box-shadow: var(--sy-shadow-sm);
+  font-weight: 600;
+  transition: var(--sy-transition);
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
 }
 
+.sy-button-primary:hover,
+.sy-button-secondary:hover,
+button.bg-brand:hover,
+button.bg-surface:hover,
+button.bg-surface-soft:hover {
+  box-shadow: var(--sy-shadow-inset-sm);
+  color: var(--sy-brand) !important;
+  transform: none;
+}
+
+/* Primary action still has subtle brand tint when active */
+.sy-button-primary {
+  color: var(--sy-brand) !important;
+  font-weight: 700;
+}
+
+/* ============================================================
+   Inputs, selects, textareas — inset neumorphism
+   ============================================================ */
+input,
+select,
+textarea,
 input.bg-surface,
 select.bg-surface,
 textarea.bg-surface {
-  color: var(--sy-ink);
-  border-color: var(--sy-line);
+  background: var(--sy-bg) !important;
+  color: var(--sy-ink) !important;
+  border: none !important;
+  border-radius: var(--sy-radius-md);
+  box-shadow: var(--sy-shadow-inset-sm);
+  padding: 0.75rem 1rem;
+  transition: var(--sy-transition);
 }
-input.bg-surface::placeholder,
-textarea.bg-surface::placeholder {
+
+input:focus,
+select:focus,
+textarea:focus,
+input.bg-surface:focus,
+select.bg-surface:focus,
+textarea.bg-surface:focus {
+  outline: none;
+  box-shadow: var(--sy-shadow-inset);
+}
+
+input::placeholder,
+textarea::placeholder {
   color: var(--sy-muted);
 }
 
-/* ---------- Slider controls ---------- */
+/* ============================================================
+   Shared control states
+   ============================================================ */
+button.bg-surface,
+button.bg-surface-soft {
+  color: var(--sy-ink);
+}
+
+button.bg-surface:hover:not(:disabled),
+button.bg-surface-soft:hover:not(:disabled) {
+  color: var(--sy-brand);
+  box-shadow: var(--sy-shadow-inset-sm);
+  background: var(--sy-bg) !important;
+}
+
+/* ============================================================
+   Slider / icon controls
+   ============================================================ */
 .sy-slider-control {
   display: inline-flex;
   align-items: center;
@@ -237,24 +245,73 @@ textarea.bg-surface::placeholder {
   width: 48px;
   height: 48px;
   flex: 0 0 48px;
-  border: 1px solid var(--sy-line);
-  border-radius: 12px;
-  background: var(--sy-surface);
+  border: none !important;
+  border-radius: 14px;
+  background: var(--sy-bg) !important;
   color: var(--sy-ink);
   box-shadow: var(--sy-shadow-sm);
   cursor: pointer;
+  transition: var(--sy-transition);
 }
+
 .sy-slider-control:hover:not(:disabled) {
-  border-color: var(--sy-brand);
-  background: var(--sy-brand-soft);
+  box-shadow: var(--sy-shadow-inset-sm);
   color: var(--sy-brand);
 }
+
 .sy-slider-control:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 
-/* ---------- Hero progress bar ---------- */
+/* ============================================================
+   Cards, panels, admin tables — force neumorph
+   ============================================================ */
+.card,
+.panel,
+.admin-card,
+[class*="rounded-xl"][class*="bg-"],
+[class*="rounded-2xl"][class*="bg-"],
+[class*="rounded-lg"][class*="bg-surface"],
+[class*="rounded-lg"][class*="bg-paper"] {
+  background: var(--sy-bg) !important;
+  border: none !important;
+  box-shadow: var(--sy-shadow-sm);
+}
+
+/* Soften any leftover strong brand backgrounds */
+.bg-brand,
+.bg-brand-soft,
+.bg-accent,
+.bg-accent-soft {
+  background-color: var(--sy-bg) !important;
+  color: var(--sy-ink) !important;
+  box-shadow: var(--sy-shadow-sm);
+}
+
+.bg-brand {
+  color: var(--sy-brand) !important;
+  font-weight: 600;
+}
+
+/* Text colors stay readable */
+.text-brand { color: var(--sy-brand) !important; }
+.text-accent { color: var(--sy-accent) !important; }
+.text-ink { color: var(--sy-ink) !important; }
+.text-muted { color: var(--sy-muted) !important; }
+
+/* ============================================================
+   Navbar / Footer — same soft surface
+   ============================================================ */
+nav, header, footer {
+  background: var(--sy-bg) !important;
+  border-color: transparent !important;
+  box-shadow: var(--sy-shadow-sm);
+}
+
+/* ============================================================
+   Hero progress & animations (kept but soft)
+   ============================================================ */
 .hero-slide-progress-fill {
   background: var(--sy-brand);
   width: 0%;
@@ -266,13 +323,12 @@ textarea.bg-surface::placeholder {
   to   { width: 100%; }
 }
 
-/* ---------- Animations ---------- */
 @keyframes sy-fade-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in {
-  animation: sy-fade-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sy-fade-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes sy-slide-in {
@@ -284,14 +340,52 @@ textarea.bg-surface::placeholder {
 }
 
 @keyframes sy-crossfade {
-  from { opacity: 0; transform: scale(1.04); }
+  from { opacity: 0; transform: scale(1.03); }
   to   { opacity: 1; transform: scale(1); }
 }
 .sy-hero-image-enter {
-  animation: sy-crossfade 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sy-crossfade 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* ---------- Reduced motion ---------- */
+/* ============================================================
+   Utility
+   ============================================================ */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sy-image-overlay {
+  background: linear-gradient(
+    0deg,
+    rgb(44 42 39 / 45%) 0%,
+    rgb(44 42 39 / 12%) 55%,
+    transparent 100%
+  );
+}
+
+.sy-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgb(90 122 110 / 6%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(90 122 110 / 6%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+/* Focus ring — soft */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgb(90 122 110 / 40%);
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -301,4 +395,17 @@ textarea.bg-surface::placeholder {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ============================================================
+   Extra global overrides so admin + all pages stay neumorphic
+   ============================================================ */
+body, #root, .min-h-screen, main, section, .container {
+  background-color: var(--sy-bg) !important;
+}
+
+/* Remove any remaining colored gradients / old backgrounds */
+[style*="background"],
+[class*="bg-gradient"] {
+  background-image: none !important;
 }
