@@ -121,7 +121,7 @@ const HeroSlider = () => {
       </div>
 
       {/* RIGHT SIDE: Interactive Information Deck */}
-      <div className="relative w-full md:w-[45%] h-[50vh] md:h-full flex flex-col justify-between p-6 md:p-12 lg:p-16 z-20 bg-gradient-to-b">
+      <div className="relative w-full md:w-[45%] h-[50vh] md:h-full flex flex-col justify-between p-6 md:p-12 lg:p-16 z-20 bg-surface-soft">
         
         {/* Center Typography & Blueprint Text */}
         <div key={activeSlide} className="my-auto py-4 animate-fade-in">
