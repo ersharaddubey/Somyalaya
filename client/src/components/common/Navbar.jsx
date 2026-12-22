@@ -3,24 +3,22 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Menu, X, ShoppingBag, User, LogOut } from 'lucide-react';
 import { fetchCart } from '../../redux/cartSlice';
-import { logout } from '../../redux/authSlice'; // 'logout' is the actual exported action from authSlice
+import { logout } from '../../redux/authSlice';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // Destructuring dynamic authentication states from Redux
   const { token, user } = useSelector(s => s.auth);
   const { items: cartItems } = useSelector(s => s.cart);
   const cartCount = cartItems?.reduce((sum, item) => sum + item.quantity, 0) || 0;
 
   useEffect(() => {
-    if (token && user?.role === 'customer') {
-      dispatch(fetchCart());
-    }
+    if (token && user?.role === 'customer') dispatch(fetchCart());
   }, [token, user, dispatch]);
 
   useEffect(() => {
@@ -33,13 +31,6 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
-  // FIXED LOGOUT HANDLER
-  // Earlier this was dispatching a raw plain object: { type: 'auth/logoutUser' }
-  // which didn't match any reducer case (the real reducer action type is 'auth/logout'),
-  // so state.auth never updated even though localStorage was cleared.
-  // Fix: dispatch the actual `logout` action creator imported from authSlice.
-  // Note: the `logout` reducer in authSlice already clears 'user' and 'token'
-  // from localStorage itself, so we don't need to do it again here.
   const handleLogoutClick = () => {
     dispatch(logout());
     navigate('/');
@@ -56,10 +47,8 @@ const Navbar = () => {
   ];
 
   const isActive = linkPath => {
-    if (linkPath.includes('?')) {
-      return `${location.pathname}${location.search}` === linkPath;
-    }
-    return location.pathname === linkPath;
+    if (linkPath.includes('?')) return `${location.pathname}${location.search}` === linkPath;
+    return location.pathname === linkPath || location.pathname.toLowerCase() === linkPath.toLowerCase();
   };
 
   const getDashboardPath = () => {
@@ -71,42 +60,63 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Interior-led brand navigation */}
-      <nav className={`fixed top-0 left-0 w-full h-20 z-[100] bg-surface text-ink border-b border-line transition-all duration-300 ${scrolled ? 'shadow-md' : ''}`}>
+      <nav className={`fixed top-0 left-0 w-full h-[72px] z-[100] transition-all duration-300 border-b ${
+        scrolled
+          ? 'bg-[rgba(250,248,245,0.92)] backdrop-blur-md border-line shadow-sm'
+          : 'bg-paper/95 border-line/80'
+      }`}>
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex justify-between items-center">
 
-          {/* Somyalaya Logo */}
-          <Link to="/" className="flex items-center gap-2 group z-50">
-            <img
-              src="/logo.png"
-              alt="Somyalaya"
-              width="180"
-              height="48"
-              className="h-12 w-auto group-hover:opacity-85 transition-opacity"
-            />
-            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" aria-hidden="true" />
+          {/* Brand mark — wordmark always visible for atelier identity */}
+          <Link to="/" className="flex items-center gap-3 group z-50 shrink-0">
+            {!logoFailed && (
+              <img
+                src="/logo.png"
+                alt=""
+                width="140"
+                height="40"
+                className="h-9 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+                onError={() => setLogoFailed(true)}
+              />
+            )}
+            <div className="flex flex-col leading-none">
+              <span className="font-display text-[17px] md:text-[19px] tracking-[0.04em] text-ink group-hover:text-brand transition-colors">
+                Somyalaya
+              </span>
+              <span className="text-[8px] uppercase tracking-[0.28em] text-muted mt-0.5 font-sans">
+                Interior Atelier
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map(link => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`text-[11px] font-bold uppercase tracking-[0.12em] transition-colors relative group ${isActive(link.path) ? 'text-brand' : 'text-muted hover:text-brand'}`}
+                className={`relative px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  isActive(link.path) ? 'text-brand' : 'text-ink-soft hover:text-brand'
+                }`}
               >
                 {link.name}
-                <span className={`absolute -bottom-1 left-0 h-0.5 bg-brand transition-all duration-300 ${isActive(link.path) ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                <span className={`absolute left-2.5 right-2.5 -bottom-0.5 h-[1.5px] bg-brand transition-all duration-300 ${
+                  isActive(link.path) ? 'opacity-100' : 'opacity-0'
+                }`} />
               </Link>
             ))}
           </div>
 
-          {/* Desktop User Panel & Cart Trigger actions */}
+          {/* Actions */}
           <div className="hidden md:flex items-center gap-3">
-            <Link to="/decor-store/cart" role="button" className="relative transition-colors p-2 text-brand hover:text-accent" aria-label="Cart">
-              <ShoppingBag size={20} />
+            <Link
+              to="/decor-store/cart"
+              className="relative p-2 text-ink-soft hover:text-brand transition-colors"
+              aria-label="Cart"
+            >
+              <ShoppingBag size={18} strokeWidth={1.5} />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-brand text-white text-[9px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 bg-brand text-white text-[9px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -114,17 +124,14 @@ const Navbar = () => {
 
             {token && user ? (
               <div className="flex items-center gap-2">
-                {/* User Dashboard Profile Button */}
                 <Link to={getDashboardPath()}>
-                  <button role="button" className="sy-button-primary flex items-center gap-2 px-5 py-2.5 text-[10px] uppercase tracking-[0.12em] active:scale-95">
+                  <button className="sy-button-primary flex items-center gap-2 px-4 py-2 text-[10px] uppercase tracking-[0.12em]">
                     <User size={13} /> {user.name?.split(' ')[0] || 'Account'}
                   </button>
                 </Link>
-                {/* Logout Button */}
                 <button
-                  role="button"
                   onClick={handleLogoutClick}
-                  className="sy-button-icon p-2.5 rounded-md border border-line-strong text-ink hover:border-brand hover:text-brand hover:bg-brand-soft transition-all active:scale-95"
+                  className="sy-button-icon"
                   title="Logout"
                   aria-label="Logout"
                 >
@@ -133,81 +140,80 @@ const Navbar = () => {
               </div>
             ) : (
               <Link to="/login" state={{ from: location.pathname }}>
-                <button role="button" className="sy-button-primary px-6 py-2.5 text-[10px] uppercase tracking-[0.12em] active:scale-95">
+                <button className="sy-button-primary px-5 py-2 text-[10px] uppercase tracking-[0.14em]">
                   Login
                 </button>
               </Link>
             )}
           </div>
 
-          {/* Mobile Hamburg Drawer Button */}
-          <button role="button" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden transition-colors p-2 z-50 text-brand hover:text-accent" aria-label="Toggle Menu">
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-2 text-brand"
+            aria-label="Toggle Menu"
+          >
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
+
+        {/* Thin gold accent line under nav */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(184,149,106,0.35)] to-transparent pointer-events-none" />
       </nav>
 
-      {/* Mobile Drawer Slide Navigation Overlay */}
-      <div className={`md:hidden fixed inset-0 z-[90] pt-24 px-6 pb-8 overflow-y-auto transition-transform duration-500 ease-in-out bg-surface text-ink border-l border-line shadow-xl ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      {/* Mobile drawer */}
+      <div className={`md:hidden fixed inset-0 z-[90] pt-20 px-6 pb-8 overflow-y-auto transition-transform duration-400 ease-out bg-paper text-ink ${
+        isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+      }`}>
         <div className="flex flex-col h-full justify-between">
-
-          {/* Menu Drawer Link Stack */}
-          <div className="space-y-1">
+          <div className="space-y-0.5 pt-4">
             {navLinks.map(link => (
               <Link
                 key={link.name}
                 to={link.path}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block py-3.5 border-b border-line text-xs font-bold uppercase tracking-widest transition-colors ${isActive(link.path) ? 'text-brand' : 'text-muted hover:text-brand'}`}
+                className={`block py-3.5 border-b border-line text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                  isActive(link.path) ? 'text-brand' : 'text-ink-soft'
+                }`}
               >
                 {link.name}
               </Link>
             ))}
           </div>
 
-          {/* Bottom Callouts & Mobile Auth */}
           <div className="space-y-4 pt-6 border-t border-line">
-            <div className="bg-surface-soft border border-line text-ink p-4 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2">
-              <p className="text-[9px] font-black uppercase tracking-widest">
-                Get a free 3D design session
+            <div className="bg-canvas border border-line p-4 rounded-lg flex justify-between items-center gap-2">
+              <p className="text-[9px] font-semibold uppercase tracking-widest text-ink-soft">
+                Free 3D design session
               </p>
-              <button role="button" className="font-bold text-[10px] uppercase tracking-widest text-brand hover:text-accent hover:underline">
-                Book Now →
-              </button>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-brand">Book →</span>
             </div>
 
             {token && user ? (
               <div className="grid grid-cols-[3fr_1fr] gap-3">
-                <Link to={getDashboardPath()} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full sy-button-primary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
-                    👤 {user.name || 'Dashboard'}
+                <Link to={getDashboardPath()} onClick={() => setIsMobileMenuOpen(false)}>
+                  <button className="w-full sy-button-primary py-3.5 text-[10px] uppercase tracking-[0.12em]">
+                    {user.name || 'Dashboard'}
                   </button>
                 </Link>
                 <button
-                  role="button"
                   onClick={() => { setIsMobileMenuOpen(false); handleLogoutClick(); }}
-                  className="w-full border border-line-strong flex items-center justify-center rounded-md py-3.5 text-ink hover:border-brand hover:text-brand hover:bg-brand-soft transition-all"
+                  className="w-full border border-line-strong flex items-center justify-center rounded-md py-3.5 text-ink hover:border-brand hover:text-brand"
                   aria-label="Logout"
                 >
                   <LogOut size={16} />
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-4">
-                <Link to="/login" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full sy-button-secondary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
-                    Login
-                  </button>
+              <div className="grid grid-cols-2 gap-3">
+                <Link to="/login" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)}>
+                  <button className="w-full sy-button-secondary py-3.5 text-[10px] uppercase tracking-[0.12em]">Login</button>
                 </Link>
-                <Link to="/register" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full sy-button-primary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
-                    Register
-                  </button>
+                <Link to="/register" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)}>
+                  <button className="w-full sy-button-primary py-3.5 text-[10px] uppercase tracking-[0.12em]">Register</button>
                 </Link>
               </div>
             )}
           </div>
-
         </div>
       </div>
     </>
