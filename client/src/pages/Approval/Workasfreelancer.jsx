@@ -1,18 +1,20 @@
 import React from 'react';
-const Section = ({
-  title,
-  children
-}) => <div className="mb-8">
-    <h2 className="text-xl font-bold mb-3">{title}</h2>
-    <div className="text-sm leading-relaxed space-y-2">{children}</div>
-  </div>;
+
+const Section = ({ title, children }) => (
+  <div className="mb-8">
+    <h2 className="text-xl font-bold mb-3 text-ink">{title}</h2>
+    <div className="text-sm leading-relaxed space-y-2 text-ink-soft">{children}</div>
+  </div>
+);
+
 const WorkAsFreelancer = () => {
-  return <div className="min-h-screen px-6 py-16">
+  return (
+    <div className="min-h-screen px-6 py-16 pt-28 bg-bg text-ink">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl font-black tracking-tighter mb-2">
-          Work as a Freelancer<span className="">.</span>
+        <h1 className="text-4xl font-black tracking-tighter mb-2 text-ink">
+          Work as a Freelancer<span className="text-brand">.</span>
         </h1>
-        <p className="text-xs mb-10">Last updated: June 2025</p>
+        <p className="text-xs mb-10 text-muted">Last updated: June 2025</p>
 
         <Section title="1. Who Can Apply?">
           <p>Independent interior designers, 3D visualization artists, space planners, and décor consultants with a minimum of 1 year of professional experience are welcome to apply as freelancers on Somyalaya.</p>
@@ -20,22 +22,22 @@ const WorkAsFreelancer = () => {
         </Section>
 
         <Section title="2. How It Works">
-          <div className="bg-surface rounded-lg p-4 mt-2 space-y-3">
-            <div className="flex justify-between items-center border-b pb-3">
+          <div className="bg-surface-soft border border-line rounded-lg p-4 mt-2 space-y-3">
+            <div className="flex justify-between items-center border-b border-line pb-3">
               <span>Step 1</span>
-              <span className="font-bold">Register & Submit Portfolio</span>
+              <span className="font-bold text-brand">Register & Submit Portfolio</span>
             </div>
-            <div className="flex justify-between items-center border-b pb-3">
+            <div className="flex justify-between items-center border-b border-line pb-3">
               <span>Step 2</span>
-              <span className="font-bold">Profile Review (3–5 days)</span>
+              <span className="font-bold text-brand">Profile Review (3–5 days)</span>
             </div>
-            <div className="flex justify-between items-center border-b pb-3">
+            <div className="flex justify-between items-center border-b border-line pb-3">
               <span>Step 3</span>
-              <span className="font-bold">Approval & Onboarding</span>
+              <span className="font-bold text-brand">Approval & Onboarding</span>
             </div>
             <div className="flex justify-between items-center">
               <span>Step 4</span>
-              <span className="font-bold">Receive & Manage Projects</span>
+              <span className="font-bold text-brand">Receive & Manage Projects</span>
             </div>
           </div>
         </Section>
@@ -65,13 +67,15 @@ const WorkAsFreelancer = () => {
         </Section>
 
         <Section title="8. Contact">
-          <p>For onboarding queries or support, reach out to <span className="">designers@somyalaya.com</span>.</p>
+          <p>For onboarding queries or support, reach out to <a href="mailto:designers@somyalaya.com" className="text-brand hover:underline">designers@somyalaya.com</a>.</p>
         </Section>
 
-        <div className="mt-12 pt-8 border-t text-xs text-center">
+        <div className="mt-12 pt-8 border-t border-line text-xs text-center text-muted">
           © {new Date().getFullYear()} Somyalaya. All Rights Reserved.
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default WorkAsFreelancer;
