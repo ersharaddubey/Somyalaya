@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-const WEBSITE_URL = "https://www.somyalaya.com";
+const WEBSITE_URL = "https://www.somyalaya.in";
 const DEFAULT_IMAGE = `${WEBSITE_URL}/somyalaya.jpeg`;
 
 export default function SEO({
@@ -34,7 +34,7 @@ export default function SEO({
       url: WEBSITE_URL,
       logo: `${WEBSITE_URL}/logo.png`,
       image: DEFAULT_IMAGE,
-      email: "info@somyalaya.com",
+      email: "info@somyalaya.in",
       telephone: "+91-8922096699",
       sameAs: [
         "https://www.facebook.com/",
