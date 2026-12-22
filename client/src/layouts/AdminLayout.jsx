@@ -127,8 +127,8 @@ const AdminLayout = ({
       <SEO
         title="Admin Console | Somyalaya"
         description="Somyalaya internal admin console."
-        image="https://www.somyalaya.com/og/admin-console.jpg"
-        url="https://www.somyalaya.com/admin"
+        image="https://www.somyalaya.in/og/admin-console.jpg"
+        url="https://www.somyalaya.in/admin"
         organization={false}
         noIndex
       />
