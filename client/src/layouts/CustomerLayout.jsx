@@ -54,8 +54,8 @@ const CustomerLayout = ({
       <SEO
         title="My Account | Somyalaya"
         description="Manage your projects, quotations, appointments, payments and orders with Somyalaya."
-        image="https://www.somyalaya.com/og/customer-dashboard.jpg"
-        url="https://www.somyalaya.com/customer/dashboard"
+        image="https://www.somyalaya.in/og/customer-dashboard.jpg"
+        url="https://www.somyalaya.in/customer/dashboard"
         organization={false}
         noIndex
       />
