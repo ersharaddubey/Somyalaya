@@ -32,9 +32,9 @@ const Footer = () => {
                 Response Protocol // Within 2 Hours
               </span>
             </div>
-             <a href="mailto:info@Somyalaya.com" className="text-xs text-muted hover:text-brand transition-colors break-words font-mono">
-                © {new Date().getFullYear()} Somyalaya. Corp Reference.
-              </a>
+             <span className="text-xs text-muted font-mono">
+                © {new Date().getFullYear()} Somyalaya. All rights reserved.
+              </span>
           </div>
 
           {/* Compact Navigation Hub (Takes 5 Columns) */}
@@ -47,7 +47,7 @@ const Footer = () => {
                 <Link to="/BecomePartner" className="transition-colors w-fit">Become A Partner</Link>
                 <Link to="/WorkAsFreelancer" className="transition-colors w-fit">Work As Freelancer</Link>
                 <Link to="/CollaborateWithUs" className="transition-colors w-fit">Collaborate With Us</Link>
-                <Link to="/designer-payout" className="transition-colors w-fit mt-2 pt-2 border-t">Designer Dashboard</Link>
+                <Link to="/designer/dashboard" className="transition-colors w-fit mt-2 pt-2 border-t">Designer Dashboard</Link>
               </div>
             </div>
 
