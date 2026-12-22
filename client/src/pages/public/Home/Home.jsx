@@ -91,10 +91,10 @@ const Home = () => {
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Somyalaya",
-          url: "https://www.somyalaya.com/",
+          url: "https://www.somyalaya.in/",
           potentialAction: {
             "@type": "SearchAction",
-            target: "https://www.somyalaya.com/decor-store?q={search_term_string}",
+            target: "https://www.somyalaya.in/decor-store?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         }}
