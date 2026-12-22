@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Section = ({ title, children }) => (
-  <div className="mb-8">
+  <div className="mb-10 pl-4 border-l-2 border-brand/30">
     <h2 className="text-xl font-bold mb-3 text-ink">{title}</h2>
     <div className="text-sm leading-relaxed space-y-2 text-ink-soft">{children}</div>
   </div>
@@ -10,7 +10,8 @@ const Section = ({ title, children }) => (
 const PayoutPolicy = () => {
   return (
     <div className="min-h-screen px-6 py-16 pt-28 bg-bg text-ink">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto bg-surface border border-line rounded-2xl shadow-sm p-8 md:p-12">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand mb-2">Legal</p>
         <h1 className="text-4xl font-black tracking-tighter mb-2 text-ink">
           Payout Policy<span className="text-brand">.</span>
         </h1>
@@ -51,7 +52,7 @@ const PayoutPolicy = () => {
         </Section>
 
         <Section title="6. Payout Disputes">
-          <p>If you believe a payout is incorrect or missing, raise a ticket at <a href="mailto:payouts@somyalaya.com" className="text-brand hover:underline">payouts@somyalaya.com</a> within 14 days of the expected payout date with your project ID and payment reference.</p>
+          <p>If you believe a payout is incorrect or missing, raise a ticket at <a href="mailto:payouts@somyalaya.com" className="text-brand font-semibold hover:underline">payouts@somyalaya.com</a> within 14 days of the expected payout date with your project ID and payment reference.</p>
         </Section>
 
         <Section title="7. Policy Changes">
