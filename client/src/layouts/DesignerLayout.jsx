@@ -55,8 +55,8 @@ export default function DesignerLayout() {
       <SEO
         title="Designer Studio | Somyalaya"
         description="Manage your projects, quotations, portfolio, revenue and appointments on Somyalaya's Designer Studio."
-        image="https://www.somyalaya.com/og/designer-studio.jpg"
-        url="https://www.somyalaya.com/designer/dashboard"
+        image="https://www.somyalaya.in/og/designer-studio.jpg"
+        url="https://www.somyalaya.in/designer/dashboard"
         organization={false}
         noIndex
       />
