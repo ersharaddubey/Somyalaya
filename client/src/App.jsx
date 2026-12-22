@@ -97,7 +97,7 @@ const AppContent = () => {
         <meta name="description" content={currentSEO.description} />
         <link
           rel="canonical"
-          href={`https://www.somyalaya.com${location.pathname}`}
+          href={`https://www.somyalaya.in${location.pathname}`}
         />
       </Helmet>
 
