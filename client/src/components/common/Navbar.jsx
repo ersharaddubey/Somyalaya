@@ -76,15 +76,15 @@ const Navbar = () => {
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex justify-between items-center">
 
           {/* Somyalaya Logo */}
-          <Link to="/" className="flex items-center gap-1 group z-50">
+          <Link to="/" className="flex items-center gap-2 group z-50">
             <img
               src="/logo.png"
               alt="Somyalaya"
-              width="452"
-              height="326"
-              className="h-24 w-auto group-hover:opacity-80 transition-opacity mt-4"
+              width="180"
+              height="48"
+              className="h-12 w-auto group-hover:opacity-85 transition-opacity"
             />
-            <span className="h-2 w-2 rounded-full mt-2 animate-pulse"></span>
+            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" aria-hidden="true" />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -102,11 +102,11 @@ const Navbar = () => {
           </div>
 
           {/* Desktop User Panel & Cart Trigger actions */}
-          <div className="hidden md:flex items-center gap-4">
-            <Link to="/decor-store/cart" role="button" className="relative transition-colors p-2 mr-1 text-brand hover:text-accent" aria-label="Cart">
+          <div className="hidden md:flex items-center gap-3">
+            <Link to="/decor-store/cart" role="button" className="relative transition-colors p-2 text-brand hover:text-accent" aria-label="Cart">
               <ShoppingBag size={20} />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-brand text-surface text-[9px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 bg-brand text-white text-[9px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm">
                   {cartCount}
                 </span>
               )}
@@ -124,8 +124,9 @@ const Navbar = () => {
                 <button
                   role="button"
                   onClick={handleLogoutClick}
-                  className="p-2.5 rounded-xl border transition-all active:scale-95 shadow-md"
+                  className="sy-button-icon p-2.5 rounded-md border border-line-strong text-ink hover:border-brand hover:text-brand hover:bg-brand-soft transition-all active:scale-95"
                   title="Logout"
+                  aria-label="Logout"
                 >
                   <LogOut size={14} />
                 </button>
@@ -165,7 +166,7 @@ const Navbar = () => {
           </div>
 
           {/* Bottom Callouts & Mobile Auth */}
-          <div className="space-y-4 pt-6 border-t">
+          <div className="space-y-4 pt-6 border-t border-line">
             <div className="bg-surface-soft border border-line text-ink p-4 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2">
               <p className="text-[9px] font-black uppercase tracking-widest">
                 Get a free 3D design session
@@ -185,7 +186,8 @@ const Navbar = () => {
                 <button
                   role="button"
                   onClick={() => { setIsMobileMenuOpen(false); handleLogoutClick(); }}
-                  className="w-full border flex items-center justify-center rounded-xl py-3.5"
+                  className="w-full border border-line-strong flex items-center justify-center rounded-md py-3.5 text-ink hover:border-brand hover:text-brand hover:bg-brand-soft transition-all"
+                  aria-label="Logout"
                 >
                   <LogOut size={16} />
                 </button>
@@ -193,12 +195,12 @@ const Navbar = () => {
             ) : (
               <div className="grid grid-cols-2 gap-4">
                 <Link to="/login" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full bg-surface text-center py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] active:scale-95 transition-all">
+                  <button role="button" className="w-full sy-button-secondary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
                     Login
                   </button>
                 </Link>
                 <Link to="/register" state={{ from: location.pathname }} onClick={() => setIsMobileMenuOpen(false)} className="w-full">
-                  <button role="button" className="w-full sy-button-secondary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
+                  <button role="button" className="w-full sy-button-primary text-center py-3.5 text-[10px] uppercase tracking-[0.12em] active:scale-95 transition-all">
                     Register
                   </button>
                 </Link>
