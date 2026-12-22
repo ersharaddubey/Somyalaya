@@ -321,3 +321,200 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ============================================================
+   Full-site editorial pass
+   Applied across public pages, store flows, forms, dialogs and
+   authenticated dashboards. Keeps imagery and page structure intact.
+   ============================================================ */
+
+:root {
+  --sy-bg: #faf8f5;
+  --sy-paper: #fff;
+  --sy-canvas: #f4f0ea;
+  --sy-surface: #fff;
+  --sy-surface-soft: #f5f1eb;
+  --sy-ink: #1a1a1a;
+  --sy-ink-soft: #5c5346;
+  --sy-muted: #8d857b;
+  --sy-line: #e8e2d9;
+  --sy-line-strong: #d8cfc3;
+  --sy-brand: #8b3a3a;
+  --sy-brand-hover: #71302f;
+  --sy-brand-soft: #f1e6e2;
+  --sy-accent: #b8956a;
+  --sy-accent-soft: #f2eadf;
+  --sy-radius-sm: 3px;
+  --sy-radius-md: 6px;
+  --sy-radius-lg: 8px;
+  --sy-radius-xl: 10px;
+}
+
+body, #root {
+  background-color: var(--sy-bg);
+  color: var(--sy-ink);
+}
+
+main, section, article {
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+h1 { line-height: 1.12; }
+h2 { line-height: 1.18; }
+h3, h4 { line-height: 1.25; }
+
+/* Replace overly rounded app-like surfaces with the restrained
+   square-corner geometry used by the Vasnani reference. */
+.rounded-2xl, .rounded-3xl { border-radius: 8px !important; }
+.rounded-xl { border-radius: 6px !important; }
+.rounded-lg { border-radius: 5px !important; }
+.rounded-md { border-radius: 4px !important; }
+.rounded-full { border-radius: 9999px !important; }
+
+/* Keep circular controls, avatars, pills and carousel dots circular. */
+button.rounded-full, a.rounded-full, [role="tab"].rounded-full,
+.sy-slider-control, .rounded-full img {
+  border-radius: 9999px !important;
+}
+
+/* Typography: remove heavy, shouty display treatment while retaining
+   existing sizing and layout utilities. */
+.font-black { font-weight: 600 !important; }
+.font-extrabold { font-weight: 600 !important; }
+.font-bold { font-weight: 600; }
+.tracking-tighter { letter-spacing: -0.035em; }
+.uppercase.tracking-widest { letter-spacing: 0.12em; }
+
+/* Neutralize common utility palette shortcuts used by older page
+   components so the same editorial palette carries through every route. */
+.bg-white { background-color: var(--sy-paper) !important; }
+.bg-gray-50, .bg-neutral-50, .bg-stone-50 { background-color: var(--sy-bg) !important; }
+.bg-gray-100, .bg-neutral-100, .bg-stone-100 { background-color: var(--sy-surface-soft) !important; }
+.bg-gray-200, .bg-neutral-200, .bg-stone-200 { background-color: var(--sy-canvas) !important; }
+.text-gray-900, .text-neutral-900, .text-stone-900,
+.text-gray-800, .text-neutral-800, .text-stone-800 { color: var(--sy-ink) !important; }
+.text-gray-700, .text-neutral-700, .text-stone-700,
+.text-gray-600, .text-neutral-600, .text-stone-600 { color: var(--sy-ink-soft) !important; }
+.text-gray-500, .text-neutral-500, .text-stone-500,
+.text-gray-400, .text-neutral-400, .text-stone-400 { color: var(--sy-muted) !important; }
+.border-gray-100, .border-gray-200, .border-gray-300,
+.border-neutral-100, .border-neutral-200, .border-neutral-300,
+.border-stone-100, .border-stone-200, .border-stone-300 { border-color: var(--sy-line) !important; }
+
+/* Shared panels and product cards. Avoid forcing image overlays, modal
+   backdrops or intentionally dark hero media into a light surface. */
+.sy-card, .sy-surface, .panel, .admin-card,
+[class*="product-card"], [class*="designer-card"] {
+  border-color: var(--sy-line);
+  box-shadow: var(--sy-shadow-sm);
+}
+
+/* Buttons and clickable controls across all pages. */
+button, [role="button"], input[type="submit"] {
+  transition: color var(--sy-transition), background-color var(--sy-transition),
+    border-color var(--sy-transition), box-shadow var(--sy-transition),
+    transform var(--sy-transition);
+}
+button:not(.sy-slider-control):not([aria-label*="image"]):not([aria-label*="slide"]) {
+  font-family: "Inter", system-ui, sans-serif;
+}
+button:disabled, [role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+button.bg-surface, button.bg-surface-soft,
+a.bg-surface, a.bg-surface-soft {
+  border: 1px solid var(--sy-line-strong);
+  box-shadow: none;
+}
+button.bg-surface:hover:not(:disabled),
+button.bg-surface-soft:hover:not(:disabled),
+a.bg-surface:hover, a.bg-surface-soft:hover {
+  border-color: var(--sy-accent);
+  color: var(--sy-brand);
+  background-color: var(--sy-surface-soft);
+}
+
+/* Form controls, including controls rendered inside modals and checkout. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, textarea {
+  color: var(--sy-ink);
+  background-color: #fff;
+  border-color: var(--sy-line-strong);
+  border-radius: var(--sy-radius-sm);
+  box-shadow: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--sy-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(184,149,106,.15);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--sy-brand); }
+
+/* Navigation: restrained ivory bar, fine divider and burgundy active state. */
+nav.fixed, nav.sticky {
+  background: rgba(250,248,245,.96);
+  color: var(--sy-ink);
+  border-bottom: 1px solid var(--sy-line);
+  backdrop-filter: blur(14px);
+}
+nav a { color: inherit; }
+nav a:hover { color: var(--sy-brand); }
+
+/* Footer: warm paper treatment, no dark app-dashboard styling. */
+footer {
+  background: var(--sy-canvas);
+  color: var(--sy-ink);
+  border-top: 1px solid var(--sy-line);
+}
+footer a:hover { color: var(--sy-brand); }
+
+/* Editorial section rhythm and consistent divider treatment. */
+hr, .divide-y > :not([hidden]) ~ :not([hidden]),
+.divide-x > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--sy-line);
+}
+[class*="border-b"], [class*="border-t"], [class*="border-l"], [class*="border-r"] {
+  border-color: var(--sy-line);
+}
+
+/* Keep photographic hero sections and intentional dark overlays intact. */
+.sy-image-overlay { color: #fff; }
+[class*="bg-ink/"], [class*="bg-black/"], [class*="bg-neutral-900"] {
+  color: #fff;
+}
+[class*="bg-ink/"] h1, [class*="bg-ink/"] h2,
+[class*="bg-black/"] h1, [class*="bg-black/"] h2 {
+  color: inherit;
+}
+
+/* Tables and dense admin data views. */
+table { border-collapse: collapse; }
+th {
+  color: var(--sy-ink-soft);
+  background: var(--sy-surface-soft);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+td, th { border-color: var(--sy-line); }
+tr:hover td { background-color: rgba(184,149,106,.045); }
+
+/* Scrollbars, selection and keyboard focus stay in the same palette. */
+* { scrollbar-color: var(--sy-line-strong) var(--sy-bg); }
+::selection { color: #fff; background: var(--sy-brand); }
+:focus-visible {
+  outline: 2px solid rgba(139,58,58,.48);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  footer { padding-top: 3.5rem; }
+  .rounded-2xl, .rounded-3xl { border-radius: 7px !important; }
+}
