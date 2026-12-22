@@ -1,18 +1,20 @@
 import React from 'react';
-const Section = ({
-  title,
-  children
-}) => <div className="mb-8">
-    <h2 className="text-xl font-bold mb-3">{title}</h2>
-    <div className="text-sm leading-relaxed space-y-2">{children}</div>
-  </div>;
+
+const Section = ({ title, children }) => (
+  <div className="mb-8">
+    <h2 className="text-xl font-bold mb-3 text-ink">{title}</h2>
+    <div className="text-sm leading-relaxed space-y-2 text-ink-soft">{children}</div>
+  </div>
+);
+
 const TermsAndConditions = () => {
-  return <div className="min-h-screen px-6 py-16">
+  return (
+    <div className="min-h-screen px-6 py-16 pt-28 bg-bg text-ink">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl font-black tracking-tighter mb-2">
-          Terms & Conditions<span className="">.</span>
+        <h1 className="text-4xl font-black tracking-tighter mb-2 text-ink">
+          Terms & Conditions<span className="text-brand">.</span>
         </h1>
-        <p className="text-xs mb-10">Last updated: June 2025</p>
+        <p className="text-xs mb-10 text-muted">Last updated: June 2025</p>
 
         <Section title="1. Acceptance of Terms">
           <p>By accessing or using Somyalaya ("Platform"), you agree to be bound by these Terms. If you do not agree, do not use the Platform.</p>
@@ -58,10 +60,12 @@ const TermsAndConditions = () => {
           <p>These Terms are governed by the laws of India. Disputes will be subject to the exclusive jurisdiction of courts in Mumbai, Maharashtra.</p>
         </Section>
 
-        <div className="mt-12 pt-8 border-t text-xs text-center">
+        <div className="mt-12 pt-8 border-t border-line text-xs text-center text-muted">
           © {new Date().getFullYear()} Somyalaya. All Rights Reserved.
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default TermsAndConditions;

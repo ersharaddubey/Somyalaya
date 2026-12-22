@@ -1,18 +1,20 @@
 import React from 'react';
-const Section = ({
-  title,
-  children
-}) => <div className="mb-8">
-    <h2 className="text-xl font-bold mb-3">{title}</h2>
-    <div className="text-sm leading-relaxed space-y-2">{children}</div>
-  </div>;
+
+const Section = ({ title, children }) => (
+  <div className="mb-8">
+    <h2 className="text-xl font-bold mb-3 text-ink">{title}</h2>
+    <div className="text-sm leading-relaxed space-y-2 text-ink-soft">{children}</div>
+  </div>
+);
+
 const PayoutPolicy = () => {
-  return <div className="min-h-screen px-6 py-16">
+  return (
+    <div className="min-h-screen px-6 py-16 pt-28 bg-bg text-ink">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl font-black tracking-tighter mb-2">
-          Payout Policy<span className="">.</span>
+        <h1 className="text-4xl font-black tracking-tighter mb-2 text-ink">
+          Payout Policy<span className="text-brand">.</span>
         </h1>
-        <p className="text-xs mb-10">Last updated: June 2025</p>
+        <p className="text-xs mb-10 text-muted">Last updated: June 2025</p>
 
         <Section title="1. Scope">
           <p>This Payout Policy governs how and when all monetary disbursements are made on Somyalaya — to designers, referral partners, and wallet cashback credits to customers.</p>
@@ -49,17 +51,19 @@ const PayoutPolicy = () => {
         </Section>
 
         <Section title="6. Payout Disputes">
-          <p>If you believe a payout is incorrect or missing, raise a ticket at <span className="">payouts@somyalaya.com</span> within 14 days of the expected payout date with your project ID and payment reference.</p>
+          <p>If you believe a payout is incorrect or missing, raise a ticket at <a href="mailto:payouts@somyalaya.com" className="text-brand hover:underline">payouts@somyalaya.com</a> within 14 days of the expected payout date with your project ID and payment reference.</p>
         </Section>
 
         <Section title="7. Policy Changes">
           <p>Somyalaya reserves the right to modify payout timelines, thresholds, or methods with 7 days' prior notice communicated via email or platform notification.</p>
         </Section>
 
-        <div className="mt-12 pt-8 border-t text-xs text-center">
+        <div className="mt-12 pt-8 border-t border-line text-xs text-center text-muted">
           © {new Date().getFullYear()} Somyalaya. All Rights Reserved.
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default PayoutPolicy;
