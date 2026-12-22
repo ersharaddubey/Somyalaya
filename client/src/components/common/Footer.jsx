@@ -44,9 +44,9 @@ const Footer = () => {
             <div>
               <p className="text-[10px] font-mono tracking-[0.3em] uppercase mb-5">// Directory</p>
               <div className="flex flex-col space-y-3 text-xs font-medium text-muted">
-                <Link to="/BecomePartner" className="transition-colors w-fit">Become A Partner</Link>
-                <Link to="/WorkAsFreelancer" className="transition-colors w-fit">Work As Freelancer</Link>
-                <Link to="/CollaborateWithUs" className="transition-colors w-fit">Collaborate With Us</Link>
+                <Link to="/becomepartner" className="transition-colors w-fit">Become A Partner</Link>
+                <Link to="/workasfreelancer" className="transition-colors w-fit">Work As Freelancer</Link>
+                <Link to="/collaboratewithus" className="transition-colors w-fit">Collaborate With Us</Link>
                 <Link to="/designer/dashboard" className="transition-colors w-fit mt-2 pt-2 border-t">Designer Dashboard</Link>
               </div>
             </div>
