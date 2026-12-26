@@ -156,7 +156,7 @@ const DecorStore = () => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-20 px-6 md:px-12 bg-paper text-ink">
+    <div className="min-h-screen pt-28 pb-20 px-6 md:px-12 bg-bg text-ink">
       <SEO
         title="Decor Store | Buy Premium Home Decor Online | Somyalaya"
         description="Shop premium home decor and rugs online at Somyalaya. Filter by style, material, construction, and room to find the perfect piece for your space."

@@ -61,7 +61,7 @@ const ProductGridSlider = ({
   if (!externalLoading && !fallbackLoading && (!localShowcases || localShowcases.length === 0)) return null;
   const showSkeleton = externalLoading || fallbackLoading;
   return <>
-      <section className="py-8 select-none relative group/section max-w-[1440px] mx-auto px-6 md:px-16 bg-paper text-ink">
+      <section className="py-8 select-none relative group/section max-w-[1440px] mx-auto px-6 md:px-16 bg-bg text-ink">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl md:text-2xl font-bold tracking-tight uppercase">
             {sectionTitle}

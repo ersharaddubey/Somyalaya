@@ -296,7 +296,7 @@ export default function GalleryWithDetails() {
         }}
         faq={BLUEPRINT_FAQ}
       />
-      <div className="min-h-screen mt-5 bg-paper text-ink">
+      <div className="min-h-screen mt-5 bg-bg text-ink">
 
         
         <header className="px-6 md:px-20 pt-20 pb-10 border-b border-line sticky top-20 z-50 bg-canvas/95 text-ink backdrop-blur-md">

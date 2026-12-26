@@ -88,7 +88,7 @@ const BlueprintSequence = () => {
       desc: "Final contextual placement of premium artifacts, gallery art wraps, task table illuminations, and custom organic setups."
     }]
   }];
-  return <section className="w-full py-24 md:py-32 px-6 md:px-16 bg-canvas text-ink select-none relative overflow-hidden antialiased">
+  return <section className="w-full py-24 md:py-32 px-6 md:px-16 bg-bg text-ink select-none relative overflow-hidden antialiased">
 
       
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none" />

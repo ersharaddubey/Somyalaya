@@ -139,7 +139,7 @@ const CategorySlider = () => {
   const slideRight = () => {
     if (sliderRef.current) sliderRef.current.scrollLeft += sliderRef.current.clientWidth;
   };
-  return <section className="py-20 select-none bg-paper text-ink">
+  return <section className="py-20 select-none bg-bg text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         

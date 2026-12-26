@@ -144,7 +144,7 @@ export default function CityInteriorServices() {
   return (
     <>
       {networkSEO}
-      <div className="min-h-screen antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12 bg-paper text-ink">
+      <div className="min-h-screen antialiased font-sans px-4 md:px-12 pt-32 md:pt-42 pb-12 bg-bg text-ink">
         <h1 className="sr-only">City-Wise Interior Design Services | Somyalaya</h1>
 
         <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-start">

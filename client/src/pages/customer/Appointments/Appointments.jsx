@@ -169,7 +169,7 @@ const Appointments = () => {
   if (loading) return <div className="flex items-center justify-center min-h-screen">
       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2" />
     </div>;
-  return <div className="min-h-screen p-6 bg-paper text-ink">
+  return <div className="min-h-screen p-6 bg-bg text-ink">
 
       
       <div className="mb-8">

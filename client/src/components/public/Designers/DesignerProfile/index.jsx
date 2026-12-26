@@ -195,7 +195,7 @@ export default function DesignerProfile() {
         Designer profile not found
       </div>;
   }
-  return <div className="min-h-screen relative mb-42 pt-16 bg-paper text-ink">
+  return <div className="min-h-screen relative mb-42 pt-16 bg-bg text-ink">
 
       <SEO
         schemaOnly

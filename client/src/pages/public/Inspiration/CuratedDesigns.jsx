@@ -103,7 +103,7 @@ export default function CuratedDesigns() {
     load();
   }, [slug]);
   return <>
-      <div className="min-h-screen mt-5 bg-paper text-ink">
+      <div className="min-h-screen mt-5 bg-bg text-ink">
         
         {}
         <header className="px-6 md:px-20 pt-20 pb-10 border-b border-line bg-canvas/95 text-ink sticky top-20 z-40 backdrop-blur-md">

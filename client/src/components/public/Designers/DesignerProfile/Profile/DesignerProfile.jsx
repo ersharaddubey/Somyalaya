@@ -211,7 +211,7 @@ export default function DesignerProfile() {
   }
 
   return (
-    <div className="min-h-screen relative pb-24 pt-16 bg-paper text-ink">
+    <div className="min-h-screen relative pb-24 pt-16 bg-bg text-ink">
       <ToastNotification message={shareToast} />
 
       <ShareModal 

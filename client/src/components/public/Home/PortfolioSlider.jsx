@@ -51,7 +51,7 @@ const PortfolioSlider = ({
     });
   };
   if (loading) {
-    return <section className="py-16 bg-paper text-ink">
+    return <section className="py-16 bg-bg text-ink">
         <div className="max-w-[1440px] mx-auto px-6 md:px-16">
           <div className="flex gap-6 overflow-hidden">
             {[...Array(4)].map((_, i) => <div key={i} className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)]">
@@ -64,7 +64,7 @@ const PortfolioSlider = ({
       </section>;
   }
   if (!slides.length) return null;
-  return <section className="py-16 select-none bg-paper text-ink">
+  return <section className="py-16 select-none bg-bg text-ink">
       <div className="max-w-[1440px] mx-auto px-6 md:px-16">
 
         {}

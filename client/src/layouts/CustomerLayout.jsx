@@ -50,7 +50,7 @@ const CustomerLayout = ({
     dispatch(logout());
     navigate("/login");
   };
-  return <div className="flex flex-col lg:flex-row h-screen overflow-hidden">
+  return <div className="bg-bg text-ink flex flex-col lg:flex-row h-screen overflow-hidden">
       <SEO
         title="My Account | Somyalaya"
         description="Manage your projects, quotations, appointments, payments and orders with Somyalaya."

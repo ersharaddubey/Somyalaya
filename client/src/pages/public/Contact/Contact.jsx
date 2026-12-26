@@ -54,7 +54,7 @@ export default function FullPageContact() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col antialiased bg-paper text-ink">
+    <div className="min-h-screen flex flex-col antialiased bg-bg text-ink">
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24 lg:py-28 flex-grow">
         
         {/* Responsive Grid System */}
