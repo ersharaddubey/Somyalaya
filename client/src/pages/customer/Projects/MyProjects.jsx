@@ -257,7 +257,7 @@ const MyProjects = () => {
             <div className="space-y-6 text-xs">
               {/* 🔥 NEW: Approved Design Link Section (केवल तभी दिखेगा जब status 'approved' होगा) */}
               {selected.designLinkStatus === "approved" && Array.isArray(selected.designLinks) && selected.designLinks.length > 0 && (
-                <div className="border rounded-xl p-4 space-y-2.5 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                <div className="border rounded-xl p-4 space-y-2.5 shadow-[0_0_15px_rgba(47,113,82,0.1)]">
                   <div className="flex items-center gap-2">
                     <span className="text-base">✨</span>
                     <div>

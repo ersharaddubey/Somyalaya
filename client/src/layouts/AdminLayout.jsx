@@ -7,17 +7,17 @@ import NotificationToast from '../components/common/NotificationToast';
 import SEO from '../components/common/SEO';
 
 const NAV_ITEMS = [{
-  label: '📊 Console Home',
+  label: 'Console Home',
   section: 'home',
   match: s => s === 'home',
   onClick: (set) => set('home')
 }, {
-  label: '📁 Projects',
+  label: 'Projects',
   section: 'projects',
   match: s => s === 'projects',
   onClick: set => set('projects')
 }, {
-  label: '🖼️ Slider Manager',
+  label: 'Slider Manager',
   section: 'slider',
   match: s => s === 'slider',
   onClick: (set, reset) => {
@@ -25,7 +25,7 @@ const NAV_ITEMS = [{
     set('slider');
   }
 }, {
-  label: '🎨 Home Staging',
+  label: 'Home Staging',
   section: 'palette',
   match: s => s === 'palette',
   onClick: (set, reset) => {
@@ -33,12 +33,12 @@ const NAV_ITEMS = [{
     set('palette');
   }
 }, {
-  label: '📩 Client Leads',
+  label: 'Client Leads',
   section: 'leads',
   match: s => s === 'leads',
   onClick: set => set('leads')
 }, {
-  label: '🗺️ Blueprint',
+  label: 'Blueprint',
   section: 'blueprint',
   match: s => s === 'blueprint',
   onClick: (set, reset) => {
@@ -46,12 +46,12 @@ const NAV_ITEMS = [{
     set('blueprint');
   }
 }, {
-  label: '🔗 Network Feed',
+  label: 'Network Feed',
   section: 'network',
   match: s => s === 'network',
   onClick: set => set('network')
 }, {
-  label: '🧾 Financial Invoices',
+  label: 'Financial Invoices',
   section: 'invoices',
   match: s => s === 'invoices',
   onClick: (set, reset) => {
@@ -59,37 +59,37 @@ const NAV_ITEMS = [{
     set('invoices');
   }
 }, {
-  label: '📅 Appointments',
+  label: 'Appointments',
   section: 'appointments',
   match: s => s === 'appointments',
   onClick: set => set('appointments')
 }, {
-  label: '💼 Quotation Approvals',
+  label: 'Quotation Approvals',
   section: 'quotation-approvals',
   match: s => s === 'quotation-approvals',
   onClick: set => set('quotation-approvals')
 }, {
-  label: '🧠 Discover Q&A',
+  label: 'Discover Q&A',
   section: 'discover',
   match: s => s === 'discover',
   onClick: set => set('discover')
 }, {
-  label: '💰 Wallet Manager',
+  label: 'Wallet Manager',
   section: 'wallets',
   match: s => s === 'wallets',
   onClick: set => set('wallets')
 }, {
-  label: '🛋️ Decor Store Products',
+  label: 'Decor Store Products',
   section: 'products',
   match: s => s === 'products',
   onClick: set => set('products')
 }, {
-  label: '🛍️ Decor Store Orders',
+  label: 'Decor Store Orders',
   section: 'decor-orders',
   match: s => s === 'decor-orders',
   onClick: set => set('decor-orders')
 }, {
-  label: '📥 Bulk Import CSV',
+  label: 'Bulk Import CSV',
   section: 'bulk-import',
   match: s => s === 'bulk-import',
   onClick: (set, reset) => {
@@ -153,7 +153,7 @@ const AdminLayout = ({
       )}
 
       {/* Sidebar */}
-      <div className={`fixed lg:static inset-y-0 left-0 z-50 w-[18rem] max-w-[85vw] h-full bg-surface text-ink p-6 shadow-xl flex flex-col justify-between overflow-hidden border-r border-line shrink-0 transform transition-transform duration-300 ease-in-out ${
+      <div className={`fixed lg:static inset-y-0 left-0 z-50 w-[18rem] max-w-[85vw] h-full sy-sidebar bg-surface text-ink p-6 shadow-xl flex flex-col justify-between overflow-hidden border-r border-line shrink-0 transform transition-transform duration-300 ease-in-out ${
         isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
       } lg:translate-x-0`}>
         <div
@@ -204,7 +204,7 @@ const AdminLayout = ({
             }}
             className="w-full px-4 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer select-none text-ink-soft hover:bg-brand-soft hover:text-brand"
           >
-            🚪 Logout
+            Logout
           </div>
         </div>
       </div>

@@ -62,7 +62,7 @@ const Navbar = () => {
     <>
       <nav className={`fixed top-0 left-0 w-full h-[72px] z-[100] transition-all duration-300 border-b ${
         scrolled
-          ? 'bg-[rgba(250,248,245,0.92)] backdrop-blur-md border-line shadow-sm'
+          ? 'bg-[rgba(243,245,242,0.92)] backdrop-blur-md border-line shadow-sm'
           : 'bg-paper/95 border-line/80'
       }`}>
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex justify-between items-center">
@@ -157,7 +157,7 @@ const Navbar = () => {
         </div>
 
         {/* Thin gold accent line under nav */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(184,149,106,0.35)] to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(148,99,63,0.35)] to-transparent pointer-events-none" />
       </nav>
 
       {/* Mobile drawer */}

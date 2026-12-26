@@ -72,7 +72,7 @@ const CustomerLayout = ({
       {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40" onClick={() => setIsSidebarOpen(false)} />}
 
       {}
-      <div className={`w-64 max-w-[85vw] bg-card fixed lg:static inset-y-0 left-0 h-full shadow-xl flex flex-col justify-between z-50 border-r  transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+      <div className={`sy-sidebar w-64 max-w-[85vw] bg-surface fixed lg:static inset-y-0 left-0 h-full shadow-xl flex flex-col justify-between z-50 border-r  transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
         <div>
           {}
           <div className="px-6 py-8 text-center">
@@ -102,7 +102,7 @@ const CustomerLayout = ({
           <div className="border-t -mx-4 mb-4"></div>
           
           <button onClick={handleLogout} className="w-full px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
-            🚪 Logout
+            Logout
           </button>
         </div>
       </div>

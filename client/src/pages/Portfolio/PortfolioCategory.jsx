@@ -177,7 +177,7 @@ export default function PortfolioCategoryPage() {
               {items.map((item, idx) => {
             const allImages = [item.imageUrl, item.afterImageUrl, item.renderImageUrl, ...(item.galleryUrls || [])].filter(Boolean);
             const coverImg = item.afterImageUrl || item.imageUrl || item.renderImageUrl || item.galleryUrls?.[0];
-            return <div key={item._id || idx} className="bg-surface rounded-3xl overflow-hidden border group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(26,23,20,0.12)]">
+            return <div key={item._id || idx} className="bg-surface rounded-3xl overflow-hidden border group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(20,32,29,0.12)]">
                     {}
                     <div className="relative h-[260px] overflow-hidden" onClick={() => allImages.length && openLightbox(allImages, 0)}>
                       {coverImg ? <img src={imgSrc(coverImg)} alt={item.subCategory} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}

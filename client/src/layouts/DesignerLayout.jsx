@@ -6,34 +6,34 @@ import { logout } from '../redux/authSlice';
 import NotificationToast from "../components/common/NotificationToast";
 import SEO from "../components/common/SEO";
 const NAV = [{
-  label: '📊 Dashboard',
+  label: 'Dashboard',
   path: 'dashboard'
 }, {
-  label: '📁 Projects',
+  label: 'Projects',
   path: 'projects'
 }, {
-  label: '🧾 Quotations',
+  label: 'Quotations',
   path: 'quotations'
 }, {
-  label: '📅 Appointments',
+  label: 'Appointments',
   path: 'appointments'
 }, {
-  label: '💳 Payments',
+  label: 'Payments',
   path: 'payments'
 }, {
-  label: '🧾 Invoices',
+  label: 'Invoices',
   path: 'invoices'
 }, {
-  label: '🖼️ Portfolio',
+  label: 'Portfolio',
   path: 'portfolio'
 }, {
-  label: '💰 Revenue',
+  label: 'Revenue',
   path: 'revenue'
 }, {
   label: "🧾 Wallet",
   path: "wallet"
 }, {
-  label: '👤 Profile',
+  label: 'Profile',
   path: 'profile'
 }];
 export default function DesignerLayout() {
@@ -73,7 +73,7 @@ export default function DesignerLayout() {
       {isSidebarOpen && <div className="lg:hidden fixed inset-0 z-40" onClick={() => setIsSidebarOpen(false)} />}
 
       {}
-      <div className={`w-64 max-w-[85vw] bg-surface  fixed lg:static inset-y-0 left-0 h-full flex flex-col justify-between z-50 p-5 rounded-none transition-transform lg:transition-all duration-300 transform border-r  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+      <div className={`sy-sidebar w-64 max-w-[85vw] bg-surface  fixed lg:static inset-y-0 left-0 h-full flex flex-col justify-between z-50 p-5 rounded-none transition-transform lg:transition-all duration-300 transform border-r  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
   <div>
     <div className="mb-8">
       <h1 className="text-xl font-bold text-center">Somyalaya</h1>
@@ -92,7 +92,7 @@ export default function DesignerLayout() {
 
   <div className="border-t -mx-5 px-5 pt-4">
     <button onClick={handleLogout} className="w-full px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
-      🚪 Logout
+      Logout
     </button>
   </div>
 </div>
