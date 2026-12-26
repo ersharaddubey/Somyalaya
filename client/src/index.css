@@ -378,3 +378,14 @@ body, .bg-bg, footer {
 }
 .sy-sidebar h2 { color: var(--sy-ink); }
 .sy-sidebar .bg-brand { color: #0F2A26 !important; }
+
+/* Parquet on every surface: navbar, cards, panels, footer */
+header, nav[class*="fixed"], aside, footer,
+.bg-paper, .bg-surface, .bg-surface-soft, .bg-canvas, .bg-card, .bg-white,
+.sy-surface, .sy-surface-soft, .sy-card, .card, .panel, .admin-card {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 24L24 0L48 24M0 48L24 24L48 48M0 0V48M24 0V48' fill='none' stroke='%2317594C' stroke-opacity='.055'/%3E%3C/svg%3E") !important;
+}
+/* Light lines on the deep-green dashboard sidebars */
+.sy-sidebar {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 24L24 0L48 24M0 48L24 24L48 48M0 0V48M24 0V48' fill='none' stroke='%23D5B27C' stroke-opacity='.1'/%3E%3C/svg%3E") !important;
+}
