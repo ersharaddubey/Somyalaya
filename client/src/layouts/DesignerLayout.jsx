@@ -30,7 +30,7 @@ const NAV = [{
   label: 'Revenue',
   path: 'revenue'
 }, {
-  label: "🧾 Wallet",
+  label: "Wallet",
   path: "wallet"
 }, {
   label: 'Profile',

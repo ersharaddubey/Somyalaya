@@ -6,34 +6,34 @@ import { logout } from "../redux/authSlice";
 import NotificationToast from "../components/common/NotificationToast";
 import SEO from "../components/common/SEO";
 const NAV_ITEMS = [{
-  label: "🏠 Dashboard",
+  label: "Dashboard",
   path: "/customer/dashboard"
 }, {
-  label: "📁 My Projects",
+  label: "My Projects",
   path: "/customer/projects"
 }, {
-  label: "📋 Quotations",
+  label: "Quotations",
   path: "/customer/quotations"
 }, {
-  label: "📅 Appointments",
+  label: "Appointments",
   path: "/customer/appointments"
 }, {
-  label: "💰 Payments",
+  label: "Payments",
   path: "/customer/payments"
 }, {
-  label: "🧾 Invoices",
+  label: "Invoices",
   path: "/customer/invoices"
 }, {
-  label: "🛡️ My Warranties",
+  label: "My Warranties",
   path: "/customer/warranties"
 }, {
-  label: "🛍️ My Orders",
+  label: "My Orders",
   path: "/customer/orders"
 }, {
-  label: "🧾 Wallet",
+  label: "Wallet",
   path: "/customer/Wallet"
 }, {
-  label: "👤 Profile",
+  label: "Profile",
   path: "/customer/profile"
 }];
 const CustomerLayout = ({
@@ -89,7 +89,7 @@ const CustomerLayout = ({
           <nav className="p-4 space-y-1.5">
             {NAV_ITEMS.map(item => {
             const isActive = location.pathname === item.path;
-            return <Link key={item.path} to={item.path} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left ${isActive ? "  border  shadow-xs font-semibold scale-[0.98]" : "  "}`}>
+            return <Link key={item.path} to={item.path} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left ${isActive ? "sy-active border shadow-xs font-semibold scale-[0.98]" : "  "}`}>
                   {item.label}
                 </Link>;
           })}

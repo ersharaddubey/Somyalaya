@@ -388,3 +388,10 @@ header, nav[class*="fixed"], aside, footer,
 .sy-sidebar {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 24L24 0L48 24M0 48L24 24L48 48M0 0V48M24 0V48' fill='none' stroke='%23D5B27C' stroke-opacity='.1'/%3E%3C/svg%3E") !important;
 }
+
+/* Sidebar text: light on deep green for admin, designer and customer */
+.sy-sidebar, .sy-sidebar h1, .sy-sidebar h2, .sy-sidebar p, .sy-sidebar nav a, .sy-sidebar button { color: #F3F5F2 !important; }
+.sy-sidebar nav a:hover, .sy-sidebar button:hover { background-color: #1B3D37; }
+.sy-sidebar nav a[aria-current="page"], .sy-sidebar nav a.sy-active, .sy-sidebar .bg-brand {
+  background-color: #D5B27C !important; color: #0F2A26 !important; font-weight: 600;
+}
