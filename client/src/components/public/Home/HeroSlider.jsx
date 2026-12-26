@@ -154,7 +154,7 @@ const HeroSlider = () => {
 
   return (
     <section
-      className="relative w-full h-screen overflow-hidden flex flex-col md:flex-row font-sans bg-canvas text-ink"
+      className="relative w-full h-screen overflow-hidden flex flex-col md:flex-row font-sans bg-bg text-ink"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
