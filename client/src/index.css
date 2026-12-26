@@ -364,10 +364,9 @@ button:disabled, [role=button][aria-disabled=true] {
 }
 
 /* Parquet chevron background */
-body, .bg-bg, footer {
+body, #root, .bg-bg, footer {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 24L24 0L48 24M0 48L24 24L48 48M0 0V48M24 0V48' fill='none' stroke='%2317594C' stroke-opacity='.055'/%3E%3C/svg%3E");
 }
-#root { background: transparent; }
 
 /* Dashboard sidebar: deep green with brass */
 .sy-sidebar {
