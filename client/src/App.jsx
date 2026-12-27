@@ -183,13 +183,18 @@ const AppContent = () => {
 
 export default function App() {
   const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.auth);
+  const { token, user, loading } = useSelector((state) => state.auth);
 
   useEffect(() => {
     if (token) {
       dispatch(loadUser());
     }
   }, [token, dispatch]);
+
+  // Cart and checkout redirect guests, so they must know who the visitor is first.
+  if (token && !user && loading && /^\/decor-store\/(cart|checkout)/i.test(window.location.pathname)) {
+    return <div className="min-h-screen" role="status" aria-label="Loading page" />;
+  }
 
   return <AppContent />;
 }
