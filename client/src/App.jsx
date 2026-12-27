@@ -28,6 +28,8 @@ const PaletteStaging = lazy(() => import('./components/public/Home/PaletteStagin
 const PaletteStagingView = lazy(() => import('./components/public/Home/PaletteStagingView'));
 const Login = lazy(() => import('./pages/auth/Login'));
 const Register = lazy(() => import('./pages/auth/Register'));
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'));
 const About = lazy(() => import('./pages/public/About/About'));
 const Contact = lazy(() => import('./pages/public/Contact/Contact'));
 const Blueprint = lazy(() => import('./pages/public/Blueprint/Blueprint'));
@@ -59,7 +61,7 @@ const BecomePartner = lazy(() => import('./pages/Approval/BecomePartner'));
 const Workasfreelancer = lazy(() => import('./pages/Approval/Workasfreelancer'));
 const Collaboratewithus = lazy(() => import('./pages/Approval/Collaboratewithus'));
 
-const PRIVATE = /^\/(admin|admin-info|customer|designer|login|register)(\/|$)|^\/decor-store\/(cart|checkout|order-success)/;
+const PRIVATE = /^\/(admin|admin-info|customer|designer|login|register|forgot-password|reset-password)(\/|$)|^\/decor-store\/(cart|checkout|order-success)/;
 const FALLBACK = { title: 'Somyalaya', description: 'Luxury Interior Design' };
 const PageLoader = () => <div className="min-h-screen" role="status" aria-label="Loading page" />;
 
@@ -143,6 +145,8 @@ const AppContent = () => {
         {/* Auth Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* Role-Protected Sub-routes */}
         <Route

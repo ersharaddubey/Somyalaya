@@ -185,6 +185,19 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.strictEqual((await login()).status, 200);
     });
 
+
+    await t.test('a payment is marked paid only by its own order', async () => {
+      process.env.RAZORPAY_KEY_SECRET = 'rzp-test';
+      const Payment = require('../models/shared/paymentModel');
+      const owner = (await User.findOne({ email: 'customer@t.in' }))._id;
+      const small = await Payment.create({ customer: owner, amount: 1, razorpayOrderId: 'order_small' });
+      const big = await Payment.create({ customer: owner, amount: 50000, razorpayOrderId: 'order_big' });
+      const sign = require('crypto').createHmac('sha256', 'rzp-test').update('order_small|pay_1').digest('hex');
+      const verify = id => call('/api/customer/payments/verify', { method: 'POST', token: customer, body: { razorpay_order_id: 'order_small', razorpay_payment_id: 'pay_1', razorpay_signature: sign, paymentId: String(id) } });
+      assert.strictEqual((await verify(big._id)).status, 400);
+      assert.strictEqual((await Payment.findById(big._id)).status, 'pending');
+      assert.strictEqual((await verify(small._id)).status, 200);
+    });
   } finally {
     global.fetch = realFetch;
     server.close();

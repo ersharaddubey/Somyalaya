@@ -331,11 +331,15 @@ const getPendingPayments = async (req, res) => {
 };
 const createRazorpayOrder = async (req, res) => {
   try {
-    const {
-      amount
-    } = req.body;
-    if (!amount || amount <= 0) return res.status(400).json({
-      message: "Valid amount dalo"
+    // The amount comes from our record, never from the browser.
+    const { paymentId } = req.body;
+    const payment = require("mongoose").isValidObjectId(paymentId) && await Payment.findOne({
+      _id: paymentId,
+      customer: req.user._id,
+      status: "pending"
+    });
+    if (!payment || !(payment.amount > 0)) return res.status(404).json({
+      message: "Pending payment nahi mili"
     });
     const Razorpay = require("razorpay");
     const razorpay = new Razorpay({
@@ -343,10 +347,12 @@ const createRazorpayOrder = async (req, res) => {
       key_secret: process.env.RAZORPAY_KEY_SECRET
     });
     const order = await razorpay.orders.create({
-      amount: amount * 100,
+      amount: Math.round(payment.amount * 100),
       currency: "INR",
-      receipt: `receipt_${Date.now()}`
+      receipt: `pay_${payment._id}`
     });
+    payment.razorpayOrderId = order.id;
+    await payment.save();
     res.json(order);
   } catch (err) {
     res.status(500).json({
@@ -363,21 +369,26 @@ const verifyPayment = async (req, res) => {
       razorpay_signature,
       paymentId
     } = req.body;
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !paymentId) return res.status(400).json({
+    if ([razorpay_order_id, razorpay_payment_id, razorpay_signature, paymentId].some(v => typeof v !== "string" || !v)) return res.status(400).json({
       message: "Saari payment details do"
     });
     const expectedSign = crypto.createHmac("sha256", process.env.RAZORPAY_KEY_SECRET).update(`${razorpay_order_id}|${razorpay_payment_id}`).digest("hex");
     if (expectedSign !== razorpay_signature) return res.status(400).json({
       message: "Invalid signature"
     });
-    await Payment.findOneAndUpdate({
+    // Only the record this order was created for can be marked paid.
+    const paid = require("mongoose").isValidObjectId(paymentId) && await Payment.findOneAndUpdate({
       _id: paymentId,
-      customer: req.user._id
+      customer: req.user._id,
+      razorpayOrderId: razorpay_order_id,
+      status: "pending"
     }, {
       status: "paid",
-      razorpayOrderId: razorpay_order_id,
       razorpayPaymentId: razorpay_payment_id,
       paidAt: new Date()
+    });
+    if (!paid) return res.status(400).json({
+      message: "Ye order is payment ka nahi hai"
     });
     res.json({
       message: "Payment successfully verified!"

@@ -49,6 +49,7 @@ const Payments = () => {
         })
       });
       const order = await res.json();
+      if (!res.ok) return alert(order.message || "Payment shuru nahi ho payi");
       const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: order.amount,
