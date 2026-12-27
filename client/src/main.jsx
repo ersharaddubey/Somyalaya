@@ -6,6 +6,9 @@ import { Provider } from "react-redux";
 import "./index.css";
 import App from "./App.jsx";
 import store from "./redux/store";
+import { startMonitoring } from "./lib/monitoring";
+
+startMonitoring();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

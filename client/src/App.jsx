@@ -183,21 +183,13 @@ const AppContent = () => {
 
 export default function App() {
   const dispatch = useDispatch();
-  const { token, loading } = useSelector((state) => state.auth);
+  const { token } = useSelector((state) => state.auth);
 
   useEffect(() => {
     if (token) {
       dispatch(loadUser());
     }
   }, [token, dispatch]);
-
-  if (token && loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2" />
-      </div>
-    );
-  }
 
   return <AppContent />;
 }

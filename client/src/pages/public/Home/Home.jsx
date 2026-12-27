@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy } from 'react';
 import { Sofa, Layers, Component, Sliders } from 'lucide-react';
 import HeroSlider from '../../../components/public/Home/HeroSlider';
-import PaletteStaging from '../../../components/public/Home/PaletteStaging';
+import Deferred from '../../../components/common/Deferred';
 import ProductGridSlider from '../../../components/public/Home/ProductGridSlider';
 import CategorySlider from '../../../components/public/Home/CategorySlider';
-import BlueprintSequence from '../../../components/public/Home/BlueprintSequence';
 import PortfolioSlider from "../../../components/public/Home/PortfolioSlider";
 import { fetchUnsplashImages } from '../../../services/unsplashService';
 import SEO from '../../../components/common/SEO';
@@ -30,6 +29,9 @@ const CATEGORIES = [{
   slug: 'details',
   icon: Sliders
 }];
+const PaletteStaging = lazy(() => import('../../../components/public/Home/PaletteStaging'));
+const BlueprintSequence = lazy(() => import('../../../components/public/Home/BlueprintSequence'));
+const NONE = [];
 const Home = () => {
   // Draft FAQ copy — questions are safe to publish as-is, but review/edit the
   // answers before shipping (turnaround times, city coverage, and process
@@ -53,36 +55,24 @@ const Home = () => {
     },
   ];
 
-  const [showcases, setShowcases] = useState(null);
+  // Each category appears as soon as its own request finishes.
+  const [showcases, setShowcases] = useState({});
   useEffect(() => {
-    const fetchAll = async () => {
-      try {
-        const results = await Promise.all(CATEGORIES.map(cat => fetchUnsplashImages(cat.query, 6)));
-        const updated = {};
-        CATEGORIES.forEach((cat, idx) => {
-          updated[cat.key] = results[idx].map((img, i) => ({
-            _id: `${cat.key}-${i}`,
-            title: img.title || cat.key,
-            type: img.look || 'Premium Finish',
-            image: img.image,
-            category: cat.key,
-            description: img.description || ''
-          }));
-        });
-        setShowcases(updated);
-      } catch (err) {
-        console.warn('Home Unsplash fetch failed:', err.message);
-        setShowcases({
-          Living: [],
-          Organisation: [],
-          Materiality: [],
-          Details: []
-        });
-      }
-    };
-    fetchAll();
+    CATEGORIES.forEach(async cat => {
+      const images = await fetchUnsplashImages(cat.query, 6).catch(() => []);
+      setShowcases(prev => ({
+        ...prev,
+        [cat.key]: images.map((img, i) => ({
+          _id: `${cat.key}-${i}`,
+          title: img.title || cat.key,
+          type: img.look || 'Premium Finish',
+          image: img.image,
+          category: cat.key,
+          description: img.description || ''
+        }))
+      }));
+    });
   }, []);
-  const isLoading = showcases === null;
   return <div className="overflow-x-hidden bg-paper text-ink">
       <SEO
         schemaOnly
@@ -106,12 +96,12 @@ const Home = () => {
       <div className="space-y-4 my-8">
         {CATEGORIES.map(cat => {
         const Icon = cat.icon;
-        return <ProductGridSlider key={cat.key} sectionTitle={cat.key} categorySlug={cat.slug} showcases={isLoading ? [] : showcases[cat.key] || []} externalLoading={isLoading} icon={<Icon className="w-5 h-5 inline-block mr-2" />} />;
+        return <ProductGridSlider key={cat.key} sectionTitle={cat.key} categorySlug={cat.slug} showcases={showcases[cat.key] || NONE} externalLoading={!showcases[cat.key]} icon={<Icon className="w-5 h-5 inline-block mr-2" />} />;
       })}
       </div>
 
-      <PaletteStaging />
-      <BlueprintSequence />
+      <Deferred><PaletteStaging /></Deferred>
+      <Deferred><BlueprintSequence /></Deferred>
 
       <FAQAccordion items={HOME_FAQ} dark={false} />
 
