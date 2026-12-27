@@ -198,7 +198,8 @@ export default function DesignerProfile() {
   return <div className="min-h-screen relative mb-42 pt-16 bg-bg text-ink">
 
       <SEO
-        schemaOnly
+        title={`${designer.name || 'Designer'} | Interior Designer at Somyalaya`}
+        description={(designer.bio || `View the work of ${designer.name || 'our designer'} at Somyalaya.`).slice(0, 160)}
         person={{
           name: designer.name || 'Designer',
           jobTitle: designer.title || 'Interior Designer',
