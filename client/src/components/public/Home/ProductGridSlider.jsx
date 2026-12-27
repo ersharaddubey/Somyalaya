@@ -89,7 +89,7 @@ const ProductGridSlider = ({
             <div ref={scrollContainerRef} className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar py-2 sy-horizontal-scroll" >
               {localShowcases.slice(0, 8).map((space, idx) => <div key={space._id || space.id || idx} onClick={() => setSelectedItem(space)} className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] rounded-xl overflow-hidden cursor-pointer group bg-surface text-ink border border-line shadow-sm hover:border-brand hover:shadow-md transition-all">
                   <div className="h-52 w-full rounded-xl overflow-hidden border border-line bg-surface-soft mb-3">
-                    {getImageUrl(space) ? <img src={getImageUrl(space)} alt={space.title || 'Interior'} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onError={e => {
+                    {getImageUrl(space) ? <img loading="lazy" decoding="async" src={getImageUrl(space)} alt={space.title || 'Interior'} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onError={e => {
                 e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center  text-sm">No image</div>';
               }} /> : <div className="w-full h-full flex items-center justify-center text-sm">No image</div>}
                   </div>
@@ -114,7 +114,7 @@ const ProductGridSlider = ({
       {selectedItem && <div className="fixed inset-0 bg-ink/60 z-[999] flex items-center justify-center  p-4" onClick={() => setSelectedItem(null)}>
           <div className="bg-surface text-ink border border-line w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="relative h-64 w-full bg-surface">
-              {getImageUrl(selectedItem) && <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover" />}
+              {getImageUrl(selectedItem) && <img loading="lazy" decoding="async" src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover" />}
               <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 h-9 w-9 rounded-full border border-line bg-surface text-ink flex items-center justify-center shadow-md hover:bg-brand-soft">
                 <X size={18} />
               </button>

@@ -55,7 +55,7 @@ const SliderBody = ({
                 {catItems.map(item => <div key={item._id} className="border rounded-2xl p-3 flex flex-col justify-between group hover:shadow-md transition-all">
                     <div>
                       <div className="h-32 bg-surface rounded-xl overflow-hidden mb-3">
-                        <img src={item.image ? mediaUrl(item.image) : 'https://via.placeholder.com/300x200?text=No+Image'} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onError={e => {
+                        <img loading="lazy" decoding="async" src={item.image ? mediaUrl(item.image) : 'https://via.placeholder.com/300x200?text=No+Image'} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onError={e => {
                   e.target.src = 'https://via.placeholder.com/300x200?text=No+Image';
                 }} />
                       </div>

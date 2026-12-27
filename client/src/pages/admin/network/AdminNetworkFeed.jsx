@@ -56,7 +56,7 @@ export default function AdminNetworkFeed() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl overflow-hidden bg-surface border shrink-0 flex items-center justify-center shadow-md">
-                          {d.profileImage ? <img src={`${API_BASE}${d.profileImage}`} alt={d.name} className="w-full h-full object-cover" /> : <span className="text-xs font-black uppercase">{d.name?.charAt(0)}</span>}
+                          {d.profileImage ? <img loading="lazy" decoding="async" src={`${API_BASE}${d.profileImage}`} alt={d.name} className="w-full h-full object-cover" /> : <span className="text-xs font-black uppercase">{d.name?.charAt(0)}</span>}
                         </div>
                         <div>
                           <p className="font-black uppercase tracking-wide text-sm">{d.name}</p>
@@ -94,7 +94,7 @@ export default function AdminNetworkFeed() {
             <div className="flex justify-between items-start mb-6 border-b pb-6">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 rounded-2xl overflow-hidden bg-surface border flex items-center justify-center shrink-0">
-                  {selected.profileImage ? <img src={`${API_BASE}${selected.profileImage}`} className="w-full h-full object-cover" alt={selected.name} /> : <span className="text-xl font-black uppercase">{selected.name?.charAt(0)}</span>}
+                  {selected.profileImage ? <img loading="lazy" decoding="async" src={`${API_BASE}${selected.profileImage}`} className="w-full h-full object-cover" alt={selected.name} /> : <span className="text-xl font-black uppercase">{selected.name?.charAt(0)}</span>}
                 </div>
                 <div>
                   <h2 className="text-xl font-black uppercase tracking-wide">{selected.name}</h2>

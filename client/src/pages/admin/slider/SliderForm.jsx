@@ -74,7 +74,7 @@ const SliderForm = ({
               <input type="file" accept="image/*" onChange={onFileChange} className="hidden" />
             </label>
             {formPreview && <div className="h-20 w-28 rounded-xl overflow-hidden border shadow-sm">
-                <img src={formPreview} alt="preview" className="h-full w-full object-cover" />
+                <img loading="lazy" decoding="async" src={formPreview} alt="preview" className="h-full w-full object-cover" />
               </div>}
           </div>
         </div>

@@ -120,7 +120,7 @@ export default function PortfolioCategoryPage() {
           nextImg();
         }} className="absolute right-4 text-2xl bg-surface bg-surface rounded-full w-10 h-10 flex items-center justify-center">›</button>
           </>}
-          <img src={imgSrc(lightbox.images[lightbox.index])} alt="" className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl" onClick={e => e.stopPropagation()} />
+          <img loading="lazy" decoding="async" src={imgSrc(lightbox.images[lightbox.index])} alt="" className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl" onClick={e => e.stopPropagation()} />
           {lightbox.images.length > 1 && <div className="absolute bottom-4 text-sm">{lightbox.index + 1} / {lightbox.images.length}</div>}
         </div>}
 
@@ -181,7 +181,7 @@ export default function PortfolioCategoryPage() {
             return <div key={item._id || idx} className="bg-surface rounded-3xl overflow-hidden border group cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(20,32,29,0.12)]">
                     {}
                     <div className="relative h-[260px] overflow-hidden" onClick={() => allImages.length && openLightbox(allImages, 0)}>
-                      {coverImg ? <img src={imgSrc(coverImg)} alt={item.subCategory} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
+                      {coverImg ? <img loading="lazy" decoding="async" src={imgSrc(coverImg)} alt={item.subCategory} className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
 
                       {}
                       <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1 text-[9px] font-bold tracking-[0.15em] uppercase">
@@ -214,7 +214,7 @@ export default function PortfolioCategoryPage() {
                       {}
                       <div className="flex items-center justify-between pt-4 border-t">
                         <Link to={`/designers/${item.designerId}`} className="flex items-center gap-2 group/des" onClick={e => e.stopPropagation()}>
-                          {item.designerAvatar ? <img src={imgSrc(item.designerAvatar)} alt={item.designerName} className="w-7 h-7 rounded-full object-cover border" /> : <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold">
+                          {item.designerAvatar ? <img loading="lazy" decoding="async" src={imgSrc(item.designerAvatar)} alt={item.designerName} className="w-7 h-7 rounded-full object-cover border" /> : <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold">
                               {item.designerName?.charAt(0) || 'D'}
                             </div>}
                           <span className="text-[11px] font-medium group-hover/ transition">
@@ -230,7 +230,7 @@ export default function PortfolioCategoryPage() {
 
                     {}
                     {item.galleryUrls?.length > 0 && <div className="px-6 pb-5 flex gap-2 overflow-x-auto">
-                        {item.galleryUrls.slice(0, 4).map((url, i) => <img key={i} src={imgSrc(url)} alt="" onClick={() => openLightbox(allImages, i + 3)} className="h-12 w-12 object-cover rounded-lg border shrink-0 cursor-pointer hover:opacity-80 transition" />)}
+                        {item.galleryUrls.slice(0, 4).map((url, i) => <img loading="lazy" decoding="async" key={i} src={imgSrc(url)} alt="" onClick={() => openLightbox(allImages, i + 3)} className="h-12 w-12 object-cover rounded-lg border shrink-0 cursor-pointer hover:opacity-80 transition" />)}
                         {item.galleryUrls.length > 4 && <div onClick={() => openLightbox(allImages, 3)} className="h-12 w-12 rounded-lg border flex items-center justify-center text-[10px] font-bold shrink-0 cursor-pointer transition">
                             +{item.galleryUrls.length - 4}
                           </div>}

@@ -33,7 +33,7 @@ export default function DesignerHeader({
         {/* Profile Image Container */}
         <div className="absolute -top-12 left-6 w-24 h-24 bg-brand-soft rounded-2xl shadow-md border-4 flex items-center justify-center overflow-hidden z-20">
           {resolvedImgSrc && !imgFailed ? (
-            <img 
+            <img loading="lazy" decoding="async" 
               src={resolvedImgSrc} 
               className="w-full h-full object-cover" 
               alt={designer?.name} 

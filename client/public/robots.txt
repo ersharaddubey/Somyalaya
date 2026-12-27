@@ -1,9 +1,14 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /customer
-Disallow: /designer
+# Trailing slashes matter: "/designer" alone would also block /designers.
+Disallow: /admin/
+Disallow: /admin-info
+Disallow: /customer/
+Disallow: /designer/
 Disallow: /login
 Disallow: /register
+Disallow: /decor-store/cart
+Disallow: /decor-store/checkout
+Disallow: /decor-store/order-success
 
 Sitemap: https://www.somyalaya.com/sitemap.xml

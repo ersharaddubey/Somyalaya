@@ -277,7 +277,7 @@ export default function Ourdesigners() {
 
                         <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-line bg-surface shadow-md flex items-center justify-center z-20 p-1 overflow-hidden">
                           {finalImgSrc ? (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={finalImgSrc}
                               alt={d.name}
                               className="w-full h-full object-cover"
@@ -288,7 +288,7 @@ export default function Ourdesigners() {
                               }}
                             />
                           ) : (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src="https://www.somyalaya.com/logo.png"
                               alt="Somyalaya Logo"
                               className="w-full h-full object-contain opacity-90"

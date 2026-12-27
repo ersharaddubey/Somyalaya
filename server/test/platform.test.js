@@ -90,6 +90,23 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.strictEqual(failed.headers.get('cache-control'), 'no-store');
     });
 
+    await t.test('pagination is opt-in and storefront filters and price sort work', async () => {
+      const Product = require('../models/shared/productModel');
+      for (const [i, price] of [300, 100, 200].entries()) {
+        await Product.create({ name: `rug ${i}`, slug: `rug-${i}`, style: i ? 'Modern' : 'Classic', sizes: [{ size: 'S', price, stock: 1 }] });
+      }
+      assert.strictEqual((await (await call('/api/products')).json()).data.length, 3);
+      const paged = await call('/api/products?limit=2&page=2&sort=price_asc');
+      assert.strictEqual(paged.headers.get('x-total-count'), '3');
+      assert.deepStrictEqual((await paged.json()).data.map(p => p.startingPrice), [300]);
+      assert.strictEqual((await (await call('/api/products?style=Modern')).json()).data.length, 2);
+      assert.strictEqual((await call('/api/products?search=(')).status, 200);
+      assert.deepStrictEqual((await (await call('/api/products/facets')).json()).data.style, ['Classic', 'Modern']);
+      const designers = await call('/api/public/designers?limit=1');
+      assert.strictEqual(designers.headers.get('x-total-pages'), '1');
+      assert.strictEqual((await designers.json()).length, 1);
+    });
+
     await t.test('public GETs are cacheable only when anonymous', async () => {
       assert.match((await call('/api/materials/staging')).headers.get('cache-control'), /s-maxage=60/);
       assert.strictEqual((await call('/api/materials/staging', { token: admin })).headers.get('cache-control'), 'private, no-store');

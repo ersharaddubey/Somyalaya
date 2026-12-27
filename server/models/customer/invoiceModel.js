@@ -73,4 +73,7 @@ const InvoiceSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+InvoiceSchema.index({ customer: 1, createdAt: -1 });
+InvoiceSchema.index({ designer: 1, createdAt: -1 });
+InvoiceSchema.index({ cashfreeOrderId: 1 });
 module.exports = mongoose.model("Invoice", InvoiceSchema);

@@ -91,7 +91,7 @@ export default function ProjectFeed({
                 {/* 🛠️ फिक्स: यहाँ अब गोल अवतार इमेज सही resolvedImgSrc पाथ से आएगी */}
                 <div className="w-11 h-11 rounded-full overflow-hidden bg-surface border shadow-inner flex items-center justify-center">
                   {resolvedImgSrc ? (
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={resolvedImgSrc} 
                       className="w-full h-full object-cover" 
                       alt={designer?.name} 
@@ -146,7 +146,7 @@ export default function ProjectFeed({
                       className={`relative group overflow-hidden rounded-xl border   shadow-sm cursor-pointer ${imageCount === 1 ? 'aspect-[16/10]' : 'aspect-[4/3]'}`} 
                       onClick={() => openLightbox(item.galleryUrls, index)}
                     >
-                      <img src={imgSrc(img)} alt={`Gallery ${index + 1}`} className="w-full h-full object-cover transition duration-500 group-hover:scale-102" />
+                      <img loading="lazy" decoding="async" src={imgSrc(img)} alt={`Gallery ${index + 1}`} className="w-full h-full object-cover transition duration-500 group-hover:scale-102" />
                       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
                         <span className=" text-xs font-semibold px-3 py-1.5 rounded-full shadow-md transform translate-y-2 group-hover:translate-y-0 transition duration-300">
                           View Image
@@ -273,7 +273,7 @@ export default function ProjectFeed({
 
       {/* Fixed Image Frame Container */}
       <div className="w-full h-full flex items-center justify-center p-2 bg-surface rounded-2xl border shadow-2xl overflow-hidden">
-        <img 
+        <img loading="lazy" decoding="async" 
           src={imgSrc(lightboxData.images[lightboxData.currentIndex])} 
           className="max-w-full max-h-full rounded-xl object-contain transition-all duration-300" 
           alt="Enlarged Project View" 

@@ -47,7 +47,7 @@ export default function PortfolioCard({
         <p className="text-xs font-bold uppercase tracking-wider mb-3">📸 Project Gallery</p>
         {images.length > 0 ? <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
             {images.map((img, index) => <div key={index} className="relative aspect-square group overflow-hidden rounded-lg border shadow-sm cursor-pointer" onClick={() => openLightbox(images, index)}>
-                <img src={imgSrc(img)} alt="" className="w-full h-full object-cover transition duration-300 group-hover:scale-110" onError={e => {
+                <img loading="lazy" decoding="async" src={imgSrc(img)} alt="" className="w-full h-full object-cover transition duration-300 group-hover:scale-110" onError={e => {
             e.target.style.display = 'none';
             e.target.parentElement.innerHTML = '<div class=" text-xs">No img</div>';
           }} />

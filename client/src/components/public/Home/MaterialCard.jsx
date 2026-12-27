@@ -20,7 +20,7 @@ export const MaterialCard = ({
           <Sparkles size={8} className="animate-pulse" /> Live Stock
         </div>}
       <div className="h-48 rounded-xl overflow-hidden relative">
-        <img src={getImageUrl(item)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={item.title} onError={e => {
+        <img loading="lazy" decoding="async" src={getImageUrl(item)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={item.title} onError={e => {
         e.target.src = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800';
       }} />
       </div>

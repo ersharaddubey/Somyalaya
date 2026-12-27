@@ -126,7 +126,7 @@ const PaletteStaging = () => {
             return <div key={item._id || idx} onClick={() => navigate(`/all-materials?category=${encodeURIComponent(item.subCategory || activeCategory)}`)} className="min-w-[280px] md:min-w-[300px] group bg-surface text-ink border border-line rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300 snap-start cursor-pointer flex-shrink-0">
                     
                     <div className="relative h-52 bg-surface overflow-hidden border-b">
-                      {coverImage ? <img src={coverImage} alt={item.title || 'Material'} className="w-full h-full object-cover group-hover:scale-102 transition-all duration-500" onError={e => {
+                      {coverImage ? <img loading="lazy" decoding="async" src={coverImage} alt={item.title || 'Material'} className="w-full h-full object-cover group-hover:scale-102 transition-all duration-500" onError={e => {
                   e.target.style.display = 'none';
                   if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex';
                 }} /> : null}

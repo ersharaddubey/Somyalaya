@@ -97,7 +97,7 @@ export default function PortfolioForm({
             <p className="text-xs font-medium mb-2">Saved Images — hover to remove:</p>
             <div className="flex flex-wrap gap-3">
               {existingGallery.map((url, idx) => <div key={idx} className="relative h-20 w-20 shrink-0 border-2 rounded-xl overflow-hidden group shadow-sm">
-                  <img src={imgSrc(url)} className="h-full w-full object-cover" alt="" onError={e => {
+                  <img loading="lazy" decoding="async" src={imgSrc(url)} className="h-full w-full object-cover" alt="" onError={e => {
               e.target.src = '';
             }} />
                   <button type="button" onClick={() => removeExistingGalleryImage(url)} className="absolute inset-0 text-sm opacity-0 group-hover:opacity-100 transition flex items-center justify-center font-bold">✕</button>
@@ -109,7 +109,7 @@ export default function PortfolioForm({
             <p className="text-xs font-semibold mb-2">✅ New Uploads ({galleryUrls.length}):</p>
             <div className="flex flex-wrap gap-3">
               {galleryUrls.map((url, idx) => <div key={idx} className="relative h-20 w-20 shrink-0 border-2 rounded-xl overflow-hidden ring-2 group shadow-sm">
-                  <img src={url} className="h-full w-full object-cover" alt="" />
+                  <img loading="lazy" decoding="async" src={url} className="h-full w-full object-cover" alt="" />
                   <button type="button" onClick={() => removeNewGalleryImage(url)} className="absolute inset-0 text-sm opacity-0 group-hover:opacity-100 transition flex items-center justify-center font-bold">✕</button>
                 </div>)}
             </div>

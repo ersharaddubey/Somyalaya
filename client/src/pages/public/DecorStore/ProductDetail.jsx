@@ -255,7 +255,10 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen pt-24 pb-24 px-6 md:px-12 bg-transparent animate-fade-in">
       <SEO
-        schemaOnly
+        title={`${product.name} | Somyalaya Decor Store`}
+        description={(product.description || `${product.name}: home decor from Somyalaya.`).slice(0, 160)}
+        image={getImageUrl(imagesList[0])}
+        type="product"
         product={{
           name: product.name,
           description: product.description || `${product.name} — premium home decor from Somyalaya.`,

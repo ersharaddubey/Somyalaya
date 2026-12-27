@@ -139,7 +139,7 @@ export default function CuratedDesigns() {
               </div>
             </div>) : items.map((item, idx) => <div key={item.id || idx} onClick={() => setSelected(item)} className="bg-surface text-ink rounded-3xl overflow-hidden border border-line shadow-sm cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:border-brand group">
               <div className="relative overflow-hidden h-[260px] bg-surface">
-                {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
+                {item.image ? <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
                 <span className="absolute top-4 left-4  rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
@@ -187,7 +187,7 @@ export default function CuratedDesigns() {
                 </button>
 
                 <div className="w-full md:w-1/2 h-[280px] md:h-auto bg-surface relative">
-                  {selected.image ? <img src={selected.image} alt={selected.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image Available</div>}
+                  {selected.image ? <img loading="lazy" decoding="async" src={selected.image} alt={selected.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image Available</div>}
                 </div>
 
                 <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto flex flex-col justify-center bg-surface text-ink">

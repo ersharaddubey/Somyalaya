@@ -50,4 +50,5 @@ const contactInquirySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+contactInquirySchema.index({ createdAt: -1 });
 module.exports = mongoose.model('ContactInquiry', contactInquirySchema);

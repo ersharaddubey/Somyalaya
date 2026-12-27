@@ -1,3 +1,4 @@
+const paginate = require('../../utils/paginate');
 const Order = require("../../models/shared/orderModel");
 
 const getAllOrdersAdmin = async (req, res) => {
@@ -5,7 +6,7 @@ const getAllOrdersAdmin = async (req, res) => {
     const { status } = req.query;
     const query = {};
     if (status && status !== "ALL") query.orderStatus = status;
-    const orders = await Order.find(query).populate("customer", "name email phone").sort({ createdAt: -1 });
+    const orders = await paginate(req, res, Order.find(query).populate("customer", "name email phone").sort({ createdAt: -1 }));
     res.json({ success: true, data: orders });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });

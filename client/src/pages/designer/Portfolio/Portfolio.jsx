@@ -228,7 +228,7 @@ export default function Portfolio() {
           nextImage();
         }} className="absolute right-4 text-2xl rounded-full w-10 h-10 flex items-center justify-center">›</button>
             </>}
-          <img src={imgSrc(lightbox.images[lightbox.index])} alt="Preview" className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl shadow-2xl" onClick={e => e.stopPropagation()} />
+          <img loading="lazy" decoding="async" src={imgSrc(lightbox.images[lightbox.index])} alt="Preview" className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl shadow-2xl" onClick={e => e.stopPropagation()} />
         </div>}
 
       

@@ -106,7 +106,7 @@ const CustomerDashboard = () => {
       {/* Header */}
       <div className="flex items-center gap-4 p-4 rounded-2xl border ">
         {profile?.avatar ? (
-          <img src={profile.avatar} alt={profile.name} className="w-14 h-14 rounded-full object-cover border-2" />
+          <img loading="lazy" decoding="async" src={profile.avatar} alt={profile.name} className="w-14 h-14 rounded-full object-cover border-2" />
         ) : (
           <div className="w-14 h-14 rounded-full bg-surface border-2 flex items-center justify-center text-xl">👤</div>
         )}

@@ -79,4 +79,7 @@ const leadSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+leadSchema.index({ assignedDesigner: 1, createdAt: -1 });
+leadSchema.index({ customer: 1, createdAt: -1 });
+leadSchema.index({ status: 1, createdAt: -1 });
 module.exports = mongoose.model("LeadGeneration", leadSchema);

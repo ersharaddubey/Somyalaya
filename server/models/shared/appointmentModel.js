@@ -30,4 +30,6 @@ const appointmentSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+appointmentSchema.index({ customer: 1, createdAt: -1 });
+appointmentSchema.index({ designer: 1, createdAt: -1 });
 module.exports = mongoose.model("Appointment", appointmentSchema);

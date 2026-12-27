@@ -2,6 +2,7 @@ import API from './axios';
 
 // ---- Public (Decor Store frontend) ----
 export const getProductsApi = (params = {}) => API.get('/products', { params });
+export const getProductFacetsApi = () => API.get('/products/facets');
 export const getProductCategoriesApi = () => API.get('/products/categories');
 export const getProductBySlugApi = slug => API.get(`/products/${slug}`);
 

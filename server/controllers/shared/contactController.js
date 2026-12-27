@@ -1,3 +1,4 @@
+const paginate = require('../../utils/paginate');
 const ContactInquiry = require('../../models/shared/contactModel');
 
 // POST /api/contact
@@ -29,7 +30,7 @@ exports.createInquiry = async (req, res) => {
 // GET /api/contact
 exports.getInquiries = async (req, res) => {
   try {
-    const inquiries = await ContactInquiry.find().sort({ createdAt: -1 });
+    const inquiries = await paginate(req, res, ContactInquiry.find().sort({ createdAt: -1 }));
     return res.status(200).json(inquiries);
   } catch (err) {
     console.error('getInquiries error:', err);

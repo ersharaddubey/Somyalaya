@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { getProductsApi } from '../../../api/productApi';
+import { getProductsApi, getProductFacetsApi } from '../../../api/productApi';
 import SEO from '../../../components/common/SEO';
 import { mediaUrl, optimizeImage } from '../../../utils/media';
 
@@ -28,60 +28,27 @@ const DecorStore = () => {
     areaRug: false
   });
 
-  // API से सभी प्रोडक्ट्स को बिना फ़िल्टर के एक बार फेच करने के लिए (यूनीक फ़िल्टर्स निकालने के लिए)
-  const [allExistingProducts, setAllExistingProducts] = useState([]);
+  const [dynamicFilterPanel, setFilterPanel] = useState({
+    style: [], construction: [], material: [], weaving: [], texture: [], pileThickness: [], room: []
+  });
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const requestId = useRef(0);
 
   useEffect(() => {
-    // स्टोर में मौजूद सभी प्रोडक्ट्स को एक बार फेच करें ताकि फ़िल्टर पैनल की वैल्यूज एडमिन डेटा से ऑटो-जेनरेट हों
-    getProductsApi({ sort: 'featured' })
-      .then(({ data }) => setAllExistingProducts(data.data || []))
-      .catch(() => setAllExistingProducts([]));
+    getProductFacetsApi()
+      .then(({ data }) => setFilterPanel(prev => ({ ...prev, ...data.data })))
+      .catch(err => console.error('Filter fetch error:', err));
   }, []);
 
-  // ऑटोमैटिक फ़िल्टर मैट्रिक्स जनरेटर (जो डेटा एडमिन में भरा गया है, सिर्फ वही यहाँ दिखेगा)
-  const dynamicFilterPanel = useMemo(() => {
-    const panel = {
-      style: new Set(),
-      construction: new Set(),
-      material: new Set(),
-      weaving: new Set(),
-      texture: new Set(),
-      pileThickness: new Set(),
-      room: new Set()
-    };
-
-    allExistingProducts.forEach(product => {
-      if (product.style) panel.style.add(product.style.trim());
-      if (product.construction) panel.construction.add(product.construction.trim());
-      if (product.material) panel.material.add(product.material.trim());
-      if (product.weaving) panel.weaving.add(product.weaving.trim());
-      if (product.texture) panel.texture.add(product.texture.trim());
-      if (product.pileThickness) panel.pileThickness.add(product.pileThickness.trim());
-      
-      if (product.room) {
-        const roomsArr = Array.isArray(product.room) 
-          ? product.room 
-          : product.room.split(',').map(r => r.trim());
-        roomsArr.forEach(r => { if(r) panel.room.add(r); });
-      }
-    });
-
-    return {
-      style: Array.from(panel.style).sort(),
-      construction: Array.from(panel.construction).sort(),
-      material: Array.from(panel.material).sort(),
-      weaving: Array.from(panel.weaving).sort(),
-      texture: Array.from(panel.texture).sort(),
-      pileThickness: Array.from(panel.pileThickness).sort(),
-      room: Array.from(panel.room).sort()
-    };
-  }, [allExistingProducts]);
-
   // Main Filtered Fetch Function
-  const fetchProducts = async () => {
-    setLoading(true);
+  const fetchProducts = async (nextPage = 1) => {
+    const id = ++requestId.current;
+    if (nextPage === 1) setLoading(true);
+    else setLoadingMore(true);
     try {
-      const params = {};
+      const params = { page: nextPage, limit: 24 };
 
       // एडमिन इनपुट्स के हिसाब से क्वेरी पैरामीटर्स जोड़ना
       if (selectedFilters.style.length > 0) params.style = selectedFilters.style.join(',');
@@ -96,20 +63,26 @@ const DecorStore = () => {
         params.areaRug = 'true';
       }
 
-      const { data } = await getProductsApi(params);
-      setProducts(data.data || []);
+      const { data, headers } = await getProductsApi(params);
+      if (id !== requestId.current) return; // filters changed while loading
+      setProducts(prev => nextPage === 1 ? data.data || [] : [...prev, ...(data.data || [])]);
+      setPage(nextPage);
+      setTotalPages(Number(headers['x-total-pages']) || 1);
     } catch (err) {
       console.error('Decor Store fetch error:', err);
-      setProducts([]);
+      if (id === requestId.current && nextPage === 1) setProducts([]);
     } finally {
-      setLoading(false);
+      if (id === requestId.current) {
+        setLoading(false);
+        setLoadingMore(false);
+      }
     }
   };
 
   const filterStateKey = JSON.stringify(selectedFilters);
 
   useEffect(() => {
-    const timer = setTimeout(fetchProducts, 300);
+    const timer = setTimeout(() => fetchProducts(1), 300);
     return () => clearTimeout(timer);
   }, [filterStateKey]);
 
@@ -252,7 +225,7 @@ const DecorStore = () => {
                   >
                     <div className="aspect-square w-full overflow-hidden">
                       {product.images?.[0] ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getImageUrl(product.images[0])}
                           alt={product.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -271,6 +244,13 @@ const DecorStore = () => {
                     </div>
                   </Link>
                 ))}
+              </div>
+            )}
+            {!loading && page < totalPages && (
+              <div className="text-center mt-8">
+                <button type="button" onClick={() => fetchProducts(page + 1)} disabled={loadingMore} className="sy-button-primary px-6 py-3 uppercase text-xs font-bold">
+                  {loadingMore ? 'Loading...' : 'Load more'}
+                </button>
               </div>
             )}
           </div>
