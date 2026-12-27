@@ -2,6 +2,8 @@ const mongoose = require('mongoose');
 const CatalogImage = require('../models/shared/catalogImageModel');
 const QueryCache = require('../models/shared/imageQueryCacheModel');
 
+const { isIndianText } = require('../utils/indian');
+
 const DAY = 24 * 60 * 60 * 1000;
 const MEMORY_TTL = 10 * 60 * 1000;
 const MEMORY_MAX = 200;
@@ -27,7 +29,8 @@ const fromUnsplash = p => ({
   thumbUrl: p.urls.small,
   alt: p.alt_description || p.description || '',
   creditName: p.user?.name || '',
-  creditUrl: p.user?.links?.html || ''
+  creditUrl: p.user?.links?.html || '',
+  isIndian: isIndianText(p.alt_description, p.description, p.location?.name, ...(p.tags || []).map(t => t.title))
 });
 
 async function fetchUnsplash(query, perPage) {
@@ -40,14 +43,6 @@ async function fetchUnsplash(query, perPage) {
   const data = await res.json();
   return (data.results || []).map(fromUnsplash);
 }
-
-// Own/licensed images added by an admin, matched on their query tags.
-// A tag such as "living room" matches the search "indian living room luxury interior".
-const curated = async (key, limit) => (await CatalogImage
-  .find({ status: 'approved', source: { $nin: STOCK } })
-  .sort({ priority: -1, createdAt: -1 }).limit(500).lean())
-  .filter(img => img.queries.some(tag => tag && ` ${key} `.includes(` ${tag} `)))
-  .slice(0, limit);
 
 async function fetchPexels(query, perPage) {
   const params = new URLSearchParams({ query, per_page: String(perPage) });
@@ -64,7 +59,8 @@ async function fetchPexels(query, perPage) {
     thumbUrl: p.src.medium,
     alt: p.alt || '',
     creditName: `${p.photographer} (Pexels)`,
-    creditUrl: p.url
+    creditUrl: p.url,
+    isIndian: isIndianText(p.alt)
   }));
 }
 
@@ -81,6 +77,28 @@ async function fetchStock(query, perPage) {
 }
 
 const STOCK = ['unsplash', 'pexels'];
+
+// Served without waiting for stock APIs: our own images, then stored Indian stock.
+// A tag such as "living room" matches the search "indian living room luxury interior".
+const curated = async (key, limit) => (await CatalogImage
+  .find({ status: 'approved', $or: [{ source: { $nin: STOCK } }, { isIndian: true }] })
+  .sort({ priority: -1, createdAt: -1 }).limit(1000).lean())
+  .filter(img => img.queries.some(tag => tag && ` ${key} `.includes(` ${tag} `)))
+  .slice(0, limit);
+
+// Saves stock results. The URL is written only once, so a CDN copy is never overwritten,
+// and isIndian is only ever switched on.
+const save = (images, tags) => images.length && CatalogImage.bulkWrite(images.map(({ source, sourceId, url, thumbUrl, isIndian, ...rest }) => ({
+  updateOne: {
+    filter: { source, sourceId },
+    update: {
+      $set: { ...rest, ...(isIndian && { isIndian }) },
+      $setOnInsert: { url, thumbUrl },
+      $addToSet: { queries: { $each: tags } }
+    },
+    upsert: true
+  }
+})));
 
 async function byIds(ids) {
   const rows = await CatalogImage.find({ source: { $in: STOCK }, sourceId: { $in: ids }, status: 'approved' }).lean();
@@ -102,15 +120,7 @@ async function load(key, perPage) {
   } else {
     try {
       const fresh = await fetchStock(key, perPage);
-      if (fresh.length) {
-        await CatalogImage.bulkWrite(fresh.map(({ source, sourceId, ...rest }) => ({
-          updateOne: {
-            filter: { source, sourceId },
-            update: { $set: rest, $addToSet: { queries: key } },
-            upsert: true
-          }
-        })));
-      }
+      await save(fresh, [key]);
       const ids = fresh.map(i => i.sourceId);
       await QueryCache.updateOne({ key: cacheKey }, { sourceIds: ids, fetchedAt: new Date() }, { upsert: true });
       stock = await byIds(ids);
@@ -121,7 +131,9 @@ async function load(key, perPage) {
       if (!stock.length && !own.length) throw err;
     }
   }
-  return [...own, ...stock].slice(0, perPage).map(toResult);
+  const seen = new Set(own.map(i => i.sourceId));
+  const rest = stock.filter(i => !seen.has(i.sourceId)).sort((a, b) => Number(b.isIndian) - Number(a.isIndian));
+  return [...own, ...rest].slice(0, perPage).map(toResult);
 }
 
 async function searchImages(query, perPage = 8) {
@@ -140,4 +152,39 @@ async function searchImages(query, perPage = 8) {
   return inFlight.get(memoKey);
 }
 
-module.exports = { searchImages, normalize, clearMemory: () => memory.clear() };
+// Daily collection: keeps only Indian results, filed under their category.
+async function harvest(jobs) {
+  let stored = 0;
+  for (const { query, category } of jobs) {
+    try {
+      const found = [];
+      if (process.env.UNSPLASH_ACCESS_KEY) found.push(...await fetchUnsplash(query, 30).catch(() => []));
+      if (process.env.PEXELS_API_KEY) found.push(...await fetchPexels(query, 30).catch(() => []));
+      const indian = found.filter(i => i.isIndian);
+      await save(indian, [category, 'luxury interior design']);
+      stored += indian.length;
+    } catch (err) {
+      console.warn(`Skipped "${query}":`, err.message);
+    }
+  }
+  return stored;
+}
+
+// Copies Indian Pexels photos to our Cloudinary CDN. Unsplash files stay on
+// Unsplash's CDN because its API rules require hotlinking.
+async function copyToCdn(upload, limit = 50) {
+  const rows = await CatalogImage.find({ source: 'pexels', isIndian: true, url: /^https:\/\/images\.pexels\.com/ }).limit(limit);
+  let copied = 0;
+  for (const row of rows) {
+    try {
+      const { secure_url } = await upload(row.url, { folder: 'somyalaya/indian', public_id: row.sourceId, overwrite: false });
+      await CatalogImage.updateOne({ _id: row._id }, { url: secure_url, thumbUrl: secure_url });
+      copied++;
+    } catch (err) {
+      console.warn('CDN copy failed:', row.sourceId, err.message);
+    }
+  }
+  return copied;
+}
+
+module.exports = { harvest, copyToCdn, searchImages, normalize, clearMemory: () => memory.clear() };
