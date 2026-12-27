@@ -49,7 +49,7 @@ router.get("/quotations", protect, async (req, res) => {
   try {
     const quotations = await Quotation.find({
       customer: req.user._id,
-      status: "approved"
+      status: { $in: ["approved", "accepted", "declined"] }
     }).populate("designer", "name email").sort({
       createdAt: -1
     });

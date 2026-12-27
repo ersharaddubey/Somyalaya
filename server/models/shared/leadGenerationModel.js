@@ -36,7 +36,8 @@ const leadSchema = new mongoose.Schema({
   },
   phone: {
     type: String,
-    required: true,
+    // signed-in customers may not have a phone number on their account
+    required: function () { return !this.customer; },
     trim: true
   },
   email: {

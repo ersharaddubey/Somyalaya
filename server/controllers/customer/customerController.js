@@ -15,7 +15,7 @@ const getDashboard = async (req, res) => {
       }
     }), Quotation.countDocuments({
       customer: customerId,
-      status: "pending"
+      status: "approved"
     }), Appointment.countDocuments({
       customer: customerId,
       status: {
@@ -257,48 +257,6 @@ const deleteAppointment = async (req, res) => {
     });
   }
 };
-const getQuotations = async (req, res) => {
-  try {
-    const quotations = await Quotation.find({
-      customer: req.user._id
-    }).sort({
-      createdAt: -1
-    }).populate("designer", "name email");
-    res.json(quotations);
-  } catch (err) {
-    res.status(500).json({
-      message: err.message
-    });
-  }
-};
-const respondToQuotation = async (req, res) => {
-  try {
-    const {
-      id,
-      action
-    } = req.params;
-    if (!["accept", "reject"].includes(action)) return res.status(400).json({
-      message: "Action sirf accept ya reject ho sakta hai"
-    });
-    const status = action === "accept" ? "accepted" : "rejected";
-    const quotation = await Quotation.findOneAndUpdate({
-      _id: id,
-      customer: req.user._id
-    }, {
-      status
-    }, {
-      new: true
-    }).populate("designer", "name email");
-    if (!quotation) return res.status(404).json({
-      message: "Quotation nahi mili"
-    });
-    res.json(quotation);
-  } catch (err) {
-    res.status(500).json({
-      message: err.message
-    });
-  }
-};
 const getPayments = async (req, res) => {
   try {
     const payments = await Payment.find({
@@ -459,8 +417,6 @@ module.exports = {
   getAppointments,
   createAppointment,
   deleteAppointment,
-  getQuotations,
-  respondToQuotation,
   getPayments,
   getPendingPayments,
   createRazorpayOrder,

@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "node test/platform.test.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
     "start": "node app.js",
     "dev": "nodemon app.js",
     "images": "node scripts/fetchIndianImages.js",

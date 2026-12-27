@@ -43,7 +43,7 @@ const CustomerDashboard = () => {
       const payments = Array.isArray(paymentsData) ? paymentsData : [];
 
       const activeProjects = projects.filter(p => ["pending", "in-progress", "assigned"].includes(p.status)).length;
-      const pendingQuotations = quotations.filter(q => q.status === "pending").length;
+      const pendingQuotations = quotations.filter(q => q.status === "approved").length;
       const upcomingAppointments = appointments.filter(a => ["pending", "confirmed"].includes(a.status)).length;
       const totalPayments = payments.reduce((sum, p) => sum + (p.amount || 0), 0);
 

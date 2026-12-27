@@ -11,7 +11,7 @@ export default function DesignerModeration() {
     API.get('/growth/admin/reviews').then(r => setReviews(r.data)).catch(fail);
   }, []);
   const verify = d => API.patch(`/growth/admin/designers/${d._id}/verify`, { verified: !d.isVerified })
-    .then(r => setDesigners(list => list.map(x => x._id === d._id ? { ...x, isVerified: r.data.isVerified } : x))).catch(fail);
+    .then(r => setDesigners(list => list.map(x => x._id === d._id ? { ...x, isVerified: r.data.isVerified, isApproved: r.data.isVerified || x.isApproved } : x))).catch(fail);
   const moderate = (id, status) => API.patch(`/growth/admin/reviews/${id}`, { status })
     .then(() => setReviews(list => list.filter(x => x._id !== id))).catch(fail);
   const row = 'bg-surface border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3';
@@ -21,8 +21,8 @@ export default function DesignerModeration() {
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Designer verification</h2>
       {designers.map(d => <div key={d._id} className={row}>
-        <span>{d.name} <span className="text-sm text-muted">{d.email} {d.city}</span></span>
-        <button onClick={() => verify(d)} className="sy-button-secondary px-4 py-2 text-xs">{d.isVerified ? 'Remove verification' : 'Verify designer'}</button>
+        <span>{d.name} <span className="text-sm text-muted">{d.email} {d.city}{d.isApproved === false && ' · Waiting for approval'}</span></span>
+        <button onClick={() => verify(d)} className="sy-button-secondary px-4 py-2 text-xs">{d.isVerified ? 'Remove verification' : d.isApproved === false ? 'Approve designer' : 'Verify designer'}</button>
       </div>)}
     </section>
     <section className="space-y-3">
