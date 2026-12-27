@@ -57,22 +57,6 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.strictEqual((await call('/api/admin/products', { token: admin })).status, 200);
     });
 
-    await t.test('referral bonus is paid once, on the first payment; old passwords are upgraded', async () => {
-      const referrer = await User.create({ name: 'ref', email: 'ref@t.in', password: 'Passw0rdX', myReferralCode: 'REFCODE1' });
-      const made = await (await call('/api/auth/register', { method: 'POST', body: { name: 'N', email: 'n@t.in', password: 'Passw0rdX', referralCode: 'REFCODE1' } })).json();
-      const Wallet = require('../models/customer/Wallet/walletModel');
-      const balance = async () => (await Wallet.findOne({ user: referrer._id }))?.balance || 0;
-      assert.strictEqual(await balance(), 0);
-      const Invoice = require('../models/customer/invoiceModel');
-      for (const n of [1, 2]) await Invoice.create({ designer: referrer._id, customer: made._id, projectName: 'P', invoiceNumber: `R${n}`, amount: 10, status: 'paid' });
-      assert.strictEqual(await balance(), 100);
-      await User.collection.updateOne({ email: 'ref@t.in' }, { $set: { password: require('bcryptjs').hashSync('Passw0rdX', 10) } });
-      const login = () => call('/api/auth/login', { method: 'POST', body: { email: 'ref@t.in', password: 'Passw0rdX' } });
-      assert.strictEqual((await login()).status, 200);
-      assert.match((await User.findById(referrer._id)).password, /^\$argon2id\$/);
-      assert.strictEqual((await login()).status, 200);
-    });
-
     await t.test('wallet rejects a negative bill', async () => {
       const res = await call('/api/customer/wallet/checkout', { method: 'POST', token: customer, body: { totalBill: -500 } });
       assert.strictEqual(res.status, 400);
@@ -184,6 +168,23 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.match((await call('/api/materials/staging')).headers.get('cache-control'), /s-maxage=60/);
       assert.strictEqual((await call('/api/materials/staging', { token: admin })).headers.get('cache-control'), 'private, no-store');
     });
+
+    await t.test('referral bonus is paid once, on the first payment; old passwords are upgraded', async () => {
+      const referrer = await User.create({ name: 'ref', email: 'ref@t.in', password: 'Passw0rdX', myReferralCode: 'REFCODE1' });
+      const made = await (await call('/api/auth/register', { method: 'POST', body: { name: 'N', email: 'n@t.in', password: 'Passw0rdX', referralCode: 'REFCODE1' } })).json();
+      const Wallet = require('../models/customer/Wallet/walletModel');
+      const balance = async () => (await Wallet.findOne({ user: referrer._id }))?.balance || 0;
+      assert.strictEqual(await balance(), 0);
+      const Invoice = require('../models/customer/invoiceModel');
+      for (const n of [1, 2]) await Invoice.create({ designer: referrer._id, customer: made._id, project: referrer._id, projectName: 'P', invoiceNumber: `R${n}`, amount: 10, status: 'paid' });
+      assert.strictEqual(await balance(), 100);
+      await User.collection.updateOne({ email: 'ref@t.in' }, { $set: { password: require('bcryptjs').hashSync('Passw0rdX', 10) } });
+      const login = () => call('/api/auth/login', { method: 'POST', body: { email: 'ref@t.in', password: 'Passw0rdX' } });
+      assert.strictEqual((await login()).status, 200);
+      assert.match((await User.findById(referrer._id)).password, /^\$argon2id\$/);
+      assert.strictEqual((await login()).status, 200);
+    });
+
   } finally {
     global.fetch = realFetch;
     server.close();
