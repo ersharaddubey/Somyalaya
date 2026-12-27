@@ -122,14 +122,23 @@ app.use(helmet({
 
 app.use(hpp());
 
-const { authLimiter } = require("./middleware/rateLimiterMiddleware");
+const { authLimiter, publicWriteLimiter } = require("./middleware/rateLimiterMiddleware");
+app.use(["/api/auth/refresh", "/api/discover/ask"], publicWriteLimiter);
+app.use(require("compression")());
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
 
 // Preserve the exact Cashfree webhook bytes for provider signature verification.
 app.use("/api/payment/webhook", express.raw({ type: "application/json", limit: "1mb" }));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+// Large bodies (base64 images) are accepted only with a valid login token.
+const signedIn = req => {
+  try {
+    return !!require("jsonwebtoken").verify(req.headers.authorization?.split(" ")[1], process.env.JWT_SECRET);
+  } catch { return false; }
+};
+const parsers = limit => [express.json({ limit }), express.urlencoded({ extended: true, limit })];
+const large = parsers('25mb'), small = parsers('1mb');
+[0, 1].forEach(i => app.use((req, res, next) => (signedIn(req) ? large : small)[i](req, res, next)));
 
 app.use((req, res, next) => {
   const sanitize = obj => {
@@ -156,7 +165,7 @@ app.use((req, res, next) => {
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api", (req, res, next) => {
-  console.log(`➡️  ${req.method} ${req.originalUrl}`);
+  console.log(`➡️  ${req.method} ${req.baseUrl}${req.path}`); // no query strings: they can hold personal data
   next();
 });
 

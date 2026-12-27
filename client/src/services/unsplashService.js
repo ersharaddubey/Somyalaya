@@ -34,9 +34,12 @@ export const fetchUnsplashImages = async (query, perPage = 8) => {
   const key = `img:${query}:${perPage}`;
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* no usable cache */ }
+  // Saved results newer than 10 minutes are reused without another request.
+  if (saved?.length && Date.now() - Number(localStorage.getItem(`${key}:at`)) < 10 * 60 * 1000) return saved;
   const fresh = load(query, perPage).then(items => {
     if (items.length) {
-      try { localStorage.setItem(key, JSON.stringify(items)); } catch { /* storage full or blocked */ }
+      try { localStorage.setItem(key, JSON.stringify(items));
+        localStorage.setItem(`${key}:at`, String(Date.now())); } catch { /* storage full or blocked */ }
     }
     return items;
   });

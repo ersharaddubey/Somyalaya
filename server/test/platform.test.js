@@ -129,36 +129,35 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.strictEqual((await call('/api/upload/delete/x', { method: 'DELETE', token: customer })).status, 403);
     });
 
-    await t.test('Pexels covers an Unsplash outage', async () => {
-      process.env.PEXELS_API_KEY = 'test';
-      const stub = global.fetch;
-      global.fetch = async (url, opts) => String(url).startsWith('https://api.pexels.com')
-        ? Response.json({ photos: [{ id: 7, src: { large: 'https://images.pexels.com/a', medium: 'https://images.pexels.com/b' }, photographer: 'P', url: 'https://www.pexels.com/photo/7' }] })
-        : stub(url, opts);
-      down = true;
-      const res = await (await call('/api/unsplash/search?query=study%20nook')).json();
-      assert.strictEqual(res.results[0].source, 'pexels');
-      global.fetch = stub;
-    });
-
-    await t.test('only Indian images are harvested, served first and copied to the CDN', async () => {
+    await t.test('only Indian images are harvested, served first and searchable', async () => {
       const { isIndianText } = require('../utils/indian');
       assert.ok(isIndianText('A haveli in Jaipur') && !isIndianText('A home in Indiana') && !isIndianText('American Indian art'));
       const stub = global.fetch;
-      const photo = (id, alt) => ({ id, alt, src: { large: `https://images.pexels.com/${id}`, medium: `https://images.pexels.com/${id}m` }, photographer: 'P', url: 'https://www.pexels.com' });
-      global.fetch = async (url, opts) => String(url).startsWith('https://api.pexels.com')
-        ? Response.json({ photos: [photo(1, 'Modern loft in Berlin'), photo(2, 'Bedroom in Mumbai')] })
+      const photo = (id, alt_description) => ({ id, alt_description, urls: { regular: `https://images.unsplash.com/${id}`, small: `https://images.unsplash.com/${id}s` }, user: { name: 'P', links: { html: 'https://unsplash.com/@p' } } });
+      global.fetch = async (url, opts) => String(url).startsWith('https://api.unsplash.com')
+        ? Response.json({ results: [photo('a1', 'Modern loft in Berlin'), photo('a2', 'Bedroom in Mumbai')] })
         : stub(url, opts);
-      const { harvest, copyToCdn } = require('../services/imageSearch');
-      down = true;
-      const jobs = [{ query: 'Indian bedroom', category: 'bedroom' }];
-      assert.strictEqual(await harvest(jobs), 1);
-      assert.strictEqual(await copyToCdn(async () => ({ secure_url: 'https://res.cloudinary.com/x/image/upload/2.jpg' })), 1);
-      await harvest(jobs); // a second run must keep the CDN copy
+      const { harvest } = require('../services/imageSearch');
+      assert.strictEqual(await harvest([{ query: 'Indian bedroom', category: 'bedroom' }]), 1);
       clearMemory();
       const res = await (await call('/api/unsplash/search?query=indian%20bedroom%20luxury%20interior&perPage=1')).json();
-      assert.strictEqual(res.results[0].urls.regular, 'https://res.cloudinary.com/x/image/upload/2.jpg');
+      assert.strictEqual(res.results[0].id, 'a2');
+      const found = await (await call('/api/admin/images?q=mumbai&indian=true', { token: admin })).json();
+      assert.strictEqual(found.data.length, 1);
+      assert.ok((await (await call('/api/admin/images/stats', { token: admin })).json()).cache.miss >= 1);
       global.fetch = stub;
+    });
+
+    await t.test('refresh token is hashed, anonymous bodies are limited, projects hide contacts', async () => {
+      const made = await (await call('/api/auth/register', { method: 'POST', body: { name: 'R', email: 'r@t.in', password: 'Passw0rdX' } })).json();
+      const stored = await User.findById(made._id).select('+refreshToken');
+      assert.notStrictEqual(stored.refreshToken, made.refreshToken);
+      assert.strictEqual((await call('/api/auth/refresh', { method: 'POST', body: { refreshToken: made.refreshToken } })).status, 200);
+      assert.strictEqual((await call('/api/contact', { method: 'POST', body: { x: 'a'.repeat(2e6) } })).status, 413);
+      await User.updateOne({ role: 'designer' }, { $push: { portfolio: { title: 'T', slug: 't-1' } } });
+      assert.ok((await (await call('/api/public/projects')).json()).some(p => p.slug === 't-1'));
+      const project = await (await call('/api/public/projects/t-1')).json();
+      assert.ok(project.designer.name && !project.designer.email && !project.designer.phone);
     });
 
     await t.test('public GETs are cacheable only when anonymous', async () => {

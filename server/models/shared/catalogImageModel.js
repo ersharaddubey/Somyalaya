@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 // Permanent image catalog. Unsplash rows store metadata + the hotlink URL only
 // (Unsplash API rules require hotlinking; do not re-host those files).
 const catalogImageSchema = new mongoose.Schema({
-  source: { type: String, enum: ['project', 'licensed', 'unsplash', 'pexels'], required: true },
+  source: { type: String, enum: ['project', 'licensed', 'unsplash'], required: true },
   sourceId: { type: String, required: true },
   url: { type: String, required: true, match: /^https:\/\// },
   thumbUrl: String,
@@ -17,5 +17,7 @@ const catalogImageSchema = new mongoose.Schema({
   status: { type: String, enum: ['approved', 'hidden'], default: 'approved' }
 }, { timestamps: true });
 catalogImageSchema.index({ source: 1, sourceId: 1 }, { unique: true });
+
+catalogImageSchema.index({ status: 1, isIndian: 1, priority: -1, createdAt: -1 });
 
 module.exports = mongoose.model('CatalogImage', catalogImageSchema);

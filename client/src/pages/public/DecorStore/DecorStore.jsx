@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { getProductsApi, getProductFacetsApi } from '../../../api/productApi';
 import SEO from '../../../components/common/SEO';
-import { mediaUrl, optimizeImage } from '../../../utils/media';
+import { mediaUrl, optimizeImage, srcSetFor } from '../../../utils/media';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
@@ -241,6 +241,8 @@ const DecorStore = () => {
                       {product.images?.[0] ? (
                         <img loading="lazy" decoding="async"
                           src={getImageUrl(product.images[0])}
+                          srcSet={srcSetFor(product.images[0], [320, 600, 900])}
+                          sizes="(min-width: 1024px) 25vw, 100vw"
                           alt={product.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />

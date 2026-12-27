@@ -47,6 +47,8 @@ const AdminRoutes = lazy(() => import('./routes/AdminRoutes'));
 const DesignerRoutes = lazy(() => import('./routes/DesignerRoutes'));
 const CityDesigners = lazy(() => import('./pages/public/Explore/CityDesigners'));
 const RegionalGallery = lazy(() => import('./pages/public/Explore/RegionalGallery'));
+const ProjectDetail = lazy(() => import('./pages/public/Projects/ProjectDetail'));
+const Ideas = lazy(() => import('./pages/public/Explore/Ideas'));
 const PrivacyPolicy = lazy(() => import('./pages/Approval/PrivacyPolicy'));
 const TermsAndConditions = lazy(() => import('./pages/Approval/Terms&Conditions'));
 const RefundPolicy = lazy(() => import('./pages/Approval/RefundPolicy'));
@@ -110,6 +112,8 @@ const AppContent = () => {
         
         <Route path="/interior-designers" element={<CityDesigners />} />
         <Route path="/interior-designers/:city" element={<CityDesigners />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/ideas" element={<Ideas />} />
         <Route path="/regional" element={<RegionalGallery />} />
 
         {/* Policy & Static Pages */}

@@ -48,6 +48,7 @@ const Footer = () => {
                 <Link to="/WorkAsFreelancer" className="hover:text-brand transition-colors w-fit">Work As Freelancer</Link>
                 <Link to="/CollaborateWithUs" className="hover:text-brand transition-colors w-fit">Collaborate With Us</Link>
                 <Link to="/interior-designers" className="hover:text-brand transition-colors w-fit">Designers by City</Link>
+                <Link to="/ideas" className="hover:text-brand transition-colors w-fit">Interior Ideas</Link>
                 <Link to="/regional" className="hover:text-brand transition-colors w-fit">Regional Gallery</Link>
                 <Link to="/designer-payout" className="hover:text-brand transition-colors w-fit mt-2 pt-2 border-t border-line">Designer Dashboard</Link>
               </div>
