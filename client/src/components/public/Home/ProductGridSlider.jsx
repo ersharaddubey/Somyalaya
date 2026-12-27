@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { fetchUnsplashImages } from '../../../services/unsplashService';
+import { mediaUrl } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const ProductGridSlider = ({
   sectionTitle,
@@ -54,7 +55,7 @@ const ProductGridSlider = ({
     if (!item) return '';
     if (item.image) {
       if (item.image.startsWith('http://') || item.image.startsWith('https://')) return item.image;
-      return `${BASE_URL}${item.image.startsWith('/') ? item.image : `/${item.image}`}`;
+      return mediaUrl(item.image);
     }
     return item.img || '';
   };

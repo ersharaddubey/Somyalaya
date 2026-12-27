@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import LeadsHeader from './LeadsHeader';
 import LeadsForm from './LeadsForm';
 import LeadsBody from './LeadsBody';
+import authFetch from '../../../utils/authFetch';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 
@@ -23,7 +24,7 @@ const ClientLeads = () => {
   const fetchLeads = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/api/leads`, {
+      const res = await authFetch(`${API_BASE}/api/leads`, {
         headers: authHeaders()
       });
       const data = await res.json();
@@ -38,7 +39,7 @@ const ClientLeads = () => {
   const fetchContactLeads = async () => {
     setLoadingContact(true);
     try {
-      const res = await fetch(`${API_BASE}/api/contact`, {
+      const res = await authFetch(`${API_BASE}/api/contact`, {
         headers: authHeaders()
       });
       const data = await res.json();
@@ -57,7 +58,7 @@ const ClientLeads = () => {
 
   const handleDelete = async id => {
     try {
-      await fetch(`${API_BASE}/api/leads/${id}`, {
+      await authFetch(`${API_BASE}/api/leads/${id}`, {
         method: 'DELETE',
         headers: authHeaders()
       });
@@ -69,7 +70,7 @@ const ClientLeads = () => {
 
   const handleDeleteContactLead = async id => {
     try {
-      await fetch(`${API_BASE}/api/contact/${id}`, {
+      await authFetch(`${API_BASE}/api/contact/${id}`, {
         method: 'DELETE',
         headers: authHeaders()
       });

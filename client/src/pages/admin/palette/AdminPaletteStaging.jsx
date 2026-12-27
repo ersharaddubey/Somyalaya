@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import axios from '../../../api/axios';
 import PaletteHeader from './PaletteHeader';
 import PaletteBody from './PaletteBody';
 import PaletteForm, { PaletteLeftContentForm } from './PaletteForm';
+import { mediaUrl } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const API = {
   getAll: () => axios.get(`${BASE_URL}/api/materials/staging`),
@@ -124,7 +125,7 @@ const AdminPaletteStaging = () => {
       look: item.look || '',
       description: item.description || '',
       file: null,
-      preview: item.image ? `${BASE_URL}${item.image.startsWith('/') ? item.image : '/' + item.image}` : ''
+      preview: item.image ? mediaUrl(item.image) : ''
     });
     setShowForm(true);
   };

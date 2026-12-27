@@ -33,6 +33,7 @@ connectDB()
   .catch(err => console.error("❌ MongoDB connection FAILED:", err.message));
 
 const app = express();
+app.set("trust proxy", 1); // behind Vercel/Render proxy: rate limits need the real client IP
 const server = http.createServer(app);
 
 // 🛠️ Allowed Origins
@@ -159,7 +160,6 @@ app.use("/api", (req, res, next) => {
 // Routes
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
 app.use("/api", require("./routes/index"));
-app.use("/api/products", require("./routes/admin/productRoutes")); 
 app.use("/api/customer", require("./routes/customer/quoteRequestRoutes"));
 app.use("/api/public/portfolio", require("./routes/designer/publicPortfolioRoutes"));
 app.use("/api/public/projects", require("./routes/designer/publicProjectRoutes"));

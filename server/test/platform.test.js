@@ -1,0 +1,102 @@
+// Run with: TEST_MONGODB_URI=mongodb://127.0.0.1:27017/somyalaya_test npm test
+// The database named in the URI is DROPPED. Never point this at real data.
+const test = require('node:test');
+const assert = require('node:assert');
+
+const uri = process.env.TEST_MONGODB_URI;
+
+test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => {
+  assert.match(new URL(uri).pathname, /test/, 'database name must contain "test"');
+  Object.assign(process.env, {
+    VERCEL: '1', MONGODB_URI: uri, JWT_SECRET: 'test-secret', JWT_REFRESH_SECRET: 'test-refresh',
+    UNSPLASH_ACCESS_KEY: 'test', CLOUDINARY_CLOUD_NAME: ''
+  });
+  const realFetch = global.fetch;
+  let upstream = 0, down = false;
+  global.fetch = async (url, opts) => {
+    if (!String(url).startsWith('https://api.unsplash.com')) return realFetch(url, opts);
+    upstream++;
+    if (down) return new Response('rate limited', { status: 403 });
+    return Response.json({ results: [{ id: 'u1', alt_description: 'room', urls: { regular: 'https://images.unsplash.com/a', small: 'https://images.unsplash.com/b' }, user: { name: 'P', links: { html: 'https://unsplash.com/@p' } } }] });
+  };
+
+  const mongoose = require('mongoose');
+  const app = require('../app');
+  await mongoose.connection.asPromise();
+  await mongoose.connection.dropDatabase();
+  const User = require('../models/shared/userModel');
+  await User.init();
+  const jwt = require('jsonwebtoken');
+  const { clearMemory } = require('../services/imageSearch');
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const tokenFor = async role => jwt.sign({ id: (await User.create({ name: role, email: `${role}@t.in`, password: 'Passw0rdX', role, myReferralCode: role }))._id }, 'test-secret');
+  const admin = await tokenFor('admin'), customer = await tokenFor('customer'), designer = await tokenFor('designer');
+  const call = (path, { method = 'GET', token, body, headers = {} } = {}) => realFetch(base + path, {
+    method,
+    headers: { ...headers, ...(token && { Authorization: `Bearer ${token}` }), ...(body && { 'Content-Type': 'application/json' }) },
+    body: body && JSON.stringify(body)
+  });
+
+  try {
+    await t.test('admin routes reject anonymous and non-admin users', async () => {
+      const routes = [
+        ['GET', '/api/contact'], ['DELETE', '/api/contact/x'], ['POST', '/api/blueprints'], ['DELETE', '/api/blueprints/x'],
+        ['POST', '/api/materials/staging'], ['DELETE', '/api/materials/staging/x'], ['POST', '/api/category-content/upsert'],
+        ['GET', '/api/admin/invoices'], ['POST', '/api/admin/invoices/create'], ['GET', '/api/admin/discover/all'],
+        ['GET', '/api/admin/products'], ['POST', '/api/admin/products'], ['GET', '/api/admin/images']
+      ];
+      for (const [method, path] of routes) {
+        assert.strictEqual((await call(path, { method })).status, 401, `${method} ${path}`);
+        assert.strictEqual((await call(path, { method, token: customer })).status, 403, `${method} ${path}`);
+      }
+      assert.strictEqual((await call('/api/products', { method: 'POST' })).status, 404);
+      assert.strictEqual((await call('/api/designer/wallet/work-complete', { method: 'POST' })).status, 401);
+      assert.strictEqual((await call('/api/customer/wallet/register-referral', { method: 'POST', token: customer })).status, 404);
+      assert.strictEqual((await call('/api/contact', { token: admin })).status, 200);
+      assert.strictEqual((await call('/api/admin/products', { token: admin })).status, 200);
+    });
+
+    await t.test('wallet rejects a negative bill', async () => {
+      const res = await call('/api/customer/wallet/checkout', { method: 'POST', token: customer, body: { totalBill: -500 } });
+      assert.strictEqual(res.status, 400);
+    });
+
+    await t.test('replay check does not reject a doubly protected request', async () => {
+      const headers = { 'x-request-nonce': 'n1', 'x-request-timestamp': String(Date.now()) };
+      const first = await call('/api/designer/portfolio', { method: 'POST', token: designer, headers, body: {} });
+      assert.notStrictEqual(first.status, 401);
+      const replay = await call('/api/designer/portfolio', { method: 'POST', token: designer, headers, body: {} });
+      assert.strictEqual(replay.status, 401);
+    });
+
+    await t.test('image search is cached, survives outages and merges own images', async () => {
+      const search = () => call('/api/unsplash/search?query=indian%20living%20room%20interior&perPage=4');
+      const res = await search();
+      assert.strictEqual((await res.json()).results[0].id, 'u1');
+      assert.match(res.headers.get('cache-control'), /s-maxage=3600/);
+      await search();
+      clearMemory();
+      await search();
+      assert.strictEqual(upstream, 1);
+      await mongoose.model('ImageQueryCache').updateMany({}, { fetchedAt: new Date(0) });
+      clearMemory(); down = true;
+      assert.strictEqual((await (await search()).json()).results[0].id, 'u1');
+      const added = await call('/api/admin/images', { method: 'POST', token: admin, body: { source: 'project', url: 'https://res.cloudinary.com/x/image/upload/p.jpg', license: 'own', queries: ['Living Room'], isIndian: true } });
+      assert.strictEqual(added.status, 201);
+      assert.strictEqual((await (await search()).json()).results[0].source, 'project');
+      const failed = await call('/api/unsplash/search?query=nothing');
+      assert.strictEqual(failed.status, 502);
+      assert.strictEqual(failed.headers.get('cache-control'), 'no-store');
+    });
+
+    await t.test('public GETs are cacheable only when anonymous', async () => {
+      assert.match((await call('/api/materials/staging')).headers.get('cache-control'), /s-maxage=60/);
+      assert.strictEqual((await call('/api/materials/staging', { token: admin })).headers.get('cache-control'), 'private, no-store');
+    });
+  } finally {
+    global.fetch = realFetch;
+    server.close();
+    await mongoose.disconnect();
+  }
+});

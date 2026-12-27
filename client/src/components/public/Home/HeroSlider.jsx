@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { optimizeImage } from '../../../utils/media';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const SLIDE_DURATION = 6000;
@@ -110,7 +111,7 @@ const HeroSlider = () => {
               desc: item.alt_description
                 ? `${item.alt_description.charAt(0).toUpperCase()}${item.alt_description.slice(1)}.`
                 : content.desc,
-              image: item.urls?.regular || item.urls?.raw || item.image || '',
+              image: optimizeImage(item.urls?.regular || item.urls?.raw || item.image || '', 1600),
               slug: type === 'default' ? 'minimalist-lounge' : `${type}-design`,
             };
           })

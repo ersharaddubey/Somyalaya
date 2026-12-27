@@ -1,3 +1,4 @@
+import { optimizeImage } from '../utils/media';
 // ✅ Corrected code:
 const BASE_URL = import.meta.env.VITE_API_URL || ''; // Hardcoded localhost remove kar diya
 
@@ -18,7 +19,7 @@ export const fetchUnsplashImages = async (query, perPage = 8) => {
     return data.results.map(img => ({
       _id: img.id,
       title: img.alt_description ? img.alt_description.toUpperCase() : query.toUpperCase(),
-      image: img.urls?.regular || img.urls?.small || '',
+      image: optimizeImage(img.urls?.regular || img.urls?.small || '', 900),
       look: img.tags?.[0]?.title || 'Premium Finish',
       subCategory: query,
       description: `Curated interior imagery for ${query}. Photo by ${img.user?.name || 'Unknown'}.`

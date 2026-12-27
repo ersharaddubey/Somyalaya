@@ -1,10 +1,11 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
+import { mediaUrl, optimizeImage } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const getImageUrl = item => {
   if (!item?.image) return 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800';
-  if (item.image.startsWith('http')) return item.image;
-  return `${BASE_URL}${item.image.startsWith('/') ? item.image : `/${item.image}`}`;
+  if (item.image.startsWith('http')) return optimizeImage(item.image);
+  return mediaUrl(item.image);
 };
 export const MaterialCard = ({
   item,

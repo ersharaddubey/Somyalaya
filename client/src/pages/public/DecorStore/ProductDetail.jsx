@@ -4,12 +4,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getProductBySlugApi } from '../../../api/productApi';
 import { addItemToCart } from '../../../redux/cartSlice';
 import SEO from '../../../components/common/SEO';
+import { mediaUrl, optimizeImage } from '../../../utils/media';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const getImageUrl = imgPath => {
   if (!imgPath) return '';
-  if (imgPath.startsWith('http')) return imgPath;
-  return `${BASE_URL}${imgPath.startsWith('/') ? imgPath : `/${imgPath}`}`;
+  if (imgPath.startsWith('http')) return optimizeImage(imgPath);
+  return mediaUrl(imgPath);
 };
 
 const AccordionRow = ({ title, icon, children }) => {

@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import axios from 'axios';
+import axios from '../../api/axios';
 
 const BulkImport = () => {
   const [file, setFile] = useState(null);
@@ -63,7 +63,7 @@ const BulkImport = () => {
     setMessage({ type: '', text: '', details: null });
 
     try {
-      const response = await axios.post('http://localhost:5001/api/products/bulk-import', formData, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/admin/products/bulk-import`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

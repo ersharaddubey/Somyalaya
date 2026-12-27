@@ -1,3 +1,4 @@
+const { handleRegistrationReferral } = require('../wallet/walletController');
 const {
   logSecurityEvent
 } = require("../../utils/securityLogger");
@@ -125,18 +126,8 @@ const register = async (req, res) => {
     const { accessToken, refreshToken } = await issueTokens(user);
     if (referredBy) {
       try {
-        await fetch(`${process.env.WALLET_API_URL || process.env.SERVER_URL || 'http://localhost:5001'}/api/customer/wallet/register-referral`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`
-          },
-          body: JSON.stringify({
-            referralCode,
-            refereeId: user._id,
-            refereeRole: 'CUSTOMER'
-          })
-        });
+        const sink = { status() { return this; }, json() { return this; } };
+        await handleRegistrationReferral({ body: { referralCode: referralCode.trim(), refereeId: user._id, refereeRole: 'CUSTOMER' } }, sink);
       } catch (e) {
         console.log('Referral trigger failed:', e.message);
       }

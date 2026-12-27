@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
+import axios from '../../../api/axios';
 import AdminLayout from '../../../layouts/AdminLayout';
 import DashboardHome from '../../admin/dashboard/DashboardHome';
 import CreateConcept from '../../admin/concept/CreateConcept';
@@ -8,6 +8,7 @@ import ClientLeads from '../../admin/leads/ClientLeads';
 import AdminSlider from '../../admin/slider/AdminSlider';
 import AdminBlueprint from '../../admin/blueprint/AdminBlueprint';
 import AdminPaletteStaging from "../../admin/palette/AdminPaletteStaging";
+import { mediaUrl, optimizeImage } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const SLIDER_CATEGORIES = ['Living', 'Organisation', 'Materiality', 'Details'];
 const Admin = () => {
@@ -27,8 +28,8 @@ const Admin = () => {
   const [editId, setEditId] = useState(null);
   const getImageUrl = imagePath => {
     if (!imagePath) return '';
-    if (imagePath.startsWith('http')) return imagePath;
-    return `${BASE_URL}${imagePath.startsWith('/') ? imagePath : `/${imagePath}`}`;
+    if (imagePath.startsWith('http')) return optimizeImage(imagePath);
+    return mediaUrl(imagePath);
   };
   const fetchItems = useCallback(async () => {
     try {

@@ -3,6 +3,7 @@ router.use('/admin/invoices', require('./admin/invoiceRoutes'));
 router.use('/admin/appointments', require('./admin/appointmentRoutes'));
 router.use('/admin/quote-requests', require('./admin/quoteRequestRoutes'));
 router.use('/admin/discover', require('./admin/discoverAdminRoutes'));
+router.use('/admin/images', require('./admin/imageCatalogRoutes'));
 router.use('/admin', require('./admin/adminRoutes'));
 router.use('/public/designers', require('./designer/publicDesignerRoutes'));
 router.use('/auth', require('./shared/authRoutes'));

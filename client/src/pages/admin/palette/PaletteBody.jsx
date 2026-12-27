@@ -1,10 +1,11 @@
 import React from 'react';
 import { Layers, Loader2, Edit2, Trash2 } from 'lucide-react';
+import { mediaUrl } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const SUB_CATEGORIES = ['MODULAR KITCHEN', 'MASTER BEDROOM', 'LIVING ROOM', 'BATHROOM', 'DINING ROOM', 'GUEST BEDROOM', 'KIDS BEDROOM', 'WARDROBE', 'CROCKERY UNITS', 'HOME BAR', 'KITCHEN SINKS', 'SPACE SAVING', 'HOME OFFICE', 'FOYER', 'WALL DECOR', 'WALL PAINT', 'WALLPAPER', 'FLOORING', 'TILES', 'FALSE CEILING', 'TV UNIT', 'POOJA ROOM', 'STUDY ROOM', 'WINDOW', 'DOOR', 'STAIRCASE', 'BALCONY'];
 const getImageUrl = item => {
   if (!item?.image) return 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop';
-  return `${BASE_URL}${item.image.startsWith('/') ? item.image : '/' + item.image}`;
+  return mediaUrl(item.image);
 };
 const PaletteBody = ({
   filteredMaterials,

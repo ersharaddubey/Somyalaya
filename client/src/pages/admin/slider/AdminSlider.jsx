@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import axios from '../../../api/axios';
 import SliderHeader from './SliderHeader';
 import SliderBody from './SliderBody';
 import SliderForm from './SliderForm';

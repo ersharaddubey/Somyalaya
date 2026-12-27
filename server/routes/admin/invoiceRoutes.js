@@ -1,5 +1,7 @@
 const express = require("express");
 const router = express.Router();
+const { protect, isAdmin } = require('../../middleware/authMiddleware');
+router.use(protect, isAdmin);
 const Invoice = require('../../models/customer/invoiceModel');
 const Project = require('../../models/shared/projectModel');
 router.get("/projects", async (req, res) => {

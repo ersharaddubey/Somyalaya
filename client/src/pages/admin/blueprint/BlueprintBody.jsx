@@ -1,10 +1,11 @@
 import React from 'react';
 import { Edit3, Trash2, Loader2 } from 'lucide-react';
+import { mediaUrl, optimizeImage } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const getImageUrl = imgPath => {
   if (!imgPath) return '';
-  if (imgPath.startsWith('http')) return imgPath;
-  return `${BASE_URL}${imgPath.startsWith('/') ? imgPath : `/${imgPath}`}`;
+  if (imgPath.startsWith('http')) return optimizeImage(imgPath);
+  return mediaUrl(imgPath);
 };
 const BlueprintBody = ({
   designs,

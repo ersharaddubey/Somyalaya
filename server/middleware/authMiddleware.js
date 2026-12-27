@@ -14,7 +14,8 @@ const protect = async (req, res, next) => {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       // Optional basic replay protection for non-GET requests
-      if (req.method !== "GET") {
+      if (req.method !== "GET" && !req.nonceChecked) {
+        req.nonceChecked = true;
         const nonce = req.headers["x-request-nonce"];
         const timestamp = req.headers["x-request-timestamp"];
 
@@ -36,7 +37,7 @@ const protect = async (req, res, next) => {
           }
 
           usedNonces.add(nonceKey);
-          setTimeout(() => usedNonces.delete(nonceKey), NONCE_TTL_MS);
+          setTimeout(() => usedNonces.delete(nonceKey), NONCE_TTL_MS).unref();
         }
       }
 

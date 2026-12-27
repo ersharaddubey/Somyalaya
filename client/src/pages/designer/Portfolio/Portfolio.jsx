@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { CATEGORIES_DATA, EMPTY_FORM, parseServices } from './portfolioData';
 import PortfolioForm from './PortfolioForm';
 import PortfolioCard from './PortfolioCard';
+import { optimizeImage } from '../../../utils/media';
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 export default function Portfolio() {
   const [portfolio, setPortfolio] = useState([]);
@@ -41,7 +42,7 @@ export default function Portfolio() {
   };
   const imgSrc = url => {
     if (!url) return '';
-    return url.startsWith('http') ? url : `${BASE}${url}`;
+    return url.startsWith('http') ? optimizeImage(url) : `${BASE}${url}`;
   };
   const fetchPortfolio = async () => {
     try {

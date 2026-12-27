@@ -4,9 +4,11 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "node --test",
+    "test": "node test/platform.test.js",
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js"
   },
   "keywords": [],
   "author": "",
@@ -26,7 +28,7 @@
     "mongoose": "^9.6.3",
     "multer": "^2.2.0",
     "multer-storage-cloudinary": "^4.0.0",
-    "nodemailer": "^9.0.3",
+    "nodemailer": "^11.4.0",
     "razorpay": "^2.9.6",
     "socket.io": "^4.8.3"
   },

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { optimizeImage } from '../../utils/media';
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const SLUG_TO_NAME = {
   'kitchen-design': 'Kitchen Design',
@@ -48,7 +49,7 @@ const SLUG_TO_NAME = {
 const fromSlug = slug => SLUG_TO_NAME[slug] || slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const imgSrc = url => {
   if (!url) return null;
-  return url.startsWith('http') ? url : `${BASE}${url}`;
+  return url.startsWith('http') ? optimizeImage(url) : `${BASE}${url}`;
 };
 const Shimmer = ({
   className

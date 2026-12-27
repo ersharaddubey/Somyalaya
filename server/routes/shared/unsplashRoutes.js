@@ -1,36 +1,20 @@
 const router = require('express').Router();
-const axios = require('axios');
-router.get('/search', async (req, res) => {
+const { searchImages } = require('../../services/imageSearch');
+const { publicCache } = require('../../middleware/cacheMiddleware');
+const { imageSearchLimiter } = require('../../middleware/rateLimiterMiddleware');
+
+router.get('/search', imageSearchLimiter, publicCache(3600), async (req, res) => {
+  const { query, perPage } = req.query;
+  if (typeof query !== 'string' || !query.trim()) {
+    return res.status(400).json({ success: false, message: 'Query is required' });
+  }
   try {
-    const {
-      query,
-      perPage = 8
-    } = req.query;
-    if (!query) {
-      return res.status(400).json({
-        success: false,
-        message: 'Query is required'
-      });
-    }
-    const response = await axios.get('https://api.unsplash.com/search/photos', {
-      params: {
-        query,
-        per_page: perPage
-      },
-      headers: {
-        Authorization: `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}`
-      }
-    });
-    return res.json({
-      success: true,
-      results: response.data.results
-    });
+    return res.json({ success: true, results: await searchImages(query, perPage) });
   } catch (err) {
-    console.error('Unsplash API error:', err.response?.data || err.message);
-    return res.status(500).json({
-      success: false,
-      message: 'Failed to fetch images from Unsplash'
-    });
+    console.error('Image search error:', err.message);
+    res.set('Cache-Control', 'no-store');
+    return res.status(502).json({ success: false, message: 'Failed to fetch images' });
   }
 });
+
 module.exports = router;

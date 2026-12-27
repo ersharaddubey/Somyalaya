@@ -115,7 +115,7 @@ const AppContent = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/network" element={<Network />} />
-        <Route path="/admin-info" element={<AdminInfo />} />
+        <Route path="/admin-info" element={<ProtectedRoute role="admin"><AdminInfo /></ProtectedRoute>} />
         
         {/* Design Tools & Catalog */}
         <Route path="/blueprint" element={<Blueprint />} />

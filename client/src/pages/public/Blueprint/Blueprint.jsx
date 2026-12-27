@@ -6,6 +6,7 @@ import { fetchUnsplashImages } from '../../../services/unsplashService';
 import LeadGeneration from '../.././../components/common/LeadGeneration';
 import SEO from '../../../components/common/SEO';
 import FAQAccordion from '../../../components/common/FAQAccordion';
+import { mediaUrl } from '../../../utils/media';
 
 // Draft FAQ copy — review/edit answers before publishing.
 const BLUEPRINT_FAQ = [
@@ -255,7 +256,7 @@ export default function GalleryWithDetails() {
         const filtered = config.apiCategory ? allBlueprints.filter(b => b.category?.toLowerCase() === config.apiCategory.toLowerCase()) : allBlueprints;
         const adminItems = filtered.map(b => ({
           id: b._id,
-          image: b.image ? `${API_BASE}${b.image}` : null,
+          image: b.image ? mediaUrl(b.image) : null,
           title: b.title || 'Untitled',
           description: b.description || 'Premium interior design solution.',
           subCategory: b.category || 'Interior Design',

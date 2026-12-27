@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import authFetch from '../../../utils/authFetch';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const AdminInvoices = () => {
   const [invoices, setInvoices] = useState([]);
@@ -25,7 +26,7 @@ const AdminInvoices = () => {
   const loadAllPlatformInvoices = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`${BASE_URL}/api/admin/invoices`, {
+      const res = await authFetch(`${BASE_URL}/api/admin/invoices`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -39,7 +40,7 @@ const AdminInvoices = () => {
   const loadProjects = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`${BASE_URL}/api/admin/invoices/projects`, {
+      const res = await authFetch(`${BASE_URL}/api/admin/invoices/projects`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -78,7 +79,7 @@ const AdminInvoices = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`${BASE_URL}/api/admin/invoices/create`, {
+      const res = await authFetch(`${BASE_URL}/api/admin/invoices/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
