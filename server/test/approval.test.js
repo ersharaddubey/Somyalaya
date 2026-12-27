@@ -87,6 +87,18 @@ test('approval flows with dummy data', { skip: !uri && 'set TEST_MONGODB_URI' },
       [item] = await edit([{ ...faqs[0], answer: 'Changed' }]);
       assert.strictEqual(item.faqs[0].isApproved, false, 'edited FAQ stayed approved');
     });
+
+    await t.test('profile photo is stored as a URL and the directory stays light', async () => {
+      const { cloudinary } = require('../config/cloudinary');
+      cloudinary.uploader.upload = async () => ({ secure_url: 'https://res.cloudinary.com/x/image/upload/a.jpg' });
+      process.env.CLOUDINARY_CLOUD_NAME = 'x';
+      const saved = await call(designer, 'PUT', '/designer/profile', { avatar: 'data:image/png;base64,AAAA' });
+      assert.strictEqual(saved.profileImage, 'https://res.cloudinary.com/x/image/upload/a.jpg');
+      await call(designer, 'POST', '/designer/portfolio', { title: 'Two', category: 'Kitchen', services: 'Modular', galleryUrls: ['/a.jpg', '/b.jpg'] });
+      const card = (await call(admin, 'GET', '/public/designers')).find(d => d._id === designer.id);
+      assert.strictEqual(card.portfolio.flatMap(p => p.galleryUrls).length, 0);
+      assert.ok(card.portfolio.some(p => p.services === 'Modular'));
+    });
   } finally {
     server.close();
     await mongoose.disconnect();

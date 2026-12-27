@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
+import withMotion from '../../../components/common/withMotion';
 import { CheckCircle, CreditCard, Star, X, ArrowRight, Calendar, Receipt, Loader2 } from 'lucide-react';
 import { fetchUnsplashImages } from '../../../services/unsplashService';
-import LeadGeneration from '../.././../components/common/LeadGeneration';
+import LeadGeneration from '../../../components/common/LeadGenerationLazy';
 import SEO from '../../../components/common/SEO';
 import FAQAccordion from '../../../components/common/FAQAccordion';
 import { mediaUrl } from '../../../utils/media';
@@ -174,7 +175,7 @@ const Backdrop = ({
   onClick,
   children,
   zClass = 'z-50'
-}) => <motion.div initial={{
+}) => <m.div initial={{
   opacity: 0
 }} animate={{
   opacity: 1
@@ -182,8 +183,8 @@ const Backdrop = ({
   opacity: 0
 }} onClick={onClick} className={`fixed inset-0 bg-ink/60 ${zClass} flex items-center justify-center p-4  `}>
     {children}
-  </motion.div>;
-export default function GalleryWithDetails() {
+  </m.div>;
+function GalleryWithDetails() {
   const {
     slug
   } = useParams();
@@ -410,7 +411,7 @@ export default function GalleryWithDetails() {
         
         <AnimatePresence>
           {selectedDesign && <Backdrop onClick={() => setSelectedDesign(null)} zClass="z-[60]">
-              <motion.div initial={{
+              <m.div initial={{
             scale: 0.92,
             opacity: 0,
             y: 24
@@ -492,14 +493,14 @@ export default function GalleryWithDetails() {
                     Get Free Quote
                   </button>
                 </div>
-              </motion.div>
+              </m.div>
             </Backdrop>}
         </AnimatePresence>
 
         
         <AnimatePresence>
           {showConsultModal && <Backdrop onClick={handleConsultClose} zClass="z-[70]">
-              <motion.div initial={{
+              <m.div initial={{
             scale: 0.92,
             opacity: 0,
             y: 20
@@ -521,7 +522,7 @@ export default function GalleryWithDetails() {
                 </button>
 
                 {consultSubmitted ? <div className="flex flex-col items-center justify-center py-16 px-8 text-center">
-                    <motion.div initial={{
+                    <m.div initial={{
                 scale: 0
               }} animate={{
                 scale: 1
@@ -531,7 +532,7 @@ export default function GalleryWithDetails() {
                 stiffness: 260
               }}>
                       <CheckCircle size={56} className="mb-4" />
-                    </motion.div>
+                    </m.div>
                     <h3 className="text-3xl font-semibold mb-2">Thank You!</h3>
                     <p className="text-sm leading-relaxed">Our designer will call you within 24 hours.</p>
                     <button onClick={handleConsultClose} className="mt-8 px-8 py-3 bg-surface text-[11px] font-bold uppercase tracking-[0.2em] rounded-full border bg-surface transition-all ">
@@ -588,7 +589,7 @@ export default function GalleryWithDetails() {
                       <span className="cursor-pointer hover:underline">terms and conditions</span>
                     </p>
                   </div>}
-              </motion.div>
+              </m.div>
             </Backdrop>}
         </AnimatePresence>
 
@@ -599,3 +600,5 @@ export default function GalleryWithDetails() {
       <LeadGeneration isOpen={showQuoteModal} onClose={() => setShowQuoteModal(false)} source={`Quote — ${config.title}`} />
     </>;
 }
+
+export default withMotion(GalleryWithDetails);
