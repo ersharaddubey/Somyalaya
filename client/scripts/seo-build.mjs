@@ -45,7 +45,8 @@ async function dynamicPaths(endpoint, toPath) {
 const paths = [
   ...Object.keys(routes),
   ...await dynamicPaths('/api/products', p => p.slug && `/decor-store/${encodeURIComponent(p.slug)}`),
-  ...await dynamicPaths('/api/public/designers', d => d._id && `/designers/${d._id}`)
+  ...await dynamicPaths('/api/public/designers', d => d._id && `/designers/${d._id}`),
+  ...await dynamicPaths('/api/public/projects', p => p.slug && `/projects/${encodeURIComponent(p.slug)}`)
 ];
 await fs.writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

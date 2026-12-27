@@ -11,13 +11,16 @@ export default function ImageCatalog() {
   const [file, setFile] = useState(null);
   const [page, setPage] = useState(1);
   const [version, setVersion] = useState(0);
+  const [filters, setFilters] = useState({ q: '', status: '', indian: '' });
+  const [stats, setStats] = useState(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const fail = err => setNote(err.response?.data?.message || err.response?.data?.error || 'Request failed. Try again.');
 
   useEffect(() => {
-    API.get('/admin/images', { params: { page } }).then(r => setImages(r.data.data)).catch(fail);
-  }, [page, version]);
+    API.get('/admin/images', { params: { page, ...filters } }).then(r => setImages(r.data.data)).catch(fail);
+  }, [page, version, filters]);
+  useEffect(() => { API.get('/admin/images/stats').then(r => setStats(r.data)).catch(fail); }, [version]);
 
   const add = async e => {
     e.preventDefault();
@@ -39,6 +42,12 @@ export default function ImageCatalog() {
   };
   const toggle = img => API.patch(`/admin/images/${img._id}`, { status: img.status === 'hidden' ? 'approved' : 'hidden' })
     .then(() => setVersion(v => v + 1)).catch(fail);
+  const update = (img, body) => API.patch(`/admin/images/${img._id}`, body).then(() => setVersion(v => v + 1)).catch(fail);
+  const editTags = img => {
+    const tags = window.prompt('Search tags, comma separated', img.queries.join(', '));
+    if (tags !== null) update(img, { queries: tags.split(',') });
+  };
+  const filter = key => e => { setFilters({ ...filters, [key]: e.target.value }); setPage(1); };
   const set = key => e => setForm({ ...form, [key]: e.target.value });
 
   return <div className="space-y-6">
@@ -55,12 +64,20 @@ export default function ImageCatalog() {
       <label className="text-sm flex items-center gap-2"><input type="checkbox" checked={form.isIndian} onChange={e => setForm({ ...form, isIndian: e.target.checked })} /> Indian interior</label>
       <button disabled={busy} className="sy-button-primary px-5 py-2.5 text-xs">{busy ? 'Adding…' : 'Add image'}</button>
     </form>
+    {stats && <p className="text-sm">{stats.total} images, {stats.indian} Indian, {stats.hidden} hidden. Cache since restart: {stats.cache.memoryHit} memory hits, {stats.cache.dbHit} database hits, {stats.cache.miss} misses. Last daily fetch: {stats.runs[0] ? `${new Date(stats.runs[0].createdAt).toLocaleString('en-IN')} (${stats.runs[0].stored} images)` : 'never'}.</p>}
+    <div className="flex flex-wrap gap-2">
+      <input type="search" className={field} placeholder="Search tags or description" aria-label="Search images" value={filters.q} onChange={filter('q')} />
+      <select className={field} aria-label="Visibility" value={filters.status} onChange={filter('status')}><option value="">All</option><option value="approved">Visible</option><option value="hidden">Hidden</option></select>
+      <select className={field} aria-label="Indian" value={filters.indian} onChange={filter('indian')}><option value="">Indian and other</option><option value="true">Indian</option><option value="false">Not marked Indian</option></select>
+    </div>
     {note && <p role="status">{note}</p>}
     <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
       {images.map(img => <li key={img._id} className="bg-surface border rounded-xl overflow-hidden">
         <img src={optimizeImage(img.thumbUrl || img.url, 400)} alt={img.alt} loading="lazy" className={`w-full aspect-[4/3] object-cover ${img.status === 'hidden' ? 'opacity-30' : ''}`} />
-        <div className="p-2 flex justify-between items-center gap-2 text-xs">
+        <div className="p-2 flex flex-wrap justify-between items-center gap-2 text-xs">
           <span>{img.source}</span>
+          <button onClick={() => update(img, { isIndian: !img.isIndian })} className="underline">{img.isIndian ? 'Indian ✓' : 'Mark Indian'}</button>
+          <button onClick={() => editTags(img)} className="underline">Tags</button>
           <button onClick={() => toggle(img)} className="underline">{img.status === 'hidden' ? 'Show' : 'Hide'}</button>
         </div>
       </li>)}

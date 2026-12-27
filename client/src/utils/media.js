@@ -15,13 +15,6 @@ export const optimizeImage = (url, width = 1200) => {
     next.searchParams.set('auto', 'format');
     return next.toString();
   }
-  if (url.startsWith('https://images.pexels.com/')) {
-    const next = new URL(url);
-    next.searchParams.delete('h');
-    next.searchParams.set('w', String(width));
-    next.searchParams.set('auto', 'compress');
-    return next.toString();
-  }
   return url;
 };
 
@@ -31,3 +24,9 @@ export const mediaUrl = (path, width) => {
   if (/^(https?:|data:|blob:)/.test(path)) return optimizeImage(path, width);
   return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
 };
+
+// Lets the browser pick a size that fits the screen (Cloudinary and Unsplash only).
+export const srcSetFor = (url, widths = [480, 800, 1200, 1600]) =>
+  url && /res\.cloudinary\.com|images\.unsplash\.com/.test(url) && !url.includes('/upload/f_auto')
+    ? widths.map(w => `${optimizeImage(url, w)} ${w}w`).join(', ')
+    : undefined;

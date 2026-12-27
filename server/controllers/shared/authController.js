@@ -57,12 +57,14 @@ const isStrongPassword = password => {
   }
   return hasUpper && hasLower && hasDigit;
 };
+// Only a hash is stored, so a database leak does not expose usable sessions.
+const hashToken = t => crypto.createHash("sha256").update(String(t)).digest("hex");
 const MAX_ATTEMPTS = 5;
 const LOCK_TIME = 15 * 60 * 1000;
 const issueTokens = async user => {
   const accessToken = generateAccessToken(user._id);
   const refreshToken = generateRefreshToken(user._id);
-  user.refreshToken = refreshToken;
+  user.refreshToken = hashToken(refreshToken);
   await user.save({
     validateBeforeSave: false
   });
@@ -237,14 +239,14 @@ const refreshAccessToken = async (req, res) => {
       });
     }
     const user = await User.findById(decoded.id).select("+refreshToken");
-    if (!user || user.refreshToken !== refreshToken) {
+    if (!user || user.isActive === false || user.refreshToken !== hashToken(refreshToken)) {
       return res.status(401).json({
         message: "Refresh token invalid hai, dobara login karo"
       });
     }
     const newAccessToken = generateAccessToken(user._id);
     const newRefreshToken = generateRefreshToken(user._id);
-    user.refreshToken = newRefreshToken;
+    user.refreshToken = hashToken(newRefreshToken);
     await user.save({
       validateBeforeSave: false
     });

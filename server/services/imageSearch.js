@@ -6,7 +6,9 @@ const { isIndianText } = require('../utils/indian');
 
 const DAY = 24 * 60 * 60 * 1000;
 const MEMORY_TTL = 10 * 60 * 1000;
-const MEMORY_MAX = 200;
+const MEMORY_MAX = Number(process.env.IMAGE_CACHE_MAX) || 200;
+// Per server instance, reset on restart.
+const stats = { memoryHit: 0, dbHit: 0, miss: 0 };
 const memory = new Map();
 const inFlight = new Map();
 
@@ -44,39 +46,7 @@ async function fetchUnsplash(query, perPage) {
   return (data.results || []).map(fromUnsplash);
 }
 
-async function fetchPexels(query, perPage) {
-  const params = new URLSearchParams({ query, per_page: String(perPage) });
-  const res = await fetch(`https://api.pexels.com/v1/search?${params}`, {
-    headers: { Authorization: process.env.PEXELS_API_KEY },
-    signal: AbortSignal.timeout(8000)
-  });
-  if (!res.ok) throw new Error(`Pexels returned ${res.status}`);
-  const data = await res.json();
-  return (data.photos || []).map(p => ({
-    source: 'pexels',
-    sourceId: `pexels-${p.id}`,
-    url: p.src.large,
-    thumbUrl: p.src.medium,
-    alt: p.alt || '',
-    creditName: `${p.photographer} (Pexels)`,
-    creditUrl: p.url,
-    isIndian: isIndianText(p.alt)
-  }));
-}
-
-// Unsplash first; Pexels covers quota errors, outages and empty results.
-async function fetchStock(query, perPage) {
-  if (!process.env.PEXELS_API_KEY) return fetchUnsplash(query, perPage);
-  try {
-    const found = await fetchUnsplash(query, perPage);
-    if (found.length) return found;
-  } catch (err) {
-    console.warn('Unsplash failed, trying Pexels:', err.message);
-  }
-  return fetchPexels(query, perPage);
-}
-
-const STOCK = ['unsplash', 'pexels'];
+const STOCK = ['unsplash'];
 
 // Served without waiting for stock APIs: our own images, then stored Indian stock.
 // A tag such as "living room" matches the search "indian living room luxury interior".
@@ -107,7 +77,7 @@ async function byIds(ids) {
 }
 
 async function load(key, perPage) {
-  if (!dbReady()) return (await fetchStock(key, perPage)).map(toResult);
+  if (!dbReady()) return (await fetchUnsplash(key, perPage)).map(toResult);
 
   const own = await curated(key, perPage);
   if (own.length >= perPage) return own.map(toResult);
@@ -116,10 +86,12 @@ async function load(key, perPage) {
   const cached = await QueryCache.findOne({ key: cacheKey }).lean();
   let stock;
   if (cached && Date.now() - cached.fetchedAt < DAY) {
+    stats.dbHit++;
     stock = await byIds(cached.sourceIds);
   } else {
+    stats.miss++;
     try {
-      const fresh = await fetchStock(key, perPage);
+      const fresh = await fetchUnsplash(key, perPage);
       await save(fresh, [key]);
       const ids = fresh.map(i => i.sourceId);
       await QueryCache.updateOne({ key: cacheKey }, { sourceIds: ids, fetchedAt: new Date() }, { upsert: true });
@@ -141,7 +113,13 @@ async function searchImages(query, perPage = 8) {
   const size = Math.min(30, Math.max(1, parseInt(perPage, 10) || 8));
   const memoKey = `${key}|${size}`;
   const hit = memory.get(memoKey);
-  if (hit && hit.expires > Date.now()) return hit.results;
+  if (hit && hit.expires > Date.now()) {
+    stats.memoryHit++;
+    memory.delete(memoKey); // re-insert so the least recently used entry is evicted first
+    memory.set(memoKey, hit);
+    return hit.results;
+  }
+  memory.delete(memoKey);
   if (!inFlight.has(memoKey)) {
     inFlight.set(memoKey, load(key, size).then(results => {
       if (memory.size >= MEMORY_MAX) memory.delete(memory.keys().next().value);
@@ -157,9 +135,7 @@ async function harvest(jobs) {
   let stored = 0;
   for (const { query, category } of jobs) {
     try {
-      const found = [];
-      if (process.env.UNSPLASH_ACCESS_KEY) found.push(...await fetchUnsplash(query, 30).catch(() => []));
-      if (process.env.PEXELS_API_KEY) found.push(...await fetchPexels(query, 30).catch(() => []));
+      const found = await fetchUnsplash(query, 30);
       const indian = found.filter(i => i.isIndian);
       await save(indian, [category, 'luxury interior design']);
       stored += indian.length;
@@ -170,21 +146,4 @@ async function harvest(jobs) {
   return stored;
 }
 
-// Copies Indian Pexels photos to our Cloudinary CDN. Unsplash files stay on
-// Unsplash's CDN because its API rules require hotlinking.
-async function copyToCdn(upload, limit = 50) {
-  const rows = await CatalogImage.find({ source: 'pexels', isIndian: true, url: /^https:\/\/images\.pexels\.com/ }).limit(limit);
-  let copied = 0;
-  for (const row of rows) {
-    try {
-      const { secure_url } = await upload(row.url, { folder: 'somyalaya/indian', public_id: row.sourceId, overwrite: false });
-      await CatalogImage.updateOne({ _id: row._id }, { url: secure_url, thumbUrl: secure_url });
-      copied++;
-    } catch (err) {
-      console.warn('CDN copy failed:', row.sourceId, err.message);
-    }
-  }
-  return copied;
-}
-
-module.exports = { harvest, copyToCdn, searchImages, normalize, clearMemory: () => memory.clear() };
+module.exports = { harvest, stats, searchImages, normalize, clearMemory: () => memory.clear() };

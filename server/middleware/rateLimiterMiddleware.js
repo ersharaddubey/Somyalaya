@@ -52,7 +52,9 @@ const leadSubmissionLimiter = rateLimit({
   }
 });
 const imageSearchLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false, message: { error: "Too many image requests." } });
+const publicWriteLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false, message: { error: "Too many requests. Try again later." } });
 module.exports = {
+  publicWriteLimiter,
   imageSearchLimiter,
   authLimiter,
   uploadLimiter,

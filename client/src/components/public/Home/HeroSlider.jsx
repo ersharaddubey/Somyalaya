@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { optimizeImage } from '../../../utils/media';
+import { optimizeImage, srcSetFor } from '../../../utils/media';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const SLIDE_DURATION = 6000;
@@ -172,7 +172,10 @@ const HeroSlider = () => {
             aria-hidden={idx !== activeSlide}
           >
             <img
-              src={slide.image}
+              src={optimizeImage(slide.image, 1600)}
+              srcSet={srcSetFor(slide.image)}
+              sizes="100vw"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
               alt={slide.title}
               className={`w-full h-full object-cover ${
                 idx === activeSlide ? 'sy-hero-image-enter' : ''
