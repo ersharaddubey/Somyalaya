@@ -49,7 +49,11 @@ export default function DesignerProfile() {
     title: ''
   });
   useEffect(() => {
-    fetch(`${API_BASE}/api/public/designers/${id}`).then(r => r.json()).then(d => {
+    fetch(`${API_BASE}/api/public/designers/${id}`).then(r => {
+      // An error reply must not be rendered as a designer with no posts
+      if (!r.ok) throw new Error(`Designer request failed: ${r.status}`);
+      return r.json();
+    }).then(d => {
       setDesigner(d);
       setLoading(false);
       if (d?.portfolio) {
