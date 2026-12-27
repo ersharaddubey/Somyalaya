@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Share2, MapPin, Award } from 'lucide-react';
+import VerifiedBadge from '../../../../common/VerifiedBadge';
 import DesignerBannerTiles from './DesignerBannerTiles';
 
 export default function DesignerHeader({
@@ -48,7 +49,7 @@ export default function DesignerHeader({
 
         <div className="w-full sm:w-auto mt-2 sm:mt-0 pl-0 sm:pl-28">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">{designer?.name}</h1>
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">{designer?.name}{designer?.isVerified && <VerifiedBadge />}</h1>
             {designer?.experience && (
               <span className="text-[9px] font-bold px-2 py-0.5 rounded-md flex items-center gap-1 uppercase tracking-widest shadow-xs">
                 <Award size={10} className="" />

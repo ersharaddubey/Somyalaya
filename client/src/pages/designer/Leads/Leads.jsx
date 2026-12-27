@@ -24,7 +24,8 @@ export default function Leads() {
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-semibold">{p.name}</h3>
-                  <p className="text-sm mt-1">{p.description}</p>
+                  <p className="text-sm mt-1">{p.message || p.description}</p>
+                  {p.phone && <p className="text-sm mt-1"><a className="underline" href={`tel:${p.phone}`}>{p.phone}</a> {p.email}</p>}
                   <div className="flex gap-4 mt-2">
                     {p.customer?.name && <span className="text-xs">👤 {p.customer.name}</span>}
                     {p.customer?.city && <span className="text-xs">📍 {p.customer.city}</span>}

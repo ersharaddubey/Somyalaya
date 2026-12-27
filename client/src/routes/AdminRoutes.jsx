@@ -14,6 +14,7 @@ import AdminDiscover from '../pages/admin/discover/AdminDiscover';
 import AdminWallets from '../pages/admin/wallets/AdminWallets';
 import AdminProducts from '../pages/admin/products/AdminProducts';
 import AdminOrders from '../pages/admin/products/AdminOrders';
+import DesignerModeration from '../pages/admin/designers/DesignerModeration';
 import BulkImport from '../pages/admin/BulkImport'; 
 
 export default function AdminRoutes() {
@@ -53,6 +54,8 @@ export default function AdminRoutes() {
         return <QuotationApprovals />;
       
       // 2. Naya case add kiya bulk import render karne ke liye
+      case 'designer-moderation':
+        return <DesignerModeration />;
       case 'bulk-import':
         return <BulkImport />;
         

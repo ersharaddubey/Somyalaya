@@ -69,6 +69,11 @@ const NAV_ITEMS = [{
   match: s => s === 'quotation-approvals',
   onClick: set => set('quotation-approvals')
 }, {
+  label: 'Verify & Reviews',
+  section: 'designer-moderation',
+  match: s => s === 'designer-moderation',
+  onClick: set => set('designer-moderation')
+}, {
   label: 'Discover Q&A',
   section: 'discover',
   match: s => s === 'discover',

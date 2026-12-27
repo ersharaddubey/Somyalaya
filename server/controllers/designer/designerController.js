@@ -656,6 +656,7 @@ const addPortfolioItem = async (req, res) => {
       title,
       description,
       category,
+      region,
       subCategory,
       services,
       isFeatured,
@@ -688,6 +689,7 @@ const addPortfolioItem = async (req, res) => {
       description: description || '',
       category,
       subCategory: subCategory || '',
+      region: region || '',
       services: services || '',
       galleryUrls: finalGalleryUrls,
       isFeatured: isFeatured === 'true' || isFeatured === true,
@@ -715,6 +717,7 @@ const updatePortfolioItem = async (req, res) => {
     } = req.params;
     const {
       category,
+      region,
       subCategory,
       services,
       description,
@@ -761,6 +764,7 @@ const updatePortfolioItem = async (req, res) => {
       "portfolio.$.subCategory": subCategory || '',
       "portfolio.$.title": finalTitle,
       "portfolio.$.services": services || '',
+      "portfolio.$.region": region || '',
       "portfolio.$.description": description || '',
       "portfolio.$.isFeatured": isFeatured === 'true' || isFeatured === true,
       "portfolio.$.galleryUrls": finalGalleryUrls,

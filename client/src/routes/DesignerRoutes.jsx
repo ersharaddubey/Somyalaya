@@ -11,6 +11,7 @@ import Invoices from '../pages/designer/Invoices/Invoices';
 import Revenue from '../pages/designer/Revenue/Revenue';
 import Wallet from '../pages/designer/Wallet/Wallet';
 import Profile from '../pages/designer/Profile/Profile';
+import Analytics from '../pages/designer/Analytics/Analytics';
 import Portfolio from '../pages/designer/Portfolio/Portfolio';
 
 export default function DesignerRoutes() {
@@ -28,6 +29,7 @@ export default function DesignerRoutes() {
         <Route path="revenue" element={<Revenue />} />
         <Route path="wallet" element={<Wallet />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="analytics" element={<Analytics />} />
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="*" element={<Navigate to="dashboard" replace />} />
       </Route>

@@ -8,7 +8,7 @@ router.get('/', async (req, res) => {
     const designers = await paginate(req, res, User.find({
       role: 'designer',
       isActive: true
-    }).select('name city bio experience headline profileImage projectsCompleted signatureStyle specialization featuredServices socials').sort({
+    }).select('name city bio experience headline profileImage isVerified portfolio.services portfolio.galleryUrls projectsCompleted signatureStyle specialization featuredServices socials').sort({
       createdAt: -1
     }));
     res.json(designers);
@@ -24,7 +24,7 @@ router.get('/:id', async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({
       message: 'Invalid ID format'
     });
-    const designer = await User.findById(req.params.id).select('-password');
+    const designer = await User.findById(req.params.id).select('-password -email -phone -address -myReferralCode -referredBy');
     if (!designer || designer.role !== 'designer') return res.status(404).json({
       message: 'Designer not found'
     });

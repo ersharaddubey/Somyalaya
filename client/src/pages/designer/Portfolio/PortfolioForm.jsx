@@ -1,3 +1,4 @@
+import { REGIONS } from '../../../lib/explore';
 import React from 'react';
 import ImageUpload from '../../../components/common/ImageUpload';
 import { CATEGORIES_DATA, SERVICES_LIST } from './portfolioData';
@@ -54,6 +55,14 @@ export default function PortfolioForm({
       </div>
 
       
+      <div>
+        <label className="text-xs block mb-1">Regional style (shows in the regional gallery)</label>
+        <select value={form.region || ''} onChange={e => setForm({ ...form, region: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border text-sm font-medium">
+          <option value="">None</option>
+          {Object.keys(REGIONS).map(r => <option key={r} value={r}>{r}</option>)}
+        </select>
+      </div>
+
       <div className="p-4 rounded-xl border">
         <label className="text-xs font-bold uppercase tracking-wider block mb-3">
           🛠️ Associated Services
