@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
+import withMotion from './withMotion';
 import { X, CheckCircle, Loader2, ArrowRight, ArrowLeft, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { registerUser, loginUser, loadUser, clearError } from '../../redux/authSlice';
@@ -201,7 +202,7 @@ const Star = ({
 }) => <svg width="14" height="14" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" className="">
     <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
   </svg>;
-export default function LeadGeneration({
+function LeadGeneration({
   isOpen,
   onClose,
   source
@@ -416,14 +417,14 @@ export default function LeadGeneration({
   const availableRooms = form.propertyType ? PROPERTY_ROOM_MAP[form.propertyType] || Object.keys(DEFAULT_ROOMS) : Object.keys(DEFAULT_ROOMS);
   const checkingAuth = !!token && !user && authLoading;
   return <AnimatePresence>
-      {isOpen && <motion.div initial={{
+      {isOpen && <m.div initial={{
       opacity: 0
     }} animate={{
       opacity: 1
     }} exit={{
       opacity: 0
     }} className="fixed inset-0 bg-ink/60 z-[70] flex items-center justify-center p-4 " onClick={handleClose}>
-          <motion.div initial={{
+          <m.div initial={{
         scale: 0.92,
         opacity: 0,
         y: 20
@@ -445,7 +446,7 @@ export default function LeadGeneration({
             </button>
 
             {done ? <div className="flex flex-col items-center justify-center py-16 px-8 text-center">
-                <motion.div initial={{
+                <m.div initial={{
             scale: 0
           }} animate={{
             scale: 1
@@ -455,7 +456,7 @@ export default function LeadGeneration({
             stiffness: 260
           }}>
                   <CheckCircle size={56} className="mb-4" />
-                </motion.div>
+                </m.div>
                 <h3 className="text-2xl font-bold mb-2">Quote Request Sent!</h3>
                 <p className="text-sm mb-1">Package: <strong className="">{pkg}</strong></p>
                 <p className="text-sm mb-1">Budget: <strong className="">{form.budget}</strong></p>
@@ -494,7 +495,7 @@ export default function LeadGeneration({
                   <AnimatePresence mode="wait">
 
                     
-                    {step === 1 && <motion.div key="s1" initial={{
+                    {step === 1 && <m.div key="s1" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -515,10 +516,10 @@ export default function LeadGeneration({
                               </span>
                             </button>)}
                         </div>
-                      </motion.div>}
+                      </m.div>}
 
                     
-                    {step === 2 && <motion.div key="s2" initial={{
+                    {step === 2 && <m.div key="s2" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -546,10 +547,10 @@ export default function LeadGeneration({
                               {opt.label}
                             </button>)}
                         </div>
-                      </motion.div>}
+                      </m.div>}
 
                     
-{step === 3 && <motion.div key="s3" initial={{
+{step === 3 && <m.div key="s3" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -595,10 +596,10 @@ export default function LeadGeneration({
           </button>;
                   })}
     </div>
-  </motion.div>}
+  </m.div>}
 
                     
-                    {step === 4 && <motion.div key="s4" initial={{
+                    {step === 4 && <m.div key="s4" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -622,10 +623,10 @@ export default function LeadGeneration({
                               </span>
                             </button>)}
                         </div>
-                      </motion.div>}
+                      </m.div>}
 
                     
-                    {step === 5 && <motion.div key="s5" initial={{
+                    {step === 5 && <m.div key="s5" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -646,10 +647,10 @@ export default function LeadGeneration({
                               </span>
                             </button>)}
                         </div>
-                      </motion.div>}
+                      </m.div>}
 
                     
-                    {step === 6 && <motion.div key="s6" initial={{
+                    {step === 6 && <m.div key="s6" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -680,10 +681,10 @@ export default function LeadGeneration({
                               </div>
                             </div>)}
                         </div>
-                      </motion.div>}
+                      </m.div>}
 
                     
-                    {step === 7 && <motion.div key="s7" initial={{
+                    {step === 7 && <m.div key="s7" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -707,10 +708,10 @@ export default function LeadGeneration({
                         {checkingAuth && <p className="text-xs font-bold flex items-center gap-1.5 mt-4">
                             <Loader2 size={12} className="animate-spin" /> Checking your account...
                           </p>}
-                      </motion.div>}
+                      </m.div>}
 
                     
-                    {step === 8 && <motion.div key="s8" initial={{
+                    {step === 8 && <m.div key="s8" initial={{
                 opacity: 0,
                 x: 20
               }} animate={{
@@ -785,7 +786,7 @@ export default function LeadGeneration({
                         </form>
 
                         {error && <p className="font-bold text-xs mt-3 text-center">{error}</p>}
-                      </motion.div>}
+                      </m.div>}
 
                   </AnimatePresence>
                 </div>
@@ -805,7 +806,10 @@ export default function LeadGeneration({
                     </button> : <div />}
                 </div>
               </>}
-          </motion.div>
-        </motion.div>}
+          </m.div>
+        </m.div>}
     </AnimatePresence>;
 }
+
+
+export default withMotion(LeadGeneration);

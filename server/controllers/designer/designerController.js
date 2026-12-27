@@ -9,6 +9,7 @@ const Quotation = require("../../models/designer/quotationModel");
 const QuoteRequest = require("../../models/customer/quoteRequestModel");
 const LeadGeneration = require("../../models/shared/leadGenerationModel");
 const ArchivedFaq = require("../../models/shared/archivedFaqModel");
+const storeAvatar = require("../../utils/storeAvatar");
 const slugify = require("../../utils/slugify");
 
 const archiveApprovedFaqs = async designer => {
@@ -594,6 +595,10 @@ const updateProfile = async (req, res) => {
     } else if (profileImage !== undefined) {
       updatePayload.avatar = profileImage;
       updatePayload.profileImage = profileImage;
+    }
+
+    if (updatePayload.avatar !== undefined) {
+      updatePayload.avatar = updatePayload.profileImage = await storeAvatar(updatePayload.avatar);
     }
 
     if (profileImageId !== undefined) {

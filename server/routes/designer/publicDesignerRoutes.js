@@ -12,7 +12,14 @@ router.get('/', async (req, res) => {
     }).select('name city bio experience headline profileImage isVerified portfolio.services portfolio.galleryUrls projectsCompleted signatureStyle specialization featuredServices socials').sort({
       createdAt: -1
     }));
-    res.json(designers);
+    // The directory card needs every item's services but only one cover image
+    res.json(designers.map(d => {
+      const { portfolio = [], ...card } = d.toObject({ flattenMaps: true });
+      return {
+        ...card,
+        portfolio: portfolio.map(({ services, galleryUrls }, i) => ({ services, galleryUrls: i === 0 ? (galleryUrls || []).slice(0, 1) : [] }))
+      };
+    }));
   } catch (err) {
     res.status(500).json({
       message: err.message

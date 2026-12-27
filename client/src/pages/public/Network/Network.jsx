@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Search, ArrowUpRight } from 'lucide-react';
 import { fetchPublicCities, setActiveCity } from "./cityServicesSlice";
-import LeadGeneration from '../../../components/common/LeadGeneration';
+import LeadGeneration from '../../../components/common/LeadGenerationLazy';
 import SEO from '../../../components/common/SEO';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';

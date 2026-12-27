@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
+import withMotion from '../../../components/common/withMotion';
 import { ArrowRight, X, MapPin, User } from 'lucide-react';
 import { fetchUnsplashImages } from '../../../services/unsplashService';
-import LeadGeneration from '../../../components/common/LeadGeneration';
+import LeadGeneration from '../../../components/common/LeadGenerationLazy';
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const SLUG_CONFIG = {
   'living-room': {
@@ -40,7 +41,7 @@ const SLUG_CONFIG = {
 const Shimmer = ({
   className
 }) => <div className={`bg-surface-soft    bg-[length:200%_100%] animate-[shimmer_1.4s_infinite] ${className}`} />;
-export default function CuratedDesigns() {
+function CuratedDesigns() {
   const {
     slug
   } = useParams();
@@ -165,14 +166,14 @@ export default function CuratedDesigns() {
 
         {}
         <AnimatePresence>
-          {selected && <motion.div initial={{
+          {selected && <m.div initial={{
           opacity: 0
         }} animate={{
           opacity: 1
         }} exit={{
           opacity: 0
         }} className="fixed inset-0 bg-ink/60 z-50 flex items-center justify-center p-4 " onClick={() => setSelected(null)}>
-              <motion.div initial={{
+              <m.div initial={{
             scale: 0.95,
             opacity: 0
           }} animate={{
@@ -214,8 +215,8 @@ export default function CuratedDesigns() {
                     Get Free Quote
                   </button>
                 </div>
-              </motion.div>
-            </motion.div>}
+              </m.div>
+            </m.div>}
         </AnimatePresence>
       </div>
 
@@ -223,3 +224,6 @@ export default function CuratedDesigns() {
       <LeadGeneration isOpen={showQuoteModal} onClose={() => setShowQuoteModal(false)} source={quoteSource} />
     </>;
 }
+
+
+export default withMotion(CuratedDesigns);
