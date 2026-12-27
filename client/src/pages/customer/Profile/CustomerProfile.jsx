@@ -135,7 +135,7 @@ const CustomerProfile = () => {
           
           
           <div className="h-44 bg-surface-soft relative border-b overflow-hidden">
-            {profile.coverImage ? <img src={profile.coverImage} alt="cover" className="w-full h-full object-cover opacity-90 transition-opacity duration-300" /> : <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#8C6E42_1px,transparent_1px)] [background-size:16px_16px]"></div>}
+            {profile.coverImage ? <img loading="lazy" decoding="async" src={profile.coverImage} alt="cover" className="w-full h-full object-cover opacity-90 transition-opacity duration-300" /> : <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#8C6E42_1px,transparent_1px)] [background-size:16px_16px]"></div>}
           </div>
 
           
@@ -150,7 +150,7 @@ const CustomerProfile = () => {
               
               <div className="absolute -top-16 left-6 sm:static sm:transform-none">
                 <div className="w-28 h-28 rounded-full bg-surface  border-4 overflow-hidden flex items-center justify-center text-4xl font-extrabold shadow-md uppercase select-none transition-transform hover:scale-105">
-                  {profile.profileImage ? <img src={profile.profileImage} alt="profile" className="w-full h-full object-cover" /> : profile.name ? profile.name[0] : "C"}
+                  {profile.profileImage ? <img loading="lazy" decoding="async" src={profile.profileImage} alt="profile" className="w-full h-full object-cover" /> : profile.name ? profile.name[0] : "C"}
                 </div>
               </div>
 

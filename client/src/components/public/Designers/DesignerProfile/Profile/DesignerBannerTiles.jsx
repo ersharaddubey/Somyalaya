@@ -31,7 +31,7 @@ export default function DesignerBannerTiles({
   return <div className="w-full h-full absolute inset-0 transition-all duration-700 ease-in-out group">
       
       
-      <img src={bannerImg} className="w-full h-full object-cover filter brightness-[0.82] contrast-[1.03] saturate-[0.9] transition-transform duration-[4000ms] group-hover:scale-103" alt="Studio Blueprint" />
+      <img loading="lazy" decoding="async" src={bannerImg} className="w-full h-full object-cover filter brightness-[0.82] contrast-[1.03] saturate-[0.9] transition-transform duration-[4000ms] group-hover:scale-103" alt="Studio Blueprint" />
 
       
       <div className="absolute inset-0 sy-image-overlay p-6 flex items-start justify-between">

@@ -241,7 +241,7 @@ export default function CityInteriorServices() {
 
                         {/* Profile Logo Image Overlay Badge */}
                         <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border shadow-md flex items-center justify-center z-10 p-2 overflow-hidden">
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src="https://www.somyalaya.com/logo.png" 
                             alt="Somyalaya Logo" 
                             className="w-full h-full object-contain"

@@ -155,7 +155,7 @@ const ImageUpload = ({
 
       {previews.length > 0 && <div className="flex flex-wrap gap-2 mt-2">
           {previews.map((src, i) => <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border shadow-sm">
-              <img src={src} alt={`preview-${i}`} className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={src} alt={`preview-${i}`} className="w-full h-full object-cover" />
               <button onClick={() => setPreviews(p => p.filter((_, idx) => idx !== i))} className="absolute top-0.5 right-0.5 text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">✕</button>
             </div>)}
         </div>}

@@ -97,7 +97,7 @@ const PortfolioSlider = ({
             {slides.map((item, idx) => <Link key={item._id || idx} to="/designers" className="snap-start flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33%-16px)] group rounded-2xl overflow-hidden bg-surface text-ink border border-line shadow-sm hover:border-brand hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
                 {}
                 <div className="relative h-64 w-full overflow-hidden bg-surface">
-                  {getImageUrl(item) ? <img src={getImageUrl(item)} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={e => {
+                  {getImageUrl(item) ? <img loading="lazy" decoding="async" src={getImageUrl(item)} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={e => {
                 e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center  text-sm">No image</div>';
               }} /> : <div className="w-full h-full flex items-center justify-center text-sm">No image</div>}
                   {}

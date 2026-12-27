@@ -113,7 +113,7 @@ const PaletteStagingView = () => {
   const hasMore = remaining > 0 || visibleCount >= totalCount;
   return <div className="min-h-screen antialiased select-none">
 
-      <main className="max-w-[1600px] mx-auto px-8 py-8 flex flex-col xl:flex-row gap-8 mt-32">
+      <div className="max-w-[1600px] mx-auto px-8 py-8 flex flex-col xl:flex-row gap-8 mt-32">
         <div className="xl:w-72 flex-shrink-0">
           <div className="xl:sticky xl:top-28 space-y-1.5 p-4 rounded-2xl border max-h-[calc(100vh-10rem)] overflow-y-auto no-scrollbar">
             <div className="px-3 py-2 text-[10px] font-black tracking-[0.2em] uppercase">Collections</div>
@@ -155,7 +155,7 @@ const PaletteStagingView = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {displayedMaterials.map((mat, idx) => <div key={mat._id || `item-${idx}`} onClick={() => setSelectedItem(mat)} className="group rounded-2xl overflow-hidden border hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
                     <div className="aspect-square bg-surface overflow-hidden border-b">
-                      <img src={getImageUrl(mat)} alt={mat.title} className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" onError={e => {
+                      <img loading="lazy" decoding="async" src={getImageUrl(mat)} alt={mat.title} className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" onError={e => {
                   e.target.src = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800';
                 }} />
                     </div>
@@ -197,13 +197,13 @@ const PaletteStagingView = () => {
                 </div>}
             </div>}
         </div>
-      </main>
+      </div>
 
       
       {selectedItem && <div className="fixed inset-0 bg-ink/60 bg-surface  z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
           <div className="border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
             <div className="md:w-1/2 aspect-square bg-surface">
-              <img src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover opacity-90" />
+              <img loading="lazy" decoding="async" src={getImageUrl(selectedItem)} alt={selectedItem.title} className="w-full h-full object-cover opacity-90" />
             </div>
             <div className="p-6 md:w-1/2 flex flex-col relative">
               <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4">

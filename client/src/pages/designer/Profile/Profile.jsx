@@ -245,7 +245,7 @@ export default function Profile() {
           <div className="rounded-3xl p-8 border shadow-sm text-center">
             <div className="relative w-32 h-32 mx-auto mb-6 group">
               {profile.avatar ? (
-                <img src={profile.avatar} alt="Profile" className="w-32 h-32 rounded-2xl object-cover shadow-lg ring-4" />
+                <img loading="lazy" decoding="async" src={profile.avatar} alt="Profile" className="w-32 h-32 rounded-2xl object-cover shadow-lg ring-4" />
               ) : (
                 <div className="w-32 h-32 rounded-2xl flex items-center justify-center text-5xl font-bold">
                   {profile.name?.[0]?.toUpperCase() || 'ID'}

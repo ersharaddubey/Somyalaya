@@ -86,6 +86,7 @@ app.set("userSockets", userSockets);
 app.use(cors({
   origin: checkOrigin,
   credentials: true,
+  exposedHeaders: ["X-Total-Count", "X-Page", "X-Total-Pages"],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: [
     "Content-Type", 

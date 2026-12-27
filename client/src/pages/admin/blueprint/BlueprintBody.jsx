@@ -47,7 +47,7 @@ const BlueprintBody = ({
         <tbody>
           {designs.map((item, idx) => <tr key={item._id} className={`border-b   transition-colors ${idx === designs.length - 1 ? 'border-none' : ''}`}>
               <td className="px-6 py-4">
-                {item.image ? <img src={getImageUrl(item.image)} alt={item.title} className="w-12 h-12 object-cover rounded-lg border" /> : <div className="w-12 h-12 bg-surface rounded-lg flex items-center justify-center text-xs">
+                {item.image ? <img loading="lazy" decoding="async" src={getImageUrl(item.image)} alt={item.title} className="w-12 h-12 object-cover rounded-lg border" /> : <div className="w-12 h-12 bg-surface rounded-lg flex items-center justify-center text-xs">
                     No img
                   </div>}
               </td>

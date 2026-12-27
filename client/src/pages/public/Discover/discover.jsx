@@ -158,13 +158,13 @@ const Discover = () => {
             {/* First Set of Images */}
             {TRENDS_IMAGES.map((src, i) => (
               <div key={`left-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
-                <img src={src} alt="Interior Concept" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
+                <img loading="lazy" decoding="async" src={src} alt="Interior Concept" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
             {/* Duplicated Set for Smooth Endless Looping */}
             {TRENDS_IMAGES.map((src, i) => (
               <div key={`left-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
-                <img src={src} alt="Interior Concept Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
+                <img loading="lazy" decoding="async" src={src} alt="Interior Concept Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
           </div>
@@ -185,7 +185,7 @@ const Discover = () => {
           </div>
         </div>
 
-        <main className="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar">
           {messages.map(msg => (
             <div key={msg.id} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
               <div className={`max-w-[85%] md:max-w-[70%] rounded-3xl px-6 py-4 text-[15px] leading-relaxed border ${msg.type === 'user' ? 'bg-brand text-surface border-brand rounded-tr-none shadow-sm' : msg.isError ? 'bg-accent-soft text-ink border-accent rounded-tl-none' : 'bg-surface-soft text-ink border-line rounded-tl-none'}`}>
@@ -221,7 +221,7 @@ const Discover = () => {
             </div>
           )}
           <div ref={messagesEndRef} />
-        </main>
+        </div>
 
         <div className="p-6 border-t border-line bg-canvas relative">
           {suggestions.length > 0 && (
@@ -265,13 +265,13 @@ const Discover = () => {
             {/* First Set of Images */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
               <div key={`right-1-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
-                <img src={src} alt="Trending Interior" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
+                <img loading="lazy" decoding="async" src={src} alt="Trending Interior" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
             {/* Duplicated Set for Seamless Looping */}
             {[...TRENDS_IMAGES].reverse().map((src, i) => (
               <div key={`right-2-${i}`} className="relative h-44 shrink-0 overflow-hidden rounded-2xl border bg-surface-soft">
-                <img src={src} alt="Trending Interior Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
+                <img loading="lazy" decoding="async" src={src} alt="Trending Interior Continuous" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" />
               </div>
             ))}
           </div>

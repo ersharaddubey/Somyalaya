@@ -471,7 +471,7 @@ export default function AdminProducts() {
             <div className="flex gap-2.5 flex-wrap">
               {existingImages.map(img => (
                 <button key={img} role="button" type="button" onClick={() => toggleRemoveExisting(img)} className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${removeImages.includes(img) ? ' opacity-40 scale-95' : ''}`}>
-                  <img src={getImageUrl(img)} alt="" className="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={getImageUrl(img)} alt="" className="w-full h-full object-cover" />
                   {removeImages.includes(img) && <div className="absolute inset-0 flex items-center justify-center font-black text-sm">❌</div>}
                 </button>
               ))}
@@ -485,7 +485,7 @@ export default function AdminProducts() {
           {imagePreviews.length > 0 && (
             <div className="flex gap-2.5 flex-wrap mt-3 pt-3 border-t">
               {imagePreviews.map((src, i) => (
-                <img key={i} src={src} alt="" className="w-16 h-16 rounded-xl object-cover border" />
+                <img loading="lazy" decoding="async" key={i} src={src} alt="" className="w-16 h-16 rounded-xl object-cover border" />
               ))}
             </div>
           )}
@@ -671,7 +671,7 @@ export default function AdminProducts() {
                         className="absolute top-2 left-2 z-10 w-5 h-5 rounded cursor-pointer"
                       />
                       {item.images?.[0] ? (
-                        <img src={getImageUrl(item.images[0])} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <img loading="lazy" decoding="async" src={getImageUrl(item.images[0])} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-3xl">🖼️</div>
                       )}

@@ -42,4 +42,5 @@ const materialSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+materialSchema.index({ category: 1, subCategory: 1, order: 1, createdAt: -1 });
 module.exports = mongoose.model('Material', materialSchema);

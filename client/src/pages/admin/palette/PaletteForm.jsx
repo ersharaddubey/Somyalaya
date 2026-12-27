@@ -116,7 +116,7 @@ const PaletteForm = ({
               <span className="text-xs font-medium">Click to upload image asset</span>
             </div>
             {form.preview && <div className="mt-3 relative rounded-xl overflow-hidden border aspect-[16/9] bg-surface">
-                <img src={form.preview} alt="preview asset" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={form.preview} alt="preview asset" className="w-full h-full object-cover" />
               </div>}
           </div>
           <div className="flex gap-3 pt-2">

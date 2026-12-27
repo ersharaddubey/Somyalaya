@@ -1,0 +1,78 @@
+{
+  "/": {
+    "title": "Luxury Interior Design | Somyalaya",
+    "description": "Luxury interior design solutions for residential and commercial spaces."
+  },
+  "/about": {
+    "title": "About Somyalaya | Interior Design Studio",
+    "description": "Learn about Somyalaya, our design approach and the studio behind our interiors."
+  },
+  "/contact": {
+    "title": "Contact Somyalaya",
+    "description": "Get in touch with Somyalaya for an interior design consultation."
+  },
+  "/network": {
+    "title": "Our Service Network | Somyalaya",
+    "description": "Cities and interior design services covered by Somyalaya."
+  },
+  "/blueprint": {
+    "title": "Interior Design Blueprints | Somyalaya",
+    "description": "Browse room-by-room interior design blueprints and ideas."
+  },
+  "/material-lab": {
+    "title": "Material Lab | Somyalaya",
+    "description": "Discover premium interior materials."
+  },
+  "/all-materials": {
+    "title": "All Interior Materials | Somyalaya",
+    "description": "Explore materials and finishes for your interior project."
+  },
+  "/designers": {
+    "title": "Interior Designers | Somyalaya",
+    "description": "Meet Somyalaya interior designers and view their work."
+  },
+  "/discover": {
+    "title": "Discover Interior Answers | Somyalaya",
+    "description": "Ask questions about interior design and find designers."
+  },
+  "/decor-store": {
+    "title": "Decor Store: Rugs & Home Decor | Somyalaya",
+    "description": "Shop rugs and home decor from the Somyalaya store."
+  },
+  "/privacy-policy": {
+    "title": "Privacy Policy | Somyalaya",
+    "description": "How Somyalaya collects, uses and protects your data."
+  },
+  "/terms": {
+    "title": "Terms and Conditions | Somyalaya",
+    "description": "Terms of using Somyalaya services."
+  },
+  "/refund-policy": {
+    "title": "Refund Policy | Somyalaya",
+    "description": "Somyalaya refund and cancellation policy."
+  },
+  "/designer-payout": {
+    "title": "Designer Payout | Somyalaya",
+    "description": "How designer payouts work at Somyalaya."
+  },
+  "/payout-policy": {
+    "title": "Payout Policy | Somyalaya",
+    "description": "Somyalaya payout policy."
+  },
+  "/commission": {
+    "title": "Commission Disclosure | Somyalaya",
+    "description": "How commissions work at Somyalaya."
+  },
+  "/becomepartner": {
+    "title": "Become a Partner | Somyalaya",
+    "description": "Partner with Somyalaya."
+  },
+  "/workasfreelancer": {
+    "title": "Work as a Freelance Designer | Somyalaya",
+    "description": "Join Somyalaya as a freelance designer."
+  },
+  "/collaboratewithus": {
+    "title": "Collaborate With Us | Somyalaya",
+    "description": "Collaboration opportunities with Somyalaya."
+  }
+}

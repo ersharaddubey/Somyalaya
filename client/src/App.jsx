@@ -1,86 +1,70 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { useHead } from './lib/head';
+import ROUTE_SEO from './seo/routes.json';
 import { useDispatch, useSelector } from 'react-redux';
 import { loadUser } from './redux/authSlice';
 import SEO from './components/common/SEO';
 
 // Public Components
-import Ourdesigners from './components/public/Designers/Ourdesigners';
-import DesignerProfile from './components/public/Designers/DesignerProfile';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
-import PaletteStaging from './components/public/Home/PaletteStaging';
-import PaletteStagingView from './components/public/Home/PaletteStagingView';
 
 // Auth Pages
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
 
 // Public Pages
 import Home from './pages/public/Home/Home';
-import About from './pages/public/About/About';
-import Contact from './pages/public/Contact/Contact';
-import Blueprint from './pages/public/Blueprint/Blueprint';
-import MaterialLab from './pages/public/MaterialLab/MaterialLab';
-import Network from './pages/public/Network/Network';
-import AdminInfo from './pages/public/Admin/Admin';
-import PortfolioCategory from './pages/public/Portfolio/PortfolioCategory';
-import Discover from './pages/public/Discover/discover';
-import CuratedDesigns from './pages/public/Inspiration/CuratedDesigns';
 
 // E-commerce / Decor Store
-import DecorStore from './pages/public/DecorStore/DecorStore';
-import ProductDetail from './pages/public/DecorStore/ProductDetail';
-import CartPage from './pages/public/DecorStore/Cart';
-import Checkout from './pages/public/DecorStore/Checkout';
-import OrderSuccess from './pages/public/DecorStore/OrderSuccess';
 
 // Protected & Nested Routes
 import ProtectedRoute from './routes/ProtectedRoute';
-import CustomerRoutes from './routes/CustomerRoutes';
-import AdminRoutes from './routes/AdminRoutes';
-import DesignerRoutes from './routes/DesignerRoutes';
 
 // Static / Policy Pages
-import PrivacyPolicy from './pages/Approval/PrivacyPolicy';
-import TermsAndConditions from './pages/Approval/Terms&Conditions';
-import RefundPolicy from './pages/Approval/RefundPolicy';
-import Designerpayout from './pages/Approval/Designerpayout';
-import PayoutPolicy from './pages/Approval/PayoutPolicy';
-import CommissionDisclosure from './pages/Approval/CommissionDisclosure';
-import BecomePartner from './pages/Approval/BecomePartner';
-import Workasfreelancer from './pages/Approval/Workasfreelancer';
-import Collaboratewithus from './pages/Approval/Collaboratewithus';
 
-// SEO Configurations
-// Note: '/about', '/network', and '/decor-store' are intentionally NOT listed
-// here — those pages render their own <SEO> component with more specific
-// title/description/schema, which would otherwise fight this map's generic
-// Helmet tags for the same route.
-const SEO_MAP = {
-  '/': {
-    title: 'Luxury Interior Design | Somyalaya',
-    description: 'Luxury interior design solutions for residential and commercial spaces.',
-  },
-  '/contact': {
-    title: 'Contact Somyalaya',
-    description: 'Get in touch with Somyalaya for interior design consultation.',
-  },
-  '/material-lab': {
-    title: 'Material Lab | Somyalaya',
-    description: 'Discover premium interior materials.',
-  },
-};
+const Ourdesigners = lazy(() => import('./components/public/Designers/Ourdesigners'));
+const DesignerProfile = lazy(() => import('./components/public/Designers/DesignerProfile'));
+const PaletteStaging = lazy(() => import('./components/public/Home/PaletteStaging'));
+const PaletteStagingView = lazy(() => import('./components/public/Home/PaletteStagingView'));
+const Login = lazy(() => import('./pages/auth/Login'));
+const Register = lazy(() => import('./pages/auth/Register'));
+const About = lazy(() => import('./pages/public/About/About'));
+const Contact = lazy(() => import('./pages/public/Contact/Contact'));
+const Blueprint = lazy(() => import('./pages/public/Blueprint/Blueprint'));
+const MaterialLab = lazy(() => import('./pages/public/MaterialLab/MaterialLab'));
+const Network = lazy(() => import('./pages/public/Network/Network'));
+const AdminInfo = lazy(() => import('./pages/public/Admin/Admin'));
+const PortfolioCategory = lazy(() => import('./pages/public/Portfolio/PortfolioCategory'));
+const Discover = lazy(() => import('./pages/public/Discover/discover'));
+const CuratedDesigns = lazy(() => import('./pages/public/Inspiration/CuratedDesigns'));
+const DecorStore = lazy(() => import('./pages/public/DecorStore/DecorStore'));
+const ProductDetail = lazy(() => import('./pages/public/DecorStore/ProductDetail'));
+const CartPage = lazy(() => import('./pages/public/DecorStore/Cart'));
+const Checkout = lazy(() => import('./pages/public/DecorStore/Checkout'));
+const OrderSuccess = lazy(() => import('./pages/public/DecorStore/OrderSuccess'));
+const CustomerRoutes = lazy(() => import('./routes/CustomerRoutes'));
+const AdminRoutes = lazy(() => import('./routes/AdminRoutes'));
+const DesignerRoutes = lazy(() => import('./routes/DesignerRoutes'));
+const PrivacyPolicy = lazy(() => import('./pages/Approval/PrivacyPolicy'));
+const TermsAndConditions = lazy(() => import('./pages/Approval/Terms&Conditions'));
+const RefundPolicy = lazy(() => import('./pages/Approval/RefundPolicy'));
+const Designerpayout = lazy(() => import('./pages/Approval/Designerpayout'));
+const PayoutPolicy = lazy(() => import('./pages/Approval/PayoutPolicy'));
+const CommissionDisclosure = lazy(() => import('./pages/Approval/CommissionDisclosure'));
+const BecomePartner = lazy(() => import('./pages/Approval/BecomePartner'));
+const Workasfreelancer = lazy(() => import('./pages/Approval/Workasfreelancer'));
+const Collaboratewithus = lazy(() => import('./pages/Approval/Collaboratewithus'));
+
+const PRIVATE = /^\/(admin|admin-info|customer|designer|login|register)(\/|$)|^\/decor-store\/(cart|checkout|order-success)/;
+const FALLBACK = { title: 'Somyalaya', description: 'Luxury Interior Design' };
+const PageLoader = () => <div className="min-h-screen" role="status" aria-label="Loading page" />;
 
 const AppContent = () => {
   const location = useLocation();
   const path = location.pathname.toLowerCase();
 
-  const currentSEO = SEO_MAP[path] || {
-    title: 'Somyalaya',
-    description: 'Luxury Interior Design',
-  };
+  const cleanPath = path.replace(/(.)\/+$/, '$1');
+  useHead({ ...(ROUTE_SEO[cleanPath] || FALLBACK), noIndex: PRIVATE.test(cleanPath) }, 0);
 
   const isAdminPage = path.startsWith('/admin/');
   const isCustomerPage = path.startsWith('/customer/');
@@ -92,14 +76,6 @@ const AppContent = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{currentSEO.title}</title>
-        <meta name="description" content={currentSEO.description} />
-        <link
-          rel="canonical"
-          href={`https://www.somyalaya.com${location.pathname}`}
-        />
-      </Helmet>
 
       {/* Site-wide Organization + LocalBusiness JSON-LD (schema only, no title/meta).
           WebSite + SearchAction is emitted only on the homepage — it's a
@@ -109,6 +85,8 @@ const AppContent = () => {
 
       {!hideLayout && <Navbar />}
 
+      <main>
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Public Main Routes */}
         <Route path="/" element={<Home />} />
@@ -185,6 +163,8 @@ const AppContent = () => {
         {/* Fallback Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
+      </main>
 
       {!hideFooter && <Footer />}
     </>

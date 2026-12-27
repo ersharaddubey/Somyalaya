@@ -123,7 +123,7 @@ const ProjectDetail = () => {
             <div className="flex gap-4 items-center">
               <div className="w-11 h-11 rounded-full overflow-hidden border shadow-inner flex items-center justify-center">
                 {designer?.profileImage ? (
-                  <img src={imgSrc(designer.profileImage)} className="w-full h-full object-cover" alt="" />
+                  <img loading="lazy" decoding="async" src={imgSrc(designer.profileImage)} className="w-full h-full object-cover" alt="" />
                 ) : (
                   <span className="text-sm font-extrabold">
                     {designer?.name ? designer.name.charAt(0).toUpperCase() : 'S'}
@@ -205,7 +205,7 @@ const ProjectDetail = () => {
                     }`}
                     onClick={() => setActiveLightboxImg(imgSrc(img))}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={imgSrc(img)}
                       alt={`${project?.title || 'Project'} ${idx + 1}`}
                       className="w-full h-full object-cover transition duration-500 group-hover:scale-102"
@@ -341,7 +341,7 @@ const ProjectDetail = () => {
           <button className="absolute top-6 right-6 p-2 rounded-full">
             <X size={22} />
           </button>
-          <img src={activeLightboxImg} className="max-w-5xl max-h-[90vh] rounded-xl object-contain" alt="" />
+          <img loading="lazy" decoding="async" src={activeLightboxImg} className="max-w-5xl max-h-[90vh] rounded-xl object-contain" alt="" />
         </div>
       )}
     </div>

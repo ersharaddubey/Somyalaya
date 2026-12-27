@@ -181,7 +181,7 @@ export default function Appointments() {
                   
                   <div className="flex-1 min-w-0 space-y-3">
                     <div className="flex items-center gap-3">
-                      {a.customer?.avatar ? <img src={a.customer.avatar} alt="" className="w-10 h-10 rounded-full object-cover border" /> : <div className="w-10 h-10 rounded-full bg-surface border flex items-center justify-center text-sm font-extrabold uppercase shadow-inner">
+                      {a.customer?.avatar ? <img loading="lazy" decoding="async" src={a.customer.avatar} alt="" className="w-10 h-10 rounded-full object-cover border" /> : <div className="w-10 h-10 rounded-full bg-surface border flex items-center justify-center text-sm font-extrabold uppercase shadow-inner">
                           {(a.customer?.name || '?')[0].toUpperCase()}
                         </div>}
                       <div className="min-w-0">

@@ -35,7 +35,7 @@ const PaletteBody = ({
       </div> : <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredMaterials.map((mat, index) => <div key={mat._id} className={`group  p-4 rounded-2xl border  shadow-sm hover:shadow-md transition-all flex flex-col relative ${index % 2 === 1 ? 'md:mt-8' : ''}`}>
             <div className="aspect-square bg-surface rounded-xl overflow-hidden relative">
-              <img src={getImageUrl(mat)} alt={mat.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img loading="lazy" decoding="async" src={getImageUrl(mat)} alt={mat.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
                 <button onClick={e => {
             e.stopPropagation();

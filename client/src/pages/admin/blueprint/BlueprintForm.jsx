@@ -87,7 +87,7 @@ const BlueprintForm = ({
               <input type="file" accept="image/*" onChange={onImageChange} className="hidden" />
             </label>
             {(imagePreview || currentImage) && <div className="mt-3 relative inline-block">
-                <img src={imagePreview || currentImage} alt="Preview" className="h-24 w-24 object-cover rounded-xl border shadow-md" />
+                <img loading="lazy" decoding="async" src={imagePreview || currentImage} alt="Preview" className="h-24 w-24 object-cover rounded-xl border shadow-md" />
                 {imagePreview && <span className="absolute -top-1 -right-1 text-[8px] px-1.5 py-0.5 rounded-md font-black tracking-wider uppercase">NEW</span>}
               </div>}
           </div>

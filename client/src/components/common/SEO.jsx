@@ -1,15 +1,15 @@
-import { Helmet } from "react-helmet-async";
+import { useHead } from "../../lib/head";
 
 const WEBSITE_URL = "https://www.somyalaya.com";
 const DEFAULT_IMAGE = `${WEBSITE_URL}/somyalaya.jpeg`;
 
 export default function SEO({
-  title = "Somyalaya | Premium Interior Designs & Architecture",
-  description = "Discover premium architectural design and luxury interior spaces tailored by Somyalaya.",
-  keywords = "Interior Design, Architecture, Luxury Interiors, Home Design, Modern Interior, Somyalaya",
-  image = DEFAULT_IMAGE,
-  url = WEBSITE_URL,
-  type = "website",
+  title,
+  description,
+  keywords,
+  image,
+  url,
+  type,
 
   organization = true,
   localBusiness = false,
@@ -25,6 +25,7 @@ export default function SEO({
   schemaOnly = false,
 }) {
   const schemas = [];
+  const pageUrl = url || (typeof window !== "undefined" ? `${WEBSITE_URL}${window.location.pathname}` : WEBSITE_URL);
 
   if (organization) {
     schemas.push({
@@ -35,12 +36,7 @@ export default function SEO({
       logo: `${WEBSITE_URL}/logo.png`,
       image: DEFAULT_IMAGE,
       email: "info@somyalaya.com",
-      telephone: "+91-8922096699",
-      sameAs: [
-        "https://www.facebook.com/",
-        "https://www.instagram.com/",
-        "https://www.linkedin.com/company/"
-      ]
+      telephone: "+91-8922096699"
     });
   }
 
@@ -54,10 +50,8 @@ export default function SEO({
       telephone: "+91-8922096699",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Your Office Address",
         addressLocality: "Varanasi",
         addressRegion: "Uttar Pradesh",
-        postalCode: "221001",
         addressCountry: "IN"
       }
     });
@@ -86,7 +80,7 @@ export default function SEO({
       "@type": "Service",
       serviceType: service.name,
       description: service.description,
-      url: service.url || url,
+      url: service.url || pageUrl,
       provider: {
         "@type": "Organization",
         name: "Somyalaya",
@@ -138,7 +132,7 @@ export default function SEO({
       },
       offers: {
         "@type": "Offer",
-        url: product.url || url,
+        url: product.url || pageUrl,
         priceCurrency: product.currency || "INR",
         price: product.price,
         availability: `https://schema.org/${product.availability || "InStock"}`
@@ -177,50 +171,8 @@ export default function SEO({
     schemas.push(customSchema);
   }
 
-  if (schemaOnly) {
-    return (
-      <Helmet>
-        {schemas.map((schema, index) => (
-          <script key={index} type="application/ld+json">
-            {JSON.stringify(schema)}
-          </script>
-        ))}
-      </Helmet>
-    );
-  }
-
-  return (
-    <Helmet>
-      {/* Basic SEO */}
-      <title>{title}</title>
-
-      <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
-
-      <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
-
-      <link rel="canonical" href={url} />
-
-      {/* Open Graph */}
-      <meta property="og:type" content={type} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
-      <meta property="og:url" content={url} />
-      <meta property="og:site_name" content="Somyalaya" />
-
-      {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
-
-      {/* JSON-LD */}
-      {schemas.map((schema, index) => (
-        <script key={index} type="application/ld+json">
-          {JSON.stringify(schema)}
-        </script>
-      ))}
-    </Helmet>
-  );
+  useHead(schemaOnly
+    ? { schemas }
+    : { title, description, keywords, image, url, type, noIndex: noIndex || undefined, schemas });
+  return null;
 }

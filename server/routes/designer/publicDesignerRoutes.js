@@ -1,15 +1,16 @@
 const express = require('express');
 const router = express.Router();
+const paginate = require('../../utils/paginate');
 router.use(require('../../middleware/cacheMiddleware').publicCache(60));
 const User = require('../../models/shared/userModel');
 router.get('/', async (req, res) => {
   try {
-    const designers = await User.find({
+    const designers = await paginate(req, res, User.find({
       role: 'designer',
       isActive: true
     }).select('name city bio experience headline profileImage projectsCompleted signatureStyle specialization featuredServices socials').sort({
       createdAt: -1
-    });
+    }));
     res.json(designers);
   } catch (err) {
     res.status(500).json({

@@ -17,4 +17,5 @@ const BlueprintSchema = new mongoose.Schema({
     default: Date.now
   }
 });
+BlueprintSchema.index({ createdAt: -1 });
 module.exports = mongoose.model('Blueprint', BlueprintSchema);

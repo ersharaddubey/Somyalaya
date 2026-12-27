@@ -47,3 +47,29 @@ Before deploying (needs `MONGODB_URI`):
 Backups contain customer data: keep them off git and in a private place. Stop writes while backing up or restoring. Images in Cloudinary are not included.
 
 Code rollback: redeploy the previous deployment in the host dashboard, or `git revert -m 1 <merge-commit>` and push. New collections (`catalogimages`, `imagequerycaches`) can stay.
+
+## 9-10. Lazy loading and WebP/AVIF
+- Routes are code-split; non-critical images use `loading="lazy"`.
+- Cloudinary (`f_auto`) and Unsplash (`auto=format`) pick WebP/AVIF per browser. Old local `/uploads` files are not converted.
+
+## 11. Indexes
+Run once after deploy, off-peak: `cd server && npm run indexes` (only creates; never drops).
+
+## 12. Pagination
+Opt-in `?page=&limit=` (max 100) on public products and designers, admin products and orders, contact and blueprints. Totals are in `X-Total-*` headers.
+Only the Decor Store UI uses it so far. Other lists still load everything.
+
+## 13-15. Sitemap, structured data, SEO pages
+- `npm run build` writes per-route HTML and `sitemap.xml`. Product and designer URLs need `VITE_API_URL` at build time and refresh only on deploy.
+- After deploy, open `/about` with "view source" and confirm its own title. Check `/sitemap.xml` includes product URLs.
+- Titles for pages are in `client/src/seo/routes.json`.
+- LocalBusiness has no street address or postcode: add the real ones in `SEO.jsx`, plus real social links.
+- Product and designer pages are still rendered by JavaScript. Full SSR is not done.
+
+## 16. Lighthouse (local, mobile preset, one run, external images/fonts not reachable)
+| Page | Performance | LCP | TBT |
+|---|---|---|---|
+| Home | 68 → 91 | 3.5 s → 2.8 s | 740 → 200 ms |
+| Decor Store | 89 → 97 | 3.1 s → 2.3 s | 50 → 70 ms |
+
+Re-measure on the live site with PageSpeed Insights.

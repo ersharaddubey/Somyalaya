@@ -1,3 +1,4 @@
+const paginate = require('../../utils/paginate');
 const express = require("express");
 const router = express.Router();
 const { protect, isAdmin } = require("../../middleware/authMiddleware");
@@ -114,7 +115,7 @@ const getAdminProducts = async (req, res) => {
 
     console.log("🔍 [TRIGGERED FILTER QUERY METRIC]:", JSON.stringify(query));
 
-    const products = await Product.find(query).sort(sortOptions);
+    const products = await paginate(req, res, Product.find(query).sort(sortOptions));
     return res.json({ success: true, data: products || [] });
   } catch (error) {
     console.error("❌ Filter Retrieval Error:", error);

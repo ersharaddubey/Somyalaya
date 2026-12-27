@@ -56,7 +56,7 @@ const CartPage = () => {
                 <div key={item._id} className="flex items-center gap-4 bg-surface border  rounded-2xl p-4">
                   <div className="w-20 h-20 rounded-xl overflow-hidden bg-surface shrink-0 border">
                     {item.image ? (
-                      <img src={getImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={getImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-2xl">🖼️</div>
                     )}

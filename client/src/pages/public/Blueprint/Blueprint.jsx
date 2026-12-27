@@ -336,7 +336,7 @@ export default function GalleryWithDetails() {
                   </div>
                 </div>) : images.map((item, idx) => <div key={item.id || idx} onClick={() => setSelectedDesign(item)} className="bg-surface text-ink rounded-3xl overflow-hidden border border-line cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md group ">
                   <div className="relative overflow-hidden h-[280px]">
-                    {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
+                    {item.image ? <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
                     <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
@@ -381,7 +381,7 @@ export default function GalleryWithDetails() {
             <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
               {images.slice(0, 6).map((item, idx) => <div key={`similar-${item.id || idx}`} onClick={() => setSelectedDesign(item)} className="flex-shrink-0 w-[320px] md:w-[380px] bg-surface rounded-3xl overflow-hidden border cursor-pointer transition-all duration-300 hover:-translate-y-1.5 group snap-start ">
                   <div className="relative overflow-hidden h-[240px]">
-                    {item.image ? <img src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
+                    {item.image ? <img loading="lazy" decoding="async" src={item.image} alt={item.title} className="w-full h-full object-cover block transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" /> : <div className="w-full h-full flex items-center justify-center text-sm font-light">No Image</div>}
                     <span className="absolute top-4 left-4 bg-surface-soft text-ink rounded-full px-3 py-1.5 text-[9px] font-bold tracking-[0.15em] uppercase border">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
@@ -433,7 +433,7 @@ export default function GalleryWithDetails() {
 
                 
                 <div className="w-full md:w-1/2 h-[300px] md:h-auto relative flex-shrink-0">
-                  {selectedDesign.image ? <img src={selectedDesign.image} alt="Selected" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
+                  {selectedDesign.image ? <img loading="lazy" decoding="async" src={selectedDesign.image} alt="Selected" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-sm">No Image</div>}
                 </div>
 
                 

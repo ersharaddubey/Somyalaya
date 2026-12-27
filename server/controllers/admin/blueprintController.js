@@ -1,3 +1,4 @@
+const paginate = require('../../utils/paginate');
 const Blueprint = require('../../models/admin/blueprintModel');
 const {
   deleteOldImage,
@@ -5,9 +6,9 @@ const {
 } = require('../../utils/fileHelper');
 exports.getAllBlueprints = async (req, res) => {
   try {
-    const blueprints = await Blueprint.find().sort({
+    const blueprints = await paginate(req, res, Blueprint.find().sort({
       createdAt: -1
-    });
+    }));
     res.status(200).json(blueprints);
   } catch (err) {
     res.status(500).json({
