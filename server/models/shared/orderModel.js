@@ -4,4 +4,10 @@ const orderSchema=new mongoose.Schema({orderNumber:{type:String,required:true,un
 orderSchema.index({ customer: 1, createdAt: -1 });
 orderSchema.index({ cashfreeOrderId: 1 });
 orderSchema.index({ createdAt: -1 });
+const rewardOnPaid = async doc => {
+  if (doc?.paymentStatus === "paid") await require("../../utils/referralReward")(doc.customer?._id || doc.customer);
+};
+orderSchema.post("save", rewardOnPaid);
+orderSchema.post("findOneAndUpdate", rewardOnPaid);
+
 module.exports=mongoose.model("Order",orderSchema);

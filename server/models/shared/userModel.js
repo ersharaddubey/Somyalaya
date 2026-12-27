@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
+const argon2 = require("argon2"); // argon2id by default
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -201,11 +202,13 @@ const userSchema = new mongoose.Schema({
 
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
-  this.password = await bcrypt.hash(this.password, 10);
+  this.password = await argon2.hash(this.password);
 });
 
 userSchema.methods.matchPassword = async function (enteredPassword) {
-  return await bcrypt.compare(enteredPassword, this.password);
+  return this.password.startsWith("$argon2")
+    ? argon2.verify(this.password, enteredPassword)
+    : bcrypt.compare(enteredPassword, this.password);
 };
 
 userSchema.methods.toJSON = function () {

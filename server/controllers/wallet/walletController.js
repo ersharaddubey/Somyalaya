@@ -81,30 +81,8 @@ exports.handleRegistrationReferral = async (req, res) => {
       referrer: referrer._id,
       referee: refereeId,
       refereeRole: refereeRole,
-      status: refereeRole === 'CUSTOMER' ? 'COMPLETED' : 'PENDING'
+      status: 'PENDING'
     });
-    if (refereeRole === 'CUSTOMER') {
-      let referrerWallet = await Wallet.findOne({
-        user: referrer._id
-      });
-      if (!referrerWallet) referrerWallet = await Wallet.create({
-        user: referrer._id
-      });
-      referrerWallet.balance += 100;
-      await referrerWallet.save();
-      await Transaction.create({
-        wallet: referrerWallet._id,
-        user: referrer._id,
-        amount: 100,
-        type: 'CREDIT',
-        description: `Referral bonus for inviting Customer`,
-        referenceType: 'REFERRAL_CUSTOMER',
-        referredUser: refereeId,
-        expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
-      });
-      newReferral.rewardDisbursed = true;
-      await newReferral.save();
-    }
     return res.status(201).json({
       success: true,
       message: "Referral handled successfully"
