@@ -1,0 +1,31 @@
+name: Database backup
+on:
+  schedule:
+    - cron: "30 20 * * 6" # Sunday 02:00 IST
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        run: test -n "$MONGODB_URI" && test -n "$BACKUP_PASSPHRASE" || { echo "Set MONGODB_URI and BACKUP_PASSPHRASE secrets"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+        working-directory: server
+      - run: npm run backup > /dev/null
+        working-directory: server
+      - name: Encrypt
+        run: tar -cz -C server backups | gpg --batch --pinentry-mode loopback --passphrase-fd 3 -c -o backup.tar.gz.gpg 3<<<"$BACKUP_PASSPHRASE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-backup
+          path: backup.tar.gz.gpg
+          retention-days: 30

@@ -4,12 +4,12 @@ const SOCKET_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 export const useSocket = () => {
   const socketRef = useRef(null);
   useEffect(() => {
-    const userId = localStorage.getItem("userId");
-    if (!userId) return;
+    const token = localStorage.getItem("token");
+    if (!token) return;
     socketRef.current = io(SOCKET_URL, {
-      transports: ["websocket"]
+      transports: ["websocket"],
+      auth: { token }
     });
-    socketRef.current.emit("join", userId);
     return () => {
       socketRef.current?.disconnect();
     };

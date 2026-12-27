@@ -74,6 +74,11 @@ const NAV_ITEMS = [{
   match: s => s === 'designer-moderation',
   onClick: set => set('designer-moderation')
 }, {
+  label: 'Image Catalog',
+  section: 'image-catalog',
+  match: s => s === 'image-catalog',
+  onClick: set => set('image-catalog')
+}, {
   label: 'Discover Q&A',
   section: 'discover',
   match: s => s === 'discover',

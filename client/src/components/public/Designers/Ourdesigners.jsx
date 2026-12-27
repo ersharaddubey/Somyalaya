@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, ArrowUpRight, SlidersHorizontal, X, Sparkles, Target, Layers, ChevronDown } from 'lucide-react';
 import VerifiedBadge from '../../common/VerifiedBadge';
+import { optimizeImage } from '../../../utils/media';
 import SEO from '../../common/SEO';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
@@ -267,7 +268,7 @@ export default function Ourdesigners() {
                       <div className="relative w-full h-28 shrink-0">
                         <div className="absolute inset-0 w-full h-full border-b border-line rounded-t-2xl overflow-hidden">
                           <img
-                            src={coverImageSrc}
+                            src={optimizeImage(coverImageSrc, 600)}
                             alt={d.name}
                             loading="lazy"
                             decoding="async"
@@ -279,7 +280,7 @@ export default function Ourdesigners() {
                         <div className="absolute -bottom-6 left-6 w-12 h-12 rounded-xl border border-line bg-surface shadow-md flex items-center justify-center z-20 p-1 overflow-hidden">
                           {finalImgSrc ? (
                             <img loading="lazy" decoding="async"
-                              src={finalImgSrc}
+                              src={optimizeImage(finalImgSrc, 100)}
                               alt={d.name}
                               className="w-full h-full object-cover"
                               onError={(e) => {

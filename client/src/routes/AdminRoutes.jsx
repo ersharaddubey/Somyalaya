@@ -15,6 +15,7 @@ import AdminWallets from '../pages/admin/wallets/AdminWallets';
 import AdminProducts from '../pages/admin/products/AdminProducts';
 import AdminOrders from '../pages/admin/products/AdminOrders';
 import DesignerModeration from '../pages/admin/designers/DesignerModeration';
+import ImageCatalog from '../pages/admin/images/ImageCatalog';
 import BulkImport from '../pages/admin/BulkImport'; 
 
 export default function AdminRoutes() {
@@ -56,6 +57,8 @@ export default function AdminRoutes() {
       // 2. Naya case add kiya bulk import render karne ke liye
       case 'designer-moderation':
         return <DesignerModeration />;
+      case 'image-catalog':
+        return <ImageCatalog />;
       case 'bulk-import':
         return <BulkImport />;
         
