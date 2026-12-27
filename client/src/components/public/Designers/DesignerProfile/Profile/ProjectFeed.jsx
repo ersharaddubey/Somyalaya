@@ -56,7 +56,7 @@ export default function ProjectFeed({
     }));
   };
 
-  if (!designer?.portfolio?.length) return null;
+  if (!designer?.portfolio?.length) return <p className="text-sm text-muted">No projects posted yet.</p>;
 
   return (
     <div className="w-full space-y-10">
