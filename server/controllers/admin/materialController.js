@@ -1,6 +1,7 @@
 const Material = require('../../models/admin/materialModel');
 const {
-  deleteOldImage
+  deleteOldImage,
+  fileUrl
 } = require('../../utils/fileHelper');
 const getStagingMaterials = async (req, res) => {
   try {
@@ -57,7 +58,7 @@ const createMaterial = async (req, res) => {
       title: title.trim(),
       look: (look || '').trim(),
       description: (description || '').trim(),
-      image: req.file ? `/uploads/${req.file.filename}` : '',
+      image: req.file ? fileUrl(req.file) : '',
       date: new Date().toLocaleDateString('en-IN')
     });
     const saved = await material.save();
@@ -91,7 +92,7 @@ const updateMaterial = async (req, res) => {
     if (description !== undefined) existing.description = description.trim();
     if (req.file) {
       deleteOldImage(existing.image, __dirname + '/../../');
-      existing.image = `/uploads/${req.file.filename}`;
+      existing.image = fileUrl(req.file);
     }
     const updated = await existing.save();
     res.json({

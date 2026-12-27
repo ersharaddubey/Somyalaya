@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+router.use(require('../../middleware/cacheMiddleware').publicCache(60));
 const User = require('../../models/shared/userModel');
 router.get('/', async (req, res) => {
   try {

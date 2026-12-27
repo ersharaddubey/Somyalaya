@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Layers, Grid, Loader2, X, ChevronDown } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchUnsplashImages } from '../../../services/unsplashService';
+import { mediaUrl } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const API = {
   getAll: () => axios.get(`${BASE_URL}/api/materials/staging`)
@@ -12,7 +13,7 @@ const CHUNK_SIZE = 8;
 const getImageUrl = item => {
   if (!item?.image) return 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop';
   if (item.image.startsWith('http://') || item.image.startsWith('https://')) return item.image;
-  return `${BASE_URL}${item.image.startsWith('/') ? item.image : '/' + item.image}`;
+  return mediaUrl(item.image);
 };
 const PaletteStagingView = () => {
   const [searchParams, setSearchParams] = useSearchParams();

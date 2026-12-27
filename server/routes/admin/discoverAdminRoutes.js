@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const { protect, isAdmin } = require('../../middleware/authMiddleware');
+router.use(protect, isAdmin);
 const Question = require('../../models/shared/discoverModel');
 router.get('/unanswered', async (req, res) => {
   try {

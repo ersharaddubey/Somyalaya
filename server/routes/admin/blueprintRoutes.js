@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
+const { protect, isAdmin } = require('../../middleware/authMiddleware');
+const { publicCache } = require('../../middleware/cacheMiddleware');
 const upload = require('../../middleware/uploadMiddleware');
 const blueprintController = require('../../controllers/admin/blueprintController');
-router.get('/', blueprintController.getAllBlueprints);
-router.post('/', upload.single('image'), blueprintController.createBlueprint);
-router.put('/:id', upload.single('image'), blueprintController.updateBlueprint);
-router.delete('/:id', blueprintController.deleteBlueprint);
+router.get('/', publicCache(60), blueprintController.getAllBlueprints);
+router.post('/', protect, isAdmin, upload.single('image'), blueprintController.createBlueprint);
+router.put('/:id', protect, isAdmin, upload.single('image'), blueprintController.updateBlueprint);
+router.delete('/:id', protect, isAdmin, blueprintController.deleteBlueprint);
 module.exports = router;

@@ -2,11 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { fetchUnsplashImages } from '../../../services/unsplashService';
+import { mediaUrl, optimizeImage } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const getImageUrl = item => {
   if (!item?.image) return '';
-  if (item.image.startsWith('http')) return item.image;
-  return `${BASE_URL}${item.image.startsWith('/') ? item.image : `/${item.image}`}`;
+  if (item.image.startsWith('http')) return optimizeImage(item.image);
+  return mediaUrl(item.image);
 };
 const PortfolioSlider = ({
   portfolios = []

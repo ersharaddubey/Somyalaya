@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import axios from '../../../api/axios';
 import BlueprintHeader from './BlueprintHeader';
 import BlueprintBody from './BlueprintBody';
 import BlueprintForm from './BlueprintForm';
+import { mediaUrl, optimizeImage } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const emptyForm = {
   title: '',
@@ -13,8 +14,8 @@ const emptyForm = {
 };
 const getImageUrl = imgPath => {
   if (!imgPath) return '';
-  if (imgPath.startsWith('http')) return imgPath;
-  return `${BASE_URL}${imgPath.startsWith('/') ? imgPath : `/${imgPath}`}`;
+  if (imgPath.startsWith('http')) return optimizeImage(imgPath);
+  return mediaUrl(imgPath);
 };
 export default function AdminBlueprint() {
   const [designs, setDesigns] = useState([]);

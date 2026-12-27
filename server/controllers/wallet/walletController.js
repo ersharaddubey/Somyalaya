@@ -153,7 +153,6 @@ exports.handleDesignerFirstProject = async (req, res) => {
     });
     referral.rewardDisbursed = true;
     await referral.save();
-    const userDetails = await mongoose.model("User").findById(userId).select("myReferralCode");
     return res.status(200).json({
       success: true,
       message: "Designer referral reward processed!"
@@ -178,7 +177,6 @@ exports.handleWorkOrderCompletion = async (req, res) => {
       referral.extraDiscountApplicable = true;
       await referral.save();
     }
-    const userDetails = await mongoose.model("User").findById(userId).select("myReferralCode");
     return res.status(200).json({
       success: true,
       message: "Work order tracked, extra bonus unlocked if applicable"
@@ -196,6 +194,9 @@ exports.processCheckoutPayment = async (req, res) => {
     const {
       totalBill
     } = req.body;
+    if (typeof totalBill !== "number" || !Number.isFinite(totalBill) || totalBill <= 0) {
+      return res.status(400).json({ success: false, message: "Invalid totalBill" });
+    }
     let finalBill = totalBill;
     let discountAppliedAmount = 0;
     const referralDiscount = await Referral.findOne({
@@ -234,7 +235,6 @@ exports.processCheckoutPayment = async (req, res) => {
         expiresAt: new Date()
       });
     }
-    const userDetails = await mongoose.model("User").findById(userId).select("myReferralCode");
     return res.status(200).json({
       success: true,
       originalBill: totalBill,

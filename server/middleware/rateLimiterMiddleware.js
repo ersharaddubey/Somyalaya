@@ -51,7 +51,9 @@ const leadSubmissionLimiter = rateLimit({
     error: "Too many requests submitted. Please try again later."
   }
 });
+const imageSearchLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false, message: { error: "Too many image requests." } });
 module.exports = {
+  imageSearchLimiter,
   authLimiter,
   uploadLimiter,
   passwordResetLimiter,

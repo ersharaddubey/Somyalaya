@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Layers, Loader2, ImageIcon, ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { fetchUnsplashImages } from '../../../services/unsplashService';
+import { mediaUrl } from '../../../utils/media';
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
 const API = {
   getAll: () => axios.get(`${BASE_URL}/api/materials/staging`)
@@ -12,7 +13,7 @@ const MIN_ITEMS_BEFORE_FALLBACK = 8;
 const getImageUrl = item => {
   if (!item?.image) return null;
   if (item.image.startsWith('http://') || item.image.startsWith('https://')) return item.image;
-  return `${BASE_URL}${item.image.startsWith('/') ? item.image : '/' + item.image}`;
+  return mediaUrl(item.image);
 };
 const PaletteStaging = () => {
   const navigate = useNavigate();

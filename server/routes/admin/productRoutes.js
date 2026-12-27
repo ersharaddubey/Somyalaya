@@ -1,5 +1,10 @@
 const express = require("express");
 const router = express.Router();
+const { protect, isAdmin } = require("../../middleware/authMiddleware");
+const os = require("os");
+const { fileUrl } = require("../../utils/fileHelper");
+const escapeRegex = v => String(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+router.use(protect, isAdmin);
 const multer = require("multer");
 const fs = require("fs");
 const csv = require("csv-parser");
@@ -23,14 +28,9 @@ const uploadAny = (req, res, next) => {
 
 // 🆕 Naya Dedicated Multer Setup sirf CSV Bulk Import ke liye (Bypasses Image Restrictions)
 const csvStorage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    if (!fs.existsSync("uploads")) {
-      fs.mkdirSync("uploads");
-    }
-    cb(null, "uploads/");
-  },
+  destination: (req, file, cb) => cb(null, os.tmpdir()),
   filename: (req, file, cb) => {
-    cb(null, `bulk-${Date.now()}-${file.originalname}`);
+    cb(null, `bulk-${Date.now()}.csv`);
   }
 });
 
@@ -83,18 +83,18 @@ const getAdminProducts = async (req, res) => {
     const query = {};
 
     if (search && search.trim() !== '') {
-      query.name = { $regex: search.trim(), $options: "i" };
+      query.name = { $regex: escapeRegex(search.trim()), $options: "i" };
     }
 
     if (category && category !== 'ALL') {
-      query.category = { $regex: new RegExp(`^${category.trim()}$`, 'i') };
+      query.category = { $regex: new RegExp(`^${escapeRegex(category.trim())}$`, 'i') };
     }
 
     const arrayFilters = { style, construction, material };
     Object.keys(arrayFilters).forEach(key => {
       if (arrayFilters[key] && arrayFilters[key].trim() !== '') {
         const values = arrayFilters[key].split(',').map(v => v.trim());
-        query[key] = { $in: values.map(v => new RegExp(`^${v}$`, 'i')) };
+        query[key] = { $in: values.map(v => new RegExp(`^${escapeRegex(v)}$`, 'i')) };
       }
     });
     if (room && room.trim() !== '') {
@@ -365,7 +365,7 @@ const createProduct = async (req, res) => {
     if (finalPayload.isSustainable === undefined) finalPayload.isSustainable = false;
 
     if (req.files && Array.isArray(req.files) && req.files.length > 0) {
-      finalPayload.images = req.files.map(file => `/uploads/${file.filename}`);
+      finalPayload.images = req.files.map(fileUrl);
     }
 
     const product = new Product(finalPayload);
@@ -415,7 +415,7 @@ const updateProduct = async (req, res) => {
       currentImages = currentImages.filter(img => !toRemove.includes(img));
     }
     if (req.files && req.files.length > 0) {
-      currentImages = [...currentImages, ...req.files.map(file => `/uploads/${file.filename}`)];
+      currentImages = [...currentImages, ...req.files.map(fileUrl)];
     }
     finalPayload.images = currentImages;
 

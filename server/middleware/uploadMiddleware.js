@@ -9,13 +9,23 @@ if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-const storage = multer.diskStorage({
+const useCloudinary = !!(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
+
+const diskStorage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, uploadDir),
   filename: (req, file, cb) => {
     const unique = Date.now() + '-' + Math.round(Math.random() * 1E9);
     cb(null, unique + path.extname(file.originalname));
   }
 });
+
+// Local disk is wiped on Vercel/Render redeploys, so prefer Cloudinary.
+const storage = useCloudinary
+  ? new (require('multer-storage-cloudinary').CloudinaryStorage)({
+      cloudinary: require('../config/cloudinary').cloudinary,
+      params: { folder: 'somyalaya', allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif'] }
+    })
+  : diskStorage;
 
 const ALLOWED_EXTENSIONS = new Set(['.jpeg', '.jpg', '.png', '.webp', '.gif']);
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif']);

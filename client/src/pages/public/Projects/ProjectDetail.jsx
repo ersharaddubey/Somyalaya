@@ -3,12 +3,13 @@ import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { ThumbsUp, MessageSquare, Send, Quote, ChevronDown, X } from 'lucide-react';
 import TestimonialForm from '../../../components/public/Designers/DesignerProfile/Profile/TestimonialForm';
+import { optimizeImage } from '../../../utils/media';
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5001';
 
 const imgSrc = url => {
   if (!url || url.trim() === '') return null;
-  return url.startsWith('http') ? url : `${API_URL}${url}`;
+  return url.startsWith('http') ? optimizeImage(url) : `${API_URL}${url}`;
 };
 
 const ProjectDetail = () => {

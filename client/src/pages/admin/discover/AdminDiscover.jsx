@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
+import axios from '../../../api/axios';
 const API = (import.meta.env.VITE_API_URL || 'http://localhost:5001') + '/api/admin/discover';
 const PORTFOLIO_API = (import.meta.env.VITE_API_URL || 'http://localhost:5001') + '/api/admin/portfolio';
 const FAQS_PAGE_SIZE = 50;

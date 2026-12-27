@@ -1,6 +1,7 @@
 const Blueprint = require('../../models/admin/blueprintModel');
 const {
-  deleteOldImage
+  deleteOldImage,
+  fileUrl
 } = require('../../utils/fileHelper');
 exports.getAllBlueprints = async (req, res) => {
   try {
@@ -19,7 +20,7 @@ exports.createBlueprint = async (req, res) => {
     const data = {
       ...req.body
     };
-    if (req.file) data.image = `/uploads/${req.file.filename}`;
+    if (req.file) data.image = fileUrl(req.file);
     const newBlueprint = new Blueprint(data);
     await newBlueprint.save();
     res.status(201).json(newBlueprint);
@@ -40,7 +41,7 @@ exports.updateBlueprint = async (req, res) => {
     };
     if (req.file) {
       deleteOldImage(existing.image, __dirname + '/../../');
-      data.image = `/uploads/${req.file.filename}`;
+      data.image = fileUrl(req.file);
     }
     const updated = await Blueprint.findByIdAndUpdate(req.params.id, data, {
       new: true,
