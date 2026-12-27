@@ -55,6 +55,8 @@ export default function DesignerProfile() {
       return r.json();
     }).then(d => {
       setDesigner(d);
+      // show the name in the address bar, also for old id links
+      if (d.slug && d.slug !== id) navigate(`/designers/${d.slug}${window.location.search}`, { replace: true });
       setLoading(false);
       if (d?.portfolio) {
         const initialLikes = {};
@@ -215,7 +217,7 @@ export default function DesignerProfile() {
         breadcrumbs={[
           { name: 'Home', url: 'https://www.somyalaya.com' },
           { name: 'Designers', url: 'https://www.somyalaya.com/designers' },
-          { name: designer.name || 'Designer', url: `https://www.somyalaya.com/designers/${id}` },
+          { name: designer.name || 'Designer', url: `https://www.somyalaya.com/designers/${designer.slug || id}` },
         ]}
       />
 
@@ -250,7 +252,7 @@ export default function DesignerProfile() {
 
           <ProjectFeed designer={designer} imgSrc={imgSrc} likes={likes} handleLikeToggle={handleLikeToggle} activeTestimonialBox={activeTestimonialBox} setActiveTestimonialBox={setActiveTestimonialBox} formInput={formInput} setFormInput={setFormInput} handleAddTestimonial={handleAddTestimonial} customTestimonials={customTestimonials} handleShareProject={handleShareProject} />
 
-          <ProfileExtras key={id} id={id} name={designer.name} />
+          <ProfileExtras key={designer._id} id={designer._id} name={designer.name} />
         </div>
 
         

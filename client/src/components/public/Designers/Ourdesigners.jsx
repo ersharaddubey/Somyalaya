@@ -262,7 +262,7 @@ export default function Ourdesigners() {
                   return (
                     <div
                       key={d._id}
-                      onClick={() => navigate(`/designers/${d._id}`)}
+                      onClick={() => navigate(`/designers/${d.slug || d._id}`)}
                       className="bg-surface border border-line rounded-2xl transition-all duration-300 cursor-pointer group flex flex-col justify-between min-h-[340px] relative hover:border-brand hover:shadow-md"
                     >
                       <div className="relative w-full h-28 shrink-0">
@@ -333,7 +333,7 @@ export default function Ourdesigners() {
                       <div className="px-6 pb-6 pt-2 shrink-0">
                         <div className="w-full border-t border-line mb-4" />
                         <button
-                          onClick={(e) => { e.stopPropagation(); navigate(`/designers/${d._id}`); }}
+                          onClick={(e) => { e.stopPropagation(); navigate(`/designers/${d.slug || d._id}`); }}
                           className="w-full sy-button-primary py-2.5 text-[10px] tracking-widest uppercase rounded-full"
                         >
                           OPEN STUDIO PROFILE <ArrowUpRight size={12} />

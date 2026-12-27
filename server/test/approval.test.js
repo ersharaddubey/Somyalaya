@@ -99,6 +99,17 @@ test('approval flows with dummy data', { skip: !uri && 'set TEST_MONGODB_URI' },
       assert.strictEqual(card.portfolio.flatMap(p => p.galleryUrls).length, 0);
       assert.ok(card.portfolio.some(p => p.services === 'Modular'));
     });
+
+    await t.test('profile opens by name and by old id link, with its posts', async () => {
+      const byId = await call(admin, 'GET', `/public/designers/${designer.id}`);
+      assert.strictEqual(byId.slug, 'designer');
+      const byName = await call(admin, 'GET', '/public/designers/designer');
+      assert.strictEqual(byName._id, designer.id);
+      assert.ok(byName.portfolio.length > 0);
+      const second = await make('designer', { email: 'b@t.in', myReferralCode: 'b' });
+      assert.strictEqual((await call(admin, 'GET', `/public/designers/${second.id}`)).slug, 'designer-2');
+      await call(admin, 'GET', '/public/designers/nobody', undefined, 404);
+    });
   } finally {
     server.close();
     await mongoose.disconnect();

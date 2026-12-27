@@ -49,6 +49,12 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
+  // public profile address: /designers/<slug>
+  slug: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
   role: {
     type: String,
     enum: ["customer", "designer", "admin"],
