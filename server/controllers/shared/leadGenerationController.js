@@ -3,7 +3,7 @@ const LeadGeneration = require("../../models/shared/leadGenerationModel");
 const User = require("../../models/shared/userModel");
 const Project = require("../../models/shared/projectModel");
 const QuoteRequest = require("../../models/customer/quoteRequestModel");
-const ALLOWED_STATUSES = ["new", "contacted", "qualified", "converted", "rejected", "assigned"];
+const ALLOWED_STATUSES = LeadGeneration.schema.path("status").enumValues;
 const buildDescription = lead => {
   const parts = [];
   if (lead.scope) parts.push(`Scope: ${lead.scope === 'new-home' ? 'Interiors for new home' : lead.scope === 'renovation' ? 'Renovation of existing home' : lead.scope}`);

@@ -109,7 +109,7 @@ router.get("/gallery", publicCache(60), wrap(async (req, res) => {
 }));
 
 router.get("/admin/designers", protect, isAdmin, wrap(async (req, res) => {
-  res.json(await User.find({ role: "designer" }).sort({ createdAt: -1 }).select("name email city isVerified"));
+  res.json(await User.find({ role: "designer" }).sort({ createdAt: -1 }).select("name email city isVerified isApproved"));
 }));
 router.patch("/admin/designers/:id/verify", protect, isAdmin, wrap(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid ID" });

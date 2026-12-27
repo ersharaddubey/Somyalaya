@@ -11,8 +11,6 @@ const {
   getProjects,
   createProject,
   respondToDesignLink,
-  getQuotations,
-  respondToQuotation,
   getPayments,
   getPendingPayments,
   createRazorpayOrder,
@@ -32,8 +30,6 @@ router.post("/projects", protect, isCustomer, createProject);
 router.patch("/projects/:id/design-link/:action", protect, isCustomer, respondToDesignLink);
 router.get("/leads", protect, isCustomer, getMyLeads);
 router.get("/designers/list", protect, isCustomer, getDesignersList);
-router.get("/quotations", protect, isCustomer, getQuotations);
-router.put("/quotations/:id/:action", protect, isCustomer, respondToQuotation);
 router.get("/payments", protect, isCustomer, getPayments);
 router.get("/payments/pending", protect, isCustomer, getPendingPayments);
 router.post("/payments/create-order", protect, isCustomer, createRazorpayOrder);

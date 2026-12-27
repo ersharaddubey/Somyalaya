@@ -48,13 +48,13 @@ router.get("/quotations", protect, isAdmin, async (req, res) => {
 });
 router.put("/quotations/:id/approve", protect, isAdmin, async (req, res) => {
   try {
-    const q = await Quotation.findByIdAndUpdate(req.params.id, {
+    const q = await Quotation.findOneAndUpdate({ _id: req.params.id, status: "pending_approval" }, {
       status: "approved"
     }, {
       new: true
     }).populate("designer", "name").populate("customer", "name");
-    if (!q) return res.status(404).json({
-      message: "Quotation not found"
+    if (!q) return res.status(409).json({
+      message: "Quotation not found or already reviewed"
     });
     notify(req, q.designer._id, "quotation:approved", {
       message: `Tumhari quotation "${q.projectName}" approve ho gayi!`,
@@ -79,14 +79,14 @@ router.put("/quotations/:id/reject", protect, isAdmin, async (req, res) => {
     const {
       adminNote
     } = req.body;
-    const q = await Quotation.findByIdAndUpdate(req.params.id, {
+    const q = await Quotation.findOneAndUpdate({ _id: req.params.id, status: "pending_approval" }, {
       status: "rejected",
       adminNote
     }, {
       new: true
     }).populate("designer", "name");
-    if (!q) return res.status(404).json({
-      message: "Quotation not found"
+    if (!q) return res.status(409).json({
+      message: "Quotation not found or already reviewed"
     });
     notify(req, q.designer._id, "quotation:rejected", {
       message: `Teri quotation "${q.projectName}" reject ho gayi.${adminNote ? ` Reason: ${adminNote}` : ""}`,

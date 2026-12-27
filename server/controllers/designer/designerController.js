@@ -59,7 +59,7 @@ const getDashboard = async (req, res) => {
       designer: designerId
     }), Quotation.countDocuments({
       designer: designerId,
-      status: "pending"
+      status: "pending_approval"
     }), Quotation.find({
       designer: designerId,
       status: "accepted"
@@ -519,7 +519,7 @@ const getRevenue = async (req, res) => {
     }).reduce((sum, q) => sum + (q.amount || 0), 0);
     const pending = await Quotation.find({
       designer: req.user._id,
-      status: "pending"
+      status: "pending_approval"
     });
     const pendingAmount = pending.reduce((sum, q) => sum + (q.amount || 0), 0);
     res.json({
@@ -643,6 +643,12 @@ const getPortfolio = async (req, res) => {
   }
 };
 
+const reviewFaqs = (faqs, previous = []) => faqs.filter(Boolean).map(({ question, answer }) => ({
+  question,
+  answer,
+  isApproved: previous.some(p => p.isApproved && p.question === question && p.answer === answer)
+}));
+
 const parseGalleryUrls = galleryUrlsField => {
   if (!galleryUrlsField) return [];
   if (Array.isArray(galleryUrlsField)) return galleryUrlsField.filter(Boolean);
@@ -701,7 +707,7 @@ const addPortfolioItem = async (req, res) => {
       services: services || '',
       galleryUrls: finalGalleryUrls,
       isFeatured: isFeatured === 'true' || isFeatured === true,
-      faqs: parsedFaqs
+      faqs: reviewFaqs(parsedFaqs)
     };
     const user = await User.findByIdAndUpdate(req.user._id, {
       $push: {
@@ -776,7 +782,7 @@ const updatePortfolioItem = async (req, res) => {
       "portfolio.$.description": description || '',
       "portfolio.$.isFeatured": isFeatured === 'true' || isFeatured === true,
       "portfolio.$.galleryUrls": finalGalleryUrls,
-      "portfolio.$.faqs": parsedFaqs
+      "portfolio.$.faqs": reviewFaqs(parsedFaqs, existingItem.faqs)
     };
 
     if (!existingItem.slug) {
