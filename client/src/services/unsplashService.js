@@ -2,7 +2,7 @@ import { optimizeImage } from '../utils/media';
 // ✅ Corrected code:
 const BASE_URL = import.meta.env.VITE_API_URL || ''; // Hardcoded localhost remove kar diya
 
-export const fetchUnsplashImages = async (query, perPage = 8) => {
+const load = async (query, perPage) => {
   try {
     const params = new URLSearchParams({
       query: `Indian ${query} luxury interior`,
@@ -28,4 +28,17 @@ export const fetchUnsplashImages = async (query, perPage = 8) => {
     console.warn('Unsplash fetch failed (backend proxy):', err.message);
     return [];
   }
+};
+
+export const fetchUnsplashImages = async (query, perPage = 8) => {
+  const key = `img:${query}:${perPage}`;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* no usable cache */ }
+  const fresh = load(query, perPage).then(items => {
+    if (items.length) {
+      try { localStorage.setItem(key, JSON.stringify(items)); } catch { /* storage full or blocked */ }
+    }
+    return items;
+  });
+  return saved?.length ? saved : fresh;
 };

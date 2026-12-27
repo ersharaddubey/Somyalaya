@@ -141,6 +141,26 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       global.fetch = stub;
     });
 
+    await t.test('only Indian images are harvested, served first and copied to the CDN', async () => {
+      const { isIndianText } = require('../utils/indian');
+      assert.ok(isIndianText('A haveli in Jaipur') && !isIndianText('A home in Indiana') && !isIndianText('American Indian art'));
+      const stub = global.fetch;
+      const photo = (id, alt) => ({ id, alt, src: { large: `https://images.pexels.com/${id}`, medium: `https://images.pexels.com/${id}m` }, photographer: 'P', url: 'https://www.pexels.com' });
+      global.fetch = async (url, opts) => String(url).startsWith('https://api.pexels.com')
+        ? Response.json({ photos: [photo(1, 'Modern loft in Berlin'), photo(2, 'Bedroom in Mumbai')] })
+        : stub(url, opts);
+      const { harvest, copyToCdn } = require('../services/imageSearch');
+      down = true;
+      const jobs = [{ query: 'Indian bedroom', category: 'bedroom' }];
+      assert.strictEqual(await harvest(jobs), 1);
+      assert.strictEqual(await copyToCdn(async () => ({ secure_url: 'https://res.cloudinary.com/x/image/upload/2.jpg' })), 1);
+      await harvest(jobs); // a second run must keep the CDN copy
+      clearMemory();
+      const res = await (await call('/api/unsplash/search?query=indian%20bedroom%20luxury%20interior&perPage=1')).json();
+      assert.strictEqual(res.results[0].urls.regular, 'https://res.cloudinary.com/x/image/upload/2.jpg');
+      global.fetch = stub;
+    });
+
     await t.test('public GETs are cacheable only when anonymous', async () => {
       assert.match((await call('/api/materials/staging')).headers.get('cache-control'), /s-maxage=60/);
       assert.strictEqual((await call('/api/materials/staging', { token: admin })).headers.get('cache-control'), 'private, no-store');
