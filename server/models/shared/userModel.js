@@ -53,6 +53,14 @@ const userSchema = new mongoose.Schema({
     enum: ["customer", "designer", "admin"],
     default: "customer"
   },
+  isVerified: {
+    type: Boolean,
+    default: false
+  },
+  verifiedAt: {
+    type: Date,
+    default: null
+  },
   isActive: {
     type: Boolean,
     default: true
@@ -153,6 +161,10 @@ const userSchema = new mongoose.Schema({
       default: ""
     },
     subCategory: {
+      type: String,
+      default: ""
+    },
+    region: {
       type: String,
       default: ""
     },

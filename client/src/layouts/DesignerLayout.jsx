@@ -9,6 +9,12 @@ const NAV = [{
   label: 'Dashboard',
   path: 'dashboard'
 }, {
+  label: 'Inquiries',
+  path: 'leads'
+}, {
+  label: 'Analytics',
+  path: 'analytics'
+}, {
   label: 'Projects',
   path: 'projects'
 }, {

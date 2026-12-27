@@ -8,6 +8,7 @@ import ShareModal from './Profile/ShareModal';
 import DesignerHeader from './Profile/DesignerHeader';
 import ProjectFeed from './Profile/ProjectFeed';
 import Sidebar from './Profile/Sidebar';
+import ProfileExtras from '../ProfileExtras';
 import SEO from '../../../common/SEO';
 
 const parseProjectParam = (param, portfolioLength) => {
@@ -244,6 +245,8 @@ export default function DesignerProfile() {
             </div>}
 
           <ProjectFeed designer={designer} imgSrc={imgSrc} likes={likes} handleLikeToggle={handleLikeToggle} activeTestimonialBox={activeTestimonialBox} setActiveTestimonialBox={setActiveTestimonialBox} formInput={formInput} setFormInput={setFormInput} handleAddTestimonial={handleAddTestimonial} customTestimonials={customTestimonials} handleShareProject={handleShareProject} />
+
+          <ProfileExtras key={id} id={id} name={designer.name} />
         </div>
 
         

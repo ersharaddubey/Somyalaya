@@ -44,6 +44,11 @@ const leadSchema = new mongoose.Schema({
     default: "",
     trim: true
   },
+  message: {
+    type: String,
+    default: "",
+    maxlength: 1000
+  },
   whatsapp: {
     type: Boolean,
     default: true

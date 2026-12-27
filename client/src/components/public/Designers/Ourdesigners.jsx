@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, ArrowUpRight, SlidersHorizontal, X, Sparkles, Target, Layers, ChevronDown } from 'lucide-react';
+import VerifiedBadge from '../../common/VerifiedBadge';
 import SEO from '../../common/SEO';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
@@ -250,7 +251,7 @@ export default function Ourdesigners() {
                   const portfolioItem = d.portfolio?.[0];
                   let rawCoverUrl = '';
                   if (portfolioItem) {
-                    rawCoverUrl = portfolioItem.image || portfolioItem.imageUrl || portfolioItem.cover || (Array.isArray(portfolioItem.images) ? portfolioItem.images[0] : '');
+                    rawCoverUrl = portfolioItem.galleryUrls?.[0] || portfolioItem.image || portfolioItem.imageUrl || portfolioItem.cover || (Array.isArray(portfolioItem.images) ? portfolioItem.images[0] : '');
                   }
 
                   const coverImageSrc = rawCoverUrl
@@ -300,7 +301,7 @@ export default function Ourdesigners() {
                       <div className="px-6 pt-9 flex-1 flex flex-col justify-start">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <h3 className="text-[14px] font-bold tracking-wide uppercase leading-relaxed text-ink group-hover:text-brand transition-colors">
-                            {d.name}
+                            {d.name}{d.isVerified && <VerifiedBadge />}
                           </h3>
                           {d.experience && (
                             <span className="text-[9px] tracking-wider uppercase whitespace-nowrap text-accent font-semibold">

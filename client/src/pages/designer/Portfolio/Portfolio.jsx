@@ -109,6 +109,7 @@ export default function Portfolio() {
     setForm({
       category: item.category || '',
       subCategory: item.subCategory || '',
+      region: item.region || '',
       services: parseServices(item.services),
       description: item.description || '',
       isFeatured: item.isFeatured || false,
@@ -142,6 +143,7 @@ export default function Portfolio() {
         title: form.subCategory || form.category,
         category: form.category,
         subCategory: form.subCategory,
+        region: form.region,
         services: form.services.join(', '),
         description: form.description,
         isFeatured: form.isFeatured,

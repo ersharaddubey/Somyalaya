@@ -10,6 +10,7 @@ export const SERVICES_LIST = ['Full Turnkey Interiors', '3D Visualization & Rend
 export const EMPTY_FORM = {
   category: '',
   subCategory: '',
+  region: '',
   services: [],
   description: '',
   isFeatured: false,

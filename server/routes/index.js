@@ -31,4 +31,6 @@ router.use('/products', require('./shared/productRoutes'));
 router.use('/customer/cart', require('./customer/cartRoutes'));
 router.use('/customer/orders', require('./customer/orderRoutes'));
 
+router.use('/growth', require('./designer/growthRoutes'));
+
 module.exports = router;

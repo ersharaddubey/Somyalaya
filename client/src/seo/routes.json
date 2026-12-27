@@ -74,5 +74,77 @@
   "/collaboratewithus": {
     "title": "Collaborate With Us | Somyalaya",
     "description": "Collaboration opportunities with Somyalaya."
+  },
+  "/regional": {
+    "title": "Regional Indian Interior Design Gallery | Somyalaya",
+    "description": "Rajasthani, Kerala, Chettinad, Bengali and other regional Indian interior styles in projects by Somyalaya designers."
+  },
+  "/interior-designers": {
+    "title": "Interior Designers by City | Somyalaya",
+    "description": "Find interior designers in your city, compare portfolios and send an inquiry."
+  },
+  "/interior-designers/delhi": {
+    "title": "Interior Designers in Delhi | Somyalaya",
+    "description": "Compare portfolios of interior designers in Delhi and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/gurugram": {
+    "title": "Interior Designers in Gurugram | Somyalaya",
+    "description": "Compare portfolios of interior designers in Gurugram and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/noida": {
+    "title": "Interior Designers in Noida | Somyalaya",
+    "description": "Compare portfolios of interior designers in Noida and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/faridabad": {
+    "title": "Interior Designers in Faridabad | Somyalaya",
+    "description": "Compare portfolios of interior designers in Faridabad and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/sonipat": {
+    "title": "Interior Designers in Sonipat | Somyalaya",
+    "description": "Compare portfolios of interior designers in Sonipat and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/rohtak": {
+    "title": "Interior Designers in Rohtak | Somyalaya",
+    "description": "Compare portfolios of interior designers in Rohtak and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/chandigarh": {
+    "title": "Interior Designers in Chandigarh | Somyalaya",
+    "description": "Compare portfolios of interior designers in Chandigarh and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/jaipur": {
+    "title": "Interior Designers in Jaipur | Somyalaya",
+    "description": "Compare portfolios of interior designers in Jaipur and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/lucknow": {
+    "title": "Interior Designers in Lucknow | Somyalaya",
+    "description": "Compare portfolios of interior designers in Lucknow and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/ahmedabad": {
+    "title": "Interior Designers in Ahmedabad | Somyalaya",
+    "description": "Compare portfolios of interior designers in Ahmedabad and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/mumbai": {
+    "title": "Interior Designers in Mumbai | Somyalaya",
+    "description": "Compare portfolios of interior designers in Mumbai and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/pune": {
+    "title": "Interior Designers in Pune | Somyalaya",
+    "description": "Compare portfolios of interior designers in Pune and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/hyderabad": {
+    "title": "Interior Designers in Hyderabad | Somyalaya",
+    "description": "Compare portfolios of interior designers in Hyderabad and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/bengaluru": {
+    "title": "Interior Designers in Bengaluru | Somyalaya",
+    "description": "Compare portfolios of interior designers in Bengaluru and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/chennai": {
+    "title": "Interior Designers in Chennai | Somyalaya",
+    "description": "Compare portfolios of interior designers in Chennai and send an inquiry on Somyalaya."
+  },
+  "/interior-designers/kolkata": {
+    "title": "Interior Designers in Kolkata | Somyalaya",
+    "description": "Compare portfolios of interior designers in Kolkata and send an inquiry on Somyalaya."
   }
 }
