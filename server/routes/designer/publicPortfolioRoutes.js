@@ -10,6 +10,8 @@ router.get('/', async (req, res) => {
     } = req.query;
     const designers = await User.find({
       role: 'designer',
+      isActive: true,
+      isApproved: { $ne: false },
       'portfolio.0': {
         $exists: true
       }

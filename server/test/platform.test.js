@@ -120,7 +120,11 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.strictEqual((await call(`${g}/view`, { method: 'POST' })).status, 204);
       assert.strictEqual((await call(`${g}/inquiry`, { method: 'POST', body: { name: 'A', phone: '9876543210', message: 'Kitchen' } })).status, 201);
       assert.strictEqual((await (await call('/api/designer/leads', { token: designer })).json())[0].message, 'Kitchen');
-      assert.strictEqual((await call(`${g}/reviews`, { method: 'POST', token: customer, body: { rating: 4, text: 'Very good work done' } })).status, 201);
+      const review = { method: 'POST', token: customer, body: { rating: 4, text: 'Very good work done' } };
+      assert.strictEqual((await call(`${g}/reviews`, review)).status, 403);
+      const Project = require('../models/shared/projectModel');
+      await Project.collection.insertOne({ designer: (await User.findOne({ role: 'designer' }))._id, customer: (await User.findOne({ role: 'customer' }))._id, status: 'completed' });
+      assert.strictEqual((await call(`${g}/reviews`, review)).status, 201);
       assert.strictEqual((await (await call(`${g}/reviews`)).json()).count, 0);
       const [pending] = await (await call('/api/growth/admin/reviews', { token: admin })).json();
       await call(`/api/growth/admin/reviews/${pending._id}`, { method: 'PATCH', token: admin, body: { status: 'approved' } });

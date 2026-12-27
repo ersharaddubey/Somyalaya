@@ -7,7 +7,7 @@ const User = require('../../models/shared/userModel');
 router.get('/', async (req, res) => {
   try {
     const rows = await User.aggregate([
-      { $match: { role: 'designer', isActive: true } }, { $unwind: '$portfolio' },
+      { $match: { role: 'designer', isActive: true, isApproved: { $ne: false } } }, { $unwind: '$portfolio' },
       { $match: { 'portfolio.slug': { $nin: ['', null] } } },
       { $project: { _id: 0, slug: '$portfolio.slug' } }, { $limit: 5000 }
     ]);
@@ -27,6 +27,7 @@ router.get('/:slug', async (req, res) => {
     const designer = await User.findOne({
       role: 'designer',
       isActive: true,
+      isApproved: { $ne: false },
       'portfolio.slug': slug
     }).select('name city headline bio experience avatar profileImage specialization signatureStyle socials isVerified portfolio');
 

@@ -122,6 +122,7 @@ const register = async (req, res) => {
       password,
       phone: phone ? phone.trim() : "",
       role: role || "customer",
+      isApproved: role === "designer" ? false : undefined,
       myReferralCode,
       referredBy
     });

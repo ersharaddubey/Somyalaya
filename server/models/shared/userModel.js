@@ -53,6 +53,10 @@ const userSchema = new mongoose.Schema({
     enum: ["customer", "designer", "admin"],
     default: "customer"
   },
+  // false = waiting for admin. Missing (older accounts) counts as approved.
+  isApproved: {
+    type: Boolean
+  },
   isVerified: {
     type: Boolean,
     default: false

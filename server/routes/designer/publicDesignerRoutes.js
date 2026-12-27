@@ -7,7 +7,8 @@ router.get('/', async (req, res) => {
   try {
     const designers = await paginate(req, res, User.find({
       role: 'designer',
-      isActive: true
+      isActive: true,
+      isApproved: { $ne: false }
     }).select('name city bio experience headline profileImage isVerified portfolio.services portfolio.galleryUrls projectsCompleted signatureStyle specialization featuredServices socials').sort({
       createdAt: -1
     }));
@@ -25,7 +26,7 @@ router.get('/:id', async (req, res) => {
       message: 'Invalid ID format'
     });
     const designer = await User.findById(req.params.id).select('-password -email -phone -address -myReferralCode -referredBy');
-    if (!designer || designer.role !== 'designer') return res.status(404).json({
+    if (!designer || designer.role !== 'designer' || designer.isApproved === false || designer.isActive === false) return res.status(404).json({
       message: 'Designer not found'
     });
     res.json(designer);
