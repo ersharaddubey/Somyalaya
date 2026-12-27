@@ -63,7 +63,6 @@ const INTENT_MAPPING = {
 const HeroSlider = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [heroSlides, setHeroSlides] = useState(LOCAL_FALLBACK_SLIDES);
-  const [loading, setLoading] = useState(true);
   const [paused, setPaused] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
   const timerRef = useRef(null);
@@ -117,13 +116,11 @@ const HeroSlider = () => {
           })
           .filter((slide) => slide.image);
 
-        if (dynamicSlides.length > 0) setHeroSlides(dynamicSlides);
+        if (dynamicSlides.length > 1) setHeroSlides([LOCAL_FALLBACK_SLIDES[0], ...dynamicSlides.slice(1)]);
         else throw new Error('No usable slides after mapping');
       } catch (error) {
         console.warn('Unsplash backend proxy failed, using fallback.', error);
         setHeroSlides([...LOCAL_FALLBACK_SLIDES]);
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -174,7 +171,7 @@ const HeroSlider = () => {
             <img
               src={optimizeImage(slide.image, 1600)}
               srcSet={srcSetFor(slide.image)}
-              sizes="100vw"
+              sizes="(min-width: 768px) 55vw, 100vw"
               fetchPriority={idx === 0 ? 'high' : 'auto'}
               alt={slide.title}
               className={`w-full h-full object-cover ${

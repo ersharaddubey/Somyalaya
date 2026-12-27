@@ -169,7 +169,18 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
+// Log slow and failed API calls (path only, no query strings).
+app.use("/api", (req, res, next) => {
+  const start = Date.now(), path = req.baseUrl + req.path;
+  res.on("finish", () => {
+    const ms = Date.now() - start;
+    if (ms > 1000 || res.statusCode >= 500) console.warn(`SLOW_OR_FAILED ${req.method} ${path} ${res.statusCode} ${ms}ms`);
+  });
+  next();
+});
+
 // Routes
+app.use('/api/metrics', require('./routes/shared/metricsRoutes'));
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
 app.use("/api", require("./routes/index"));
 app.use("/api/customer", require("./routes/customer/quoteRequestRoutes"));
