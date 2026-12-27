@@ -76,4 +76,10 @@ const InvoiceSchema = new mongoose.Schema({
 InvoiceSchema.index({ customer: 1, createdAt: -1 });
 InvoiceSchema.index({ designer: 1, createdAt: -1 });
 InvoiceSchema.index({ cashfreeOrderId: 1 });
+const rewardOnPaid = async doc => {
+  if (doc?.status === "paid") await require("../../utils/referralReward")(doc.customer?._id || doc.customer);
+};
+InvoiceSchema.post("save", rewardOnPaid);
+InvoiceSchema.post("findOneAndUpdate", rewardOnPaid);
+
 module.exports = mongoose.model("Invoice", InvoiceSchema);

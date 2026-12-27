@@ -203,6 +203,8 @@ const login = async (req, res) => {
     }
     user.failedLoginAttempts = 0;
     user.lockUntil = null;
+    // Saved by issueTokens; the pre-save hook hashes it with argon2id.
+    if (!user.password.startsWith("$argon2")) user.password = password;
     const {
       accessToken,
       refreshToken

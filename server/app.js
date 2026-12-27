@@ -179,6 +179,19 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
+// Internal error text goes to the server log, never to the visitor.
+app.use("/api", (req, res, next) => {
+  const json = res.json;
+  res.json = function (body) {
+    if (res.statusCode >= 500 && process.env.NODE_ENV !== "development") {
+      console.error(JSON.stringify({ level: "error", method: req.method, path: req.baseUrl + req.path, status: res.statusCode, detail: body?.message || body?.error }));
+      return json.call(this, { success: false, message: "Something went wrong" });
+    }
+    return json.call(this, body);
+  };
+  next();
+});
+
 // Routes
 app.use('/api/metrics', require('./routes/shared/metricsRoutes'));
 app.use('/api/contact', require('./routes/shared/contactRoutes'));
