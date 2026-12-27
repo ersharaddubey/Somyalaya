@@ -7,6 +7,8 @@ router.get('/', async (req, res) => {
     const result = await User.aggregate([{
       $match: {
         role: 'designer',
+        isActive: true,
+        isApproved: { $ne: false },
         'portfolio.faqs.isApproved': true
       }
     }, {

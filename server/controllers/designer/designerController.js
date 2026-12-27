@@ -275,7 +275,6 @@ const createQuotation = async (req, res) => {
     const {
       quoteRequestId,
       projectId,
-      customerId,
       projectName,
       amount,
       timeline,
@@ -285,7 +284,7 @@ const createQuotation = async (req, res) => {
     if (!amount) return res.status(400).json({
       message: "Amount is required"
     });
-    let customer = customerId;
+    let customer;
     let pName = projectName;
     let linkFields = {};
     if (quoteRequestId) {
@@ -314,7 +313,7 @@ const createQuotation = async (req, res) => {
       linkFields.project = projectId;
     }
     if (!customer) return res.status(400).json({
-      message: "Customer ID required hai"
+      message: "Assigned request ya apna project select karein"
     });
     const quotation = await Quotation.create({
       ...linkFields,
@@ -418,7 +417,6 @@ const getInvoices = async (req, res) => {
 const createInvoice = async (req, res) => {
   try {
     const {
-      customerId,
       projectId,
       projectName,
       items,
@@ -426,8 +424,12 @@ const createInvoice = async (req, res) => {
       dueDate,
       note
     } = req.body;
-    if (!customerId || !amount) return res.status(400).json({
-      message: "Customer aur Amount is required"
+    if (!mongoose.isValidObjectId(projectId) || !(Number(amount) > 0)) return res.status(400).json({
+      message: "Project aur sahi Amount zaroori hai"
+    });
+    const project = await Project.findOne({ _id: projectId, designer: req.user._id });
+    if (!project || !project.customer) return res.status(403).json({
+      message: "Ye customer aapko assigned nahi hai"
     });
     if (!projectName) return res.status(400).json({
       message: "Project name required hai"
@@ -435,8 +437,8 @@ const createInvoice = async (req, res) => {
     const invoiceNumber = `INV-${Date.now()}`;
     const invoice = await Invoice.create({
       designer: req.user._id,
-      customer: customerId,
-      project: projectId || null,
+      customer: project.customer,
+      project: project._id,
       projectName,
       invoiceNumber,
       items: items || [],
@@ -462,6 +464,9 @@ const approveInvoice = async (req, res) => {
     if (!invoice) return res.status(404).json({
       message: "Invoice nahi mila"
     });
+    if (["paid", "partial"].includes(invoice.status)) return res.status(400).json({
+      message: "Paid invoice badla nahi ja sakta"
+    });
     invoice.status = "unpaid";
     await invoice.save();
     res.json({
@@ -483,6 +488,9 @@ const rejectInvoice = async (req, res) => {
     });
     if (!invoice) return res.status(404).json({
       message: "Invoice nahi mila"
+    });
+    if (["paid", "partial"].includes(invoice.status)) return res.status(400).json({
+      message: "Paid invoice badla nahi ja sakta"
     });
     invoice.status = "rejected";
     await invoice.save();

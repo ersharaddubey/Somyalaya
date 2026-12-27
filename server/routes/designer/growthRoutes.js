@@ -5,6 +5,7 @@ const rateLimit = require("express-rate-limit");
 const User = require("../../models/shared/userModel");
 const Lead = require("../../models/shared/leadGenerationModel");
 const Review = require("../../models/shared/reviewModel");
+const Project = require("../../models/shared/projectModel");
 const Stat = require("../../models/shared/designerStatModel");
 const { protect, isAdmin, isDesigner, isCustomer } = require("../../middleware/authMiddleware");
 const { leadSubmissionLimiter } = require("../../middleware/rateLimiterMiddleware");
@@ -21,7 +22,7 @@ const wrap = fn => async (req, res) => {
   }
 };
 const findDesigner = async id => mongoose.isValidObjectId(id)
-  ? User.findOne({ _id: id, role: "designer", isActive: true }).select("_id city")
+  ? User.findOne({ _id: id, role: "designer", isActive: true, isApproved: { $ne: false } }).select("_id city")
   : null;
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -65,6 +66,8 @@ router.post("/designers/:id/reviews", protect, isCustomer, wrap(async (req, res)
   const rating = Number(req.body.rating), text = str(req.body.text, 1000);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5 || text.length < 10)
     return res.status(400).json({ message: "Choose 1 to 5 stars and write at least 10 characters" });
+  if (!await Project.exists({ designer: d._id, customer: req.user._id, status: "completed" }))
+    return res.status(403).json({ message: "You can review after your project with this designer is completed" });
   // One review per customer per designer; an edit goes back to moderation.
   await Review.findOneAndUpdate({ designer: d._id, customer: req.user._id }, { rating, text, status: "pending" }, { upsert: true, runValidators: true });
   res.status(201).json({ message: "Review sent. It will appear after approval." });
@@ -90,14 +93,14 @@ router.get("/cities/:city", publicCache(60), wrap(async (req, res) => {
   const slug = req.params.city.toLowerCase();
   if (!/^[a-z-]{2,40}$/.test(slug)) return res.status(400).json({ message: "Invalid city" });
   const names = CITY_ALIASES[slug] || [slug.replace(/-/g, " ")];
-  res.json(await User.find({ role: "designer", isActive: true, city: { $regex: `^\\s*(${names.join("|")})\\s*$`, $options: "i" } })
+  res.json(await User.find({ role: "designer", isActive: true, isApproved: { $ne: false }, city: { $regex: `^\\s*(${names.join("|")})\\s*$`, $options: "i" } })
     .sort({ isVerified: -1, createdAt: -1 }).limit(60).select("name city headline specialization experience isVerified"));
 }));
 
 router.get("/gallery", publicCache(60), wrap(async (req, res) => {
   const region = str(req.query.region, 30);
   res.json(await User.aggregate([
-    { $match: { role: "designer", isActive: true } },
+    { $match: { role: "designer", isActive: true, isApproved: { $ne: false } } },
     { $unwind: "$portfolio" },
     { $match: { "portfolio.region": region || { $nin: ["", null] } } },
     { $limit: 60 },
@@ -111,7 +114,7 @@ router.get("/admin/designers", protect, isAdmin, wrap(async (req, res) => {
 router.patch("/admin/designers/:id/verify", protect, isAdmin, wrap(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid ID" });
   const verified = req.body.verified === true;
-  const d = await User.findOneAndUpdate({ _id: req.params.id, role: "designer" }, { isVerified: verified, verifiedAt: verified ? new Date() : null }, { new: true }).select("isVerified");
+  const d = await User.findOneAndUpdate({ _id: req.params.id, role: "designer" }, { isVerified: verified, verifiedAt: verified ? new Date() : null, ...(verified && { isApproved: true }) }, { new: true }).select("isVerified");
   if (!d) return res.status(404).json({ message: "Designer not found" });
   res.json(d);
 }));

@@ -22,15 +22,13 @@ exports.getWalletDetails = async (req, res) => {
         $lt: new Date()
       }
     });
-    if (activeTransactions.length > 0) {
-      let expiredAmount = 0;
-      for (let tx of activeTransactions) {
-        tx.isExpired = true;
-        await tx.save();
-        expiredAmount += tx.amount;
-      }
-      wallet.balance = Math.max(0, wallet.balance - expiredAmount);
-      await wallet.save();
+    for (const tx of activeTransactions) {
+      // Claim first, so parallel requests cannot expire the same credit twice.
+      const claimed = await Transaction.updateOne({ _id: tx._id, isExpired: false }, { isExpired: true });
+      if (!claimed.modifiedCount) continue;
+      wallet = await Wallet.findByIdAndUpdate(wallet._id, [{
+        $set: { balance: { $max: [0, { $subtract: ["$balance", tx.amount] }] } }
+      }], { returnDocument: "after", updatePipeline: true });
     }
     const history = await Transaction.find({
       wallet: wallet._id
@@ -199,34 +197,28 @@ exports.processCheckoutPayment = async (req, res) => {
     }
     let finalBill = totalBill;
     let discountAppliedAmount = 0;
-    const referralDiscount = await Referral.findOne({
+    const referralDiscount = await Referral.findOneAndUpdate({
       referrer: userId,
       extraDiscountApplicable: true,
       extraDiscountUsed: false
-    });
+    }, { extraDiscountUsed: true });
     if (referralDiscount) {
       discountAppliedAmount = totalBill * 0.10;
       finalBill -= discountAppliedAmount;
-      referralDiscount.extraDiscountUsed = true;
-      await referralDiscount.save();
     }
-    let wallet = await Wallet.findOne({
-      user: userId
-    });
+    // One atomic update: read and deduct cannot be split by another request.
+    const before = await Wallet.findOneAndUpdate({
+      user: userId,
+      balance: { $gt: 0 }
+    }, [{
+      $set: { balance: { $max: [0, { $subtract: ["$balance", finalBill] }] } }
+    }], { returnDocument: "before", updatePipeline: true });
     let walletDeduction = 0;
-    if (wallet && wallet.balance > 0) {
-      if (wallet.balance >= finalBill) {
-        walletDeduction = finalBill;
-        wallet.balance -= finalBill;
-        finalBill = 0;
-      } else {
-        walletDeduction = wallet.balance;
-        finalBill -= wallet.balance;
-        wallet.balance = 0;
-      }
-      await wallet.save();
+    if (before) {
+      walletDeduction = Math.min(before.balance, finalBill);
+      finalBill -= walletDeduction;
       await Transaction.create({
-        wallet: wallet._id,
+        wallet: before._id,
         user: userId,
         amount: walletDeduction,
         type: 'DEBIT',
