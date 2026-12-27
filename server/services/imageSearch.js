@@ -44,19 +44,52 @@ async function fetchUnsplash(query, perPage) {
 // Own/licensed images added by an admin, matched on their query tags.
 // A tag such as "living room" matches the search "indian living room luxury interior".
 const curated = async (key, limit) => (await CatalogImage
-  .find({ status: 'approved', source: { $ne: 'unsplash' } })
+  .find({ status: 'approved', source: { $nin: STOCK } })
   .sort({ priority: -1, createdAt: -1 }).limit(500).lean())
   .filter(img => img.queries.some(tag => tag && ` ${key} `.includes(` ${tag} `)))
   .slice(0, limit);
 
+async function fetchPexels(query, perPage) {
+  const params = new URLSearchParams({ query, per_page: String(perPage) });
+  const res = await fetch(`https://api.pexels.com/v1/search?${params}`, {
+    headers: { Authorization: process.env.PEXELS_API_KEY },
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!res.ok) throw new Error(`Pexels returned ${res.status}`);
+  const data = await res.json();
+  return (data.photos || []).map(p => ({
+    source: 'pexels',
+    sourceId: `pexels-${p.id}`,
+    url: p.src.large,
+    thumbUrl: p.src.medium,
+    alt: p.alt || '',
+    creditName: `${p.photographer} (Pexels)`,
+    creditUrl: p.url
+  }));
+}
+
+// Unsplash first; Pexels covers quota errors, outages and empty results.
+async function fetchStock(query, perPage) {
+  if (!process.env.PEXELS_API_KEY) return fetchUnsplash(query, perPage);
+  try {
+    const found = await fetchUnsplash(query, perPage);
+    if (found.length) return found;
+  } catch (err) {
+    console.warn('Unsplash failed, trying Pexels:', err.message);
+  }
+  return fetchPexels(query, perPage);
+}
+
+const STOCK = ['unsplash', 'pexels'];
+
 async function byIds(ids) {
-  const rows = await CatalogImage.find({ source: 'unsplash', sourceId: { $in: ids }, status: 'approved' }).lean();
+  const rows = await CatalogImage.find({ source: { $in: STOCK }, sourceId: { $in: ids }, status: 'approved' }).lean();
   const map = new Map(rows.map(r => [r.sourceId, r]));
   return ids.map(id => map.get(id)).filter(Boolean);
 }
 
 async function load(key, perPage) {
-  if (!dbReady()) return (await fetchUnsplash(key, perPage)).map(toResult);
+  if (!dbReady()) return (await fetchStock(key, perPage)).map(toResult);
 
   const own = await curated(key, perPage);
   if (own.length >= perPage) return own.map(toResult);
@@ -68,7 +101,7 @@ async function load(key, perPage) {
     stock = await byIds(cached.sourceIds);
   } else {
     try {
-      const fresh = await fetchUnsplash(key, perPage);
+      const fresh = await fetchStock(key, perPage);
       if (fresh.length) {
         await CatalogImage.bulkWrite(fresh.map(({ source, sourceId, ...rest }) => ({
           updateOne: {
@@ -84,7 +117,7 @@ async function load(key, perPage) {
     } catch (err) {
       // Quota exhausted / Unsplash down: serve what the catalog already has.
       console.warn('Unsplash unavailable, using catalog:', err.message);
-      stock = await CatalogImage.find({ queries: key, source: 'unsplash', status: 'approved' }).limit(perPage).lean();
+      stock = await CatalogImage.find({ queries: key, source: { $in: STOCK }, status: 'approved' }).limit(perPage).lean();
       if (!stock.length && !own.length) throw err;
     }
   }

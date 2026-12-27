@@ -107,6 +107,40 @@ test('platform hardening', { skip: !uri && 'set TEST_MONGODB_URI' }, async t => 
       assert.strictEqual((await designers.json()).length, 1);
     });
 
+    await t.test('verification, inquiry, review, analytics, city and privacy', async () => {
+      const d = await User.findOne({ role: 'designer' });
+      await User.updateOne({ _id: d._id }, { city: 'Gurgaon', phone: '9999999999' });
+      const id = String(d._id), g = `/api/growth/designers/${id}`;
+      const pub = await (await call(`/api/public/designers/${id}`)).json();
+      assert.ok(!pub.email && !pub.phone);
+      assert.strictEqual((await call(`/api/growth/admin/designers/${id}/verify`, { method: 'PATCH', token: customer, body: { verified: true } })).status, 403);
+      assert.strictEqual((await call(`/api/growth/admin/designers/${id}/verify`, { method: 'PATCH', token: admin, body: { verified: true } })).status, 200);
+      const city = await (await call('/api/growth/cities/gurugram')).json();
+      assert.strictEqual(city[0].isVerified, true);
+      assert.strictEqual((await call(`${g}/view`, { method: 'POST' })).status, 204);
+      assert.strictEqual((await call(`${g}/inquiry`, { method: 'POST', body: { name: 'A', phone: '9876543210', message: 'Kitchen' } })).status, 201);
+      assert.strictEqual((await (await call('/api/designer/leads', { token: designer })).json())[0].message, 'Kitchen');
+      assert.strictEqual((await call(`${g}/reviews`, { method: 'POST', token: customer, body: { rating: 4, text: 'Very good work done' } })).status, 201);
+      assert.strictEqual((await (await call(`${g}/reviews`)).json()).count, 0);
+      const [pending] = await (await call('/api/growth/admin/reviews', { token: admin })).json();
+      await call(`/api/growth/admin/reviews/${pending._id}`, { method: 'PATCH', token: admin, body: { status: 'approved' } });
+      const stats = await (await call('/api/growth/analytics', { token: designer })).json();
+      assert.deepStrictEqual([stats.views, stats.inquiries, stats.rating], [1, 1, 4]);
+      assert.strictEqual((await call('/api/upload/delete/x', { method: 'DELETE', token: customer })).status, 403);
+    });
+
+    await t.test('Pexels covers an Unsplash outage', async () => {
+      process.env.PEXELS_API_KEY = 'test';
+      const stub = global.fetch;
+      global.fetch = async (url, opts) => String(url).startsWith('https://api.pexels.com')
+        ? Response.json({ photos: [{ id: 7, src: { large: 'https://images.pexels.com/a', medium: 'https://images.pexels.com/b' }, photographer: 'P', url: 'https://www.pexels.com/photo/7' }] })
+        : stub(url, opts);
+      down = true;
+      const res = await (await call('/api/unsplash/search?query=study%20nook')).json();
+      assert.strictEqual(res.results[0].source, 'pexels');
+      global.fetch = stub;
+    });
+
     await t.test('public GETs are cacheable only when anonymous', async () => {
       assert.match((await call('/api/materials/staging')).headers.get('cache-control'), /s-maxage=60/);
       assert.strictEqual((await call('/api/materials/staging', { token: admin })).headers.get('cache-control'), 'private, no-store');

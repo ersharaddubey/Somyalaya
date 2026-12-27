@@ -9,6 +9,8 @@ const Stat = require("../../models/shared/designerStatModel");
 const { protect, isAdmin, isDesigner, isCustomer } = require("../../middleware/authMiddleware");
 const { leadSubmissionLimiter } = require("../../middleware/rateLimiterMiddleware");
 
+const { publicCache } = require("../../middleware/cacheMiddleware");
+
 const viewLimiter = rateLimit({ windowMs: 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false });
 const CITY_ALIASES = { gurugram: ["gurugram", "gurgaon"], bengaluru: ["bengaluru", "bangalore"], mumbai: ["mumbai", "bombay"], kolkata: ["kolkata", "calcutta"], chennai: ["chennai", "madras"], delhi: ["delhi", "new delhi"], sonipat: ["sonipat", "sonepat"] };
 
@@ -43,7 +45,7 @@ router.post("/designers/:id/inquiry", leadSubmissionLimiter, wrap(async (req, re
   res.status(201).json({ success: true });
 }));
 
-router.get("/designers/:id/reviews", wrap(async (req, res) => {
+router.get("/designers/:id/reviews", publicCache(60), wrap(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid ID" });
   const match = { designer: new mongoose.Types.ObjectId(req.params.id), status: "approved" };
   const [reviews, [summary]] = await Promise.all([
@@ -84,7 +86,7 @@ router.get("/analytics", protect, isDesigner, wrap(async (req, res) => {
   });
 }));
 
-router.get("/cities/:city", wrap(async (req, res) => {
+router.get("/cities/:city", publicCache(60), wrap(async (req, res) => {
   const slug = req.params.city.toLowerCase();
   if (!/^[a-z-]{2,40}$/.test(slug)) return res.status(400).json({ message: "Invalid city" });
   const names = CITY_ALIASES[slug] || [slug.replace(/-/g, " ")];
@@ -92,7 +94,7 @@ router.get("/cities/:city", wrap(async (req, res) => {
     .sort({ isVerified: -1, createdAt: -1 }).limit(60).select("name city headline specialization experience isVerified"));
 }));
 
-router.get("/gallery", wrap(async (req, res) => {
+router.get("/gallery", publicCache(60), wrap(async (req, res) => {
   const region = str(req.query.region, 30);
   res.json(await User.aggregate([
     { $match: { role: "designer", isActive: true } },

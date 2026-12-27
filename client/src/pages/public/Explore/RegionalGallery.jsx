@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../../../api/axios';
+import { mediaUrl } from '../../../utils/media';
 import { REGIONS } from '../../../lib/explore';
 
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
-const src = u => (!u || /^(http|data:)/.test(u) ? u : `${BASE}${u}`);
 
 export default function RegionalGallery() {
   const [region, setRegion] = useState('');
@@ -24,7 +23,7 @@ export default function RegionalGallery() {
     {!items.length && <p>No projects here yet. <Link to="/designers" className="text-brand underline">Browse designers</Link></p>}
     <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {items.map(p => <li key={p._id}><Link to={`/designers/${p.designerId}`} className="block bg-surface border border-line rounded-xl overflow-hidden">
-        {p.image && <img src={src(p.image)} alt={p.title} loading="lazy" className="w-full aspect-[4/3] object-cover" />}
+        {p.image && <img src={mediaUrl(p.image, 700)} alt={p.title} loading="lazy" className="w-full aspect-[4/3] object-cover" />}
         <div className="p-4"><h2 className="font-semibold">{p.title}</h2><p className="text-sm text-muted">{p.region}, by {p.designer}</p></div>
       </Link></li>)}
     </ul>

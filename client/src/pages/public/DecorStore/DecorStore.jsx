@@ -35,6 +35,8 @@ const DecorStore = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
   const requestId = useRef(0);
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('');
 
   useEffect(() => {
     getProductFacetsApi()
@@ -49,6 +51,8 @@ const DecorStore = () => {
     else setLoadingMore(true);
     try {
       const params = { page: nextPage, limit: 24 };
+      if (search.trim()) params.search = search.trim();
+      if (sort) params.sort = sort;
 
       // एडमिन इनपुट्स के हिसाब से क्वेरी पैरामीटर्स जोड़ना
       if (selectedFilters.style.length > 0) params.style = selectedFilters.style.join(',');
@@ -79,7 +83,7 @@ const DecorStore = () => {
     }
   };
 
-  const filterStateKey = JSON.stringify(selectedFilters);
+  const filterStateKey = JSON.stringify([selectedFilters, search, sort]);
 
   useEffect(() => {
     const timer = setTimeout(() => fetchProducts(1), 300);
@@ -150,6 +154,16 @@ const DecorStore = () => {
         <h1 className="sr-only">Decor Store | Premium Home Decor</h1>
 
         {/* Layout Framework Grid mapping Sidebar */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search decor and rugs" aria-label="Search products" className="flex-1 border rounded-full px-5 py-2.5 text-sm bg-surface" />
+          <select value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort products" className="border rounded-full px-4 py-2.5 text-sm bg-surface">
+            <option value="">Newest</option>
+            <option value="featured">Featured</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+          </select>
+        </div>
+
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Dynamic Sidebar Navigation Filters */}

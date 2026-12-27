@@ -65,10 +65,12 @@ const io = new Server(server, {
 
 const userSockets = {};
 io.on("connection", socket => {
-  socket.on("join", userId => {
-    userSockets[userId] = socket.id;
-    console.log(`User ${userId} joined socket ${socket.id}`);
-  });
+  try {
+    const { id } = require("jsonwebtoken").verify(socket.handshake.auth?.token, process.env.JWT_SECRET);
+    userSockets[id] = socket.id;
+  } catch {
+    return socket.disconnect(true);
+  }
 
   socket.on("disconnect", () => {
     for (const [uid, sid] of Object.entries(userSockets)) {

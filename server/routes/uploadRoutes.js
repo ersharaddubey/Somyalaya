@@ -7,7 +7,8 @@ const {
   cloudinary
 } = require('../config/cloudinary');
 const {
-  protect
+  protect,
+  isAdmin
 } = require('../middleware/authMiddleware');
 const handleMulterError = (err, req, res, next) => {
   if (err instanceof multer.MulterError) {
@@ -63,7 +64,7 @@ router.post('/multiple', protect, uploadLimiter, (req, res, next) => {
     });
   });
 });
-router.delete('/delete/:public_id', protect, uploadLimiter, async (req, res) => {
+router.delete('/delete/:public_id', protect, isAdmin, uploadLimiter, async (req, res) => {
   try {
     if (typeof req.params.public_id !== 'string' || req.params.public_id.length > 200) {
       return res.status(400).json({

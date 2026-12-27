@@ -15,6 +15,13 @@ export const optimizeImage = (url, width = 1200) => {
     next.searchParams.set('auto', 'format');
     return next.toString();
   }
+  if (url.startsWith('https://images.pexels.com/')) {
+    const next = new URL(url);
+    next.searchParams.delete('h');
+    next.searchParams.set('w', String(width));
+    next.searchParams.set('auto', 'compress');
+    return next.toString();
+  }
   return url;
 };
 
