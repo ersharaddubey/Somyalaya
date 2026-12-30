@@ -11,4 +11,7 @@ Disallow: /decor-store/cart
 Disallow: /decor-store/checkout
 Disallow: /decor-store/order-success
 
+User-agent: Google-adstxt
+Disallow:
+
 Sitemap: https://www.somyalaya.com/sitemap.xml
